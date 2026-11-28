@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: 69455dfbabab75f43a1bf133077a4533
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 5023518878918070712
+    second: bintik_ayam_0
+  - first:
+      213: 1205735593289439237
+    second: bintik_ayam_1
+  - first:
+      213: 6559441694345724882
+    second: bintik_ayam_2
+  - first:
+      213: -2975173003845471550
+    second: bintik_ayam_3
+  - first:
+      213: -5409507429762748638
+    second: bintik_ayam_4
+  - first:
+      213: -3178596105080547277
+    second: bintik_ayam_5
+  - first:
+      213: -8737174573958008388
+    second: bintik_ayam_6
+  - first:
+      213: -1372108571543455460
+    second: bintik_ayam_7
+  - first:
+      213: 2558459302237695511
+    second: bintik_ayam_8
+  - first:
+      213: 7196386513938898907
+    second: bintik_ayam_9
+  - first:
+      213: -8769819817103087782
+    second: bintik_ayam_10
+  - first:
+      213: 3890595241310321259
+    second: bintik_ayam_11
+  - first:
+      213: -5780595050528479388
+    second: bintik_ayam_12
+  - first:
+      213: 4583286847624590228
+    second: bintik_ayam_13
+  - first:
+      213: -2975499081241218320
+    second: bintik_ayam_14
+  - first:
+      213: 6765747540719179225
+    second: bintik_ayam_15
+  - first:
+      213: 1159365931703216362
+    second: bintik_ayam_16
+  - first:
+      213: -5079660605869738650
+    second: bintik_ayam_17
+  - first:
+      213: 7111498110574769842
+    second: bintik_ayam_18
+  - first:
+      213: 5539931706153856149
+    second: bintik_ayam_19
+  - first:
+      213: -4218632243636428758
+    second: bintik_ayam_20
+  - first:
+      213: 1915037131234628619
+    second: bintik_ayam_21
+  - first:
+      213: -3212018789365243125
+    second: bintik_ayam_22
+  - first:
+      213: -9136559642170238542
+    second: bintik_ayam_23
+  - first:
+      213: -7081290689500280559
+    second: bintik_ayam_24
+  - first:
+      213: 2994290303908005094
+    second: bintik_ayam_25
+  - first:
+      213: -8484643337968167320
+    second: bintik_ayam_26
+  - first:
+      213: -8103345059604919440
+    second: bintik_ayam_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bintik_ayam_0
+      rect:
+        serializedVersion: 2
+        x: 218
+        y: 353
+        width: 36
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8b1516cfdcf17b540800000000000000
+      internalID: 5023518878918070712
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_1
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 374
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 508df034222abb010800000000000000
+      internalID: 1205735593289439237
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_2
+      rect:
+        serializedVersion: 2
+        x: 296
+        y: 381
+        width: 41
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2d30d54b771d70b50800000000000000
+      internalID: 6559441694345724882
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_3
+      rect:
+        serializedVersion: 2
+        x: 343
+        y: 372
+        width: 30
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2c275788aef06b6d0800000000000000
+      internalID: -2975173003845471550
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_4
+      rect:
+        serializedVersion: 2
+        x: 363
+        y: 349
+        width: 52
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22fa72747a19de4b0800000000000000
+      internalID: -5409507429762748638
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_5
+      rect:
+        serializedVersion: 2
+        x: 195
+        y: 316
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 338db30feab53e3d0800000000000000
+      internalID: -3178596105080547277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_6
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 306
+        width: 38
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb178aa34025fb680800000000000000
+      internalID: -8737174573958008388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_7
+      rect:
+        serializedVersion: 2
+        x: 253
+        y: 334
+        width: 55
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c1932ef168a45fce0800000000000000
+      internalID: -1372108571543455460
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_8
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 308
+        width: 42
+        height: 37
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71eeb2a1e29718320800000000000000
+      internalID: 2558459302237695511
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_9
+      rect:
+        serializedVersion: 2
+        x: 315
+        y: 339
+        width: 35
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bdf5db50863bed360800000000000000
+      internalID: 7196386513938898907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_10
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 319
+        width: 25
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a57a36147575b4680800000000000000
+      internalID: -8769819817103087782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_11
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 335
+        width: 30
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6a702b32cb2ef530800000000000000
+      internalID: 3890595241310321259
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_12
+      rect:
+        serializedVersion: 2
+        x: 280
+        y: 312
+        width: 16
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4676edead6337cfa0800000000000000
+      internalID: -5780595050528479388
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_13
+      rect:
+        serializedVersion: 2
+        x: 333
+        y: 287
+        width: 51
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4933268ca1b1b9f30800000000000000
+      internalID: 4583286847624590228
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_14
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 309
+        width: 41
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f2bd19b957e4b6d0800000000000000
+      internalID: -2975499081241218320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_15
+      rect:
+        serializedVersion: 2
+        x: 409
+        y: 279
+        width: 38
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9d51a84ba83c4ed50800000000000000
+      internalID: 6765747540719179225
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_16
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 268
+        width: 39
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae82cdb1c25e61010800000000000000
+      internalID: 1159365931703216362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_17
+      rect:
+        serializedVersion: 2
+        x: 249
+        y: 270
+        width: 41
+        height: 39
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 665b697979b6189b0800000000000000
+      internalID: -5079660605869738650
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_18
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 283
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b6bbad6add11b260800000000000000
+      internalID: 7111498110574769842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_19
+      rect:
+        serializedVersion: 2
+        x: 376
+        y: 273
+        width: 26
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 59c6931f88ac1ec40800000000000000
+      internalID: 5539931706153856149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_20
+      rect:
+        serializedVersion: 2
+        x: 223
+        y: 250
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a20aa0063586475c0800000000000000
+      internalID: -4218632243636428758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_21
+      rect:
+        serializedVersion: 2
+        x: 244
+        y: 242
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b045ce2ef14939a10800000000000000
+      internalID: 1915037131234628619
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_22
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 253
+        width: 22
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b032108dded9c63d0800000000000000
+      internalID: -3212018789365243125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_23
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 256
+        width: 29
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b9d54bb96b643180800000000000000
+      internalID: -9136559642170238542
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_24
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 231
+        width: 39
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1190e0dd2a33abd90800000000000000
+      internalID: -7081290689500280559
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_25
+      rect:
+        serializedVersion: 2
+        x: 393
+        y: 252
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e445deba2bdd8920800000000000000
+      internalID: 2994290303908005094
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_26
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 227
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 866d58276dd704a80800000000000000
+      internalID: -8484643337968167320
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_ayam_27
+      rect:
+        serializedVersion: 2
+        x: 302
+        y: 225
+        width: 36
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 07b05d50a922b8f80800000000000000
+      internalID: -8103345059604919440
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bintik_ayam_0: 5023518878918070712
+      bintik_ayam_1: 1205735593289439237
+      bintik_ayam_10: -8769819817103087782
+      bintik_ayam_11: 3890595241310321259
+      bintik_ayam_12: -5780595050528479388
+      bintik_ayam_13: 4583286847624590228
+      bintik_ayam_14: -2975499081241218320
+      bintik_ayam_15: 6765747540719179225
+      bintik_ayam_16: 1159365931703216362
+      bintik_ayam_17: -5079660605869738650
+      bintik_ayam_18: 7111498110574769842
+      bintik_ayam_19: 5539931706153856149
+      bintik_ayam_2: 6559441694345724882
+      bintik_ayam_20: -4218632243636428758
+      bintik_ayam_21: 1915037131234628619
+      bintik_ayam_22: -3212018789365243125
+      bintik_ayam_23: -9136559642170238542
+      bintik_ayam_24: -7081290689500280559
+      bintik_ayam_25: 2994290303908005094
+      bintik_ayam_26: -8484643337968167320
+      bintik_ayam_27: -8103345059604919440
+      bintik_ayam_3: -2975173003845471550
+      bintik_ayam_4: -5409507429762748638
+      bintik_ayam_5: -3178596105080547277
+      bintik_ayam_6: -8737174573958008388
+      bintik_ayam_7: -1372108571543455460
+      bintik_ayam_8: 2558459302237695511
+      bintik_ayam_9: 7196386513938898907
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

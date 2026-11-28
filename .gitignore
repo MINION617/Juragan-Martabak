@@ -19,3 +19,5 @@
 
 .DS_Store
 Thumbs.db
+# salinan referensi untuk prompt GPT (bukan aset gim)
+PromptGPT/

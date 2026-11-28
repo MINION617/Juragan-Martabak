@@ -106,6 +106,15 @@ public sealed class MainMenuCarMotion : MonoBehaviour
         carImage.sprite = frames[index];
     }
 
+    // Ukuran & tinggi jalan diatur skrip saat main, jadi setelan RectTransform harus disalin ke sini supaya tidak tertimpa.
+    [ContextMenu("Pakai Ukuran & Posisi Sekarang")]
+    void PakaiRectSekarang()
+    {
+        var r = GetComponent<RectTransform>();
+        carSize = r.sizeDelta;
+        roadBottomY = r.anchoredPosition.y;
+    }
+
     void OnValidate()
     {
         speed = Mathf.Max(1f, speed);

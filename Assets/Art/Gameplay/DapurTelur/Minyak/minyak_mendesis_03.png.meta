@@ -1,0 +1,1562 @@
+fileFormatVersion: 2
+guid: 9baeaca3bbbd3e745bea04c8471e2861
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -1303014313159876630
+    second: minyak_mendesis_03_0
+  - first:
+      213: 6310980399171296323
+    second: minyak_mendesis_03_1
+  - first:
+      213: 4693822524841082091
+    second: minyak_mendesis_03_2
+  - first:
+      213: 4639750434484841219
+    second: minyak_mendesis_03_3
+  - first:
+      213: -8586303135745152024
+    second: minyak_mendesis_03_4
+  - first:
+      213: -6131504142039686753
+    second: minyak_mendesis_03_5
+  - first:
+      213: -7373088932241104008
+    second: minyak_mendesis_03_6
+  - first:
+      213: 8843983181050288682
+    second: minyak_mendesis_03_7
+  - first:
+      213: 1780924327059468842
+    second: minyak_mendesis_03_8
+  - first:
+      213: -8344702271152444028
+    second: minyak_mendesis_03_9
+  - first:
+      213: -5604286198629906701
+    second: minyak_mendesis_03_10
+  - first:
+      213: -1718197302305624260
+    second: minyak_mendesis_03_11
+  - first:
+      213: -3774296424360956084
+    second: minyak_mendesis_03_12
+  - first:
+      213: -7591717533719386232
+    second: minyak_mendesis_03_13
+  - first:
+      213: 883937288713087368
+    second: minyak_mendesis_03_14
+  - first:
+      213: 5567110980748223875
+    second: minyak_mendesis_03_15
+  - first:
+      213: -5265179824586607639
+    second: minyak_mendesis_03_16
+  - first:
+      213: -6064482058973928253
+    second: minyak_mendesis_03_17
+  - first:
+      213: -2006121369433305931
+    second: minyak_mendesis_03_18
+  - first:
+      213: 8623781860955659637
+    second: minyak_mendesis_03_19
+  - first:
+      213: -351749641980810845
+    second: minyak_mendesis_03_20
+  - first:
+      213: 5804320983491607868
+    second: minyak_mendesis_03_21
+  - first:
+      213: 6979479758420009881
+    second: minyak_mendesis_03_22
+  - first:
+      213: -1749135129798642400
+    second: minyak_mendesis_03_23
+  - first:
+      213: 1976414282241262001
+    second: minyak_mendesis_03_24
+  - first:
+      213: 2356121315253353675
+    second: minyak_mendesis_03_25
+  - first:
+      213: 9100837644657278001
+    second: minyak_mendesis_03_26
+  - first:
+      213: 5410917596252148540
+    second: minyak_mendesis_03_27
+  - first:
+      213: 8997187010647520826
+    second: minyak_mendesis_03_28
+  - first:
+      213: -8325133925266749928
+    second: minyak_mendesis_03_29
+  - first:
+      213: 6145968077371112189
+    second: minyak_mendesis_03_30
+  - first:
+      213: -823695322339428487
+    second: minyak_mendesis_03_31
+  - first:
+      213: 7969758586075915125
+    second: minyak_mendesis_03_32
+  - first:
+      213: -1403141573044402134
+    second: minyak_mendesis_03_33
+  - first:
+      213: -7133159282423095470
+    second: minyak_mendesis_03_34
+  - first:
+      213: 5873297002080101134
+    second: minyak_mendesis_03_35
+  - first:
+      213: 4313060046473367423
+    second: minyak_mendesis_03_36
+  - first:
+      213: 1882089828010730250
+    second: minyak_mendesis_03_37
+  - first:
+      213: 9107777013294705640
+    second: minyak_mendesis_03_38
+  - first:
+      213: -6434998912136403411
+    second: minyak_mendesis_03_39
+  - first:
+      213: 2587345589135103825
+    second: minyak_mendesis_03_40
+  - first:
+      213: -8467683236211308914
+    second: minyak_mendesis_03_41
+  - first:
+      213: 6879643616569258375
+    second: minyak_mendesis_03_42
+  - first:
+      213: -8054719670897094912
+    second: minyak_mendesis_03_43
+  - first:
+      213: 7778120214181493887
+    second: minyak_mendesis_03_44
+  - first:
+      213: 7201861723756552931
+    second: minyak_mendesis_03_45
+  - first:
+      213: -3788118543839195697
+    second: minyak_mendesis_03_46
+  - first:
+      213: 7755084705188773978
+    second: minyak_mendesis_03_47
+  - first:
+      213: -5609037015335803367
+    second: minyak_mendesis_03_48
+  - first:
+      213: 719197573613114911
+    second: minyak_mendesis_03_49
+  - first:
+      213: -7582365856098549050
+    second: minyak_mendesis_03_50
+  - first:
+      213: 8594072662044003971
+    second: minyak_mendesis_03_51
+  - first:
+      213: 5623411332953982053
+    second: minyak_mendesis_03_52
+  - first:
+      213: -425325909973652879
+    second: minyak_mendesis_03_53
+  - first:
+      213: -8868011975303283330
+    second: minyak_mendesis_03_54
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: minyak_mendesis_03_0
+      rect:
+        serializedVersion: 2
+        x: 138
+        y: 416
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aef1bd6c263caede0800000000000000
+      internalID: -1303014313159876630
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_1
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 420
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 34cde0d6c3b159750800000000000000
+      internalID: 6310980399171296323
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_2
+      rect:
+        serializedVersion: 2
+        x: 171
+        y: 411
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bec31e7a7bec32140800000000000000
+      internalID: 4693822524841082091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_3
+      rect:
+        serializedVersion: 2
+        x: 353
+        y: 417
+        width: 13
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 30beeed0074b36040800000000000000
+      internalID: 4639750434484841219
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_4
+      rect:
+        serializedVersion: 2
+        x: 365
+        y: 412
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb661c4ac257d880800000000000000
+      internalID: -8586303135745152024
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_5
+      rect:
+        serializedVersion: 2
+        x: 134
+        y: 406
+        width: 12
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f9163ea087588eaa0800000000000000
+      internalID: -6131504142039686753
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_6
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 402
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 873a7603ea68da990800000000000000
+      internalID: -7373088932241104008
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_7
+      rect:
+        serializedVersion: 2
+        x: 161
+        y: 385
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2a180288d32cba70800000000000000
+      internalID: 8843983181050288682
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_8
+      rect:
+        serializedVersion: 2
+        x: 230
+        y: 404
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a223b3e5d3d17b810800000000000000
+      internalID: 1780924327059468842
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_9
+      rect:
+        serializedVersion: 2
+        x: 272
+        y: 398
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48d209b1f79a13c80800000000000000
+      internalID: -8344702271152444028
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_10
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 385
+        width: 28
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3f64a0725639932b0800000000000000
+      internalID: -5604286198629906701
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_11
+      rect:
+        serializedVersion: 2
+        x: 384
+        y: 405
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3fe90e28acb728e0800000000000000
+      internalID: -1718197302305624260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_12
+      rect:
+        serializedVersion: 2
+        x: 111
+        y: 381
+        width: 23
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c4f20fc26610f9bc0800000000000000
+      internalID: -3774296424360956084
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_13
+      rect:
+        serializedVersion: 2
+        x: 208
+        y: 392
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8872d8f202dc4a690800000000000000
+      internalID: -7591717533719386232
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_14
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 390
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8892771e740644c00800000000000000
+      internalID: 883937288713087368
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_15
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 398
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 385aca0f0f9524d40800000000000000
+      internalID: 5567110980748223875
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_16
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 369
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e336fc78d25ee6b0800000000000000
+      internalID: -5265179824586607639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_17
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 376
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c42128c2b1a6dba0800000000000000
+      internalID: -6064482058973928253
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_18
+      rect:
+        serializedVersion: 2
+        x: 107
+        y: 350
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5bc8b9e4e33d824e0800000000000000
+      internalID: -2006121369433305931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_19
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 360
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 57d18ba69e3dda770800000000000000
+      internalID: 8623781860955659637
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_20
+      rect:
+        serializedVersion: 2
+        x: 89
+        y: 343
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a9ecd370955e1bf0800000000000000
+      internalID: -351749641980810845
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_21
+      rect:
+        serializedVersion: 2
+        x: 406
+        y: 346
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c3dfc5f8e271d8050800000000000000
+      internalID: 5804320983491607868
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_22
+      rect:
+        serializedVersion: 2
+        x: 392
+        y: 332
+        width: 10
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 99367a58cd71cd060800000000000000
+      internalID: 6979479758420009881
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_23
+      rect:
+        serializedVersion: 2
+        x: 92
+        y: 304
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 025f134edd2d9b7e0800000000000000
+      internalID: -1749135129798642400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_24
+      rect:
+        serializedVersion: 2
+        x: 395
+        y: 303
+        width: 22
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1b1cff57152ad6b10800000000000000
+      internalID: 1976414282241262001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_25
+      rect:
+        serializedVersion: 2
+        x: 100
+        y: 276
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bccf66b5adf92b020800000000000000
+      internalID: 2356121315253353675
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_26
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 274
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13cbc489e9bac4e70800000000000000
+      internalID: 9100837644657278001
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_27
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 254
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c331581b2e0771b40800000000000000
+      internalID: 5410917596252148540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_28
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 254
+        width: 12
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a367763caed6cdc70800000000000000
+      internalID: 8997187010647520826
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_29
+      rect:
+        serializedVersion: 2
+        x: 391
+        y: 259
+        width: 17
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8160cecadce277c80800000000000000
+      internalID: -8325133925266749928
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_30
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 236
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dfa7894576dda4550800000000000000
+      internalID: 6145968077371112189
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_31
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 214
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 977becce775a194f0800000000000000
+      internalID: -823695322339428487
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_32
+      rect:
+        serializedVersion: 2
+        x: 386
+        y: 219
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573acac55354a9e60800000000000000
+      internalID: 7969758586075915125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_33
+      rect:
+        serializedVersion: 2
+        x: 90
+        y: 179
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a280b196c2a078ce0800000000000000
+      internalID: -1403141573044402134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_34
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 190
+        width: 16
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25f14ecfc6de10d90800000000000000
+      internalID: -7133159282423095470
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_35
+      rect:
+        serializedVersion: 2
+        x: 398
+        y: 192
+        width: 11
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e03e95d5184228150800000000000000
+      internalID: 5873297002080101134
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_36
+      rect:
+        serializedVersion: 2
+        x: 407
+        y: 190
+        width: 12
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7f89fcb2411bdb30800000000000000
+      internalID: 4313060046473367423
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_37
+      rect:
+        serializedVersion: 2
+        x: 415
+        y: 181
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a03a4f11ab68e1a10800000000000000
+      internalID: 1882089828010730250
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_38
+      rect:
+        serializedVersion: 2
+        x: 106
+        y: 178
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8eb26e240f2556e70800000000000000
+      internalID: 9107777013294705640
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_39
+      rect:
+        serializedVersion: 2
+        x: 385
+        y: 162
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d26a510659a42b6a0800000000000000
+      internalID: -6434998912136403411
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_40
+      rect:
+        serializedVersion: 2
+        x: 98
+        y: 148
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 157529fda1918e320800000000000000
+      internalID: 2587345589135103825
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_41
+      rect:
+        serializedVersion: 2
+        x: 114
+        y: 132
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e86481bd5febc7a80800000000000000
+      internalID: -8467683236211308914
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_42
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 132
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 781f4ea5b67697f50800000000000000
+      internalID: 6879643616569258375
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_43
+      rect:
+        serializedVersion: 2
+        x: 102
+        y: 120
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00fc3d29223e73090800000000000000
+      internalID: -8054719670897094912
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_44
+      rect:
+        serializedVersion: 2
+        x: 115
+        y: 106
+        width: 16
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7cb292ef1f61fb60800000000000000
+      internalID: 7778120214181493887
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_45
+      rect:
+        serializedVersion: 2
+        x: 153
+        y: 102
+        width: 29
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e2edf5a41722f360800000000000000
+      internalID: 7201861723756552931
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_46
+      rect:
+        serializedVersion: 2
+        x: 222
+        y: 107
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fcd05633146ed6bc0800000000000000
+      internalID: -3788118543839195697
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_47
+      rect:
+        serializedVersion: 2
+        x: 275
+        y: 115
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a5087df73789f9b60800000000000000
+      internalID: 7755084705188773978
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_48
+      rect:
+        serializedVersion: 2
+        x: 314
+        y: 101
+        width: 27
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 91664e07d82b822b0800000000000000
+      internalID: -5609037015335803367
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_49
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 112
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f16588af16a1bf900800000000000000
+      internalID: 719197573613114911
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_50
+      rect:
+        serializedVersion: 2
+        x: 368
+        y: 107
+        width: 16
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6c2023e4d6606c690800000000000000
+      internalID: -7582365856098549050
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_51
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 103
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38e47038d87444770800000000000000
+      internalID: 8594072662044003971
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_52
+      rect:
+        serializedVersion: 2
+        x: 254
+        y: 92
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 564c0ae20de5a0e40800000000000000
+      internalID: 5623411332953982053
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_53
+      rect:
+        serializedVersion: 2
+        x: 297
+        y: 104
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 17a204e9650f81af0800000000000000
+      internalID: -425325909973652879
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: minyak_mendesis_03_54
+      rect:
+        serializedVersion: 2
+        x: 191
+        y: 92
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e7d332cd71e7ee480800000000000000
+      internalID: -8868011975303283330
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      minyak_mendesis_03_0: -1303014313159876630
+      minyak_mendesis_03_1: 6310980399171296323
+      minyak_mendesis_03_10: -5604286198629906701
+      minyak_mendesis_03_11: -1718197302305624260
+      minyak_mendesis_03_12: -3774296424360956084
+      minyak_mendesis_03_13: -7591717533719386232
+      minyak_mendesis_03_14: 883937288713087368
+      minyak_mendesis_03_15: 5567110980748223875
+      minyak_mendesis_03_16: -5265179824586607639
+      minyak_mendesis_03_17: -6064482058973928253
+      minyak_mendesis_03_18: -2006121369433305931
+      minyak_mendesis_03_19: 8623781860955659637
+      minyak_mendesis_03_2: 4693822524841082091
+      minyak_mendesis_03_20: -351749641980810845
+      minyak_mendesis_03_21: 5804320983491607868
+      minyak_mendesis_03_22: 6979479758420009881
+      minyak_mendesis_03_23: -1749135129798642400
+      minyak_mendesis_03_24: 1976414282241262001
+      minyak_mendesis_03_25: 2356121315253353675
+      minyak_mendesis_03_26: 9100837644657278001
+      minyak_mendesis_03_27: 5410917596252148540
+      minyak_mendesis_03_28: 8997187010647520826
+      minyak_mendesis_03_29: -8325133925266749928
+      minyak_mendesis_03_3: 4639750434484841219
+      minyak_mendesis_03_30: 6145968077371112189
+      minyak_mendesis_03_31: -823695322339428487
+      minyak_mendesis_03_32: 7969758586075915125
+      minyak_mendesis_03_33: -1403141573044402134
+      minyak_mendesis_03_34: -7133159282423095470
+      minyak_mendesis_03_35: 5873297002080101134
+      minyak_mendesis_03_36: 4313060046473367423
+      minyak_mendesis_03_37: 1882089828010730250
+      minyak_mendesis_03_38: 9107777013294705640
+      minyak_mendesis_03_39: -6434998912136403411
+      minyak_mendesis_03_4: -8586303135745152024
+      minyak_mendesis_03_40: 2587345589135103825
+      minyak_mendesis_03_41: -8467683236211308914
+      minyak_mendesis_03_42: 6879643616569258375
+      minyak_mendesis_03_43: -8054719670897094912
+      minyak_mendesis_03_44: 7778120214181493887
+      minyak_mendesis_03_45: 7201861723756552931
+      minyak_mendesis_03_46: -3788118543839195697
+      minyak_mendesis_03_47: 7755084705188773978
+      minyak_mendesis_03_48: -5609037015335803367
+      minyak_mendesis_03_49: 719197573613114911
+      minyak_mendesis_03_5: -6131504142039686753
+      minyak_mendesis_03_50: -7582365856098549050
+      minyak_mendesis_03_51: 8594072662044003971
+      minyak_mendesis_03_52: 5623411332953982053
+      minyak_mendesis_03_53: -425325909973652879
+      minyak_mendesis_03_54: -8868011975303283330
+      minyak_mendesis_03_6: -7373088932241104008
+      minyak_mendesis_03_7: 8843983181050288682
+      minyak_mendesis_03_8: 1780924327059468842
+      minyak_mendesis_03_9: -8344702271152444028
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

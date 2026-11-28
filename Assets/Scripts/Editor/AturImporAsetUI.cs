@@ -7,11 +7,15 @@ using UnityEngine;
 // Menerapkan pengaturan import + border 9-slice dari SPEK_TOKO_HPKU.md Bagian 7.
 public static class AturImporAsetUI
 {
-    static readonly string[] FolderSprite = { "Assets/Art/UI/Toko", "Assets/Art/UI/HPku" }; // Toko mencakup Toko/Barang
+    static readonly string[] FolderSprite = { "Assets/Art/UI/Toko", "Assets/Art/UI/HPku", "Assets/Art/Gameplay/MejaDepan",
+        "Assets/Art/Gameplay/DapurTelur/Adonan", "Assets/Art/Gameplay/DapurTelur/Wadah", "Assets/Art/Gameplay/DapurTelur/Isian",
+        "Assets/Art/Gameplay/DapurTelur/Pegang", "Assets/Art/Gameplay/DapurTelur/Alat", "Assets/Art/Gameplay/DapurTelur/Martabak",
+        "Assets/Art/Gameplay/DapurTelur/Kotak", "Assets/Art/Gameplay/DapurTelur/Minyak", "Assets/Art/Gameplay/DapurTelur/Potong" }; // termasuk subfolder; lantai dapur (3200 px) sengaja tidak masuk
     static readonly string[] FileTambahan =
     {
         "Assets/Art/MainMenu/ui_tombol_hpku.png", "Assets/Art/MainMenu/ui_ikon_hpku.png",
         "Assets/Art/UI/ui_hud_rupiah.png", "Assets/Art/UI/ui_ikon_rupiah.png",
+        "Assets/Art/Gameplay/DapurTelur/meja_wadah.png", "Assets/Art/Gameplay/DapurTelur/tempat_sampah.png",
     };
 
     // Nama file -> border (kiri, bawah, kanan, atas). Yang tidak terdaftar = nol.

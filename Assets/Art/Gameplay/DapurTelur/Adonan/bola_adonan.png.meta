@@ -1,0 +1,3694 @@
+fileFormatVersion: 2
+guid: 349af806fd421b941902cbeb6c7e2a97
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 4183025842869492539
+    second: bola_adonan_0
+  - first:
+      213: 955820733075153547
+    second: bola_adonan_1
+  - first:
+      213: -7545778475599843400
+    second: bola_adonan_2
+  - first:
+      213: 2901125326440575136
+    second: bola_adonan_3
+  - first:
+      213: -350378902400087921
+    second: bola_adonan_4
+  - first:
+      213: 821821467788922732
+    second: bola_adonan_5
+  - first:
+      213: -8112951186162397038
+    second: bola_adonan_6
+  - first:
+      213: -341787636897257540
+    second: bola_adonan_7
+  - first:
+      213: -3754261966982151743
+    second: bola_adonan_8
+  - first:
+      213: 3347750035016576256
+    second: bola_adonan_9
+  - first:
+      213: -1435927379648442287
+    second: bola_adonan_10
+  - first:
+      213: 923548390825561508
+    second: bola_adonan_11
+  - first:
+      213: 6868955926478549061
+    second: bola_adonan_12
+  - first:
+      213: -2692343262392079453
+    second: bola_adonan_13
+  - first:
+      213: -6297632528406254173
+    second: bola_adonan_14
+  - first:
+      213: 8628410513143408060
+    second: bola_adonan_15
+  - first:
+      213: -1466196815255607554
+    second: bola_adonan_16
+  - first:
+      213: 1065467630387209160
+    second: bola_adonan_17
+  - first:
+      213: -1190440701170551752
+    second: bola_adonan_18
+  - first:
+      213: 5341742807292326834
+    second: bola_adonan_19
+  - first:
+      213: 1254412008586332401
+    second: bola_adonan_20
+  - first:
+      213: -9020626792147975251
+    second: bola_adonan_21
+  - first:
+      213: 3268902447156790293
+    second: bola_adonan_22
+  - first:
+      213: 4675487281452554735
+    second: bola_adonan_23
+  - first:
+      213: 2149203218254718270
+    second: bola_adonan_24
+  - first:
+      213: -8098383097112468488
+    second: bola_adonan_25
+  - first:
+      213: -2821467828072102641
+    second: bola_adonan_26
+  - first:
+      213: 5751409826896772573
+    second: bola_adonan_27
+  - first:
+      213: 1414880516592921977
+    second: bola_adonan_28
+  - first:
+      213: 2120867221812370382
+    second: bola_adonan_29
+  - first:
+      213: 142530372329396863
+    second: bola_adonan_30
+  - first:
+      213: 590641571201510454
+    second: bola_adonan_31
+  - first:
+      213: -3784640898184407877
+    second: bola_adonan_32
+  - first:
+      213: 1087227000690951128
+    second: bola_adonan_33
+  - first:
+      213: 90209529535175464
+    second: bola_adonan_34
+  - first:
+      213: -9187170279413073290
+    second: bola_adonan_35
+  - first:
+      213: -3627090687182767012
+    second: bola_adonan_36
+  - first:
+      213: 3538617067104937779
+    second: bola_adonan_37
+  - first:
+      213: 1200643977220948965
+    second: bola_adonan_38
+  - first:
+      213: 566485119453243856
+    second: bola_adonan_39
+  - first:
+      213: 809093651416508482
+    second: bola_adonan_40
+  - first:
+      213: -240445335916060355
+    second: bola_adonan_41
+  - first:
+      213: 1533165322921513949
+    second: bola_adonan_42
+  - first:
+      213: 7496458489730656309
+    second: bola_adonan_43
+  - first:
+      213: -8809812397654863484
+    second: bola_adonan_44
+  - first:
+      213: 5489528562051363649
+    second: bola_adonan_45
+  - first:
+      213: -2428329538645825179
+    second: bola_adonan_46
+  - first:
+      213: 3700213117389095226
+    second: bola_adonan_47
+  - first:
+      213: 7995597194264613359
+    second: bola_adonan_48
+  - first:
+      213: 1834107928607896437
+    second: bola_adonan_49
+  - first:
+      213: 6829571688891023757
+    second: bola_adonan_50
+  - first:
+      213: -1186772672919274449
+    second: bola_adonan_51
+  - first:
+      213: 3000890674183819166
+    second: bola_adonan_52
+  - first:
+      213: 1504138599003527721
+    second: bola_adonan_53
+  - first:
+      213: -2224134415643948560
+    second: bola_adonan_54
+  - first:
+      213: 8781187996658506800
+    second: bola_adonan_55
+  - first:
+      213: 196757382708098378
+    second: bola_adonan_56
+  - first:
+      213: -3664962209883792990
+    second: bola_adonan_57
+  - first:
+      213: 1138063962345053556
+    second: bola_adonan_58
+  - first:
+      213: 3469776379819832243
+    second: bola_adonan_59
+  - first:
+      213: -4710219272182370221
+    second: bola_adonan_60
+  - first:
+      213: -1544230784721318982
+    second: bola_adonan_61
+  - first:
+      213: -7630822079263754572
+    second: bola_adonan_62
+  - first:
+      213: 4504237979496943034
+    second: bola_adonan_63
+  - first:
+      213: -8286584880764504149
+    second: bola_adonan_64
+  - first:
+      213: -6588328545483518503
+    second: bola_adonan_65
+  - first:
+      213: 3399377320565637551
+    second: bola_adonan_66
+  - first:
+      213: -5246662318007604103
+    second: bola_adonan_67
+  - first:
+      213: 3639449637861924477
+    second: bola_adonan_68
+  - first:
+      213: -2352125437207234681
+    second: bola_adonan_69
+  - first:
+      213: 4942543454296489480
+    second: bola_adonan_70
+  - first:
+      213: 5165315418155414651
+    second: bola_adonan_71
+  - first:
+      213: 4590585872951944795
+    second: bola_adonan_72
+  - first:
+      213: -5309035993920250949
+    second: bola_adonan_73
+  - first:
+      213: 620205732655366618
+    second: bola_adonan_74
+  - first:
+      213: 2602403132822611188
+    second: bola_adonan_75
+  - first:
+      213: -3435547382907636785
+    second: bola_adonan_76
+  - first:
+      213: 8969357566941398230
+    second: bola_adonan_77
+  - first:
+      213: -7484299051049918721
+    second: bola_adonan_78
+  - first:
+      213: -9091377864889697743
+    second: bola_adonan_79
+  - first:
+      213: 6083913776595629574
+    second: bola_adonan_80
+  - first:
+      213: 6197463952708418106
+    second: bola_adonan_81
+  - first:
+      213: -4354166491920656666
+    second: bola_adonan_82
+  - first:
+      213: 2253528892239404843
+    second: bola_adonan_83
+  - first:
+      213: 528930147104310860
+    second: bola_adonan_84
+  - first:
+      213: -5165671767897320432
+    second: bola_adonan_85
+  - first:
+      213: -1370758894724250155
+    second: bola_adonan_86
+  - first:
+      213: 1606766648079338489
+    second: bola_adonan_87
+  - first:
+      213: 7472919665808800125
+    second: bola_adonan_88
+  - first:
+      213: 1810158433940377859
+    second: bola_adonan_89
+  - first:
+      213: 8505176079830561357
+    second: bola_adonan_90
+  - first:
+      213: 4376122576255549907
+    second: bola_adonan_91
+  - first:
+      213: -2319365544859078110
+    second: bola_adonan_92
+  - first:
+      213: 6291685844035117241
+    second: bola_adonan_93
+  - first:
+      213: -7571991976820739695
+    second: bola_adonan_94
+  - first:
+      213: 1890863896522147105
+    second: bola_adonan_95
+  - first:
+      213: 539453885996939565
+    second: bola_adonan_96
+  - first:
+      213: 4108574984188235030
+    second: bola_adonan_97
+  - first:
+      213: -9151861250560078889
+    second: bola_adonan_98
+  - first:
+      213: -4754355534869286626
+    second: bola_adonan_99
+  - first:
+      213: -3279313035334614472
+    second: bola_adonan_100
+  - first:
+      213: -2717562620464644102
+    second: bola_adonan_101
+  - first:
+      213: -1462847513271056342
+    second: bola_adonan_102
+  - first:
+      213: 1474905351102027426
+    second: bola_adonan_103
+  - first:
+      213: -3207030938483192275
+    second: bola_adonan_104
+  - first:
+      213: 8942444791649326796
+    second: bola_adonan_105
+  - first:
+      213: -1173967102857616467
+    second: bola_adonan_106
+  - first:
+      213: -6479057523882193288
+    second: bola_adonan_107
+  - first:
+      213: 924386993480158752
+    second: bola_adonan_108
+  - first:
+      213: 5948496036642184362
+    second: bola_adonan_109
+  - first:
+      213: 3875932917019509955
+    second: bola_adonan_110
+  - first:
+      213: 4272980748406874060
+    second: bola_adonan_111
+  - first:
+      213: 7226318085695212390
+    second: bola_adonan_112
+  - first:
+      213: 6523768728853803548
+    second: bola_adonan_113
+  - first:
+      213: 5002966876904852954
+    second: bola_adonan_114
+  - first:
+      213: 6112908191598835748
+    second: bola_adonan_115
+  - first:
+      213: -1197693127546533086
+    second: bola_adonan_116
+  - first:
+      213: -3357294015902355332
+    second: bola_adonan_117
+  - first:
+      213: -8204337077216228248
+    second: bola_adonan_118
+  - first:
+      213: -6999114024535771980
+    second: bola_adonan_119
+  - first:
+      213: -402713036287277427
+    second: bola_adonan_120
+  - first:
+      213: -9217658986524202683
+    second: bola_adonan_121
+  - first:
+      213: -1640395459261721926
+    second: bola_adonan_122
+  - first:
+      213: -3534206096408438009
+    second: bola_adonan_123
+  - first:
+      213: 1652044175892226804
+    second: bola_adonan_124
+  - first:
+      213: 9150361311326864979
+    second: bola_adonan_125
+  - first:
+      213: 607469030102403724
+    second: bola_adonan_126
+  - first:
+      213: 418988762924276562
+    second: bola_adonan_127
+  - first:
+      213: 8001273160072845463
+    second: bola_adonan_128
+  - first:
+      213: -911653815390165758
+    second: bola_adonan_129
+  - first:
+      213: -6873006920297499934
+    second: bola_adonan_130
+  - first:
+      213: -2954142876968930779
+    second: bola_adonan_131
+  - first:
+      213: -7255430323619049138
+    second: bola_adonan_132
+  - first:
+      213: 148486986936360159
+    second: bola_adonan_133
+  - first:
+      213: 6128008233681824737
+    second: bola_adonan_134
+  - first:
+      213: -8142355226292919859
+    second: bola_adonan_135
+  - first:
+      213: -6408802212180201925
+    second: bola_adonan_136
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bola_adonan_0
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 923
+        width: 496
+        height: 284
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3bd38a67d71d0a30800000000000000
+      internalID: 4183025842869492539
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_1
+      rect:
+        serializedVersion: 2
+        x: 569
+        y: 911
+        width: 194
+        height: 136
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b82e5ef74e1c34d00800000000000000
+      internalID: 955820733075153547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_2
+      rect:
+        serializedVersion: 2
+        x: 675
+        y: 1014
+        width: 166
+        height: 138
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8bf2518a472084790800000000000000
+      internalID: -7545778475599843400
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_3
+      rect:
+        serializedVersion: 2
+        x: 878
+        y: 986
+        width: 56
+        height: 85
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a031631d1ed24820800000000000000
+      internalID: 2901125326440575136
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_4
+      rect:
+        serializedVersion: 2
+        x: 940
+        y: 1046
+        width: 98
+        height: 144
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f88c6a1ae34332bf0800000000000000
+      internalID: -350378902400087921
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_5
+      rect:
+        serializedVersion: 2
+        x: 559
+        y: 978
+        width: 11
+        height: 35
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c6f49505542b76b00800000000000000
+      internalID: 821821467788922732
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_6
+      rect:
+        serializedVersion: 2
+        x: 567
+        y: 1010
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 290d4b461e1096f80800000000000000
+      internalID: -8112951186162397038
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_7
+      rect:
+        serializedVersion: 2
+        x: 526
+        y: 994
+        width: 8
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb76e1284f9b14bf0800000000000000
+      internalID: -341787636897257540
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_8
+      rect:
+        serializedVersion: 2
+        x: 555
+        y: 986
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c10548c1ae26ebc0800000000000000
+      internalID: -3754261966982151743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_9
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 988
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 00de6f17be8957e20800000000000000
+      internalID: 3347750035016576256
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_10
+      rect:
+        serializedVersion: 2
+        x: 748
+        y: 960
+        width: 51
+        height: 34
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1501cc4f7af821ce0800000000000000
+      internalID: -1435927379648442287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_11
+      rect:
+        serializedVersion: 2
+        x: 848
+        y: 937
+        width: 65
+        height: 60
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4ad8a084e5a11dc00800000000000000
+      internalID: 923548390825561508
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_12
+      rect:
+        serializedVersion: 2
+        x: 973
+        y: 981
+        width: 19
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5407197950f635f50800000000000000
+      internalID: 6868955926478549061
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_13
+      rect:
+        serializedVersion: 2
+        x: 434
+        y: 980
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ab24b74110e2aad0800000000000000
+      internalID: -2692343262392079453
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_14
+      rect:
+        serializedVersion: 2
+        x: 912
+        y: 705
+        width: 323
+        height: 282
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3ad666ae4905a98a0800000000000000
+      internalID: -6297632528406254173
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_15
+      rect:
+        serializedVersion: 2
+        x: 530
+        y: 966
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cb5a82c75a54eb770800000000000000
+      internalID: 8628410513143408060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_16
+      rect:
+        serializedVersion: 2
+        x: 536
+        y: 964
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ef661e7c3c507abe0800000000000000
+      internalID: -1466196815255607554
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_17
+      rect:
+        serializedVersion: 2
+        x: 723
+        y: 964
+        width: 10
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8c328ec2a2d49ce00800000000000000
+      internalID: 1065467630387209160
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_18
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 966
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 834ff805d74ba7fe0800000000000000
+      internalID: -1190440701170551752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_19
+      rect:
+        serializedVersion: 2
+        x: 796
+        y: 921
+        width: 41
+        height: 54
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b3382e08cea12a40800000000000000
+      internalID: 5341742807292326834
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_20
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 946
+        width: 23
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1f8c5cd5311986110800000000000000
+      internalID: 1254412008586332401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_21
+      rect:
+        serializedVersion: 2
+        x: 619
+        y: 939
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da306a2d9bb40d280800000000000000
+      internalID: -9020626792147975251
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_22
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 935
+        width: 25
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5148f20d4797d5d20800000000000000
+      internalID: 3268902447156790293
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_23
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 938
+        width: 11
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe916d229eaa2e040800000000000000
+      internalID: 4675487281452554735
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_24
+      rect:
+        serializedVersion: 2
+        x: 711
+        y: 939
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e35e236a0f083dd10800000000000000
+      internalID: 2149203218254718270
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_25
+      rect:
+        serializedVersion: 2
+        x: 762
+        y: 939
+        width: 17
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8f36591fa73cc9f80800000000000000
+      internalID: -8098383097112468488
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_26
+      rect:
+        serializedVersion: 2
+        x: 831
+        y: 926
+        width: 20
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f05c19a85f128d8d0800000000000000
+      internalID: -2821467828072102641
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_27
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 947
+        width: 12
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd7fd9e3cc11df40800000000000000
+      internalID: 5751409826896772573
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_28
+      rect:
+        serializedVersion: 2
+        x: 938
+        y: 945
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97d642f555aa2a310800000000000000
+      internalID: 1414880516592921977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_29
+      rect:
+        serializedVersion: 2
+        x: 1029
+        y: 939
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ecb55eb5085de6d10800000000000000
+      internalID: 2120867221812370382
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_30
+      rect:
+        serializedVersion: 2
+        x: 352
+        y: 909
+        width: 19
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7ad5645e9e5af100800000000000000
+      internalID: 142530372329396863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_31
+      rect:
+        serializedVersion: 2
+        x: 697
+        y: 921
+        width: 15
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 63c6b013161623800800000000000000
+      internalID: 590641571201510454
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_32
+      rect:
+        serializedVersion: 2
+        x: 719
+        y: 927
+        width: 9
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bb49d4da7214a7bc0800000000000000
+      internalID: -3784640898184407877
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_33
+      rect:
+        serializedVersion: 2
+        x: 730
+        y: 925
+        width: 9
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8d3c56e523b961f00800000000000000
+      internalID: 1087227000690951128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_34
+      rect:
+        serializedVersion: 2
+        x: 736
+        y: 921
+        width: 17
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 82b9c43d61d704100800000000000000
+      internalID: 90209529535175464
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_35
+      rect:
+        serializedVersion: 2
+        x: 836
+        y: 917
+        width: 31
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 67abe8c7e4d908080800000000000000
+      internalID: -9187170279413073290
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_36
+      rect:
+        serializedVersion: 2
+        x: 876
+        y: 874
+        width: 84
+        height: 71
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5cf756bc3cf9adc0800000000000000
+      internalID: -3627090687182767012
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_37
+      rect:
+        serializedVersion: 2
+        x: 24
+        y: 0
+        width: 1203
+        height: 916
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 337ace06971bb1130800000000000000
+      internalID: 3538617067104937779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_38
+      rect:
+        serializedVersion: 2
+        x: 777
+        y: 905
+        width: 28
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5e387f3065b89a010800000000000000
+      internalID: 1200643977220948965
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_39
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 882
+        width: 49
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0d92e8bf63f8cd700800000000000000
+      internalID: 566485119453243856
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_40
+      rect:
+        serializedVersion: 2
+        x: 72
+        y: 858
+        width: 34
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24864b2a36a7a3b00800000000000000
+      internalID: 809093651416508482
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_41
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 803
+        width: 36
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d31e2dcad34c9acf0800000000000000
+      internalID: -240445335916060355
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_42
+      rect:
+        serializedVersion: 2
+        x: 1077
+        y: 819
+        width: 15
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd31fa6fcb5e64510800000000000000
+      internalID: 1533165322921513949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_43
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 712
+        width: 79
+        height: 104
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5386bd94745c80860800000000000000
+      internalID: 7496458489730656309
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_44
+      rect:
+        serializedVersion: 2
+        x: 78
+        y: 722
+        width: 18
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 48113fbfc424db580800000000000000
+      internalID: -8809812397654863484
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_45
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 714
+        width: 24
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 143be657429be2c40800000000000000
+      internalID: 5489528562051363649
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_46
+      rect:
+        serializedVersion: 2
+        x: 108
+        y: 785
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5696d638627dc4ed0800000000000000
+      internalID: -2428329538645825179
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_47
+      rect:
+        serializedVersion: 2
+        x: 112
+        y: 775
+        width: 18
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a31c737c93cc95330800000000000000
+      internalID: 3700213117389095226
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_48
+      rect:
+        serializedVersion: 2
+        x: 113
+        y: 783
+        width: 11
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fe19043294116fe60800000000000000
+      internalID: 7995597194264613359
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_49
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 785
+        width: 9
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 573b66c817f047910800000000000000
+      internalID: 1834107928607896437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_50
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 765
+        width: 12
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d810a64344387ce50800000000000000
+      internalID: 6829571688891023757
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_51
+      rect:
+        serializedVersion: 2
+        x: 1058
+        y: 658
+        width: 83
+        height: 127
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c7181ba8cb78fe0800000000000000
+      internalID: -1186772672919274449
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_52
+      rect:
+        serializedVersion: 2
+        x: 1105
+        y: 728
+        width: 19
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e9f42843b2e45a920800000000000000
+      internalID: 3000890674183819166
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_53
+      rect:
+        serializedVersion: 2
+        x: 1141
+        y: 779
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92a1f862616cfd410800000000000000
+      internalID: 1504138599003527721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_54
+      rect:
+        serializedVersion: 2
+        x: 137
+        y: 698
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0f942de68894221e0800000000000000
+      internalID: -2224134415643948560
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_55
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 660
+        width: 36
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 03c11ce45fb0dd970800000000000000
+      internalID: 8781187996658506800
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_56
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 674
+        width: 11
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a45704f0cc50bb200800000000000000
+      internalID: 196757382708098378
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_57
+      rect:
+        serializedVersion: 2
+        x: 1153
+        y: 489
+        width: 66
+        height: 200
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a955a4b940732dc0800000000000000
+      internalID: -3664962209883792990
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_58
+      rect:
+        serializedVersion: 2
+        x: 1188
+        y: 674
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 47d104fd4273bcf00800000000000000
+      internalID: 1138063962345053556
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_59
+      rect:
+        serializedVersion: 2
+        x: 88
+        y: 634
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3b3b339db3f172030800000000000000
+      internalID: 3469776379819832243
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_60
+      rect:
+        serializedVersion: 2
+        x: 94
+        y: 632
+        width: 16
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 350fe5b1780f1aeb0800000000000000
+      internalID: -4710219272182370221
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_61
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 457
+        width: 132
+        height: 106
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abb8671784ac19ae0800000000000000
+      internalID: -1544230784721318982
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_62
+      rect:
+        serializedVersion: 2
+        x: 127
+        y: 453
+        width: 17
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b6b64dafbfd91690800000000000000
+      internalID: -7630822079263754572
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_63
+      rect:
+        serializedVersion: 2
+        x: 1085
+        y: 465
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: abd0dbfe394428e30800000000000000
+      internalID: 4504237979496943034
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_64
+      rect:
+        serializedVersion: 2
+        x: 1117
+        y: 458
+        width: 11
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ba7b8e484f2200d80800000000000000
+      internalID: -8286584880764504149
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_65
+      rect:
+        serializedVersion: 2
+        x: 40
+        y: 423
+        width: 25
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9dd83e6281e8194a0800000000000000
+      internalID: -6588328545483518503
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_66
+      rect:
+        serializedVersion: 2
+        x: 118
+        y: 439
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fa185d199a30d2f20800000000000000
+      internalID: 3399377320565637551
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_67
+      rect:
+        serializedVersion: 2
+        x: 129
+        y: 433
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97caab67b6c1037b0800000000000000
+      internalID: -5246662318007604103
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_68
+      rect:
+        serializedVersion: 2
+        x: 1071
+        y: 399
+        width: 31
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d7e1faab92ce18230800000000000000
+      internalID: 3639449637861924477
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_69
+      rect:
+        serializedVersion: 2
+        x: 1163
+        y: 438
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7873a1080629b5fd0800000000000000
+      internalID: -2352125437207234681
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_70
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 280
+        width: 81
+        height: 102
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 80e3640c511779440800000000000000
+      internalID: 4942543454296489480
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_71
+      rect:
+        serializedVersion: 2
+        x: 135
+        y: 381
+        width: 6
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b74700c7103eea740800000000000000
+      internalID: 5165315418155414651
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_72
+      rect:
+        serializedVersion: 2
+        x: 86
+        y: 349
+        width: 16
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b562a3c878905bf30800000000000000
+      internalID: 4590585872951944795
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_73
+      rect:
+        serializedVersion: 2
+        x: 989
+        y: 302
+        width: 33
+        height: 67
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bbbde9a54e38256b0800000000000000
+      internalID: -5309035993920250949
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_74
+      rect:
+        serializedVersion: 2
+        x: 209
+        y: 304
+        width: 13
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ad1859ee3d96b9800800000000000000
+      internalID: 620205732655366618
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_75
+      rect:
+        serializedVersion: 2
+        x: 311
+        y: 304
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f461467cd79d1420800000000000000
+      internalID: 2602403132822611188
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_76
+      rect:
+        serializedVersion: 2
+        x: 930
+        y: 296
+        width: 14
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fc374c88bdb7250d0800000000000000
+      internalID: -3435547382907636785
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_77
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 294
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6d401097f2f897c70800000000000000
+      internalID: 8969357566941398230
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_78
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 248
+        width: 42
+        height: 52
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ffe5065aaad622890800000000000000
+      internalID: -7484299051049918721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_79
+      rect:
+        serializedVersion: 2
+        x: 301
+        y: 294
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 13a76640000f4d180800000000000000
+      internalID: -9091377864889697743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_80
+      rect:
+        serializedVersion: 2
+        x: 151
+        y: 266
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 606761a88576e6450800000000000000
+      internalID: 6083913776595629574
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_81
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 270
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a3a397121a0d10650800000000000000
+      internalID: 6197463952708418106
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_82
+      rect:
+        serializedVersion: 2
+        x: 279
+        y: 242
+        width: 17
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6e6192c15a4e293c0800000000000000
+      internalID: -4354166491920656666
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_83
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 262
+        width: 15
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b2f52097694264f10800000000000000
+      internalID: 2253528892239404843
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_84
+      rect:
+        serializedVersion: 2
+        x: 448
+        y: 272
+        width: 17
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c46c5299a23275700800000000000000
+      internalID: 528930147104310860
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_85
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 264
+        width: 18
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 014573065e8df48b0800000000000000
+      internalID: -5165671767897320432
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_86
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 229
+        width: 17
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5d5014f3c061afce0800000000000000
+      internalID: -1370758894724250155
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_87
+      rect:
+        serializedVersion: 2
+        x: 362
+        y: 234
+        width: 43
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9fbc6bfd0c16c4610800000000000000
+      internalID: 1606766648079338489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_88
+      rect:
+        serializedVersion: 2
+        x: 496
+        y: 230
+        width: 24
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d797093c7d425b760800000000000000
+      internalID: 7472919665808800125
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_89
+      rect:
+        serializedVersion: 2
+        x: 534
+        y: 254
+        width: 8
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 301913a4189fe1910800000000000000
+      internalID: 1810158433940377859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_90
+      rect:
+        serializedVersion: 2
+        x: 601
+        y: 245
+        width: 17
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d42337e0594780670800000000000000
+      internalID: 8505176079830561357
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_91
+      rect:
+        serializedVersion: 2
+        x: 987
+        y: 242
+        width: 9
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3d187432c4c1bbc30800000000000000
+      internalID: 4376122576255549907
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_92
+      rect:
+        serializedVersion: 2
+        x: 1003
+        y: 254
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 222f4625355ffcfd0800000000000000
+      internalID: -2319365544859078110
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_93
+      rect:
+        serializedVersion: 2
+        x: 1009
+        y: 255
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9b0211cb0fe805750800000000000000
+      internalID: 6291685844035117241
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_94
+      rect:
+        serializedVersion: 2
+        x: 1035
+        y: 236
+        width: 32
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 191fd7b4a61eae690800000000000000
+      internalID: -7571991976820739695
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_95
+      rect:
+        serializedVersion: 2
+        x: 96
+        y: 240
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 12540d612b2bd3a10800000000000000
+      internalID: 1890863896522147105
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_96
+      rect:
+        serializedVersion: 2
+        x: 247
+        y: 210
+        width: 41
+        height: 41
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d293d8f73768c7700800000000000000
+      internalID: 539453885996939565
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_97
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 242
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 61d88911e27940930800000000000000
+      internalID: 4108574984188235030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_98
+      rect:
+        serializedVersion: 2
+        x: 399
+        y: 224
+        width: 14
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7db44b66eae0ef080800000000000000
+      internalID: -9151861250560078889
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_99
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 236
+        width: 9
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e113438a4d2250eb0800000000000000
+      internalID: -4754355534869286626
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_100
+      rect:
+        serializedVersion: 2
+        x: 430
+        y: 230
+        width: 11
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 832829d3b2a8d72d0800000000000000
+      internalID: -3279313035334614472
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_101
+      rect:
+        serializedVersion: 2
+        x: 946
+        y: 235
+        width: 10
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aff3358e137494ad0800000000000000
+      internalID: -2717562620464644102
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_102
+      rect:
+        serializedVersion: 2
+        x: 176
+        y: 231
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a284aeaefebe2bbe0800000000000000
+      internalID: -1462847513271056342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_103
+      rect:
+        serializedVersion: 2
+        x: 193
+        y: 226
+        width: 7
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2a652c93a9ae77410800000000000000
+      internalID: 1474905351102027426
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_104
+      rect:
+        serializedVersion: 2
+        x: 199
+        y: 224
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2e85006a565e73d0800000000000000
+      internalID: -3207030938483192275
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_105
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 224
+        width: 12
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cc6dccda822f91c70800000000000000
+      internalID: 8942444791649326796
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_106
+      rect:
+        serializedVersion: 2
+        x: 336
+        y: 224
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: da36d20d32b35bfe0800000000000000
+      internalID: -1173967102857616467
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_107
+      rect:
+        serializedVersion: 2
+        x: 340
+        y: 208
+        width: 29
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 87e0ea17283c516a0800000000000000
+      internalID: -6479057523882193288
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_108
+      rect:
+        serializedVersion: 2
+        x: 422
+        y: 230
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02e406da21514dc00800000000000000
+      internalID: 924386993480158752
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_109
+      rect:
+        serializedVersion: 2
+        x: 426
+        y: 217
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aac50ebf0ad4d8250800000000000000
+      internalID: 5948496036642184362
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_110
+      rect:
+        serializedVersion: 2
+        x: 450
+        y: 208
+        width: 17
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3c40134d3741ac530800000000000000
+      internalID: 3875932917019509955
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_111
+      rect:
+        serializedVersion: 2
+        x: 474
+        y: 214
+        width: 7
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccfdfd8f95dac4b30800000000000000
+      internalID: 4272980748406874060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_112
+      rect:
+        serializedVersion: 2
+        x: 510
+        y: 220
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66b08d3230a094460800000000000000
+      internalID: 7226318085695212390
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_113
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 197
+        width: 28
+        height: 30
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c12f1203815198a50800000000000000
+      internalID: 6523768728853803548
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_114
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 214
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: add85f02edb1e6540800000000000000
+      internalID: 5002966876904852954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_115
+      rect:
+        serializedVersion: 2
+        x: 818
+        y: 206
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 428f2d8dc9965d450800000000000000
+      internalID: 6112908191598835748
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_116
+      rect:
+        serializedVersion: 2
+        x: 571
+        y: 192
+        width: 39
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 22b89a63270f06fe0800000000000000
+      internalID: -1197693127546533086
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_117
+      rect:
+        serializedVersion: 2
+        x: 745
+        y: 200
+        width: 10
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c70789751ee7861d0800000000000000
+      internalID: -3357294015902355332
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_118
+      rect:
+        serializedVersion: 2
+        x: 747
+        y: 210
+        width: 8
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 86cc5fe85e6542e80800000000000000
+      internalID: -8204337077216228248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_119
+      rect:
+        serializedVersion: 2
+        x: 231
+        y: 192
+        width: 9
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4b43719a0e62ede90800000000000000
+      internalID: -6999114024535771980
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_120
+      rect:
+        serializedVersion: 2
+        x: 289
+        y: 190
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d868dad80a6496af0800000000000000
+      internalID: -402713036287277427
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_121
+      rect:
+        serializedVersion: 2
+        x: 295
+        y: 191
+        width: 8
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 549a98f2dfb441080800000000000000
+      internalID: -9217658986524202683
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_122
+      rect:
+        serializedVersion: 2
+        x: 327
+        y: 184
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab29a8f55052c39e0800000000000000
+      internalID: -1640395459261721926
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_123
+      rect:
+        serializedVersion: 2
+        x: 418
+        y: 184
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 70b1e84c74af3fec0800000000000000
+      internalID: -3534206096408438009
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_124
+      rect:
+        serializedVersion: 2
+        x: 504
+        y: 182
+        width: 12
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 4f22f41dc6d3de610800000000000000
+      internalID: 1652044175892226804
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_125
+      rect:
+        serializedVersion: 2
+        x: 512
+        y: 191
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3568d18c12d9cfe70800000000000000
+      internalID: 9150361311326864979
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_126
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 176
+        width: 14
+        height: 19
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c8a0e474dd92e6800800000000000000
+      internalID: 607469030102403724
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_127
+      rect:
+        serializedVersion: 2
+        x: 520
+        y: 188
+        width: 6
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25b5bfa5f0c80d500800000000000000
+      internalID: 418988762924276562
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_128
+      rect:
+        serializedVersion: 2
+        x: 689
+        y: 176
+        width: 21
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7985209eb8b3a0f60800000000000000
+      internalID: 8001273160072845463
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_129
+      rect:
+        serializedVersion: 2
+        x: 104
+        y: 160
+        width: 10
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2052a8f5fa72953f0800000000000000
+      internalID: -911653815390165758
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_130
+      rect:
+        serializedVersion: 2
+        x: 681
+        y: 160
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2e2bdd8ee9c2e90a0800000000000000
+      internalID: -6873006920297499934
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_131
+      rect:
+        serializedVersion: 2
+        x: 241
+        y: 144
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 522348284b6c007d0800000000000000
+      internalID: -2954142876968930779
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_132
+      rect:
+        serializedVersion: 2
+        x: 758
+        y: 146
+        width: 13
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e41d614cf888f4b90800000000000000
+      internalID: -7255430323619049138
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_133
+      rect:
+        serializedVersion: 2
+        x: 500
+        y: 128
+        width: 16
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fdc1c1eb0288f0200800000000000000
+      internalID: 148486986936360159
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_134
+      rect:
+        serializedVersion: 2
+        x: 948
+        y: 111
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1eb264d550f0b0550800000000000000
+      internalID: 6128008233681824737
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_135
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 87
+        width: 9
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dc1e3cdcf0b800f80800000000000000
+      internalID: -8142355226292919859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bola_adonan_136
+      rect:
+        serializedVersion: 2
+        x: 579
+        y: 57
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b3ee243e75c5f07a0800000000000000
+      internalID: -6408802212180201925
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bola_adonan_0: 4183025842869492539
+      bola_adonan_1: 955820733075153547
+      bola_adonan_10: -1435927379648442287
+      bola_adonan_100: -3279313035334614472
+      bola_adonan_101: -2717562620464644102
+      bola_adonan_102: -1462847513271056342
+      bola_adonan_103: 1474905351102027426
+      bola_adonan_104: -3207030938483192275
+      bola_adonan_105: 8942444791649326796
+      bola_adonan_106: -1173967102857616467
+      bola_adonan_107: -6479057523882193288
+      bola_adonan_108: 924386993480158752
+      bola_adonan_109: 5948496036642184362
+      bola_adonan_11: 923548390825561508
+      bola_adonan_110: 3875932917019509955
+      bola_adonan_111: 4272980748406874060
+      bola_adonan_112: 7226318085695212390
+      bola_adonan_113: 6523768728853803548
+      bola_adonan_114: 5002966876904852954
+      bola_adonan_115: 6112908191598835748
+      bola_adonan_116: -1197693127546533086
+      bola_adonan_117: -3357294015902355332
+      bola_adonan_118: -8204337077216228248
+      bola_adonan_119: -6999114024535771980
+      bola_adonan_12: 6868955926478549061
+      bola_adonan_120: -402713036287277427
+      bola_adonan_121: -9217658986524202683
+      bola_adonan_122: -1640395459261721926
+      bola_adonan_123: -3534206096408438009
+      bola_adonan_124: 1652044175892226804
+      bola_adonan_125: 9150361311326864979
+      bola_adonan_126: 607469030102403724
+      bola_adonan_127: 418988762924276562
+      bola_adonan_128: 8001273160072845463
+      bola_adonan_129: -911653815390165758
+      bola_adonan_13: -2692343262392079453
+      bola_adonan_130: -6873006920297499934
+      bola_adonan_131: -2954142876968930779
+      bola_adonan_132: -7255430323619049138
+      bola_adonan_133: 148486986936360159
+      bola_adonan_134: 6128008233681824737
+      bola_adonan_135: -8142355226292919859
+      bola_adonan_136: -6408802212180201925
+      bola_adonan_14: -6297632528406254173
+      bola_adonan_15: 8628410513143408060
+      bola_adonan_16: -1466196815255607554
+      bola_adonan_17: 1065467630387209160
+      bola_adonan_18: -1190440701170551752
+      bola_adonan_19: 5341742807292326834
+      bola_adonan_2: -7545778475599843400
+      bola_adonan_20: 1254412008586332401
+      bola_adonan_21: -9020626792147975251
+      bola_adonan_22: 3268902447156790293
+      bola_adonan_23: 4675487281452554735
+      bola_adonan_24: 2149203218254718270
+      bola_adonan_25: -8098383097112468488
+      bola_adonan_26: -2821467828072102641
+      bola_adonan_27: 5751409826896772573
+      bola_adonan_28: 1414880516592921977
+      bola_adonan_29: 2120867221812370382
+      bola_adonan_3: 2901125326440575136
+      bola_adonan_30: 142530372329396863
+      bola_adonan_31: 590641571201510454
+      bola_adonan_32: -3784640898184407877
+      bola_adonan_33: 1087227000690951128
+      bola_adonan_34: 90209529535175464
+      bola_adonan_35: -9187170279413073290
+      bola_adonan_36: -3627090687182767012
+      bola_adonan_37: 3538617067104937779
+      bola_adonan_38: 1200643977220948965
+      bola_adonan_39: 566485119453243856
+      bola_adonan_4: -350378902400087921
+      bola_adonan_40: 809093651416508482
+      bola_adonan_41: -240445335916060355
+      bola_adonan_42: 1533165322921513949
+      bola_adonan_43: 7496458489730656309
+      bola_adonan_44: -8809812397654863484
+      bola_adonan_45: 5489528562051363649
+      bola_adonan_46: -2428329538645825179
+      bola_adonan_47: 3700213117389095226
+      bola_adonan_48: 7995597194264613359
+      bola_adonan_49: 1834107928607896437
+      bola_adonan_5: 821821467788922732
+      bola_adonan_50: 6829571688891023757
+      bola_adonan_51: -1186772672919274449
+      bola_adonan_52: 3000890674183819166
+      bola_adonan_53: 1504138599003527721
+      bola_adonan_54: -2224134415643948560
+      bola_adonan_55: 8781187996658506800
+      bola_adonan_56: 196757382708098378
+      bola_adonan_57: -3664962209883792990
+      bola_adonan_58: 1138063962345053556
+      bola_adonan_59: 3469776379819832243
+      bola_adonan_6: -8112951186162397038
+      bola_adonan_60: -4710219272182370221
+      bola_adonan_61: -1544230784721318982
+      bola_adonan_62: -7630822079263754572
+      bola_adonan_63: 4504237979496943034
+      bola_adonan_64: -8286584880764504149
+      bola_adonan_65: -6588328545483518503
+      bola_adonan_66: 3399377320565637551
+      bola_adonan_67: -5246662318007604103
+      bola_adonan_68: 3639449637861924477
+      bola_adonan_69: -2352125437207234681
+      bola_adonan_7: -341787636897257540
+      bola_adonan_70: 4942543454296489480
+      bola_adonan_71: 5165315418155414651
+      bola_adonan_72: 4590585872951944795
+      bola_adonan_73: -5309035993920250949
+      bola_adonan_74: 620205732655366618
+      bola_adonan_75: 2602403132822611188
+      bola_adonan_76: -3435547382907636785
+      bola_adonan_77: 8969357566941398230
+      bola_adonan_78: -7484299051049918721
+      bola_adonan_79: -9091377864889697743
+      bola_adonan_8: -3754261966982151743
+      bola_adonan_80: 6083913776595629574
+      bola_adonan_81: 6197463952708418106
+      bola_adonan_82: -4354166491920656666
+      bola_adonan_83: 2253528892239404843
+      bola_adonan_84: 528930147104310860
+      bola_adonan_85: -5165671767897320432
+      bola_adonan_86: -1370758894724250155
+      bola_adonan_87: 1606766648079338489
+      bola_adonan_88: 7472919665808800125
+      bola_adonan_89: 1810158433940377859
+      bola_adonan_9: 3347750035016576256
+      bola_adonan_90: 8505176079830561357
+      bola_adonan_91: 4376122576255549907
+      bola_adonan_92: -2319365544859078110
+      bola_adonan_93: 6291685844035117241
+      bola_adonan_94: -7571991976820739695
+      bola_adonan_95: 1890863896522147105
+      bola_adonan_96: 539453885996939565
+      bola_adonan_97: 4108574984188235030
+      bola_adonan_98: -9151861250560078889
+      bola_adonan_99: -4754355534869286626
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

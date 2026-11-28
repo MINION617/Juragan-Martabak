@@ -1,0 +1,860 @@
+fileFormatVersion: 2
+guid: 41a5a147472d1d444b4cac6e5d2ae119
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: 9105628086242222899
+    second: bintik_daun_bawang_0
+  - first:
+      213: -3334057366550189902
+    second: bintik_daun_bawang_1
+  - first:
+      213: -2859410022138895904
+    second: bintik_daun_bawang_2
+  - first:
+      213: -5933405415435316128
+    second: bintik_daun_bawang_3
+  - first:
+      213: -1226115179914291744
+    second: bintik_daun_bawang_4
+  - first:
+      213: 2352634430413457302
+    second: bintik_daun_bawang_5
+  - first:
+      213: 1329211786675883248
+    second: bintik_daun_bawang_6
+  - first:
+      213: 8201087792809924762
+    second: bintik_daun_bawang_7
+  - first:
+      213: 7977956437636549977
+    second: bintik_daun_bawang_8
+  - first:
+      213: 6125733992275553547
+    second: bintik_daun_bawang_9
+  - first:
+      213: 7451867302080503176
+    second: bintik_daun_bawang_10
+  - first:
+      213: -7503537639397373841
+    second: bintik_daun_bawang_11
+  - first:
+      213: -9177858532513723265
+    second: bintik_daun_bawang_12
+  - first:
+      213: 4967659542084254401
+    second: bintik_daun_bawang_13
+  - first:
+      213: -5549239363902990030
+    second: bintik_daun_bawang_14
+  - first:
+      213: -3765859382821572585
+    second: bintik_daun_bawang_15
+  - first:
+      213: -7814127255207726091
+    second: bintik_daun_bawang_16
+  - first:
+      213: 6688153749034613891
+    second: bintik_daun_bawang_17
+  - first:
+      213: 4007450719155089273
+    second: bintik_daun_bawang_18
+  - first:
+      213: 9140546701257617437
+    second: bintik_daun_bawang_19
+  - first:
+      213: -1727549038697179095
+    second: bintik_daun_bawang_20
+  - first:
+      213: 5688125921811591274
+    second: bintik_daun_bawang_21
+  - first:
+      213: 2085993761804209231
+    second: bintik_daun_bawang_22
+  - first:
+      213: 4650043156733442202
+    second: bintik_daun_bawang_23
+  - first:
+      213: -6802869999745126721
+    second: bintik_daun_bawang_24
+  - first:
+      213: 8728852675583280408
+    second: bintik_daun_bawang_25
+  - first:
+      213: -7354377978367009315
+    second: bintik_daun_bawang_26
+  - first:
+      213: 2689905047933480307
+    second: bintik_daun_bawang_27
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: bintik_daun_bawang_0
+      rect:
+        serializedVersion: 2
+        x: 228
+        y: 394
+        width: 31
+        height: 27
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 333a9413080bd5e70800000000000000
+      internalID: 9105628086242222899
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_1
+      rect:
+        serializedVersion: 2
+        x: 292
+        y: 406
+        width: 31
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2b8600e5d7c0bb1d0800000000000000
+      internalID: -3334057366550189902
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_2
+      rect:
+        serializedVersion: 2
+        x: 359
+        y: 390
+        width: 30
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e128331cb55158d0800000000000000
+      internalID: -2859410022138895904
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_3
+      rect:
+        serializedVersion: 2
+        x: 250
+        y: 367
+        width: 32
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0645990163f48ada0800000000000000
+      internalID: -5933405415435316128
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_4
+      rect:
+        serializedVersion: 2
+        x: 322
+        y: 373
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0e59e777db6fbfee0800000000000000
+      internalID: -1226115179914291744
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_5
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 366
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 697c527bc8c36a020800000000000000
+      internalID: 2352634430413457302
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_6
+      rect:
+        serializedVersion: 2
+        x: 203
+        y: 343
+        width: 29
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0fc0418d31f427210800000000000000
+      internalID: 1329211786675883248
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_7
+      rect:
+        serializedVersion: 2
+        x: 285
+        y: 347
+        width: 28
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a985a3675ed10d170800000000000000
+      internalID: 8201087792809924762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_8
+      rect:
+        serializedVersion: 2
+        x: 348
+        y: 346
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 95d0eda6c1567be60800000000000000
+      internalID: 7977956437636549977
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_9
+      rect:
+        serializedVersion: 2
+        x: 431
+        y: 330
+        width: 27
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b0dae164c9af20550800000000000000
+      internalID: 6125733992275553547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_10
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 311
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 88d5bdd54d95a6760800000000000000
+      internalID: 7451867302080503176
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_11
+      rect:
+        serializedVersion: 2
+        x: 260
+        y: 324
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f6842fcb5441ed790800000000000000
+      internalID: -7503537639397373841
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_12
+      rect:
+        serializedVersion: 2
+        x: 309
+        y: 317
+        width: 35
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f7c4bb28a42b1a080800000000000000
+      internalID: -9177858532513723265
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_13
+      rect:
+        serializedVersion: 2
+        x: 373
+        y: 319
+        width: 29
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1caf203a80ca0f440800000000000000
+      internalID: 4967659542084254401
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_14
+      rect:
+        serializedVersion: 2
+        x: 179
+        y: 291
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 23992fc13342df2b0800000000000000
+      internalID: -5549239363902990030
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_15
+      rect:
+        serializedVersion: 2
+        x: 263
+        y: 288
+        width: 26
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 71039dcf7dafcbbc0800000000000000
+      internalID: -3765859382821572585
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_16
+      rect:
+        serializedVersion: 2
+        x: 345
+        y: 290
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5f335a399a4ae8390800000000000000
+      internalID: -7814127255207726091
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_17
+      rect:
+        serializedVersion: 2
+        x: 405
+        y: 297
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cb76e366811dc50800000000000000
+      internalID: 6688153749034613891
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_18
+      rect:
+        serializedVersion: 2
+        x: 438
+        y: 280
+        width: 22
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97f6f1a52335d9730800000000000000
+      internalID: 4007450719155089273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_19
+      rect:
+        serializedVersion: 2
+        x: 215
+        y: 266
+        width: 29
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d10345dcbceb9de70800000000000000
+      internalID: 9140546701257617437
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_20
+      rect:
+        serializedVersion: 2
+        x: 305
+        y: 273
+        width: 26
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 92813606d438608e0800000000000000
+      internalID: -1727549038697179095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_21
+      rect:
+        serializedVersion: 2
+        x: 358
+        y: 258
+        width: 27
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a60754f836840fe40800000000000000
+      internalID: 5688125921811591274
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_22
+      rect:
+        serializedVersion: 2
+        x: 266
+        y: 246
+        width: 24
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f4c45083640f2fc10800000000000000
+      internalID: 2085993761804209231
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_23
+      rect:
+        serializedVersion: 2
+        x: 312
+        y: 242
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a9835533d95488040800000000000000
+      internalID: 4650043156733442202
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_24
+      rect:
+        serializedVersion: 2
+        x: 401
+        y: 248
+        width: 29
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: fbea70447c95791a0800000000000000
+      internalID: -6802869999745126721
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_25
+      rect:
+        serializedVersion: 2
+        x: 226
+        y: 218
+        width: 31
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8150cd0d24d132970800000000000000
+      internalID: 8728852675583280408
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_26
+      rect:
+        serializedVersion: 2
+        x: 288
+        y: 208
+        width: 26
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ddd9a7f913000f990800000000000000
+      internalID: -7354377978367009315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: bintik_daun_bawang_27
+      rect:
+        serializedVersion: 2
+        x: 346
+        y: 219
+        width: 25
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37dea9da366745520800000000000000
+      internalID: 2689905047933480307
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      bintik_daun_bawang_0: 9105628086242222899
+      bintik_daun_bawang_1: -3334057366550189902
+      bintik_daun_bawang_10: 7451867302080503176
+      bintik_daun_bawang_11: -7503537639397373841
+      bintik_daun_bawang_12: -9177858532513723265
+      bintik_daun_bawang_13: 4967659542084254401
+      bintik_daun_bawang_14: -5549239363902990030
+      bintik_daun_bawang_15: -3765859382821572585
+      bintik_daun_bawang_16: -7814127255207726091
+      bintik_daun_bawang_17: 6688153749034613891
+      bintik_daun_bawang_18: 4007450719155089273
+      bintik_daun_bawang_19: 9140546701257617437
+      bintik_daun_bawang_2: -2859410022138895904
+      bintik_daun_bawang_20: -1727549038697179095
+      bintik_daun_bawang_21: 5688125921811591274
+      bintik_daun_bawang_22: 2085993761804209231
+      bintik_daun_bawang_23: 4650043156733442202
+      bintik_daun_bawang_24: -6802869999745126721
+      bintik_daun_bawang_25: 8728852675583280408
+      bintik_daun_bawang_26: -7354377978367009315
+      bintik_daun_bawang_27: 2689905047933480307
+      bintik_daun_bawang_3: -5933405415435316128
+      bintik_daun_bawang_4: -1226115179914291744
+      bintik_daun_bawang_5: 2352634430413457302
+      bintik_daun_bawang_6: 1329211786675883248
+      bintik_daun_bawang_7: 8201087792809924762
+      bintik_daun_bawang_8: 7977956437636549977
+      bintik_daun_bawang_9: 6125733992275553547
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 
