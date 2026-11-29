@@ -16,16 +16,24 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
 
     readonly List<GameObject> bola = new List<GameObject>();
 
+    // Sisa bola disimpan di luar scene karena dapur ditinggal ke meja depan lalu dibuka lagi.
+    // shortcut: stok penuh lagi hanya saat game dijalankan ulang, belum mengikuti pergantian hari GameClock; sambungkan saat dapur masuk alur harian.
+    static int sisa = -1;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic() => sisa = -1;   // domain reload dimatikan
+
     public int Stok => bola.Count;
     public bool AreaKulitTerisi => areaKulit.childCount > 0;
 
     void Start()
     {
-        // shortcut: stok diisi ulang tiap scene dibuka, belum mengikuti pergantian hari GameClock; sambungkan saat dapur masuk alur harian.
-        SusunBola(data.StokHarian(DataPemain.Tahap));
+        int harian = data.StokHarian(DataPemain.Tahap);
+        if (sisa < 0) sisa = harian;
+        SusunBola(harian, sisa);
     }
 
-    void SusunBola(int jumlah)
+    // Susunan selalu untuk stok penuh supaya ukuran & letak bola tidak berubah; yang sudah diambil tidak dibuat.
+    void SusunBola(int jumlah, int ada)
     {
         var rt = (RectTransform)transform;
         var sprite = GetComponent<Image>().sprite;
@@ -40,7 +48,7 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
         Vector2 sel = new Vector2(dalam.x / kolom, dalam.y / baris);
         float ukuranBola = Mathf.Min(sel.x * 0.9f, sel.y * 1.3f);   // bola lebih lebar dari tingginya, jadi boleh melebihi tinggi sel
 
-        for (int i = 0; i < jumlah; i++)
+        for (int i = 0; i < ada; i++)
         {
             var go = new GameObject("Bola" + (i + 1), typeof(RectTransform), typeof(Image));
             var brt = (RectTransform)go.transform;
@@ -59,9 +67,11 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData e)
     {
         if (e.button != PointerEventData.InputButton.Left || Stok == 0 || AreaKulitTerisi) return;
+        if (!DataPemain.Belanja(data.hargaAdonan)) { PesanDapur.Tampil("Uang tidak cukup"); return; }
 
         var terakhir = bola[bola.Count - 1];
         bola.RemoveAt(bola.Count - 1);
+        sisa = bola.Count;
         Destroy(terakhir);
         Instantiate(prefabMartabak, areaKulit, false);   // prefab membentang penuh; kulit melebar sendiri di MartabakTelur.Start
     }

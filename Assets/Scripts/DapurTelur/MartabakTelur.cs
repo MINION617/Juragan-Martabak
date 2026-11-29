@@ -133,6 +133,7 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
         if (Keadaan == Status.Melebar) return false;
         if (Keadaan != Status.SiapIsi) { PesanDapur.Tampil("Martabak sudah dilipat"); return false; }
         if (w.Telur && Telur.Count >= data.telurMaks) { PesanDapur.Tampil("Telurnya sudah cukup"); return false; }
+        if (!DataPemain.Belanja(data.HargaBahan(w.jenis))) { PesanDapur.Tampil("Uang tidak cukup"); return false; }
 
         RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, posisiLayar, null, out var p);
         float batas = rt.rect.width * 0.23f;   // tumpukan tetap di atas kulit

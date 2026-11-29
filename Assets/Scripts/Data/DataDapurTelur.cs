@@ -26,6 +26,13 @@ public class DataDapurTelur : ScriptableObject
     [Range(4, 8)] public int jumlahPotong = 4;
     [Min(0.1f)] public float durasiTutupKotak = 0.6f;
 
+    [Header("Harga (dibayar tiap kali diambil)")]
+    [Min(0)] public int hargaAdonan = 3000;
+    [Min(0)] public int hargaMinyak = 1000;
+    [Tooltip("Per porsi yang ditaruh di kulit, urut JenisBahan: telur ayam, telur bebek, ayam, kornet, sapi, sosis (per biji), daun bawang.")]
+    public int[] hargaBahan = { 2000, 3000, 1000, 1000, 1500, 200, 200 };
+    public int HargaBahan(JenisBahan j) => hargaBahan[(int)j];
+
     [Tooltip("Batas telur di satu kulit (resep biasa 2, Telur Spesial 4).")]
     [Min(1)] public int telurMaks = 4;
 

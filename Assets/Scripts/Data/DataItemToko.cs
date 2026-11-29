@@ -16,6 +16,7 @@ public class DataItemToko : ScriptableObject
     public int levelMaks = 1;   // hanya dipakai Peralatan
     public int tahapSyarat;
     public bool dimilikiAwal;   // topping gratis sejak awal
+    public string slot;         // dekorasi: barang ber-slot sama saling menggantikan (mis. "BumbuMeja"); kosong = tampil begitu dimiliki
 
     const int KenaikanHargaDekorasi = 50000;
 
@@ -31,7 +32,7 @@ public class DataItemToko : ScriptableObject
                 case KategoriItem.Resep:     return hargaDasar * DataPemain.Tahap;
                 case KategoriItem.Peralatan: return hargaDasar * (1 + DataPemain.LevelAlat(id));
                 default: // Dekorasi
-                    int dimiliki = Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki);
+                    int dimiliki = Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal);
                     return hargaDasar + KenaikanHargaDekorasi * dimiliki;
             }
         }
@@ -44,6 +45,25 @@ public class DataItemToko : ScriptableObject
 
     // Tidak bisa dibeli lagi: peralatan sudah level maks, barang lain sudah dimiliki.
     public bool Habis => kategori == KategoriItem.Peralatan ? DataPemain.LevelAlat(id) >= levelMaks : Dimiliki;
+
+    public bool BisaDipakai => !string.IsNullOrEmpty(slot);
+
+    // Belum pernah memilih di slot ini -> barang gratis (dimilikiAwal) di slot itu yang dipakai.
+    public bool Dipakai
+    {
+        get
+        {
+            if (!Dimiliki) return false;
+            if (!BisaDipakai) return true;
+            string dipakai = DataPemain.ItemDipakai(slot) ?? Semua.FirstOrDefault(i => i.slot == slot && i.dimilikiAwal)?.id;
+            return dipakai == id;
+        }
+    }
+
+    public void Pakai()
+    {
+        if (BisaDipakai && Dimiliki) DataPemain.PakaiItem(slot, id);
+    }
 
     public bool Beli()
     {

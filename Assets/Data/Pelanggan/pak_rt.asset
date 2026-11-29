@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: pak_rt
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Pak RT
+  tenang:
+  - {fileID: 21300000, guid: c0fac36528e0fd04f8080cac2d3af47e, type: 3}
+  - {fileID: 21300000, guid: d781d7b8ae351db4fb27e064769363e8, type: 3}
+  - {fileID: 21300000, guid: 75d2b89357be6ef498ebf26a3b79b98a, type: 3}
+  kedip: {fileID: 21300000, guid: 321b558d34810504d97d6b05f4674ce7, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 43de29d2a835e89469e066659f6b20ff, type: 3}
+  - {fileID: 21300000, guid: 5614c265d4f26b34c838afc9986858ec, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 698cac55699c4f34a9f5957cd7224f28, type: 3}
+  - {fileID: 21300000, guid: 3ef666f1768853143aa23bd90557804f, type: 3}

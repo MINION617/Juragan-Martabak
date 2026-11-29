@@ -7,6 +7,7 @@ using UnityEngine.UI;
 [RequireComponent(typeof(Image))]
 public class BotolMinyak : MonoBehaviour, IPointerClickHandler
 {
+    [SerializeField] DataDapurTelur data;
     [SerializeField] Wajan wajan;
     [SerializeField] Vector2 posisiTuang = new Vector2(110f, 170f);   // relatif terhadap wajan
     [Header("Aliran minyak")]
@@ -23,6 +24,7 @@ public class BotolMinyak : MonoBehaviour, IPointerClickHandler
     {
         if (sibuk || e.button != PointerEventData.InputButton.Left) return;
         if (wajan.Berminyak) { PesanDapur.Tampil("Minyak sudah dituang"); return; }
+        if (!DataPemain.Belanja(data.hargaMinyak)) { PesanDapur.Tampil("Uang tidak cukup"); return; }
         StartCoroutine(Tuang());
     }
 

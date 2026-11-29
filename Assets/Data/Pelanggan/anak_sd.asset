@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: anak_sd
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Nayla
+  tenang:
+  - {fileID: 21300000, guid: bf8eebd840177804a8ec213d63d740ef, type: 3}
+  - {fileID: 21300000, guid: 7026be887a2f2304d962099014ee6f50, type: 3}
+  - {fileID: 21300000, guid: 8af0ccb1377572d478ebdd8ede46077a, type: 3}
+  kedip: {fileID: 21300000, guid: 463720059cd0caa45af1667975c8c14b, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 30461916f78cf1442a014e17d5089b29, type: 3}
+  - {fileID: 21300000, guid: 467a2a2bb4ef52745923c04ead9718d2, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 5126703ac0857194baa0f64fac249c47, type: 3}
+  - {fileID: 21300000, guid: 011b3c58f54f19a488d71fce2bf92c9c, type: 3}

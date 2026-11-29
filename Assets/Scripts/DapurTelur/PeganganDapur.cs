@@ -101,7 +101,7 @@ public class PeganganDapur : MonoBehaviour
         Pisau = null;
     }
 
-    void Batal()
+    public void Batal()
     {
         if (Pisau != null) { KembalikanPisau(); return; }
         if (Martabak == null) { Lepas(); return; }

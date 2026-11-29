@@ -11,6 +11,7 @@ public static class DataPemain
 
     [Serializable] struct LevelAlatEntri { public string id; public int level; }
     [Serializable] struct TugasEntri { public string id; public int progres; public bool diklaim; }
+    [Serializable] struct DipakaiEntri { public string slot, id; }
 
     [Serializable]
     class Isi
@@ -22,16 +23,18 @@ public static class DataPemain
         public List<LevelAlatEntri> levelAlat = new List<LevelAlatEntri>();
         public List<string> ceritaTerbuka = new List<string>();
         public List<TugasEntri> tugas = new List<TugasEntri>();
+        public List<DipakaiEntri> dipakai = new List<DipakaiEntri>();
     }
 
     static Isi isi;
     static Isi D { get { if (isi == null) Muat(); return isi; } }
 
     public static event Action UangBerubah;
+    public static event Action DipakaiBerubah;
 
     // Domain reload dimatikan di project ini, jadi static harus dikosongkan tiap masuk Play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() { isi = null; UangBerubah = null; }
+    static void ResetStatic() { isi = null; UangBerubah = null; DipakaiBerubah = null; }
 
     public static int Uang => D.uang;
     public static int Tahap { get => D.tahap; set { D.tahap = Mathf.Clamp(value, 1, JumlahTahap); Simpan(); } }
@@ -59,6 +62,22 @@ public static class DataPemain
         if (PunyaItem(id)) return;
         D.itemDimiliki.Add(id);
         Simpan();
+    }
+
+    // Barang yang sedang dipakai di satu slot dekorasi (null = belum pernah memilih).
+    public static string ItemDipakai(string slot)
+    {
+        int i = D.dipakai.FindIndex(e => e.slot == slot);
+        return i < 0 ? null : D.dipakai[i].id;
+    }
+
+    public static void PakaiItem(string slot, string id)
+    {
+        int i = D.dipakai.FindIndex(e => e.slot == slot);
+        var entri = new DipakaiEntri { slot = slot, id = id };
+        if (i < 0) D.dipakai.Add(entri); else D.dipakai[i] = entri;
+        Simpan();
+        DipakaiBerubah?.Invoke();
     }
 
     public static bool CeritaTerbuka(string id) => D.ceritaTerbuka.Contains(id);
@@ -162,11 +181,12 @@ public static class DataPemain
         PlayerPrefs.Save();
         isi = new Isi();
         UangBerubah?.Invoke();
+        DipakaiBerubah?.Invoke();
     }
 
     public static string Ringkasan() =>
         $"Uang Rp {D.uang:N0}, Tahap {D.tahap}, Bintang {TotalBintang()}/{D.bintang.Length * 3}, " +
         $"Item [{string.Join(", ", D.itemDimiliki)}], Alat [{string.Join(", ", D.levelAlat.Select(e => $"{e.id}:{e.level}"))}], " +
-        $"Cerita [{string.Join(", ", D.ceritaTerbuka)}], " +
+        $"Cerita [{string.Join(", ", D.ceritaTerbuka)}], Dipakai [{string.Join(", ", D.dipakai.Select(e => $"{e.slot}:{e.id}"))}], " +
         $"Tugas [{string.Join(", ", D.tugas.Select(e => $"{e.id}:{e.progres}{(e.diklaim ? "✓" : "")}"))}]";
 }

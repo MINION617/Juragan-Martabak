@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: musisi_jalanan
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Mbak Rara
+  tenang:
+  - {fileID: 21300000, guid: da3d6311de8831144ad132b4da59f670, type: 3}
+  - {fileID: 21300000, guid: 7319c1bdfaa54b34997a610b2bc5bb33, type: 3}
+  - {fileID: 21300000, guid: 0025b7f3f4749dd4592dc9bd3d075591, type: 3}
+  kedip: {fileID: 21300000, guid: be2c7c4f7c4bac247a0bb09fc017c06e, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 24a433c7b07cafc47a6bac839e87dde9, type: 3}
+  - {fileID: 21300000, guid: 996b454b1f16786428020066430aad0f, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 6da9f99f88cabf24e91c3bc90b23d35f, type: 3}
+  - {fileID: 21300000, guid: bf91c5223e0f9e648b73ad932b555279, type: 3}

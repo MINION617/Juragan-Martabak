@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Satu kartu barang di Toko: nama, ikon, harga, tombol Beli, dan keadaan terkunci / dimiliki / level alat.
+// Satu kartu barang di Toko: nama, ikon, harga, tombol Beli (atau Pakai untuk dekorasi ber-slot), dan keadaan terkunci / dimiliki / level alat.
 public class KartuItemToko : MonoBehaviour
 {
     [SerializeField] Image latar, ikon;
@@ -18,6 +18,7 @@ public class KartuItemToko : MonoBehaviour
 
     DataItemToko item;
     Image[] pip = new Image[0];
+    TMP_Text teksTombol;
 
     public void Isi(DataItemToko data)
     {
@@ -33,24 +34,37 @@ public class KartuItemToko : MonoBehaviour
             pip = Enumerable.Range(0, item.levelMaks).Select(_ => Instantiate(templatPip, barisLevel)).ToArray();
         foreach (var p in pip) p.gameObject.SetActive(true);
 
-        tombolBeli.onClick.AddListener(() => item.Beli());   // Beli memicu UangBerubah -> Perbarui
+        teksTombol = tombolBeli.GetComponentInChildren<TMP_Text>(true);
+        // Beli memicu UangBerubah, Pakai memicu DipakaiBerubah -> Perbarui
+        tombolBeli.onClick.AddListener(() => { if (item.Habis) item.Pakai(); else item.Beli(); });
         Perbarui();
     }
 
-    void OnEnable() { DataPemain.UangBerubah += Perbarui; Perbarui(); }
-    void OnDisable() => DataPemain.UangBerubah -= Perbarui;
+    void OnEnable() { DataPemain.UangBerubah += Perbarui; DataPemain.DipakaiBerubah += Perbarui; Perbarui(); }
+    void OnDisable() { DataPemain.UangBerubah -= Perbarui; DataPemain.DipakaiBerubah -= Perbarui; }
 
     void Perbarui()
     {
         if (item == null) return;
         bool terkunci = item.Terkunci, habis = item.Habis, bisaBeli = !terkunci && !habis;
+        bool bisaPakai = habis && !terkunci && item.BisaDipakai;
 
         latar.sprite = terkunci ? kartuTerkunci : kartuNormal;
         ikon.color = terkunci ? new Color(1f, 1f, 1f, 0.45f) : Color.white;
         gembok.SetActive(terkunci);
-        label.SetActive(habis && !terkunci);
+        label.SetActive(habis && !terkunci && !bisaPakai);
         barisHarga.SetActive(bisaBeli);
-        tombolBeli.gameObject.SetActive(bisaBeli);
+        tombolBeli.gameObject.SetActive(bisaBeli || bisaPakai);
+
+        if (bisaPakai)
+        {
+            bool dipakai = item.Dipakai;
+            teksTombol.text = dipakai ? "Dipakai" : "Pakai";
+            tombolBeli.interactable = !dipakai;
+            tombolBeli.image.sprite = dipakai ? beliMati : beliAktif;
+            return;
+        }
+        teksTombol.text = "Beli";
 
         int h = item.Harga;
         harga.text = HudUang.FormatAngka(h);

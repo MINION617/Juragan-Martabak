@@ -49,13 +49,14 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
         BuatGarisBantu(((RectTransform)m.transform).rect.width * skalaMartabak);
     }
 
-    // shortcut: jumlah potongan diambil dari data (default 4), ganti ke pesanan pelanggan saat sistem pesanan dapur dibuat.
     void BuatGarisBantu(float lebar)
     {
         garisBantu = new GameObject("GarisBantu", typeof(RectTransform)).GetComponent<RectTransform>();
         garisBantu.SetParent(transform, false);
         daftarGaris.Clear();
-        int vertikal = Mathf.Max(1, data.jumlahPotong / 2 - 1);   // 4 = 1+1, 6 = 2+1, 8 = 3+1
+        var pesanan = AntreanPelanggan.I != null ? AntreanPelanggan.I.PesananDibuat : null;
+        int jumlahPotong = pesanan != null ? pesanan.potong : data.jumlahPotong;   // tanpa pesanan: angka bawaan data
+        int vertikal = Mathf.Max(1, jumlahPotong / 2 - 1);   // 4 = 1+1, 6 = 2+1, 8 = 3+1
         var bidang = MartabakTelur.BidangAtas;
         for (int i = 1; i <= vertikal; i++) Garis(garisVertikal, true, bidang.xMin + bidang.width * i / (vertikal + 1), lebar);
         Garis(garisHorizontal, false, bidang.center.y, lebar);

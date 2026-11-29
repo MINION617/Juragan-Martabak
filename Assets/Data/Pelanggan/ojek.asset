@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: ojek
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Bang Udin
+  tenang:
+  - {fileID: 21300000, guid: d1e337fb00dc670469df0dd969f37afe, type: 3}
+  - {fileID: 21300000, guid: 568136998b5704c48808898b57656618, type: 3}
+  - {fileID: 21300000, guid: d871fd2f36ac5864aa7d463f68e2576b, type: 3}
+  kedip: {fileID: 21300000, guid: 346e224965ae4b74da6b960de956e03d, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 19dd2a8d6c39d7249b54a793d6638eab, type: 3}
+  - {fileID: 21300000, guid: e61363913f45bb747a839ae746594154, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 9e5766fd302973849a2863cba4451911, type: 3}
+  - {fileID: 21300000, guid: af097f8d9ae7f78498da1960eada768e, type: 3}

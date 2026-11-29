@@ -1,0 +1,26 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: petani
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Pak Karto
+  tenang:
+  - {fileID: 21300000, guid: 8d4a89d1fb3248840a9c84445616a084, type: 3}
+  - {fileID: 21300000, guid: 86245ada1a81cc346a9b1c9b3362ac43, type: 3}
+  - {fileID: 21300000, guid: e8261e836dfe1f94798293ba73f9a290, type: 3}
+  kedip: {fileID: 21300000, guid: b986f1fd1de06ba44bef0575d114e99a, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 085da000a928376428eedad1d40520a5, type: 3}
+  - {fileID: 21300000, guid: ae06df9e1d0db9a4b8dd8884b2574aa7, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 76cf3ba807df8fd4fad9d0bb209dc3e5, type: 3}
+  - {fileID: 21300000, guid: 14f8ec07386c19e44b0f5a8c3c92aaff, type: 3}
