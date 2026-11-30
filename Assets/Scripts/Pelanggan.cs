@@ -6,7 +6,7 @@ using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
 // Satu pelanggan di meja depan: datang & menyebut pesanan di balon chat, menunggu dengan indikator kesabaran di atas kepala,
-// menerima kotak (ketuk kotak lalu ketuk pelanggan), dinilai & membayar, lalu pergi. Kesabaran habis = pergi tanpa membayar.
+// menerima kotak (ketuk kotak lalu ketuk pelanggan), dinilai skor kepuasan (%) + ekspresi (senang/netral/marah) + membayar ke saldo utama, lalu pergi.
 [RequireComponent(typeof(CanvasGroup))]
 public class Pelanggan : MonoBehaviour, IPointerClickHandler
 {
@@ -30,6 +30,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     public DataPelanggan Tokoh { get; private set; }
     public bool Menunggu { get; private set; }
     public float Datang { get; private set; }   // urutan kedatangan
+    public int SkorKepuasanTerakhir { get; private set; }
 
     DataPesanan data;
     float sisa, kedipBerikut, kedipSampai;
@@ -53,8 +54,6 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         Bicara(pesanan.kalimat, Suasana.Tenang);
     }
 
-    // Balon di atas kepala, melebar ke arah luar meja supaya 3 balon tidak saling menimpa wajah pelanggan lain:
-    // pelanggan kiri = balon ke kiri (ekor kanan-bawah di atas kepalanya), kanan = sebaliknya, tengah = ekor tengah.
     void AturBalon()
     {
         float x = transform.parent is RectTransform slot ? slot.anchoredPosition.x : 0f;
@@ -90,14 +89,13 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         }
     }
 
-    // Saat bicara: mulut bergantian sesuai frame suasana. Saat diam: mulut tertutup, sesekali berkedip (hanya suasana tenang).
+    // Saat bicara: mulut bergantian sesuai frame suasana (Senang, Tenang/Netral, atau Kesal/Marah).
     void PerbaruiWajah()
     {
         var mulut = suasana == Suasana.Senang ? Tokoh.senang : suasana == Suasana.Kesal ? Tokoh.kesal : Tokoh.tenang;
         if (balon.Berbicara)
         {
             int n = Mathf.FloorToInt(Time.time * framePerDetik);
-            // tutup -> setengah -> lebar -> setengah ... (bolak-balik supaya halus)
             int siklus = Mathf.Max(1, mulut.Length * 2 - 2);
             int i = n % siklus;
             tubuh.sprite = mulut[i < mulut.Length ? i : siklus - i];
@@ -125,25 +123,44 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         kotak.Pilih(false);
     }
 
-    void Terima(KotakSiap.Martabak m)
+    public void Terima(KotakSiap.Martabak m)
     {
         Menunggu = false;
         float nilai = Pesanan.Nilai(m, out string alasan);
+        int skorPersen = Mathf.RoundToInt(Mathf.Clamp01(nilai) * 100f);
+        SkorKepuasanTerakhir = skorPersen;
+
         var grade = Pesanan.GradeDari(nilai);
         int bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
-        if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;   // tip dibulatkan ke Rp 500
+        if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
         if (bayar > 0) DataPemain.TambahUang(bayar);
+
+        // Tampilkan skor kepuasan (%) dan ikon ekspresi di atas kepala pelanggan
+        if (persenKesabaran != null) persenKesabaran.text = skorPersen + "%";
+        if (wajahKesabaran != null)
+        {
+            wajahKesabaran.sprite = grade <= Grade.Bagus ? wajahSenang
+                : grade == Grade.Cukup ? wajahBiasa
+                : wajahMarah;
+        }
 
         lencanaGrade.sprite = grade == Grade.Sempurna ? gradeSempurna : grade == Grade.Bagus ? gradeBagus : grade == Grade.Cukup ? gradeCukup : gradeGagal;
         lencanaGrade.gameObject.SetActive(true);
-        teksBayar.text = bayar > 0 ? "+Rp " + HudUang.FormatAngka(bayar) : "Tidak dibayar";
+        teksBayar.text = bayar > 0 ? $"+Rp {HudUang.FormatAngka(bayar)} ({skorPersen}%)" : $"Tidak dibayar ({skorPersen}%)";
         teksBayar.gameObject.SetActive(true);
-        Bicara(Pesanan.Reaksi(grade), grade <= Grade.Bagus ? Suasana.Senang : Suasana.Kesal);
-        if (alasan != "") PesanDapur.Tampil(alasan);
+
+        // Ekspresi karakter: Senang (Sempurna/Bagus), Tenang/Netral (Cukup), Kesal/Marah (Gagal)
+        Suasana ekspresi = grade <= Grade.Bagus ? Suasana.Senang
+            : grade == Grade.Cukup ? Suasana.Tenang
+            : Suasana.Kesal;
+        Bicara(Pesanan.Reaksi(grade), ekspresi);
+
+        if (!string.IsNullOrEmpty(alasan)) PesanDapur.Tampil($"{alasan} (Kepuasan {skorPersen}%)");
+        else PesanDapur.Tampil($"Pesanan pas! Kepuasan {skorPersen}%");
+
         StartCoroutine(Pergi(1.2f));
     }
 
-    // Pergi setelah selesai bicara (balon diketuk mempercepat), lalu memudar.
     IEnumerator Pergi(float tunda)
     {
         while (balon.Berbicara) yield return null;

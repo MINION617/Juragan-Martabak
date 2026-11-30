@@ -4,20 +4,64 @@ using UnityEngine;
 
 public enum Grade { Sempurna, Bagus, Cukup, Gagal }
 
-// Satu pesanan martabak telur dan cara menilainya terhadap isi kotak dari dapur.
+public enum JenisMartabak
+{
+    Telur = 0,
+    Manis = 1
+}
+
+public enum TakaranTopping
+{
+    Sedikit = 0,
+    Sedang = 1,
+    Banyak = 2
+}
+
+// Satu pesanan pelanggan (Martabak Telur atau Martabak Manis) beserta dialog & penilaiannya terhadap isi kotak dari dapur.
 public class Pesanan
 {
+    public JenisMartabak jenis;
+
+    // Kriteria Martabak Telur
     public JenisBahan telur;
     public int jumlahTelur;
     public readonly Dictionary<JenisBahan, int> isian = new Dictionary<JenisBahan, int>();   // bahan -> porsi rekomendasi
     public int potong;
+
+    // Kriteria Martabak Manis
+    public readonly Dictionary<JenisTopping, TakaranTopping> toppingManis = new Dictionary<JenisTopping, TakaranTopping>();
+    public bool harusDipotong = true;
+
     public int harga;
-    public string kalimat;   // cara pelanggan menyebut pesanannya (bukan daftar)
+    public string kalimat;   // cara pelanggan menyebut pesanannya di balon chat & kertas cek pesanan
 
     static readonly string[] NamaBahan = { "telur ayam", "telur bebek", "Ayam", "Kornet", "Sapi", "Sosis", "Daun bawang" };
     static readonly string[] IdToko = { "TelurAyam", "TelurBebek", "Ayam", "Kornet", "Daging", null, "DaunBawang" };   // sosis tidak dijual di Toko
 
-    // Bahan boleh muncul di pesanan hanya kalau pemain sudah memilikinya.
+    static readonly JenisTopping[] SemuaToppingManis =
+    {
+        JenisTopping.Keju,
+        JenisTopping.Meses,
+        JenisTopping.SelaiMerah,
+        JenisTopping.Kacang,
+        JenisTopping.SelaiBlueberry,
+        JenisTopping.SelaiHijau,
+        JenisTopping.Pisang
+    };
+
+    public static string NamaToppingManis(JenisTopping j) => j switch
+    {
+        JenisTopping.Keju => "keju",
+        JenisTopping.Meses => "meses",
+        JenisTopping.SelaiMerah => "selai merah",
+        JenisTopping.Kacang => "kacang",
+        JenisTopping.SelaiBlueberry => "selai blueberry",
+        JenisTopping.SelaiHijau => "selai hijau",
+        JenisTopping.Pisang => "pisang",
+        _ => "topping"
+    };
+
+    // Bahan martabak telur boleh muncul di pesanan hanya kalau pemain sudah memilikinya.
     public static bool Tersedia(JenisBahan j)
     {
         string id = IdToko[(int)j];
@@ -28,8 +72,15 @@ public class Pesanan
 
     public static Pesanan Acak(DataPesanan d)
     {
+        bool pilihManis = Random.value < d.peluangMartabakManis;
+        return pilihManis ? AcakManis(d) : AcakTelur(d);
+    }
+
+    public static Pesanan AcakTelur(DataPesanan d)
+    {
         var p = new Pesanan
         {
+            jenis = JenisMartabak.Telur,
             telur = Tersedia(JenisBahan.TelurBebek) && Random.value < d.peluangTelurBebek ? JenisBahan.TelurBebek : JenisBahan.TelurAyam,
             jumlahTelur = Random.value < d.peluangSpesial ? 4 : 2,
             potong = d.pilihanPotong[Random.Range(0, d.pilihanPotong.Length)],
@@ -39,47 +90,147 @@ public class Pesanan
         int k = Random.Range(1, Mathf.Min(d.maksJenisIsian, calon.Count) + 1);
         foreach (var j in calon.Take(k)) p.isian[j] = d.rekomendasi[(int)j];
         p.harga = d.hargaDasar + (p.jumlahTelur == 4 ? d.tambahanSpesial : 0) + p.isian.Count * d.tambahanPerIsian;
-        p.kalimat = p.BuatKalimat();
+        p.kalimat = p.BuatKalimatTelur();
         return p;
     }
 
-    static readonly string[] Pembuka = { "Bang, ", "Mas, ", "Permisi, ", "Halo, ", "" };
+    public static Pesanan AcakManis(DataPesanan d)
+    {
+        var p = new Pesanan
+        {
+            jenis = JenisMartabak.Manis,
+            harusDipotong = true,
+        };
+
+        int maksTopping = Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
+        int jumlahJenis = Random.Range(1, maksTopping + 1);
+        var pilihan = SemuaToppingManis.OrderBy(_ => Random.value).Take(jumlahJenis).ToList();
+
+        foreach (var t in pilihan)
+        {
+            float r = Random.value;
+            TakaranTopping takaran = r < 0.30f ? TakaranTopping.Sedikit : r < 0.62f ? TakaranTopping.Sedang : TakaranTopping.Banyak;
+            p.toppingManis[t] = takaran;
+        }
+
+        int dasar = d.hargaDasarManis > 0 ? d.hargaDasarManis : d.hargaDasar;
+        int perTopping = d.tambahanPerToppingManis > 0 ? d.tambahanPerToppingManis : d.tambahanPerIsian;
+        p.harga = dasar + p.toppingManis.Count * perTopping;
+        p.kalimat = p.BuatKalimatManis();
+        return p;
+    }
+
+    static readonly string[] Pembuka = { "Bang, ", "Mas, ", "Kak, ", "Permisi, ", "Halo, ", "" };
     static readonly string[] Penutup = { "Makasih!", "Ditunggu ya.", "Jangan lama-lama ya!", "Makasih, Bang." };
     static readonly string[] Angka = { "", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan" };
 
+    static readonly string[] PesanManisAwal =
+    {
+        "pesan martabak manis satu ya",
+        "mau martabak manis satu dong",
+        "beli martabak manis satu ya",
+        "bikinin martabak manis satu dong"
+    };
+
+    static readonly string[] KalimatMatangDanPotong =
+    {
+        "Masaknya sampai matang pas jangan gosong, terus dipotong rapi ya.",
+        "Panggang yang matang empuk jangan sampai gosong, sama sudah dipotong ya.",
+        "Tolong masak matang pas nggak gosong dan jangan lupa dipotong-potong ya.",
+        "Yang matang merata jangan gosong ya, terus dipotong sekalian."
+    };
+
     static T Pilih<T>(T[] isi) => isi[Random.Range(0, isi.Length)];
 
-    // Porsi disebut dengan kata, bukan angka: rekomendasi banyak = "yang banyak", sedikit = "sedikit aja".
-    static string Takaran(int porsi) => porsi >= 10 ? " yang banyak" : porsi <= 3 ? " sedikit aja" : "";
+    static string TakaranTelur(int porsi) => porsi >= 10 ? " yang banyak" : porsi <= 3 ? " sedikit aja" : "";
 
-    string BuatKalimat()
+    static string KeteranganTakaranManis(TakaranTopping t) => t switch
+    {
+        TakaranTopping.Banyak => Pilih(new[] { " yang banyak", " melimpah ya" }),
+        TakaranTopping.Sedikit => Pilih(new[] { " sedikit aja", " tipis-tipis aja" }),
+        _ => Pilih(new[] { "", " secukupnya" })
+    };
+
+    static string GabungDaftarKata(List<string> item)
+    {
+        if (item == null || item.Count == 0) return "";
+        if (item.Count == 1) return item[0];
+        if (item.Count == 2) return item[0] + " sama " + item[1];
+        return string.Join(", ", item.Take(item.Count - 1)) + ", sama " + item[item.Count - 1];
+    }
+
+    string BuatKalimatTelur()
     {
         string martabak = jumlahTelur == 4 ? "martabak telur spesial satu ya, empat telur" : "martabak telur satu ya, dua telur";
-        string jenis = telur == JenisBahan.TelurBebek ? " bebek" : " ayam";
-        var isi = isian.Select(kv => NamaBahan[(int)kv.Key].ToLower() + Takaran(kv.Value)).ToList();
+        string jenisTelur = telur == JenisBahan.TelurBebek ? " bebek" : " ayam";
+        var isi = isian.Select(kv => NamaBahan[(int)kv.Key].ToLower() + TakaranTelur(kv.Value)).ToList();
         string kalimatIsi = isi.Count == 0 ? "" : " Isinya " + string.Join(" sama ", isi) + ".";
-        string s = $"{Pilih(Pembuka)}{martabak}{jenis}.{kalimatIsi} Dipotong {Angka[potong]} ya. {Pilih(Penutup)}";
+        string s = $"{Pilih(Pembuka)}{martabak}{jenisTelur}.{kalimatIsi} Dipotong {Angka[potong]} ya. {Pilih(Penutup)}";
+        return char.ToUpper(s[0]) + s.Substring(1);
+    }
+
+    string BuatKalimatManis()
+    {
+        var daftar = toppingManis
+            .Select(kv => NamaToppingManis(kv.Key) + KeteranganTakaranManis(kv.Value))
+            .ToList();
+        string gabungTopping = GabungDaftarKata(daftar);
+        string awalanTopping = Pilih(new[] { "Toppingnya pakai ", "Dikasih topping ", "Isinya pakai " });
+        string s = $"{Pilih(Pembuka)}{Pilih(PesanManisAwal)}. {awalanTopping}{gabungTopping}. {Pilih(KalimatMatangDanPotong)} {Pilih(Penutup)}";
         return char.ToUpper(s[0]) + s.Substring(1);
     }
 
     public static string Reaksi(Grade g) => g switch
     {
         Grade.Sempurna => Pilih(new[] { "Wah, pas banget! Makasih ya!", "Mantap, persis yang aku mau!", "Enak banget kelihatannya!" }),
-        Grade.Bagus => Pilih(new[] { "Lumayan enak, makasih!", "Oke, makasih ya." }),
-        Grade.Cukup => Pilih(new[] { "Hmm, ya sudahlah.", "Kok agak beda ya..." }),
-        _ => Pilih(new[] { "Lho, ini bukan pesananku!", "Yah, kok begini sih..." }),
+        Grade.Bagus => Pilih(new[] { "Lumayan enak, makasih!", "Oke, sesuai pesananku. Makasih ya!" }),
+        Grade.Cukup => Pilih(new[] { "Hmm, agak kurang pas sih, tapi ya sudahlah.", "Kok agak beda ya, tapi masih bisa dimakan." }),
+        _ => Pilih(new[] { "Lho, ini bukan yang kupesan!", "Yah, kok hasilnya begini sih..." }),
     };
 
     public string Teks()
     {
+        if (jenis == JenisMartabak.Manis)
+        {
+            var barisManis = new List<string> { "Martabak Manis (Matang)" };
+            foreach (var kv in toppingManis)
+            {
+                string ket = kv.Value == TakaranTopping.Banyak ? "Banyak" : kv.Value == TakaranTopping.Sedikit ? "Sedikit" : "Sedang";
+                string nama = NamaToppingManis(kv.Key);
+                nama = char.ToUpper(nama[0]) + nama.Substring(1);
+                barisManis.Add($"{nama} ({ket})");
+            }
+            if (harusDipotong) barisManis.Add("Sudah dipotong");
+            return string.Join("\n", barisManis);
+        }
+
         var baris = new List<string> { "Martabak Telur" + (jumlahTelur == 4 ? " Spesial" : ""), $"{jumlahTelur} {NamaBahan[(int)telur]}" };
         baris.AddRange(isian.Select(kv => $"{NamaBahan[(int)kv.Key]} x{kv.Value}"));
         baris.Add($"Potong {potong}");
         return string.Join("\n", baris);
     }
 
-    // 0..1: telur 25%, isian 35%, kematangan 25%, potongan 15%. alasan = bagian terburuk, untuk ditampilkan.
     public float Nilai(KotakSiap.Martabak m, out string alasan)
+    {
+        if (m == null)
+        {
+            alasan = "Kotak kosong";
+            return 0f;
+        }
+
+        if (m.jenis != jenis)
+        {
+            alasan = jenis == JenisMartabak.Manis
+                ? "Salah jenis! Pelanggan pesan Martabak Manis"
+                : "Salah jenis! Pelanggan pesan Martabak Telur";
+            return 0f;
+        }
+
+        return jenis == JenisMartabak.Manis ? NilaiManis(m, out alasan) : NilaiTelur(m, out alasan);
+    }
+
+    // 0..1 Martabak Telur: telur 25%, isian 35%, kematangan 25%, potongan 15%.
+    float NilaiTelur(KotakSiap.Martabak m, out string alasan)
     {
         float sTelur = m.telur.Any(t => t != telur) ? 0f : m.telur.Count == jumlahTelur ? 1f : 0.5f;
 
@@ -89,7 +240,7 @@ public class Pesanan
             jumlah.TryGetValue(kv.Key, out int ada);
             return Mathf.Clamp01(1f - Mathf.Abs(ada - kv.Value) / (float)kv.Value);
         });
-        sIsian = Mathf.Clamp01(sIsian - 0.5f * jumlah.Keys.Count(j => !isian.ContainsKey(j)));   // bahan yang tidak dipesan
+        sIsian = Mathf.Clamp01(sIsian - 0.5f * jumlah.Keys.Count(j => !isian.ContainsKey(j)));
 
         float sMatang = m.kematangan == Kematangan.Matang ? 1f : m.kematangan == Kematangan.KurangMatang ? 0.5f : 0f;
         int potongan = (m.potongVertikal + 1) * (m.potongHorizontal + 1);
@@ -105,8 +256,114 @@ public class Pesanan
         var terburuk = bagian.OrderBy(b => b.Item1).First();
         alasan = terburuk.Item1 >= 1f ? "" : terburuk.Item2;
         float total = 0.25f * sTelur + 0.35f * sIsian + 0.25f * sMatang + 0.15f * sPotong;
-        return sMatang == 0f ? total * 0.5f : total;   // gosong / mentah tidak layak disajikan, apa pun isinya
+        return sMatang == 0f ? total * 0.5f : total;
+    }
 
+    // 0..1 Martabak Manis: kematangan 35%, kecocokan jenis & kepadatan topping 45%, status dipotong 20%.
+    float NilaiManis(KotakSiap.Martabak m, out string alasan)
+    {
+        float sMatang = m.kematanganManis == TahapKematangan.Matang ? 1f
+            : m.kematanganManis == TahapKematangan.SetengahMatang ? 0.4f : 0f;
+
+        var petaTopping = new Dictionary<JenisTopping, int>();
+        if (m.toppingManis != null)
+        {
+            for (int i = 0; i < m.toppingManis.Count; i++)
+            {
+                var item = m.toppingManis[i];
+                if (item != null && item.jenis != JenisTopping.None && item.jumlah > 0)
+                {
+                    petaTopping[item.jenis] = item.jumlah;
+                }
+            }
+        }
+
+        string alasanTopping = "Topping tidak sesuai";
+        float sTopping = 1f;
+        if (toppingManis.Count > 0)
+        {
+            float jumlahSkor = 0f;
+            foreach (var kv in toppingManis)
+            {
+                petaTopping.TryGetValue(kv.Key, out int ada);
+                float skorItem = SkorKepadatanTopping(ada, kv.Value, out string ketItem);
+                if (skorItem < 0.99f && alasanTopping == "Topping tidak sesuai" && ketItem != "")
+                {
+                    alasanTopping = ketItem;
+                }
+                jumlahSkor += skorItem;
+            }
+            sTopping = jumlahSkor / toppingManis.Count;
+        }
+
+        int salahJenis = petaTopping.Keys.Count(j => !toppingManis.ContainsKey(j));
+        if (salahJenis > 0)
+        {
+            sTopping = Mathf.Clamp01(sTopping - 0.45f * salahJenis);
+            alasanTopping = "Ada topping yang tidak dipesan";
+        }
+
+        float sPotong = (!harusDipotong || m.sudahDipotongManis) ? 1f : 0f;
+
+        string pesanMatang = m.kematanganManis == TahapKematangan.Gosong
+            ? "Martabaknya gosong!"
+            : "Martabak belum matang";
+
+        var bagian = new[]
+        {
+            (sMatang, pesanMatang),
+            (sTopping, alasanTopping),
+            (sPotong, "Martabak belum dipotong"),
+        };
+        var terburuk = bagian.OrderBy(b => b.Item1).First();
+        alasan = terburuk.Item1 >= 0.98f ? "" : terburuk.Item2;
+
+        float total = 0.35f * sMatang + 0.45f * sTopping + 0.20f * sPotong;
+        return sMatang == 0f ? total * 0.45f : total;   // martabak gosong/mentah tidak layak dapat nilai tinggi
+    }
+
+    static float SkorKepadatanTopping(int jumlahTaburan, TakaranTopping target, out string keterangan)
+    {
+        if (jumlahTaburan <= 0)
+        {
+            keterangan = "Topping pesanan belum lengkap";
+            return 0f;
+        }
+
+        switch (target)
+        {
+            case TakaranTopping.Sedikit:
+                if (jumlahTaburan <= 16)
+                {
+                    keterangan = "";
+                    return jumlahTaburan >= 3 ? 1f : 0.7f;
+                }
+                keterangan = "Topping terlalu banyak (diminta sedikit)";
+                return Mathf.Clamp(1f - (jumlahTaburan - 16) / 28f, 0.45f, 1f);
+
+            case TakaranTopping.Banyak:
+                if (jumlahTaburan >= 16)
+                {
+                    keterangan = "";
+                    return 1f;
+                }
+                keterangan = "Topping kurang banyak";
+                return Mathf.Clamp01(jumlahTaburan / 16f);
+
+            default: // Sedang
+                if (jumlahTaburan >= 7 && jumlahTaburan <= 32)
+                {
+                    keterangan = "";
+                    return 1f;
+                }
+                if (jumlahTaburan < 7)
+                {
+                    keterangan = "Topping terlalu sedikit";
+                    return Mathf.Clamp01(jumlahTaburan / 7f);
+                }
+                keterangan = "Topping kebanyakan";
+                return Mathf.Clamp(1f - (jumlahTaburan - 32) / 40f, 0.6f, 1f);
+        }
     }
 
     public static Grade GradeDari(float nilai) =>

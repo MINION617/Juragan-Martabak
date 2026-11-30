@@ -13,6 +13,9 @@ public class KotakDiMeja : MonoBehaviour, IPointerClickHandler
     public static KotakDiMeja I { get; private set; }
     public bool Dipilih { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic() => I = null;
+
     Image img;
     RectTransform rt;
     Vector2 posisiMeja;

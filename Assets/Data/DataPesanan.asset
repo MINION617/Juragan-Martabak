@@ -16,11 +16,15 @@ MonoBehaviour:
   jedaPertama: 3
   jedaDatang: {x: 12, y: 22}
   kesabaran: 150
+  peluangMartabakManis: 0.5
   peluangSpesial: 0.2
   peluangTelurBebek: 0.3
   maksJenisIsian: 2
   pilihanPotong: 040000000600000008000000i
   rekomendasi: 00000000000000000400000004000000040000001400000003000000i
+  maksJenisToppingManis: 3
+  hargaDasarManis: 24000
+  tambahanPerToppingManis: 4000
   hargaDasar: 25000
   tambahanSpesial: 8000
   tambahanPerIsian: 5000

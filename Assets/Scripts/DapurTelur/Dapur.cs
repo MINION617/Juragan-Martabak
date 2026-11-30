@@ -10,6 +10,9 @@ public class Dapur : MonoBehaviour
 
     public static Dapur I { get; private set; }
 
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic() => I = null;
+
     CanvasGroup grup;
 
     void Awake()
@@ -22,10 +25,11 @@ public class Dapur : MonoBehaviour
     void OnDestroy() { if (I == this) I = null; }
 
     // Dibuka sendiri tanpa GamePlay (untuk menyunting/menguji dapur) = langsung tampil.
-    void Start() => Tampilkan(Stasiun.I == null || Stasiun.I.DiDapur);
+    void Start() => Tampilkan(Stasiun.I == null || Stasiun.I.DiDapurTelur);
 
     public void Tampilkan(bool tampil)
     {
+        if (grup == null) grup = GetComponent<CanvasGroup>();
         grup.alpha = tampil ? 1f : 0f;
         grup.blocksRaycasts = tampil;
         grup.interactable = tampil;

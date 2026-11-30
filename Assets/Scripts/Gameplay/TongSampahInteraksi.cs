@@ -1,0 +1,140 @@
+using System;
+using System.Collections;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+/// <summary>
+/// Area Tong Sampah (TongSampah):
+/// - Klik saat memegang topping -> melepas topping aktif.
+/// - Saat adonan/martabak pada tahap apa pun di-drop ke atas TongSampah -> menjalankan animasi
+///   masuk ke tengah mulut TongSampah sambil mengecil bertahap hingga 0 dan memudar sebelum dihancurkan.
+/// </summary>
+[DisallowMultipleComponent]
+[RequireComponent(typeof(RectTransform), typeof(Image))]
+public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
+{
+    public static TongSampahInteraksi Instance { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic() => Instance = null;
+
+    [Header("Referensi Opsional")]
+    [SerializeField] private NampanAdonanController nampanAdonan;
+    [SerializeField] private TekoAdonanController tekoAdonan;
+
+    [Header("Animasi Masuk Mulut Tong Sampah")]
+    [SerializeField] private Vector2 offsetMulutTongSampah = new Vector2(0f, 115f);
+    [SerializeField, Min(0.15f)] private float durasiAnimasiBuang = 0.48f;
+
+    private RectTransform rectTransform;
+    private Canvas rootCanvas;
+    private Camera canvasCamera;
+    private Vector3 skalaAwalTong;
+
+    private void Awake()
+    {
+        Instance = this;
+        rectTransform = GetComponent<RectTransform>();
+        skalaAwalTong = rectTransform.localScale;
+
+        var img = GetComponent<Image>();
+        if (img != null) img.raycastTarget = true;
+
+        var c = GetComponentInParent<Canvas>();
+        if (c != null)
+        {
+            rootCanvas = c.rootCanvas;
+            canvasCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
+        }
+    }
+
+    private void OnDestroy()
+    {
+        if (Instance == this) Instance = null;
+    }
+
+    public bool ApakahDiAtasTongSampah(Vector2 screenPos)
+    {
+        if (rectTransform == null) rectTransform = GetComponent<RectTransform>();
+        return RectTransformUtility.RectangleContainsScreenPoint(rectTransform, screenPos, canvasCamera);
+    }
+
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        // Melepas topping aktif jika sedang memegang pilihan topping
+        if (ToppingPrepManager.Instance != null && ToppingPrepManager.Instance.ToppingAktif != JenisTopping.None)
+        {
+            ToppingPrepManager.Instance.LepasTopping();
+        }
+    }
+
+    /// <summary>
+    /// Menjalankan animasi membuang adonan/martabak masuk ke mulut TongSampah sambil mengecil hingga 0.
+    /// </summary>
+    public void BuangObjekDenganAnimasi(RectTransform objekDibuang, Action onSelesai = null)
+    {
+        if (objekDibuang == null)
+        {
+            onSelesai?.Invoke();
+            return;
+        }
+
+        StartCoroutine(KorutinMasukMulutSampah(objekDibuang, onSelesai));
+    }
+
+    private IEnumerator KorutinMasukMulutSampah(RectTransform objek, Action onSelesai)
+    {
+        Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
+            ? KitchenPanController.Instance.DragOverlayLayer
+            : (rootCanvas != null ? rootCanvas.transform : transform.parent);
+
+        objek.SetParent(layerAtas, true);
+        objek.SetAsLastSibling();
+
+        var cg = objek.GetComponent<CanvasGroup>();
+        if (cg == null) cg = objek.gameObject.AddComponent<CanvasGroup>();
+        cg.blocksRaycasts = false;
+        cg.interactable = false;
+
+        Vector3 posMulai = objek.position;
+        Vector3 skalaMulai = objek.localScale;
+        Quaternion rotMulai = objek.localRotation;
+        float alphaMulai = cg.alpha;
+
+        float t = 0f;
+        while (t < durasiAnimasiBuang)
+        {
+            if (objek == null) yield break;
+
+            t += Time.deltaTime;
+            float u = Mathf.Clamp01(t / durasiAnimasiBuang);
+            float uHalus = Mathf.SmoothStep(0f, 1f, u);
+
+            Vector3 targetMulutWorld = rectTransform.TransformPoint(offsetMulutTongSampah);
+            float skalaDuniaY = Mathf.Abs(rectTransform.lossyScale.y) > 0.0001f ? Mathf.Abs(rectTransform.lossyScale.y) : 1f;
+            Vector3 lengkung = Vector3.up * (Mathf.Sin(u * Mathf.PI) * 55f * skalaDuniaY);
+            objek.position = Vector3.Lerp(posMulai, targetMulutWorld, uHalus) + lengkung;
+
+            // Mengecil bertahap dari ukuran penuh hingga 0
+            objek.localScale = Vector3.Lerp(skalaMulai, Vector3.zero, uHalus * uHalus);
+            objek.localRotation = rotMulai * Quaternion.Euler(0f, 0f, uHalus * 115f);
+            cg.alpha = Mathf.Lerp(alphaMulai, 0f, Mathf.Pow(u, 1.5f));
+
+            // Efek goyang tipis pada mulut tong sampah saat menelan objek
+            float bounceTong = 1f + Mathf.Sin(u * Mathf.PI) * 0.05f;
+            rectTransform.localScale = new Vector3(skalaAwalTong.x * bounceTong, skalaAwalTong.y * (2f - bounceTong), skalaAwalTong.z);
+
+            yield return null;
+        }
+
+        rectTransform.localScale = skalaAwalTong;
+        if (objek != null)
+        {
+            Destroy(objek.gameObject);
+        }
+        onSelesai?.Invoke();
+    }
+}

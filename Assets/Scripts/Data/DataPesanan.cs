@@ -13,6 +13,9 @@ public class DataPesanan : ScriptableObject
     [Tooltip("Lama pelanggan mau menunggu (detik).")]
     [Min(10f)] public float kesabaran = 150f;
 
+    [Header("Peluang jenis martabak")]
+    [Range(0f, 1f)] public float peluangMartabakManis = 0.5f;   // 0.5 = seimbang 50:50 antara Telur & Manis
+
     [Header("Isi pesanan martabak telur")]
     [Range(0f, 1f)] public float peluangSpesial = 0.2f;     // 4 telur
     [Range(0f, 1f)] public float peluangTelurBebek = 0.3f;  // kalau telur bebek sudah dimiliki
@@ -20,6 +23,11 @@ public class DataPesanan : ScriptableObject
     public int[] pilihanPotong = { 4, 6, 8 };
     [Tooltip("Porsi rekomendasi per bahan, urut JenisBahan: telur ayam, telur bebek, ayam, kornet, sapi, sosis, daun bawang.")]
     public int[] rekomendasi = { 0, 0, 4, 4, 4, 20, 3 };
+
+    [Header("Isi pesanan martabak manis")]
+    [Range(1, 3)] public int maksJenisToppingManis = 3;
+    [Min(0)] public int hargaDasarManis = 24000;
+    [Min(0)] public int tambahanPerToppingManis = 4000;
 
     [Header("Harga & tip")]
     [Min(0)] public int hargaDasar = 25000;
