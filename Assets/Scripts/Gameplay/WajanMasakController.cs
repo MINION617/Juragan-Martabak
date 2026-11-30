@@ -14,7 +14,8 @@ public class WajanMasakController : MonoBehaviour
 {
     [Header("Jenis Wajan")]
     [SerializeField] private TipeAdonan tipeWajan = TipeAdonan.AdonanCairManis;
-    [SerializeField] private Vector2 ukuranMartabakDiWajan = new Vector2(235f, 198f);
+    [Tooltip("Ukuran martabak di wajan sebagai bagian dari ukuran wajan (x lebar, y tinggi), jadi ikut membesar/mengecil bersama wajan.")]
+    [SerializeField] private Vector2 rasioMartabakDiWajan = new Vector2(0.77f, 0.70f);
     [SerializeField] private Vector2 offsetPosisiMartabak = new Vector2(0f, -6f);
 
     [Header("Sprite Tahapan Kematangan")]
@@ -54,7 +55,7 @@ public class WajanMasakController : MonoBehaviour
 
     public TipeAdonan TipeWajan => tipeWajan;
     public RectTransform RectWajan => rectTransform;
-    public Vector2 UkuranMartabakDiWajan => ukuranMartabakDiWajan;
+    public Vector2 UkuranMartabakDiWajan => Vector2.Scale(((RectTransform)transform).rect.size, rasioMartabakDiWajan);
     public Vector2 OffsetPosisiMartabak => offsetPosisiMartabak;
     public MartabakSurface MartabakAktif => martabakAktif;
     public bool SedangKosong => martabakAktif == null;
@@ -129,7 +130,7 @@ public class WajanMasakController : MonoBehaviour
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = offsetPosisiMartabak;
-        rt.sizeDelta = ukuranMartabakDiWajan;
+        rt.sizeDelta = UkuranMartabakDiWajan;
 
         var surface = go.GetComponent<MartabakSurface>();
         Sprite spAwal = spriteBaruDituang != null ? spriteBaruDituang : spriteSetengahMatang;
@@ -174,7 +175,7 @@ public class WajanMasakController : MonoBehaviour
         rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.pivot = new Vector2(0.5f, 0.5f);
         rt.anchoredPosition = offsetPosisiMartabak;
-        rt.sizeDelta = ukuranMartabakDiWajan;
+        rt.sizeDelta = UkuranMartabakDiWajan;
         rt.localScale = Vector3.one;
 
         martabakAktif.PasangKeWajan(this);
