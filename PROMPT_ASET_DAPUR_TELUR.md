@@ -217,3 +217,23 @@ One square piece cut from a crispy golden martabak telur, seen at a slight angle
 ```
 A clear plastic cooking oil bottle half full of golden oil with a red cap and a plain cream label.
 ```
+
+### `13_latar_dapur_1_layar` → `latar_dapur_telur.png` (prototype-2)
+Referensi: `meja_besar.png`, `kompor.png` (hanya gaya, jangan digambar). Gambar ini **tidak** transparan: landscape 1536×1024, dipasang di Unity 1920×1280 (menutup laptop 16:9 & 16:10). Menggantikan lantai kotak-kotak besar untuk dapur 1 layar.
+```
+A full-screen background for the kitchen of a small Indonesian martabak street stall, for a cozy 2D cooking game.
+Match the painting style, line weight and warm colors of the attached table and stove, but DO NOT draw them:
+the background must be EMPTY, the furniture is placed on top later in the game.
+
+Strict top-down view (looking straight down), no perspective, no vanishing point.
+Landscape 1536x1024, fills the whole image edge to edge, not transparent.
+
+Floor: small square ceramic tiles (about 30 tiles across the width), muted cool sage-green and soft grey-blue,
+slightly worn grout, low contrast, so warm orange wooden tables and lavender metal stoves stand out on it.
+Top edge: a thin strip (about 12% of the height) of the back wall seen from above: white kitchen tiles
+with a narrow wooden shelf edge, kept plain and quiet.
+Soft even light from the top-left, a gentle darker vignette toward the edges and corners.
+
+No furniture, no tables, no stove, no people, no hands, no food, no utensils, no text, no logos,
+no shadows of objects, no big patterns or checkerboard. Calm and simple, it is only a backdrop.
+```

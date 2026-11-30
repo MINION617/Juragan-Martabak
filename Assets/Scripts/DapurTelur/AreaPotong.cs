@@ -3,7 +3,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Tempat memotong di meja kecil. Martabak yang sudah digoreng ditaruh di sini, muncul garis bantu sesuai jumlah potongan,
+// Tempat memotong = area kulit di talenan meja besar (tempat membuat juga). Martabak yang sudah digoreng ditaruh di sini, muncul garis bantu sesuai jumlah potongan,
 // lalu pemain memegang pisau, menekan dan menyeret: seretan pertama ke atas/bawah = sayatan vertikal, ke samping = horizontal.
 // Sesudah itu garis pratinjau mengikuti pisau; saat dilepas martabak langsung terpotong di posisi garis itu.
 [RequireComponent(typeof(Image))]
@@ -18,15 +18,12 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
 
     RectTransform garisBantu;
     readonly List<(bool vertikal, float posisi, GameObject garis)> daftarGaris = new List<(bool, float, GameObject)>();
-    ScrollRect geser;
     Vector2 awalGesek;
     bool memotong;
     int arahTerkunci;   // 0 = belum terbaca, 1 = vertikal, 2 = horizontal
     Image pratinjau;
 
     MartabakTelur Isi => GetComponentInChildren<MartabakTelur>();
-
-    void Awake() => geser = GetComponentInParent<ScrollRect>();
 
     void Update()
     {
@@ -42,8 +39,8 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
         var p = PeganganDapur.I;
         if (e.button != PointerEventData.InputButton.Left || p == null || p.Martabak == null) return;
         if (Isi != null) { PesanDapur.Tampil("Masih ada martabak di sini"); return; }
-        if (p.Martabak.Masak <= 0f) { PesanDapur.Tampil("Goreng dulu"); return; }
         var m = p.Martabak;
+        if (m.Masak <= 0f) { p.TaruhMartabak(transform); return; }   // area ini juga tempat membuat: martabak mentah boleh ditaruh kembali
         p.TaruhMartabak(transform);
         m.transform.localScale = Vector3.one * skalaMartabak;
         BuatGarisBantu(((RectTransform)m.transform).rect.width * skalaMartabak);
@@ -74,15 +71,7 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
 
     public void OnBeginDrag(PointerEventData e)
     {
-        if (PeganganDapur.I.Pisau == null || Isi == null)
-        {
-            // bukan memotong: serahkan ke penggeser dapur seperti biasa
-            if (geser == null) return;
-            e.pointerDrag = geser.gameObject;
-            geser.OnInitializePotentialDrag(e);
-            geser.OnBeginDrag(e);
-            return;
-        }
+        if (PeganganDapur.I.Pisau == null || Isi == null || Isi.Masak <= 0f) return;   // kulit yang sedang dibuat tidak bisa dipotong
         memotong = true;
         arahTerkunci = 0;
         awalGesek = e.pressPosition;

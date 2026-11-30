@@ -40,7 +40,7 @@ public class PeganganDapur : MonoBehaviour
         if (Martabak != null || Pisau != null) return;
         Bahan = w;
         img.sprite = w.spritePegang;
-        gambar.sizeDelta = Vector2.one * w.ukuranPegang;
+        gambar.sizeDelta = Vector2.one * w.ukuranPegang * SkalaDiKanvas(w.transform);
         gambar.SetAsLastSibling();
         gambar.gameObject.SetActive(true);
         Ikuti();
@@ -59,10 +59,11 @@ public class PeganganDapur : MonoBehaviour
         asalMartabak = m.transform.parent;
         var rt = (RectTransform)m.transform;
         Vector2 ukuran = rt.rect.size;   // kulit awalnya membentang penuh di area kulit; mulai sekarang ukurannya tetap
+        float skala = SkalaDiKanvas(rt);   // meja di dapur 1 layar diperkecil; saat dipegang ukurannya tetap seperti di meja
         rt.SetParent(kanvas, false);
         rt.anchorMin = rt.anchorMax = new Vector2(0.5f, 0.5f);
         rt.sizeDelta = ukuran;
-        rt.localScale = Vector3.one;   // area potong/kotak bisa memperbesar atau memperkecil
+        rt.localScale = Vector3.one * skala;
         rt.SetAsLastSibling();
         m.BisaDiklik(false);   // supaya klik tembus ke tempat tujuan
         Ikuti();
@@ -72,8 +73,15 @@ public class PeganganDapur : MonoBehaviour
     {
         var rt = (RectTransform)Martabak.transform;
         rt.SetParent(tujuan, false);
+        rt.localScale = Vector3.one;   // ikut skala meja tujuan; area potong/kotak mengatur skalanya sendiri sesudah ini
         rt.anchoredPosition = Vector2.zero;
         Martabak.BisaDiklik(true);
+        Martabak = null;
+    }
+
+    public void BuangMartabak()
+    {
+        Destroy(Martabak.gameObject);
         Martabak = null;
     }
 
@@ -118,6 +126,8 @@ public class PeganganDapur : MonoBehaviour
         if (batal) Batal();
         else Ikuti();
     }
+
+    float SkalaDiKanvas(Transform t) => t.lossyScale.x / kanvas.lossyScale.x;
 
     void Ikuti()
     {
