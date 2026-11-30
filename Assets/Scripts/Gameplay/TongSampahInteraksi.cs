@@ -23,6 +23,11 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     [SerializeField] private NampanAdonanController nampanAdonan;
     [SerializeField] private TekoAdonanController tekoAdonan;
 
+    [Header("Muncul Saat Martabak Diseret")]
+    [Tooltip("Posisi (anchoredPosition) saat muncul. Posisi di scene = posisi tersembunyi (di luar layar).")]
+    [SerializeField] private Vector2 posisiMuncul = new Vector2(840f, -330f);
+    [SerializeField, Min(100f)] private float kecepatanMuncul = 2500f;
+
     [Header("Animasi Masuk Mulut Tong Sampah")]
     [SerializeField] private Vector2 offsetMulutTongSampah = new Vector2(0f, 115f);
     [SerializeField, Min(0.15f)] private float durasiAnimasiBuang = 0.48f;
@@ -31,12 +36,14 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     private Canvas rootCanvas;
     private Camera canvasCamera;
     private Vector3 skalaAwalTong;
+    private Vector2 posisiSembunyi;
 
     private void Awake()
     {
         Instance = this;
         rectTransform = GetComponent<RectTransform>();
         skalaAwalTong = rectTransform.localScale;
+        posisiSembunyi = rectTransform.anchoredPosition;
 
         var img = GetComponent<Image>();
         if (img != null) img.raycastTarget = true;
@@ -52,6 +59,15 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     private void OnDestroy()
     {
         if (Instance == this) Instance = null;
+    }
+
+    // Martabak yang sedang diseret atau sedang masuk tong ada di lapisan seret; selama itu tong tampil.
+    private void Update()
+    {
+        var pan = KitchenPanController.Instance;
+        var lapisan = pan != null ? pan.DragOverlayLayer : null;
+        bool muncul = lapisan != null && lapisan.GetComponentInChildren<MartabakSurface>() != null;
+        rectTransform.anchoredPosition = Vector2.MoveTowards(rectTransform.anchoredPosition, muncul ? posisiMuncul : posisiSembunyi, kecepatanMuncul * Time.deltaTime);
     }
 
     public bool ApakahDiAtasTongSampah(Vector2 screenPos)

@@ -5,12 +5,12 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Mekanik Teko Adonan (Adonan Cair) -> Penggorengan Kecil (KomporMartabakManis):
-/// Saat di-drag dan dilepas di atas area KomporMartabakManis (wajan kecil), teko miring menuangkan adonan cair
+/// Sekali klik (atau di-drag dan dilepas di atas wajan kecil), teko terbang ke wajan, miring menuangkan adonan cair
 /// langsung ke dalam wajan kecil dan memulai 3 tahapan memasak, lalu otomatis kembali ke MejaPersiapan.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform), typeof(Image))]
-public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerUpHandler
+public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerUpHandler
 {
     [Header("Target Penggorengan Kecil (KomporMartabakManis)")]
     [SerializeField] private WajanMasakController wajanKecilManis;
@@ -123,14 +123,7 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IBeginDr
 
         sedangDiseret = true;
         KitchenPanController.SedangMenyeretItem = true;
-
-        Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
-            ? KitchenPanController.Instance.DragOverlayLayer
-            : (rootCanvas != null ? rootCanvas.transform : transform.parent);
-
-        transform.SetParent(layerAtas, true);
-        transform.SetAsLastSibling();
-        canvasGroup.blocksRaycasts = false;
+        NaikKeLapisanAtas();
 
         if (CobaKonversiKeCanvasLokal(eventData.position, out Vector2 pointerLokal))
         {
@@ -141,6 +134,33 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IBeginDr
         {
             offsetDrag = Vector2.zero;
         }
+    }
+
+    // Sekali klik: teko langsung terbang ke wajan dan menuang sendiri (seretan tetap bisa dipakai).
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left) return;
+        if (sedangAnimasiTuangAtauKembali || sedangDiseret) return;
+        if (wajanKecilManis == null || !wajanKecilManis.SedangKosong)
+        {
+            rectTransform.localScale = skalaAsal;   // wajan masih terisi: tidak menuang
+            return;
+        }
+
+        NaikKeLapisanAtas();
+        if (korutinAktif != null) StopCoroutine(korutinAktif);
+        korutinAktif = StartCoroutine(SekuensTuangLaluKembali());
+    }
+
+    private void NaikKeLapisanAtas()
+    {
+        Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
+            ? KitchenPanController.Instance.DragOverlayLayer
+            : (rootCanvas != null ? rootCanvas.transform : transform.parent);
+
+        transform.SetParent(layerAtas, true);
+        transform.SetAsLastSibling();
+        canvasGroup.blocksRaycasts = false;
     }
 
     public void OnDrag(PointerEventData eventData)
