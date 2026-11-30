@@ -116,8 +116,11 @@ public class KotakPembungkusController : MonoBehaviour
         martabak.TandaiMasukKotak(rectTransform);
         var martabakRt = martabak.GetComponent<RectTransform>();
         Vector2 posMulai = martabakRt.anchoredPosition;
-        Vector2 sizeMulai = martabakRt.sizeDelta;
         Vector3 skalaMulai = martabakRt.localScale;
+        // Diperkecil lewat skala (bukan sizeDelta) supaya topping, kerak & garis potong ikut mengecil bersama martabak.
+        Vector2 ukuran = martabakRt.rect.size;
+        float k = Mathf.Min(ukuranMartabakDalamKotak.x / Mathf.Max(1f, ukuran.x), ukuranMartabakDalamKotak.y / Mathf.Max(1f, ukuran.y));
+        Vector3 skalaAkhir = Vector3.one * k;
 
         float t = 0f;
         while (t < durasiMasukKotak)
@@ -125,13 +128,11 @@ public class KotakPembungkusController : MonoBehaviour
             t += Time.deltaTime;
             float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / durasiMasukKotak));
             martabakRt.anchoredPosition = Vector2.Lerp(posMulai, offsetAlasDalamKotak, u);
-            martabakRt.sizeDelta = Vector2.Lerp(sizeMulai, ukuranMartabakDalamKotak, u);
-            martabakRt.localScale = Vector3.Lerp(skalaMulai, Vector3.one, u);
+            martabakRt.localScale = Vector3.Lerp(skalaMulai, skalaAkhir, u);
             yield return null;
         }
         martabakRt.anchoredPosition = offsetAlasDalamKotak;
-        martabakRt.sizeDelta = ukuranMartabakDalamKotak;
-        martabakRt.localScale = Vector3.one;
+        martabakRt.localScale = skalaAkhir;
 
         yield return new WaitForSeconds(0.10f);
 

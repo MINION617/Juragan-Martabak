@@ -61,6 +61,8 @@ public class KonfigurasiTopping
     [Tooltip("Selai: dioles jadi lapisan halus berwarna warnaOles (spriteTaburan hanya untuk ikon). Selain itu ditabur.")]
     public bool dioles;
     public Color warnaOles = Color.white;
+    [Tooltip("Bayangan tipis di bawah taburan. Cocok untuk potongan besar (irisan pisang); butiran halus jadi kotor.")]
+    public bool bayangan;
 }
 
 [Serializable]

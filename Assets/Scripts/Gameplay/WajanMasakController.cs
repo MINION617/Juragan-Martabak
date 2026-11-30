@@ -22,6 +22,9 @@ public class WajanMasakController : MonoBehaviour
     [SerializeField] private Sprite spriteSetengahMatang;
     [SerializeField] private Sprite spriteMatang;
     [SerializeField] private Sprite spriteGosong;
+    [Tooltip("Cincin pinggiran martabak (tengah transparan) yang digambar di atas topping supaya topping terlihat di dalam martabak.")]
+    [SerializeField] private Sprite spriteKerakMatang;
+    [SerializeField] private Sprite spriteKerakGosong;
 
     [Header("Timer Memasak (Detik)")]
     [SerializeField, Min(0.5f)] private float waktuKeSetengahMatang = 3.5f;
@@ -309,7 +312,7 @@ public class WajanMasakController : MonoBehaviour
         {
             if (martabakAktif.Tahap != TahapKematangan.Gosong)
             {
-                martabakAktif.SetTahapKematangan(TahapKematangan.Gosong, spriteGosong);
+                martabakAktif.SetTahapKematangan(TahapKematangan.Gosong, spriteGosong, spriteKerakGosong);
             }
             if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.Gosong);
         }
@@ -317,7 +320,7 @@ public class WajanMasakController : MonoBehaviour
         {
             if (martabakAktif.Tahap != TahapKematangan.Matang)
             {
-                martabakAktif.SetTahapKematangan(TahapKematangan.Matang, spriteMatang);
+                martabakAktif.SetTahapKematangan(TahapKematangan.Matang, spriteMatang, spriteKerakMatang);
             }
             if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.MemasakPenuh);
         }

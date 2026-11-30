@@ -5,9 +5,9 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Interaksi Pisau di MejaPotongDanKemasan:
-/// Aktif untuk memotong ketika ada martabak Matang atau Gosong di AreaPotongMartabak.
-/// Pemain men-drag Pisau melewati martabak untuk membelahnya menjadi potongan-potongan rapi
-/// disertai feedback suara potong.
+/// Aktif untuk memotong ketika ada martabak Matang atau Gosong di AreaKerjaMartabak.
+/// Selama pisau dipegang (diseret) muncul garis bantu diameter di martabak, dan garis pratinjau berputar mengelilingi
+/// pusat mengikuti mata pisau. Pisau dilepas di atas martabak = langsung terpotong di garis itu (seperti dapur telur).
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform), typeof(Image))]
@@ -15,9 +15,10 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 {
     [Header("Pengaturan Potong")]
     [SerializeField] private float sudutSaatMemotong = -18f;
-    [SerializeField, Min(40f)] private float jarakSwipeMinimalPotong = 90f;
-    [SerializeField, Min(0.1f)] private float jedaAntarPotongan = 0.24f;
     [SerializeField] private Vector2 offsetMataPisau = new Vector2(-80f, 0f);
+    [Tooltip("Sama dengan dapur telur: sayatan_horizontal & garis_bantu_horizontal (diputar sesuai sudut potong).")]
+    [SerializeField] private Sprite spriteSayatan;
+    [SerializeField] private Sprite spriteGarisBantu;
 
     [Header("Audio & Visual Feedback")]
     [SerializeField] private AudioClip suaraPotong;
@@ -40,9 +41,8 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     private bool sedangDiseret;
     private Vector2 offsetDrag;
-    private bool sedangDiDalamMartabak;
-    private Vector2 titikMasukMartabak;
-    private float waktuPotongTerakhir;
+    private float sudutPratinjau;
+    private bool adaPratinjau;
 
     private void Awake()
     {
@@ -105,8 +105,11 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (eventData.button != PointerEventData.InputButton.Left) return;
 
         sedangDiseret = true;
-        sedangDiDalamMartabak = false;
+        adaPratinjau = false;
         KitchenPanController.SedangMenyeretItem = true;
+
+        var m = MartabakSurface.MartabakDiMejaKerja;
+        if (m != null && m.BisaDipotong) m.TampilkanPanduanPotong(true, spriteGarisBantu);
 
         if (gambarPisau != null) gambarPisau.color = Color.white;
 
@@ -143,7 +146,7 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             rectTransform.position = rootCanvasRect.TransformPoint(pointerLokal + offsetDrag);
         }
 
-        EvaluasiIrisanPadaMartabak();
+        PerbaruiPratinjauPotong();
     }
 
     public void OnEndDrag(PointerEventData eventData)
@@ -151,52 +154,51 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (!sedangDiseret || eventData.button != PointerEventData.InputButton.Left) return;
 
         sedangDiseret = false;
-        sedangDiDalamMartabak = false;
         KitchenPanController.SedangMenyeretItem = false;
         canvasGroup.blocksRaycasts = true;
+
+        // dilepas di atas martabak = langsung terpotong di garis pratinjau
+        PerbaruiPratinjauPotong();
+        var m = MartabakSurface.MartabakDiMejaKerja;
+        if (m != null)
+        {
+            if (adaPratinjau && m.PotongDiSudut(sudutPratinjau, spriteSayatan)) MainkanSuaraPotong();
+            m.TampilkanPanduanPotong(false);
+        }
+        adaPratinjau = false;
 
         StartCoroutine(AnimasiKembaliKeMejaPotong());
     }
 
-    private void EvaluasiIrisanPadaMartabak()
+    // Sudut garis = arah dari pusat martabak ke mata pisau. Dekat pusat sudutnya tidak stabil, jadi sudut terakhir dipakai.
+    private void PerbaruiPratinjauPotong()
     {
         var martabak = MartabakSurface.MartabakDiMejaKerja;
-        if (martabak == null || !martabak.BisaDipotong) return;
-        if (Time.time - waktuPotongTerakhir < jedaAntarPotongan) return;
+        if (martabak == null) { adaPratinjau = false; return; }
+        if (!martabak.BisaDipotong)
+        {
+            adaPratinjau = false;
+            martabak.TampilkanPratinjauPotong(false, 0f, null);
+            return;
+        }
 
         var martabakRt = martabak.GetComponent<RectTransform>();
-        Vector3 mataPisauWorld = rectTransform.TransformPoint(offsetMataPisau);
-        Vector2 mataPisauScreen = RectTransformUtility.WorldToScreenPoint(canvasCamera, mataPisauWorld);
-
+        Vector2 mataPisauScreen = RectTransformUtility.WorldToScreenPoint(canvasCamera, rectTransform.TransformPoint(offsetMataPisau));
         bool diAtas = RectTransformUtility.RectangleContainsScreenPoint(martabakRt, mataPisauScreen, canvasCamera);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(martabakRt, mataPisauScreen, canvasCamera, out Vector2 lokalMartabak);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(martabakRt, mataPisauScreen, canvasCamera, out Vector2 lokal);
 
-        if (diAtas)
+        if (!diAtas)
         {
-            if (!sedangDiDalamMartabak)
-            {
-                sedangDiDalamMartabak = true;
-                titikMasukMartabak = lokalMartabak;
-            }
-            else
-            {
-                Vector2 vektorSwipe = lokalMartabak - titikMasukMartabak;
-                if (vektorSwipe.magnitude >= jarakSwipeMinimalPotong)
-                {
-                    float sudut = Mathf.Atan2(vektorSwipe.y, vektorSwipe.x) * Mathf.Rad2Deg;
-                    if (martabak.CobaPotongDenganPisau(sudut))
-                    {
-                        waktuPotongTerakhir = Time.time;
-                        titikMasukMartabak = lokalMartabak;
-                        MainkanSuaraPotong();
-                    }
-                }
-            }
+            adaPratinjau = false;
+            martabak.TampilkanPratinjauPotong(false, 0f, null);
+            return;
         }
-        else
+        if (!martabak.DekatPusatPotong(lokal) || !adaPratinjau)
         {
-            sedangDiDalamMartabak = false;
+            sudutPratinjau = martabak.SnapSudutPotong(martabak.SudutPotongDariTitik(lokal));
         }
+        adaPratinjau = true;
+        martabak.TampilkanPratinjauPotong(true, sudutPratinjau, spriteSayatan);
     }
 
     private IEnumerator AnimasiKembaliKeMejaPotong()

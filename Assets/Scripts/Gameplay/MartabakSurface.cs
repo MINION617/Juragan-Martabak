@@ -28,10 +28,20 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     [SerializeField] private bool siapDiberiTopping = false;
 
     [Header("Batas Aman Dalam Crust Martabak (Anti-Keluar Tepi)")]
-    [SerializeField, Range(0.25f, 0.46f)] private float rasioRadiusDalamX = 0.39f;
-    [SerializeField, Range(0.22f, 0.44f)] private float rasioRadiusDalamY = 0.32f;
-    [SerializeField, Range(-0.08f, 0.10f)] private float offsetPusatDalamY = 0.03f;
-    [SerializeField, Min(2f)] private float marginAmanCrust = 5f;
+    // Topping boleh sedikit masuk ke bawah kerak (lapisan Kerak menutupinya), jadi batasnya mengikuti bibir kerak.
+    [SerializeField, Range(0.25f, 0.46f)] private float rasioRadiusDalamX = 0.43f;
+    [SerializeField, Range(0.22f, 0.44f)] private float rasioRadiusDalamY = 0.36f;
+    [SerializeField, Range(-0.08f, 0.10f)] private float offsetPusatDalamY = 0.015f;
+    [SerializeField, Min(2f)] private float marginAmanCrust = 3f;
+
+    [Header("Topping Menyatu Dengan Martabak")]
+    [Tooltip("Topping dipipihkan vertikal agar rebah mengikuti sudut pandang 2,5D martabak.")]
+    [SerializeField, Range(0.5f, 1f)] private float pipihTopping = 0.8f;
+    [SerializeField] private Vector2 arahBayangan = new Vector2(2f, -3f);
+    [SerializeField, Range(0f, 1f)] private float alphaBayangan = 0.3f;
+    [Tooltip("Olesan sedikit tembus supaya tekstur martabak masih terlihat (selai meresap).")]
+    [SerializeField, Range(0.5f, 1f)] private float alphaOles = 0.82f;
+    [SerializeField, Range(0f, 1f)] private float peluangKilapOles = 0.18f;
 
     [Header("Kepadatan & Jumlah Topping Melimpah")]
     [Tooltip("Jarak antar titik topping sejenis yang dihitung. Mencegah topping menumpuk jadi gundukan; jumlah titik dipakai Pesanan untuk takaran Sedikit/Sedang/Banyak.")]
@@ -45,10 +55,14 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     [SerializeField] private int jumlahGarisPotong = 0;
     [SerializeField] private int jumlahPotongan = 1;
 
-    private static readonly float[] SudutPotongStandar = { 0f, 90f, 45f, -45f };
 
     private RectTransform rectTransform;
     private RectTransform wadahTaburan;
+    private RectTransform wadahOles, wadahKilap;   // anak pertama ToppingLayer: olesan selalu di bawah taburan
+    private Image gambarKerak;
+    private RectTransform wadahPanduanPotong;
+    private Image pratinjauPotong;
+    private Sprite spritePanduanTerakhir;
     private RectTransform wadahGarisPotong;
     private Image gambarPermukaan;
     private CanvasGroup canvasGroup;
@@ -87,7 +101,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     public bool SudahDipotong => jumlahGarisPotong > 0;
     public bool BisaDipotong => (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong)
                                 && lokasi == LokasiMartabak.MejaKerja
-                                && jumlahGarisPotong < SudutPotongStandar.Length;
+                                && jumlahGarisPotong < MaksGarisPotong;
     public IReadOnlyList<DataToppingMartabak> DaftarTopping => daftarTopping;
 
     private void Awake()
@@ -152,7 +166,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         PastikanLayerInternal();
     }
 
-    public void SetTahapKematangan(TahapKematangan tahapBaru, Sprite spriteTahap)
+    // spriteKerak = cincin pinggiran martabak saja (tengahnya transparan), digambar di atas topping. null = tanpa kerak.
+    public void SetTahapKematangan(TahapKematangan tahapBaru, Sprite spriteTahap, Sprite spriteKerak = null)
     {
         tahap = tahapBaru;
         if (gambarPermukaan == null) gambarPermukaan = GetComponent<Image>();
@@ -160,6 +175,10 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         {
             gambarPermukaan.sprite = spriteTahap;
         }
+
+        PastikanLayerInternal();
+        gambarKerak.sprite = spriteKerak;
+        gambarKerak.enabled = spriteKerak != null;
 
         if (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong)
         {
@@ -510,32 +529,84 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     // ==================== PEMOTONGAN DENGAN PISAU ====================
 
-    public bool CobaPotongDenganPisau(float sudutSwipeDerajat)
+    // Martabak manis dipotong lewat pusat (diameter), seperti memotong pizza. 4 garis = 8 potong.
+    private const int MaksGarisPotong = 4;
+    private const float SnapKePanduan = 12f;   // derajat; sayatan yang dekat garis bantu ditarik pas ke garis itu
+
+    private Vector2 PusatPotong => new Vector2(0f, rectTransform.rect.height * offsetPusatDalamY);
+
+    // Sudut garis (0..180) yang lewat pusat martabak dan titik lokal ini.
+    public float SudutPotongDariTitik(Vector2 titikLokal)
+    {
+        Vector2 arah = titikLokal - PusatPotong;
+        return Mathf.Repeat(Mathf.Atan2(arah.y, arah.x) * Mathf.Rad2Deg, 180f);
+    }
+
+    public bool DekatPusatPotong(Vector2 titikLokal) => (titikLokal - PusatPotong).magnitude < rectTransform.rect.height * 0.08f;
+
+    private static float SelisihGaris(float a, float b) => Mathf.Abs(Mathf.DeltaAngle(a * 2f, b * 2f)) * 0.5f;   // garis: 0° = 180°
+
+    public float SnapSudutPotong(float sudut)
+    {
+        for (int i = 0; i < MaksGarisPotong; i++)
+        {
+            float panduan = i * 180f / MaksGarisPotong;
+            if (SelisihGaris(sudut, panduan) < SnapKePanduan) return panduan;
+        }
+        return sudut;
+    }
+
+    // Garis bantu putus-putus di sudut yang belum dipotong (tampil selama pisau dipegang).
+    public void TampilkanPanduanPotong(bool tampil, Sprite spriteGaris = null)
+    {
+        if (wadahPanduanPotong != null) Destroy(wadahPanduanPotong.gameObject);
+        wadahPanduanPotong = null;
+        if (!tampil) { TampilkanPratinjauPotong(false, 0f, null); return; }
+
+        spritePanduanTerakhir = spriteGaris;
+        wadahPanduanPotong = BuatLapisanPenuh("PanduanPotongLayer", transform);
+        for (int i = 0; i < MaksGarisPotong; i++)
+        {
+            float sudut = i * 180f / MaksGarisPotong;
+            if (!SudutSudahDipakai(sudut)) BuatGarisDiameter(wadahPanduanPotong, sudut, spriteGaris, new Color(1f, 1f, 1f, 0.9f));
+        }
+    }
+
+    // Garis pratinjau mengikuti pisau; dilepas = terpotong di garis ini.
+    public void TampilkanPratinjauPotong(bool tampil, float sudut, Sprite spriteSayatan)
+    {
+        if (!tampil)
+        {
+            if (pratinjauPotong != null) Destroy(pratinjauPotong.gameObject);
+            pratinjauPotong = null;
+            return;
+        }
+        if (pratinjauPotong == null)
+        {
+            pratinjauPotong = BuatGarisDiameter(transform as RectTransform, sudut, spriteSayatan, new Color(1f, 1f, 1f, 0.55f));
+            pratinjauPotong.name = "PratinjauPotong";
+        }
+        AturGarisDiameter(pratinjauPotong, sudut);
+        pratinjauPotong.transform.SetAsLastSibling();
+    }
+
+    public bool PotongDiSudut(float sudut, Sprite spriteSayatan)
     {
         if (!BisaDipotong) return false;
+        sudut = SnapSudutPotong(sudut);
+        if (SudutSudahDipakai(sudut)) return false;
 
-        float sudutTerpilih = SudutPotongStandar[jumlahGarisPotong];
-        float selisihTerbaik = float.MaxValue;
-        for (int i = 0; i < SudutPotongStandar.Length; i++)
-        {
-            float kandidat = SudutPotongStandar[i];
-            if (SudutSudahDipakai(kandidat)) continue;
-
-            float diff1 = Mathf.Abs(Mathf.DeltaAngle(sudutSwipeDerajat, kandidat));
-            float diff2 = Mathf.Abs(Mathf.DeltaAngle(sudutSwipeDerajat + 180f, kandidat));
-            float diff = Mathf.Min(diff1, diff2);
-            if (diff < selisihTerbaik)
-            {
-                selisihTerbaik = diff;
-                sudutTerpilih = kandidat;
-            }
-        }
-
-        sudutSudahDipotong.Add(sudutTerpilih);
+        sudutSudahDipotong.Add(sudut);
         jumlahGarisPotong++;
         jumlahPotongan = jumlahGarisPotong * 2;
 
-        BuatVisualGarisPotong(sudutTerpilih, jumlahGarisPotong);
+        PastikanLayerInternal();
+        wadahGarisPotong.SetAsLastSibling();
+        var garis = BuatGarisDiameter(wadahGarisPotong, sudut, spriteSayatan,
+            spriteSayatan != null ? Color.white : new Color(0.24f, 0.12f, 0.05f, 0.88f));
+        garis.name = $"GarisPotong_{jumlahGarisPotong}";
+
+        if (wadahPanduanPotong != null) TampilkanPanduanPotong(true, spritePanduanTerakhir);   // garis bantu yang sudah terpotong hilang
         StartCoroutine(AnimasiFeedbackPotong());
         return true;
     }
@@ -544,38 +615,39 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     {
         for (int i = 0; i < sudutSudahDipotong.Count; i++)
         {
-            if (Mathf.Abs(Mathf.DeltaAngle(sudutSudahDipotong[i], sudut)) < 5f) return true;
+            if (SelisihGaris(sudutSudahDipotong[i], sudut) < 8f) return true;
         }
         return false;
     }
 
-    private void BuatVisualGarisPotong(float sudutDerajat, int indeks)
+    private Image BuatGarisDiameter(RectTransform induk, float sudut, Sprite sprite, Color warna)
     {
-        PastikanLayerInternal();
-        wadahGarisPotong.SetAsLastSibling();
+        var go = new GameObject("GarisDiameter", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var img = go.GetComponent<Image>();
+        img.rectTransform.SetParent(induk, false);
+        img.sprite = sprite;
+        img.color = warna;
+        img.raycastTarget = false;
+        AturGarisDiameter(img, sudut);
+        return img;
+    }
 
+    // Panjang garis = diameter permukaan (elips di dalam kerak) pada sudut itu; tebal mengikuti perbandingan sprite.
+    private void AturGarisDiameter(Image img, float sudut)
+    {
         Rect r = rectTransform.rect;
-        float rad = sudutDerajat * Mathf.Deg2Rad;
+        float rad = sudut * Mathf.Deg2Rad;
         float rx = r.width * 0.43f;
         float ry = r.height * 0.36f;
-        float radiusArah = (rx * ry) / Mathf.Max(1f, Mathf.Sqrt(
-            Mathf.Pow(ry * Mathf.Cos(rad), 2f) + Mathf.Pow(rx * Mathf.Sin(rad), 2f)));
+        float radius = (rx * ry) / Mathf.Max(1f, Mathf.Sqrt(Mathf.Pow(ry * Mathf.Cos(rad), 2f) + Mathf.Pow(rx * Mathf.Sin(rad), 2f)));
+        float panjang = radius * 2f;
+        float tebal = img.sprite != null ? panjang * img.sprite.rect.height / img.sprite.rect.width : 5.5f;
 
-        var garisGo = new GameObject($"GarisPotong_{indeks}",
-            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        garisGo.transform.SetParent(wadahGarisPotong, false);
-
-        var rt = garisGo.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0.5f, 0.5f);
-        rt.anchorMax = new Vector2(0.5f, 0.5f);
-        rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = new Vector2(0f, r.height * (offsetPusatDalamY * 0.5f));
-        rt.sizeDelta = new Vector2(radiusArah * 2f, 5.5f);
-        rt.localRotation = Quaternion.Euler(0f, 0f, sudutDerajat);
-
-        var img = garisGo.GetComponent<Image>();
-        img.color = new Color(0.24f, 0.12f, 0.05f, 0.88f);
-        img.raycastTarget = false;
+        var rt = img.rectTransform;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = PusatPotong;
+        rt.sizeDelta = new Vector2(panjang, tebal);
+        rt.localRotation = Quaternion.Euler(0f, 0f, sudut);
     }
 
     private IEnumerator AnimasiFeedbackPotong()
@@ -621,8 +693,9 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         float ukuranAktual = config.ukuranTaburan * skalaProporsional;
         float radiusTerluarSprite = ukuranAktual * 0.54f;
 
-        float rxAman = Mathf.Max(8f, r.width * rasioRadiusDalamX - radiusTerluarSprite - marginAmanCrust);
-        float ryAman = Mathf.Max(6f, r.height * rasioRadiusDalamY - radiusTerluarSprite - marginAmanCrust);
+        // separuh topping boleh masuk ke bawah kerak; lapisan Kerak menutupinya
+        float rxAman = Mathf.Max(8f, r.width * rasioRadiusDalamX - radiusTerluarSprite * 0.5f - marginAmanCrust);
+        float ryAman = Mathf.Max(6f, r.height * rasioRadiusDalamY - radiusTerluarSprite * 0.5f - marginAmanCrust);
 
         Vector2 kandidat = titikKursorLokal;
         if (beriSebaranAcak && !config.dioles && sebaranAcakKursor > 0.01f)
@@ -664,17 +737,33 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         daftar.Add(posisi);
 
         PastikanLayerInternal();
-        var go = new GameObject($"Olesan_{config.jenis}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        go.transform.SetParent(wadahTaburan, false);
-        go.transform.SetAsFirstSibling();   // olesan selalu di bawah taburan
+        var img = BuatGambarTopping($"Olesan_{config.jenis}", wadahOles, posisi, Vector2.one * ukuran, SpriteOles());
+        var c = config.warnaOles; c.a *= alphaOles;
+        img.color = c;
+
+        // kilap kecil sesekali supaya olesan terlihat basah
+        if (Random.value < peluangKilapOles)
+        {
+            var kilap = BuatGambarTopping("KilapOles", wadahKilap, posisi + Random.insideUnitCircle * ukuran * 0.2f,
+                new Vector2(ukuran * 0.34f, ukuran * 0.2f), SpriteOles());
+            kilap.color = new Color(1f, 1f, 1f, 0.32f);
+            kilap.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(-25f, 25f));
+        }
+    }
+
+    // posisi dalam ruang martabak; ToppingLayer dipipihkan, jadi y dibagi pipihTopping agar tampil tepat di titik itu.
+    private Image BuatGambarTopping(string nama, RectTransform induk, Vector2 posisi, Vector2 ukuran, Sprite sprite)
+    {
+        var go = new GameObject(nama, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         var rt = (RectTransform)go.transform;
+        rt.SetParent(induk, false);
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = posisi;
-        rt.sizeDelta = Vector2.one * ukuran;
+        rt.anchoredPosition = new Vector2(posisi.x, posisi.y / pipihTopping);
+        rt.sizeDelta = ukuran;
         var img = go.GetComponent<Image>();
-        img.sprite = SpriteOles();
-        img.color = config.warnaOles;
+        img.sprite = sprite;
         img.raycastTarget = false;
+        return img;
     }
 
     // Dibuat sekali; objek runtime ikut hancur saat keluar Play, jadi dicek ulang dengan == null.
@@ -689,7 +778,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         {
             float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n / 2f, n / 2f)) / (n / 2f);
             float a = Mathf.Clamp01((1f - d) * 6f);          // tepi lembut
-            float terang = Mathf.Lerp(1f, 0.86f, d * d);     // sedikit lebih gelap ke tepi, kesan selai mengkilap
+            float terang = Mathf.Lerp(1f, 0.74f, d * d);     // lebih gelap ke tepi: tumpukan olesan memberi kesan tebal-tipis
             byte c = (byte)(terang * 255f);
             px[y * n + x] = new Color32(c, c, c, (byte)(a * 255f));
         }
@@ -720,26 +809,20 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         PastikanLayerInternal();
         int urut = GetJumlahTopping(config.jenis) + 1;
 
-        var objekTabur = new GameObject($"Taburan_{config.jenis}_{urut}",
-            typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
-        objekTabur.transform.SetParent(wadahTaburan, false);
-
-        var rt = objekTabur.GetComponent<RectTransform>();
-        rt.anchorMin = new Vector2(0.5f, 0.5f);
-        rt.anchorMax = new Vector2(0.5f, 0.5f);
-        rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = posisiLokalAman;
-
         float variasi = Random.Range(0.90f, 1.08f);
-        rt.sizeDelta = new Vector2(ukuranDasar * variasi, ukuranDasar * variasi);
-        rt.localRotation = config.acakRotasi
-            ? Quaternion.Euler(0f, 0f, Random.Range(0f, 360f))
-            : Quaternion.Euler(0f, 0f, Random.Range(-14f, 14f));
-
-        var img = objekTabur.GetComponent<Image>();
-        img.sprite = config.spriteTaburan;
+        var img = BuatGambarTopping($"Taburan_{config.jenis}_{urut}", wadahTaburan, posisiLokalAman,
+            Vector2.one * ukuranDasar * variasi, config.spriteTaburan);
         img.preserveAspect = true;
-        img.raycastTarget = false;
+        float sudut = config.acakRotasi ? Random.Range(0f, 360f) : Random.Range(-14f, 14f);
+        img.rectTransform.localRotation = Quaternion.Euler(0f, 0f, sudut);
+
+        // bayangan tipis, arahnya dibalik terhadap rotasi supaya semua bayangan jatuh ke arah yang sama
+        if (config.bayangan)
+        {
+            var bayangan = img.gameObject.AddComponent<Shadow>();
+            bayangan.effectColor = new Color(0.25f, 0.12f, 0.02f, alphaBayangan);
+            bayangan.effectDistance = Quaternion.Euler(0f, 0f, -sudut) * arahBayangan;
+        }
 
         CatatTitikTopping(config.jenis, posisiLokalAman);
     }
@@ -801,6 +884,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             {
                 Destroy(wadahTaburan.GetChild(i).gameObject);
             }
+            wadahOles = wadahKilap = null;   // dibuat ulang oleh PastikanLayerInternal
         }
     }
 
@@ -822,6 +906,17 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         daftarTopping.Add(new DataToppingMartabak(jenis, baru));
     }
 
+    private static RectTransform BuatLapisanPenuh(string nama, Transform induk)
+    {
+        var rt = new GameObject(nama, typeof(RectTransform)).GetComponent<RectTransform>();
+        rt.SetParent(induk, false);
+        rt.anchorMin = Vector2.zero;
+        rt.anchorMax = Vector2.one;
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
+        return rt;
+    }
+
     private void PastikanLayerInternal()
     {
         if (wadahTaburan == null)
@@ -841,6 +936,25 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
                 wadahTaburan.offsetMin = Vector2.zero;
                 wadahTaburan.offsetMax = Vector2.zero;
             }
+            wadahTaburan.localScale = new Vector3(1f, pipihTopping, 1f);   // posisi anak dibagi pipihTopping saat ditaruh
+        }
+
+        if (wadahOles == null)
+        {
+            wadahOles = BuatLapisanPenuh("OlesLayer", wadahTaburan);
+            wadahOles.SetSiblingIndex(0);
+            wadahKilap = BuatLapisanPenuh("KilapOlesLayer", wadahTaburan);
+            wadahKilap.SetSiblingIndex(1);
+        }
+
+        if (gambarKerak == null)
+        {
+            var kerak = BuatLapisanPenuh("KerakLayer", transform);
+            kerak.SetSiblingIndex(wadahTaburan.GetSiblingIndex() + 1);
+            gambarKerak = kerak.gameObject.AddComponent<Image>();
+            gambarKerak.preserveAspect = true;   // sama dengan gambar permukaan, jadi cincin kerak pas menimpa pinggiran
+            gambarKerak.raycastTarget = false;
+            gambarKerak.enabled = false;
         }
 
         if (wadahGarisPotong == null)
