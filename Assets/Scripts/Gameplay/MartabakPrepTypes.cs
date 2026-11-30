@@ -58,6 +58,9 @@ public class KonfigurasiTopping
     [Min(8f)] public float ukuranTaburan = 64f;
     [Min(2f)] public float jarakMinimalTabur = 10f;
     public bool acakRotasi = true;
+    [Tooltip("Selai: dioles jadi lapisan halus berwarna warnaOles (spriteTaburan hanya untuk ikon). Selain itu ditabur.")]
+    public bool dioles;
+    public Color warnaOles = Color.white;
 }
 
 [Serializable]

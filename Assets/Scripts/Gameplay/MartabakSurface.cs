@@ -34,8 +34,9 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     [SerializeField, Min(2f)] private float marginAmanCrust = 5f;
 
     [Header("Kepadatan & Jumlah Topping Melimpah")]
-    [SerializeField, Min(0f)] private float jarakMinimumAntarTopping = 0f;
-    [SerializeField, Min(0f)] private float sebaranAcakKursor = 7f;
+    [Tooltip("Jarak antar titik topping sejenis yang dihitung. Mencegah topping menumpuk jadi gundukan; jumlah titik dipakai Pesanan untuk takaran Sedikit/Sedang/Banyak.")]
+    [SerializeField, Min(0f)] private float jarakMinimumAntarTopping = 26f;
+    [SerializeField, Min(0f)] private float sebaranAcakKursor = 18f;
     [SerializeField, Min(0.02f)] private float intervalTaburSaatDitahan = 0.07f;
     [SerializeField, Min(20)] private int batasMaksTaburanPerJenis = 250;
 
@@ -61,6 +62,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     private readonly Dictionary<JenisTopping, int> hitungTopping = new Dictionary<JenisTopping, int>();
     private readonly Dictionary<JenisTopping, List<Vector2>> titikToppingPerJenis = new Dictionary<JenisTopping, List<Vector2>>();
     private readonly List<Vector2> semuaTitikTopping = new List<Vector2>();
+    private readonly Dictionary<JenisTopping, List<Vector2>> titikOlesPerJenis = new Dictionary<JenisTopping, List<Vector2>>();   // hanya visual
+    private static Sprite spriteOles;   // lingkaran lembut putih, diwarnai per selai
     private readonly List<float> sudutSudahDipotong = new List<float>();
 
     private bool sedangMenaburTopping;
@@ -622,24 +625,78 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         float ryAman = Mathf.Max(6f, r.height * rasioRadiusDalamY - radiusTerluarSprite - marginAmanCrust);
 
         Vector2 kandidat = titikKursorLokal;
-        if (beriSebaranAcak && sebaranAcakKursor > 0.01f)
+        if (beriSebaranAcak && !config.dioles && sebaranAcakKursor > 0.01f)
         {
             kandidat += Random.insideUnitCircle * sebaranAcakKursor;
         }
 
         Vector2 terclamp = ClampKeElipsAman(kandidat, pusatDalam, rxAman, ryAman);
 
-        if (jarakMinimumAntarTopping > 0.01f && titikToppingPerJenis.TryGetValue(config.jenis, out List<Vector2> daftarSejenis))
-        {
-            float minSq = jarakMinimumAntarTopping * jarakMinimumAntarTopping;
-            for (int i = daftarSejenis.Count - 1; i >= Mathf.Max(0, daftarSejenis.Count - 8); i--)
-            {
-                if ((daftarSejenis[i] - terclamp).sqrMagnitude < minSq) return false;
-            }
-        }
+        // Selai dioles: lapisan digambar mengikuti jari walau titik hitungannya belum bertambah.
+        if (config.dioles) SpawnOlesan(config, terclamp, ukuranAktual);
 
-        SpawnSpriteTopping(config, terclamp, ukuranAktual);
+        if (AdaTitikDekat(titikToppingPerJenis, config.jenis, terclamp, jarakMinimumAntarTopping)) return config.dioles;
+
+        if (config.dioles) CatatTitikTopping(config.jenis, terclamp);
+        else SpawnSpriteTopping(config, terclamp, ukuranAktual);
         return true;
+    }
+
+    private static bool AdaTitikDekat(Dictionary<JenisTopping, List<Vector2>> peta, JenisTopping jenis, Vector2 titik, float jarak)
+    {
+        if (jarak <= 0.01f || !peta.TryGetValue(jenis, out List<Vector2> daftar)) return false;
+        float minSq = jarak * jarak;
+        for (int i = 0; i < daftar.Count; i++)
+        {
+            if ((daftar[i] - titik).sqrMagnitude < minSq) return true;
+        }
+        return false;
+    }
+
+    private void SpawnOlesan(KonfigurasiTopping config, Vector2 posisi, float ukuran)
+    {
+        if (AdaTitikDekat(titikOlesPerJenis, config.jenis, posisi, ukuran * 0.22f)) return;   // jangan menumpuk di tempat yang sudah teroles
+        if (!titikOlesPerJenis.TryGetValue(config.jenis, out List<Vector2> daftar))
+        {
+            daftar = new List<Vector2>();
+            titikOlesPerJenis[config.jenis] = daftar;
+        }
+        daftar.Add(posisi);
+
+        PastikanLayerInternal();
+        var go = new GameObject($"Olesan_{config.jenis}", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        go.transform.SetParent(wadahTaburan, false);
+        go.transform.SetAsFirstSibling();   // olesan selalu di bawah taburan
+        var rt = (RectTransform)go.transform;
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = posisi;
+        rt.sizeDelta = Vector2.one * ukuran;
+        var img = go.GetComponent<Image>();
+        img.sprite = SpriteOles();
+        img.color = config.warnaOles;
+        img.raycastTarget = false;
+    }
+
+    // Dibuat sekali; objek runtime ikut hancur saat keluar Play, jadi dicek ulang dengan == null.
+    private static Sprite SpriteOles()
+    {
+        if (spriteOles != null) return spriteOles;
+        const int n = 64;
+        var tex = new Texture2D(n, n, TextureFormat.RGBA32, false) { wrapMode = TextureWrapMode.Clamp };
+        var px = new Color32[n * n];
+        for (int y = 0; y < n; y++)
+        for (int x = 0; x < n; x++)
+        {
+            float d = Vector2.Distance(new Vector2(x + 0.5f, y + 0.5f), new Vector2(n / 2f, n / 2f)) / (n / 2f);
+            float a = Mathf.Clamp01((1f - d) * 6f);          // tepi lembut
+            float terang = Mathf.Lerp(1f, 0.86f, d * d);     // sedikit lebih gelap ke tepi, kesan selai mengkilap
+            byte c = (byte)(terang * 255f);
+            px[y * n + x] = new Color32(c, c, c, (byte)(a * 255f));
+        }
+        tex.SetPixels32(px);
+        tex.Apply();
+        spriteOles = Sprite.Create(tex, new Rect(0, 0, n, n), new Vector2(0.5f, 0.5f), 100f);
+        return spriteOles;
     }
 
     private static Vector2 ClampKeElipsAman(Vector2 titik, Vector2 pusat, float rxAman, float ryAman)
@@ -684,15 +741,20 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         img.preserveAspect = true;
         img.raycastTarget = false;
 
-        if (!titikToppingPerJenis.TryGetValue(config.jenis, out List<Vector2> listJenis))
+        CatatTitikTopping(config.jenis, posisiLokalAman);
+    }
+
+    private void CatatTitikTopping(JenisTopping jenis, Vector2 posisi)
+    {
+        if (!titikToppingPerJenis.TryGetValue(jenis, out List<Vector2> listJenis))
         {
             listJenis = new List<Vector2>();
-            titikToppingPerJenis[config.jenis] = listJenis;
+            titikToppingPerJenis[jenis] = listJenis;
         }
-        listJenis.Add(posisiLokalAman);
-        semuaTitikTopping.Add(posisiLokalAman);
+        listJenis.Add(posisi);
+        semuaTitikTopping.Add(posisi);
 
-        CatatTopping(config.jenis);
+        CatatTopping(jenis);
     }
 
     // ==================== DATA PENILAIAN PESANAN ====================
@@ -731,6 +793,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         hitungTopping.Clear();
         daftarTopping.Clear();
         titikToppingPerJenis.Clear();
+        titikOlesPerJenis.Clear();
         semuaTitikTopping.Clear();
         if (wadahTaburan != null)
         {
