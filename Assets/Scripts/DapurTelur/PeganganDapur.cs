@@ -79,10 +79,12 @@ public class PeganganDapur : MonoBehaviour
         Martabak = null;
     }
 
-    public void BuangMartabak()
+    // Martabak berhenti dipegang tanpa ditaruh (mis. ditelan tempat sampah, yang lalu menghancurkannya).
+    public MartabakTelur LepasMartabak()
     {
-        Destroy(Martabak.gameObject);
+        var m = Martabak;
         Martabak = null;
+        return m;
     }
 
     public void PegangPisau(Pisau p)

@@ -37,12 +37,12 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
   - `MejaBesar` (skala 0,85, kiri) = **buat DAN potong**: baki, 7 wadah bentuk L, `Talenan/AreaKulit` (punya komponen **`AreaPotong`**, skalaMartabak 1), `Pengocok` (ketuk = buka layar kocok, berdiri miring 45° di kanan botol minyak (684,97) 210×210, urutan SEBELUM mangkuk supaya tidak pernah menghalangi klik mangkuk), **`MangkukKocok`** (250×250 di (590,−190)) + saudara `AliranAdonan` (nonaktif), `BotolMinyak`, **`Pisau`**.
   - `MejaWadah` (0,62, art-nya di luar layar) → `TumpukanKotak` tampil di kiri atas meja.
   - `Kompor` (0,85, kanan) → `Wajan1`.
-  - `TempatSampah1` (0,35, komponen **`TempatSampah`**): tersembunyi di luar layar kanan, meluncur ke (780,−360) hanya saat memegang martabak; ketuk = buang. `TempatSampah2` mati.
+  - `TempatSampah1` (0,35, komponen **`TempatSampah`**): tersembunyi di luar layar kanan, meluncur ke (780,−360) hanya saat memegang martabak; ketuk = martabak **ditelan** (`PeganganDapur.LepasMartabak` + animasi bersama `TongSampahInteraksi.AnimasiTelan`, `offsetMulut` (0,185)); tong tetap tampil selama menelan. `TempatSampah2` mati.
   - **`MejaKecil` (meja potong) DIHAPUS.** Overlay: `TombolKeMeja`, `SlipPesanan` (kiri atas), `HpKecil` (kiri bawah), `KertasPesanan`.
 - **`DapurManis.unity`** (Canvas order 1, Match 0) → `PanelDapurManis` → `DapurWorldContainer` (semua skala 1, tidak digeser):
   - `background` = latar yang sama (`latar_dapur_telur.png`, 1920×1280, y −40). Meja + 7 wadah topping + `KotakPembungkus` + `Talenan`/`AreaKerjaMartabak` + teko + `Pisau` di kiri; grup `kompor` (wajan **370×333**, sudah diperbesar user) di kanan. Posisi terakhir ditata ulang oleh user.
   - Geser dikunci: `KitchenPanController` `hitungBatasOtomatisDariLantai` false, `batasMinX = batasMaxX = 0`; `NavigasiKameraUI` (tombol panah) nonaktif. Kode geser lama (`KitchenPanController`, `BackgroundPanZone`, `PanNavButtonHold`) masih ada, hanya terkunci.
-  - `tempat sampah` (0,7, `TongSampahInteraksi`): sembunyi di (1255,−87), muncul di `posisiMuncul` (840,−330) selama ada `MartabakSurface` di `DragOverlayLayer` (sedang diseret / sedang masuk tong).
+  - `tempat sampah` (`TongSampahInteraksi`; **5 Des disamakan dengan dapur telur**: gambar `Art/Gameplay/DapurTelur/tempat_sampah.png`, 1083×1092 preserveAspect, skala 0,35, `offsetMulutTongSampah` (0,185); gambar lama `Art/alat masak/tempat_sampah.png` tidak dipakai lagi): sembunyi di (1255,−87), muncul di `posisiMuncul` (840,−330) selama ada `MartabakSurface` di `DragOverlayLayer` (sedang diseret / sedang masuk tong).
 - `Stasiun` memuat DapurTelur & DapurManis **additive**; dapur disembunyikan lewat CanvasGroup. Rujukan antar scene lewat static: `Stasiun.I`, `Dapur.I`, `DapurManis.I`, `AntreanPelanggan.I`, `PeganganDapur.I`, `KotakSiap`.
 - **Selalu Play dari GamePlay.** Build Settings: MainMenu, GamePlay, DapurTelur, DapurManis, SampleScene.
 

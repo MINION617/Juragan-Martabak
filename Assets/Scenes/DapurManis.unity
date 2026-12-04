@@ -857,7 +857,7 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::WajanMasakController
   tipeWajan: 1
-  ukuranMartabakDiWajan: {x: 232, y: 196}
+  rasioMartabakDiWajan: {x: 0.77, y: 0.7}
   offsetPosisiMartabak: {x: 0, y: -6}
   spriteBaruDituang: {fileID: 6665887431819257951, guid: d9f71aedd723b7447ae80cef30d7f6c0, type: 3}
   spriteSetengahMatang: {fileID: 1576931411665487499, guid: 5547ca6cad1f85c4f8a5bdca740fe569, type: 3}
@@ -940,7 +940,7 @@ RectTransform:
   m_GameObject: {fileID: 278841570}
   m_LocalRotation: {x: -0, y: -0, z: -0, w: 1}
   m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 0.7, y: 0.7, z: 0.7}
+  m_LocalScale: {x: 0.35, y: 0.35, z: 0.35}
   m_ConstrainProportionsScale: 0
   m_Children: []
   m_Father: {fileID: 1695420597}
@@ -948,7 +948,7 @@ RectTransform:
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
   m_AnchoredPosition: {x: 1255, y: -87}
-  m_SizeDelta: {x: 242.2604, y: 530.2507}
+  m_SizeDelta: {x: 1083.52, y: 1092.4}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!114 &278841572
 MonoBehaviour:
@@ -970,9 +970,9 @@ MonoBehaviour:
   m_OnCullStateChanged:
     m_PersistentCalls:
       m_Calls: []
-  m_Sprite: {fileID: 2047845501658415475, guid: 246da65972cf98148bdb28d4f73d92d4, type: 3}
+  m_Sprite: {fileID: 21300000, guid: a2f1a020b9e84a44d85af82cb8e6c41f, type: 3}
   m_Type: 0
-  m_PreserveAspect: 0
+  m_PreserveAspect: 1
   m_FillCenter: 1
   m_FillMethod: 4
   m_FillAmount: 1
@@ -1004,7 +1004,7 @@ MonoBehaviour:
   tekoAdonan: {fileID: 1598745550}
   posisiMuncul: {x: 840, y: -330}
   kecepatanMuncul: 2500
-  offsetMulutTongSampah: {x: 0, y: 115}
+  offsetMulutTongSampah: {x: 0, y: 185}
   durasiAnimasiBuang: 0.48
 --- !u!1 &279032503
 GameObject:

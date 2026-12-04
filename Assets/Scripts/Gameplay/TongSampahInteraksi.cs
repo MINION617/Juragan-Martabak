@@ -110,6 +110,16 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
         objek.SetParent(layerAtas, true);
         objek.SetAsLastSibling();
 
+        yield return AnimasiTelan(objek, rectTransform, skalaAwalTong, offsetMulutTongSampah, durasiAnimasiBuang);
+        onSelesai?.Invoke();
+    }
+
+    /// <summary>
+    /// Animasi tong menelan objek: melengkung ke mulut tong sambil mengecil ke 0, berputar & memudar, tong memantul tipis,
+    /// lalu objek dihancurkan. Dipakai bersama tong sampah dapur manis & dapur telur.
+    /// </summary>
+    public static IEnumerator AnimasiTelan(RectTransform objek, RectTransform tong, Vector3 skalaAwalTong, Vector2 offsetMulut, float durasi)
+    {
         var cg = objek.GetComponent<CanvasGroup>();
         if (cg == null) cg = objek.gameObject.AddComponent<CanvasGroup>();
         cg.blocksRaycasts = false;
@@ -121,16 +131,16 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
         float alphaMulai = cg.alpha;
 
         float t = 0f;
-        while (t < durasiAnimasiBuang)
+        while (t < durasi)
         {
             if (objek == null) yield break;
 
             t += Time.deltaTime;
-            float u = Mathf.Clamp01(t / durasiAnimasiBuang);
+            float u = Mathf.Clamp01(t / durasi);
             float uHalus = Mathf.SmoothStep(0f, 1f, u);
 
-            Vector3 targetMulutWorld = rectTransform.TransformPoint(offsetMulutTongSampah);
-            float skalaDuniaY = Mathf.Abs(rectTransform.lossyScale.y) > 0.0001f ? Mathf.Abs(rectTransform.lossyScale.y) : 1f;
+            Vector3 targetMulutWorld = tong.TransformPoint(offsetMulut);
+            float skalaDuniaY = Mathf.Abs(tong.lossyScale.y) > 0.0001f ? Mathf.Abs(tong.lossyScale.y) : 1f;
             Vector3 lengkung = Vector3.up * (Mathf.Sin(u * Mathf.PI) * 55f * skalaDuniaY);
             objek.position = Vector3.Lerp(posMulai, targetMulutWorld, uHalus) + lengkung;
 
@@ -141,16 +151,15 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
 
             // Efek goyang tipis pada mulut tong sampah saat menelan objek
             float bounceTong = 1f + Mathf.Sin(u * Mathf.PI) * 0.05f;
-            rectTransform.localScale = new Vector3(skalaAwalTong.x * bounceTong, skalaAwalTong.y * (2f - bounceTong), skalaAwalTong.z);
+            tong.localScale = new Vector3(skalaAwalTong.x * bounceTong, skalaAwalTong.y * (2f - bounceTong), skalaAwalTong.z);
 
             yield return null;
         }
 
-        rectTransform.localScale = skalaAwalTong;
+        tong.localScale = skalaAwalTong;
         if (objek != null)
         {
             Destroy(objek.gameObject);
         }
-        onSelesai?.Invoke();
     }
 }
