@@ -237,3 +237,223 @@ Soft even light from the top-left, a gentle darker vignette toward the edges and
 No furniture, no tables, no stove, no people, no hands, no food, no utensils, no text, no logos,
 no shadows of objects, no big patterns or checkerboard. Calm and simple, it is only a backdrop.
 ```
+
+
+## Minigame goreng (prototype-2)
+
+Menggoreng = tekan (klik wajan / Spasi) saat sutil-penunjuk berada di zona **hijau** bar; tiap tekan martabak dibalik.
+Jumlah tekan hijau naik per hari (3 → 5, tetap setelah hari 10); 1× merah = agak gosong, 2× merah = gosong.
+Zona kuning/hijau/merah, teks "Pas!/Gosong!", dan animasi balik dibuat di Unity (balik = martabak dipipihkan lalu ganti sisi,
+jadi tidak perlu sheet per tingkat kematangan). Asap gosong memakai `Assets/api/Asap_sheet_4x4` yang diberi warna gelap.
+Pakai chat GPT yang sama dengan prompt gaya `00`. Hasil disimpan di `Assets/temp/dapurTelur/`.
+
+### `14a_bingkai_bar_goreng` → `bar_goreng_bingkai.png` (SUDAH JADI → `Art/Gameplay/DapurTelur/Goreng/`)
+Referensi: `pengocok.png` (gaya). Landscape 1536×1024, bagian dalam kosong (di Unity dipasang 9-slice).
+```
+A long horizontal gauge frame for a frying timing meter: an empty rounded capsule (pill shape) border,
+like a thick warm wooden rim with a thin inner cream lip and a dark plum outline, matching the outline style of the attached whisk.
+The INSIDE of the capsule is completely EMPTY and transparent (the game fills it with colored zones later).
+Small decorative touch: a tiny flame icon carved into the left end of the rim and a tiny martabak icon on the right end.
+The capsule is very wide and thin: it spans about 90% of the image width and about 14% of the image height, centered.
+Flat front view, no perspective. No text, no numbers, no arrow, no colors inside.
+
+Output: landscape (1536x1024), transparent PNG.
+```
+
+### `14b_sutil` → `sutil.png`
+Referensi: `pisau_koki.png`. Dipakai sebagai penunjuk di bar dan sebagai sutil yang membalik martabak.
+```
+A flat metal martabak spatula (Indonesian "sutil"): a wide, thin, slightly rounded square stainless steel blade
+with a soft lavender reflection and a few tiny holes, attached by a short bent metal neck to a warm wooden handle
+with a dark plum outline, in the same painting style as the attached knife.
+Standing straight up: handle at the top, blade at the bottom, the flat front edge of the blade is the lowest point
+and is centered horizontally (it is used as a pointer).
+Clean, no oil, no food on it. Top-down slight angle, light from the top-left.
+
+Output: portrait (1024x1536), transparent PNG.
+```
+
+### `14c_martabak_agak_gosong` → `martabak_telur_agak_gosong_balik.png`
+Referensi: `martabak_telur_matang_balik.png` (bentuk), `martabak_telur_gosong_balik.png` (arah warna).
+```
+Exactly the same folded martabak telur parcel as the FIRST attached image: same shape, size, seams, outline and angle,
+same canvas size and position. Only change how cooked it is: halfway between the first image (golden, perfectly fried)
+and the second image (burnt). Mostly deep golden brown, with a few dark brown patches and slightly blackened corners
+and edges, still clearly edible. Small oil sheen. Top-down view.
+
+Output: square (1024x1024), transparent PNG.
+```
+
+### `14d_opsional_cipratan_minyak_4_frame` → `cipratan_minyak_4_frame.png` (opsional)
+Referensi: `minyak_mendesis_01.png`, `martabak_telur_matang_balik.png`.
+```
+Create ONE square image: a sprite sheet of 4 animation frames in a 2 columns x 2 rows grid of equal cells,
+transparent background, no grid lines, no numbers, no text.
+It shows ONLY a quick splash of hot golden cooking oil bursting outward when a martabak lands back in the pan,
+in the same style as the attached oil bubbles. The splash is a ring of droplets around an EMPTY square area in the middle
+of each cell (where the attached martabak sits, about half of the cell width). Do NOT draw the martabak, the pan or smoke.
+Frame 1 (top-left): a tight ring of small droplets just leaving the edges of the empty square.
+Frame 2: droplets flying further out, some stretched into short streaks.
+Frame 3: droplets at their widest, getting smaller.
+Frame 4 (bottom-right): only a few tiny fading droplets and sparkles.
+Every frame uses the same center and scale. Order left-to-right, top-to-bottom.
+
+Output: square (1024x1024), transparent PNG.
+```
+
+## Upgrade wajan telur: besi → silver → emas (prototype-2)
+
+Bar goreng ikut tingkat wajan. Wajan & bar harus sama bentuk dengan aslinya supaya di Unity cukup ganti sprite.
+Urutan buat: 15a, 15b dulu (wajan), lalu 15c–15e (bar; lampirkan wajan hasilnya).
+**Status (4 Des 2026): 14a–14d, 15a, 15b, 15d, 15e sudah jadi & terpasang. 15c (bar besi) tidak dipakai — wajan besi memakai bar kayu.**
+
+### `15a_wajan_silver` → `wajan_silver.png`
+Referensi (lampirkan): wajan.png -> wajan besi yang sekarang (tingkat 1). Bentuk, sudut, pegangan & ukuran HARUS sama persis,
+supaya di Unity cukup ganti sprite tanpa menata ulang.
+Urutan upgrade wajan telur: besi (sudah ada) -> silver -> emas.
+```
+Redraw the attached martabak frying pan with EXACTLY the same shape, angle, size, rim thickness, two side handles and position on the canvas.
+Change only the material: polished brushed stainless steel / silver. Cool light-grey metal with soft lavender-blue reflections,
+a few gentle highlight streaks on the rim and handles, and a slightly lighter, clean flat cooking surface with a faint circular brushed pattern.
+Keep the same thin dark plum-brown outline and the same soft hand-painted cozy shading as the reference.
+It must still read as a sturdy cooking pan, not a mirror. No food, no oil, no text, no sparkles outside the pan.
+
+Output: same canvas proportion as the reference, pan centered, transparent PNG background.
+```
+
+### `15b_wajan_emas` → `wajan_emas.png`
+Referensi (lampirkan): wajan.png -> bentuk, sudut, pegangan & ukuran HARUS sama persis (cukup ganti sprite di Unity).
+Kalau wajan_silver.png sudah jadi, lampirkan juga sebagai acuan tingkat kilau.
+Urutan upgrade wajan telur: besi (sudah ada) -> silver -> emas (tingkat tertinggi).
+```
+Redraw the attached martabak frying pan with EXACTLY the same shape, angle, size, rim thickness, two side handles and position on the canvas.
+Change only the material: a premium golden pan. Warm honey-gold metal rim and handles with soft cream highlights,
+and a cooking surface in a darker brushed bronze-gold so it still looks usable for frying.
+Add a small elegant touch: a thin engraved line running around the rim and a tiny star stamped on one handle.
+Keep the same thin dark plum-brown outline and the same soft hand-painted cozy shading as the reference.
+Rich but not blinding: no lens flares, no sparkles outside the pan. No food, no oil, no text.
+
+Output: same canvas proportion as the reference, pan centered, transparent PNG background.
+```
+
+### `15c_bar_goreng_besi` → `bar_goreng_besi.png`
+Referensi (lampirkan): bar_goreng_bingkai.png -> bentuk bar kayu yang sudah jadi (ukuran & ikon HARUS sama persis),
+wajan.png -> acuan bahan & warna besi.
+Bar goreng ikut tingkat wajan: wajan besi -> bar besi, silver -> bar silver, emas -> bar emas.
+Zona warna kuning/hijau/merah tetap dibuat di Unity, jadi bagian dalam bar harus KOSONG.
+```
+Redraw the attached wooden gauge frame with EXACTLY the same capsule shape, proportions, rim thickness, icon positions and canvas placement.
+Change only the material to match the attached cast-iron frying pan: a dark charcoal-grey cast iron rim with soft blue-grey highlights,
+a thin inner lip in lighter grey, and the same dark plum outline.
+The flame icon on the left and the martabak icon on the right are embossed into the iron in a slightly lighter grey.
+The INSIDE of the capsule stays completely EMPTY and transparent. No text, no numbers, no arrow, no colors inside.
+
+Output: landscape (1536x1024), transparent PNG.
+```
+
+### `15d_bar_goreng_silver` → `bar_goreng_silver.png`
+Referensi (lampirkan): bar_goreng_bingkai.png -> bentuk bar (ukuran & ikon HARUS sama persis),
+wajan_silver.png -> buat dulu prompt 15a, lalu lampirkan hasilnya sebagai acuan bahan & warna.
+Bar goreng ikut tingkat wajan. Bagian dalam bar harus KOSONG (zona warna dibuat di Unity).
+```
+Redraw the attached wooden gauge frame with EXACTLY the same capsule shape, proportions, rim thickness, icon positions and canvas placement.
+Change only the material to match the attached silver frying pan: polished brushed stainless steel / silver: cool light-grey metal with soft lavender-blue reflections and a few highlight streaks.
+Keep the thin inner lip and the same dark plum outline.
+The flame icon on the left and the martabak icon on the right are engraved into the silver in a slightly darker grey.
+The INSIDE of the capsule stays completely EMPTY and transparent. No text, no numbers, no arrow, no colors inside, no sparkles outside the frame.
+
+Output: landscape (1536x1024), transparent PNG.
+```
+
+### `15e_bar_goreng_emas` → `bar_goreng_emas.png`
+Referensi (lampirkan): bar_goreng_bingkai.png -> bentuk bar (ukuran & ikon HARUS sama persis),
+wajan_emas.png -> buat dulu prompt 15b, lalu lampirkan hasilnya sebagai acuan bahan & warna.
+Bar goreng ikut tingkat wajan. Bagian dalam bar harus KOSONG (zona warna dibuat di Unity).
+```
+Redraw the attached wooden gauge frame with EXACTLY the same capsule shape, proportions, rim thickness, icon positions and canvas placement.
+Change only the material to match the attached emas frying pan: warm honey-gold metal with soft cream highlights and a thin engraved line running along the middle of the rim.
+Keep the thin inner lip and the same dark plum outline.
+The flame icon on the left and the martabak icon on the right are embossed in a deeper bronze-gold.
+The INSIDE of the capsule stays completely EMPTY and transparent. No text, no numbers, no arrow, no colors inside, no sparkles outside the frame.
+
+Output: landscape (1536x1024), transparent PNG.
+```
+
+## Minigame kocok: hancurkan gumpalan di mangkuk (prototype-2)
+
+Bahan & telur masuk **mangkuk kocok** → gosok gumpalan sampai pecah → ketuk mangkuk = tuang ke kulit → lipat. Gumpalan = gambar isian yang sudah ada (`isian_*.png`, telur `telur_pecah_*_08`). Pengocok, pusaran, `overlay_isian_teraduk` & bintik (hasil tuangan di kulit) dipakai ulang. Baru: 16a efek pecah, 17a mangkuk 4 tahap, 17b aliran tuang (+16b opsional).
+
+### `16a_efek_gumpalan_pecah_4_frame` → `efek_gumpalan_pecah_4_frame.png`
+Referensi (lampirkan): overlay_isian_teraduk.png -> warna & tekstur adonan telur,
+isian_ayam.png -> contoh gumpalan isian yang dipecah, cipratan_minyak_01.png -> gaya & tata letak frame percikan.
+Dipakai di minigame kocok: tiap gumpalan isian di dalam mangkuk kocok digosok pengocok sampai pecah; efek ini diputar sekali saat gumpalan pecah.
+Satu efek untuk semua isian (warnanya adonan telur, bukan warna isian).
+```
+Create ONE square image: a sprite sheet of 4 animation frames in a 2 columns x 2 rows grid of equal cells,
+transparent background, no grid lines, no numbers, no text.
+It shows ONLY a small cartoon burst of beaten egg batter when a clump of filling gets broken apart by a whisk,
+in the same color and texture as the attached egg batter and the same drawing style as the attached oil splash.
+Each burst is centered in its cell and spreads to about 70% of the cell width at its widest.
+Frame 1 (top-left): a tight round puff of glossy yellow-orange batter with a few tiny bits popping out of the center.
+Frame 2: the puff opens into a small splat ring with short droplets and tiny crumbs flying outward.
+Frame 3: droplets and crumbs at their widest, thinner and smaller.
+Frame 4 (bottom-right): only a few tiny fading droplets and two or three small sparkle dots.
+Do NOT draw the whisk, the bowl, the pan or any filling clump itself.
+Every frame uses the same center and scale. Order left-to-right, top-to-bottom.
+
+Output: square (1024x1024), transparent PNG.
+```
+
+### `16b_opsional_pengocok_berlumur_adonan` → `pengocok_berlumur_adonan.png`
+OPSIONAL (bisa dilewati): gambar pengocok yang dipegang selama menggosok gumpalan. Tanpa ini dipakai pengocok.png biasa.
+Referensi (lampirkan): pengocok.png -> bentuk, sudut & ukuran HARUS sama persis (cukup ganti sprite di Unity),
+overlay_isian_teraduk.png -> warna adonan telur.
+```
+Redraw the attached wire whisk with EXACTLY the same shape, angle, size, handle and position on the canvas.
+Change only this: the lower half of the wire loops is coated with glossy beaten egg batter in the color of the attached batter,
+with one small drip hanging from the tip and a few tiny green scallion and meat flecks stuck to the wires.
+The handle stays clean. Keep the same outline and soft cozy shading as the reference.
+No bowl, no hand, no text, no extra splashes outside the whisk.
+
+Output: same canvas proportion as the reference, transparent PNG.
+```
+
+### `17a_mangkuk_adonan_4_tahap` → `mangkuk_adonan_4_tahap.png`
+Referensi (lampirkan): wadah_ayam_01.png -> bahan stainless & sudut pandang dari atas (sama dengan wadah bahan di meja),
+overlay_isian_teraduk.png -> warna adonan telur teraduk, pengocok.png -> gaya garis.
+Mangkuk kocok di meja besar: bahan & telur dimasukkan ke sini, gumpalan digosok pengocok, lalu dituang ke kulit.
+Gumpalan isian TIDAK digambar (dipasang terpisah di Unity di atas mangkuk). Di Unity gambar mangkuk diganti sesuai tahap,
+jadi mangkuk di keempat frame HARUS sama persis bentuk, ukuran & posisinya — hanya isinya yang berubah.
+```
+Create ONE square image: a sprite sheet of 4 frames in a 2 columns x 2 rows grid of equal cells,
+transparent background, no grid lines, no numbers, no text.
+Each cell shows the SAME round stainless steel mixing bowl seen from directly above (top-down, like the attached steel container),
+a wide shallow bowl with a thick rolled rim, soft lavender-grey metal reflections and the same outline style as the attached whisk.
+The bowl is perfectly centered and fills about 80% of each cell. The bowl must be IDENTICAL in all four cells; only the contents change:
+Frame 1 (top-left): empty clean bowl.
+Frame 2 (top-right): freshly cracked eggs just poured in: clear glossy egg white with two or three unbroken orange yolks, not mixed.
+Frame 3 (bottom-left): half mixed: yolks broken, swirls of yellow and translucent white, a few streaks.
+Frame 4 (bottom-right): fully beaten smooth batter in the color of the attached mixture, a soft swirl on the surface and small foam bubbles near the rim.
+The liquid fills the inner bowl to about two thirds, sitting inside the rim. No whisk, no filling chunks, no spoon, no hands.
+
+Output: square (1024x1024), transparent PNG.
+```
+
+### `17b_aliran_adonan_tuang_4_frame` → `aliran_adonan_tuang_4_frame.png`
+Referensi (lampirkan): minyak_menuang_04.png -> gaya & arah aliran tuang yang sudah ada (aliran minyak),
+overlay_isian_teraduk.png -> warna & tekstur adonan telur.
+Dipakai saat mangkuk dimiringkan (diputar lewat kode) di atas kulit: aliran adonan jatuh dari bibir mangkuk ke kulit.
+Mangkuk & kulit TIDAK digambar.
+```
+Create ONE square image: a sprite sheet of 4 animation frames in a 2 columns x 2 rows grid of equal cells,
+transparent background, no grid lines, no numbers, no text.
+It shows ONLY a thick stream of beaten egg batter pouring straight down, in the color of the attached batter
+and the same drawing style as the attached oil stream. The stream starts at the top center of each cell and falls downward.
+Frame 1 (top-left): a short thick blob just leaving the top, about one third of the cell height.
+Frame 2: a full stream reaching the bottom of the cell, slightly wavy, with a few tiny green scallion flecks inside.
+Frame 3: full stream, a little thinner, a small round splash puddle forming at the bottom.
+Frame 4 (bottom-right): the stream thinning and breaking into a few last drops above a wider splash at the bottom.
+Every frame uses the same center line and scale. Order left-to-right, top-to-bottom.
+
+Output: square (1024x1024), transparent PNG.
+```

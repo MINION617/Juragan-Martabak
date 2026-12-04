@@ -14,3 +14,43 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataDapurTelur
   stokPerTahap: 080000000a0000000c000000i
   durasiKulit: 0.6
+  durasiAngkat: 0.4
+  durasiPecah: 0.6
+  gosokPerGumpalan: 3
+  durasiLipat: 0.6
+  batasKurangMatang: 0.4
+  batasMatang: 0.7
+  hijauPerHari: 03000000030000000300000004000000040000000400000004000000050000000500000005000000i
+  sapuanPerHari:
+  - 1.4
+  - 1.4
+  - 1.4
+  - 1.1
+  - 1.1
+  - 1.1
+  - 1.1
+  - 0.9
+  - 0.9
+  - 0.9
+  lebarHijauPerHari:
+  - 0.2
+  - 0.2
+  - 0.2
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.18
+  - 0.14
+  - 0.14
+  - 0.14
+  kaliHijauWajan:
+  - 1
+  - 1.25
+  - 1.5
+  lebarMerah: 0.12
+  jumlahPotong: 4
+  durasiTutupKotak: 0.6
+  hargaAdonan: 3000
+  hargaMinyak: 1000
+  hargaBahan: d0070000b80b0000e8030000e8030000dc050000c8000000c8000000i
+  telurMaks: 4

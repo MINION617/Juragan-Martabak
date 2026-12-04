@@ -25,6 +25,14 @@ public class WadahBahan : MonoBehaviour, IPointerClickHandler
     [Tooltip("Gambar setelah diaduk. Kosong untuk telur.")] public Sprite spriteBintik;
     public Sprite spritePegang;
     public float ukuranPegang = 110f;
+    [Tooltip("Detik antar taburan saat klik ditahan/diseret di mangkuk (0 = satu per klik). Untuk bahan kecil yang banyak, mis. sosis.")]
+    [Min(0f)] public float jedaTabur;
+    [Tooltip("Ketahanan gumpalannya di mangkuk (1 = normal). Bahan tabur kecil dibuat rapuh supaya cepat rata.")]
+    [Range(0.1f, 1f)] public float kekuatanGumpalan = 1f;
+    [Tooltip("Potongan satuan bahan (kanvas = ukuran asli di kanvas 640): mengisi celah kuning lipatan; bahan tabur juga ditabur sebanyak jumlahnya di atas adonan.")]
+    public Sprite[] potongan;
+    [Tooltip("Pengali ukuran potongan (1 = ukuran aslinya di kanvas 640).")]
+    [Range(0.1f, 2f)] public float skalaPotongan = 1f;
 
     Image img;
     Coroutine jalan;

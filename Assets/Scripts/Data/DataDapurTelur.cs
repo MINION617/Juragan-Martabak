@@ -14,13 +14,26 @@ public class DataDapurTelur : ScriptableObject
     [Min(0.05f)] public float durasiAngkat = 0.4f;
     [Tooltip("Lama animasi telur pecah di atas kulit.")]
     [Min(0.05f)] public float durasiPecah = 0.6f;
-    [Min(0.1f)] public float durasiAduk = 1.5f;
+    [Tooltip("Panjang gosokan (kali lebar mangkuk) untuk memecah satu gumpalan di mangkuk kocok.")]
+    [Min(0.1f)] public float gosokPerGumpalan = 3f;
     [Min(0.1f)] public float durasiLipat = 0.6f;
 
-    [Tooltip("Detik dari mentah sampai mulai gosong.")]
-    [Min(1f)] public float durasiGoreng = 10f;
     [Range(0f, 1f)] public float batasKurangMatang = 0.4f;
     [Range(0f, 1f)] public float batasMatang = 0.7f;
+
+    [Header("Minigame goreng (indeks 0 = hari 1; sesudah hari terakhir tetap memakai angka terakhir)")]
+    [Tooltip("Jumlah tekan di zona hijau sampai matang.")]
+    public int[] hijauPerHari = { 3, 3, 3, 4, 4, 4, 4, 5, 5, 5 };
+    [Tooltip("Detik penunjuk menyapu bar dari ujung ke ujung.")]
+    public float[] sapuanPerHari = { 1.4f, 1.4f, 1.4f, 1.1f, 1.1f, 1.1f, 1.1f, 0.9f, 0.9f, 0.9f };
+    [Tooltip("Lebar zona hijau, relatif lebar bar.")]
+    public float[] lebarHijauPerHari = { 0.2f, 0.2f, 0.2f, 0.18f, 0.18f, 0.18f, 0.18f, 0.14f, 0.14f, 0.14f };
+    [Tooltip("Pengali lebar zona hijau per tingkat wajan: besi, silver, emas.")]
+    public float[] kaliHijauWajan = { 1f, 1.25f, 1.5f };
+    [Tooltip("Lebar zona merah di tiap ujung bar.")]
+    [Range(0f, 0.3f)] public float lebarMerah = 0.12f;
+
+    public static T PerHari<T>(T[] daftar, int hari) => daftar[Mathf.Clamp(hari, 1, daftar.Length) - 1];
 
     [Tooltip("Jumlah potongan sementara sebelum ada pesanan (4, 6, atau 8).")]
     [Range(4, 8)] public int jumlahPotong = 4;

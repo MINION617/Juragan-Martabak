@@ -1,4 +1,3 @@
-using System;
 using System.Collections;
 using System.Collections.Generic;
 using System.Linq;
@@ -6,7 +5,7 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-public enum Kematangan { Mentah, KurangMatang, Matang, Gosong }
+public enum Kematangan { Mentah, KurangMatang, Matang, Gosong, AgakGosong }   // nilai baru di akhir supaya angka lama tetap
 
 // Satu martabak telur dari kulit sampai digoreng. Semua gambar lapisan memakai kanvas 640 px yang sama, jadi cukup ditumpuk.
 [RequireComponent(typeof(Image))]
@@ -16,13 +15,14 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
 
     [SerializeField] DataDapurTelur data;
     [SerializeField] Sprite[] frameKulit;   // kulit_01..08
-    [SerializeField] Sprite adukAwal, adukLanjut, teraduk, lipatSetengah, lipatMentah;
+    [Tooltip("Adonan teraduk yang tertuang dari mangkuk ke atas kulit.")]
+    [SerializeField] Sprite teraduk;
+    [SerializeField] Sprite lipatSetengah, lipatMentah;
     [Tooltip("Sisi bawah yang masih mentah, tampil begitu martabak masuk wajan.")]
     [SerializeField] Sprite mentahBalik;
     [SerializeField] Sprite kurangMatang, matang, gosong;
-
-    // Posisi kepala pengocok di dalam gambarnya (relatif terhadap ukuran gambar), supaya kepalanya tepat di tengah kulit.
-    static readonly Vector2 KepalaPengocok = new Vector2(0.22f, 0.26f);
+    [Tooltip("Matang tapi sempat 1x kena zona merah.")]
+    [SerializeField] Sprite agakGosong;
 
     // Letak balok di gambar 2,5D (kanvas 640, balok 384 px di tengah), relatif lebar martabak dengan titik tengah = 0:
     // permukaan atas x -0.3..0.3, y -0.197..0.3; sisi depan sampai y -0.3.
@@ -39,21 +39,30 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
     RectTransform rt;
     float masak;
 
-    // 0 = belum digoreng, 1 = mulai gosong. Hanya diubah wajan, jadi semua gambarnya sisi "balik".
+    // 0 = belum digoreng, 1 = gosong. Hanya diubah wajan, jadi semua gambarnya sisi "balik".
     public float Masak
     {
         get => masak;
         set
         {
             masak = value;
-            var k = Kematangan;
-            img.sprite = k == Kematangan.Gosong ? gosong : k == Kematangan.Matang ? matang : k == Kematangan.KurangMatang ? kurangMatang : mentahBalik;
+            switch (Kematangan)
+            {
+                case Kematangan.Gosong: img.sprite = gosong; break;
+                case Kematangan.AgakGosong: img.sprite = agakGosong; break;
+                case Kematangan.Matang: img.sprite = matang; break;
+                case Kematangan.KurangMatang: img.sprite = kurangMatang; break;
+                default: img.sprite = mentahBalik; break;
+            }
         }
     }
 
+    // Berapa kali kena zona merah di minigame goreng. Gambar baru berganti saat Masak diisi (waktu martabak dibalik).
+    public int TandaGosong { get; set; }
+
     public Kematangan Kematangan =>
         masak >= 1f ? Kematangan.Gosong :
-        masak >= data.batasMatang ? Kematangan.Matang :
+        masak >= data.batasMatang ? (TandaGosong > 0 ? Kematangan.AgakGosong : Kematangan.Matang) :
         masak >= data.batasKurangMatang ? Kematangan.KurangMatang : Kematangan.Mentah;
 
     // Satu entri per taruh, jadi bahan yang sama bisa muncul berkali-kali (mis. sosis 20 biji).
@@ -81,7 +90,7 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
     {
         var pegangan = PeganganDapur.I;
         if (e.button != PointerEventData.InputButton.Left || pegangan == null) return;
-        if (pegangan.Bahan != null) TerimaBahan(pegangan.Bahan, e.position);   // bahan tetap terpegang, jadi bisa ditaruh lagi
+        if (pegangan.Bahan != null) PesanDapur.Tampil("Masukkan ke mangkuk kocok");   // bahan & telur dikocok di mangkuk, lalu dituang ke kulit
         else if (pegangan.Martabak != null) ExecuteEvents.ExecuteHierarchy(transform.parent.gameObject, e, ExecuteEvents.pointerClickHandler);   // tempat di bawahnya yang menjawab (mis. "Wajan masih terisi")
         else if (pegangan.Pisau == null && Keadaan == Status.Lipat) pegangan.PegangMartabak(this);   // memegang pisau = memotong, bukan mengangkat
     }
@@ -128,79 +137,82 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
         g.blocksRaycasts = bisa;
     }
 
-    bool TerimaBahan(WadahBahan w, Vector2 posisiLayar)
+    // Isi mangkuk kocok yang sudah rata dituang ke kulit: adonan melebar, bintik isian muncul, lalu kulit terlipat.
+    public void TerimaTuangan(IEnumerable<WadahBahan> bahan, IEnumerable<JenisBahan> telur)
     {
-        if (Keadaan == Status.Melebar) return false;
-        if (Keadaan != Status.SiapIsi) { PesanDapur.Tampil("Martabak sudah dilipat"); return false; }
-        if (w.Telur && Telur.Count >= data.telurMaks) { PesanDapur.Tampil("Telurnya sudah cukup"); return false; }
-        if (!DataPemain.Belanja(data.HargaBahan(w.jenis))) { PesanDapur.Tampil("Uang tidak cukup"); return false; }
-
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(rt, posisiLayar, null, out var p);
-        float batas = rt.rect.width * 0.23f;   // tumpukan tetap di atas kulit
-        var l = Lapisan(w.spriteIsian, new Vector2(Mathf.Clamp(p.x, -batas, batas), Mathf.Clamp(p.y, -batas, batas)), w.skalaIsian);
-        if (!w.Telur) l.transform.localRotation = Quaternion.Euler(0f, 0f, UnityEngine.Random.Range(0f, 360f));   // taruhan yang sama tidak tampak kembar
-        if (w.frameMasuk.Length > 0) StartCoroutine(PutarLapisan(l, w.frameMasuk));
-        if (w.Telur) Telur.Add(w.jenis);
-        else isian.Add(w);
-        return true;
+        isian.AddRange(bahan);
+        Telur.AddRange(telur);
+        StartCoroutine(TuanganLaluLipat());
     }
 
-    IEnumerator PutarLapisan(Image l, Sprite[] frame)
-    {
-        var jeda = new WaitForSeconds(data.durasiPecah / frame.Length);
-        foreach (var f in frame)
-        {
-            if (!l) yield break;   // lapisan sudah dihapus karena mulai diaduk
-            l.sprite = f;
-            yield return jeda;
-        }
-    }
-
-    public void MulaiAduk(Sprite spritePengocok, Sprite spriteEfek, Action selesaiAduk)
-    {
-        StartCoroutine(AdukLaluLipat(spritePengocok, spriteEfek, selesaiAduk));
-    }
-
-    IEnumerator AdukLaluLipat(Sprite spritePengocok, Sprite spriteEfek, Action selesaiAduk)
+    IEnumerator TuanganLaluLipat()
     {
         Keadaan = Status.Diaduk;
-        HapusLapisan();
-        var adonan = Lapisan(adukAwal, Vector2.zero);
-        var efek = Lapisan(spriteEfek, Vector2.zero, 1.6f);
-        var alat = Lapisan(spritePengocok, Vector2.zero, 0.5f);
-        Vector2 pusatAlat = -KepalaPengocok * alat.rectTransform.sizeDelta;
-        bool bintikMuncul = false;
-
-        for (float t = 0f; t < data.durasiAduk; t += Time.deltaTime)
+        var adonan = Lapisan(teraduk, Vector2.zero).rectTransform;
+        const float melebar = 0.3f;
+        for (float t = 0f; t < melebar; t += Time.deltaTime)
         {
-            float k = t / data.durasiAduk;
-            adonan.sprite = k < 1f / 3f ? adukAwal : k < 2f / 3f ? adukLanjut : teraduk;
-            if (k >= 2f / 3f && !bintikMuncul)
-            {
-                bintikMuncul = true;
-                int urutan = adonan.transform.GetSiblingIndex();
-                foreach (var w in isian.Distinct()) Lapisan(w.spriteBintik, Vector2.zero).transform.SetSiblingIndex(++urutan);
-            }
-            float sudut = t * 12f;
-            alat.rectTransform.anchoredPosition = pusatAlat + new Vector2(Mathf.Cos(sudut), Mathf.Sin(sudut)) * rt.rect.width * 0.04f;
-            efek.rectTransform.localRotation = Quaternion.Euler(0f, 0f, -t * 540f);
+            adonan.localScale = Vector3.one * Mathf.SmoothStep(0.3f, 1f, t / melebar);
             yield return null;
         }
+        adonan.localScale = Vector3.one;
+        foreach (var w in isian.Distinct())
+        {
+            int n = isian.Count(x => x == w);
+            if (w.jedaTabur > 0f && w.potongan.Length > 0) TaburDiAdonan(w, Mathf.Min(n, 14));   // sosis tampil sebanyak yang dimasukkan
+            else Lapisan(w.spriteBintik, Vector2.zero);
+        }
+        yield return new WaitForSeconds(0.3f);
 
-        Destroy(alat.gameObject);
-        Destroy(efek.gameObject);
-        lapisan.Remove(alat.gameObject);
-        lapisan.Remove(efek.gameObject);
-        selesaiAduk?.Invoke();
-        yield return new WaitForSeconds(0.15f);
-
-        // gambar lipat sudah memuat isian, jadi lapisan lain disembunyikan
+        // lipat setengah polos + potongan bahan yang sebenarnya di dua celah kuning
         HapusLapisan();
         img.sprite = lipatSetengah;
+        IsiCelah(CelahAtas);
+        IsiCelah(CelahBawah);
         yield return new WaitForSeconds(data.durasiLipat * 0.5f);
+        HapusLapisan();   // lipat penuh menutup celahnya
         img.sprite = lipatMentah;
         yield return new WaitForSeconds(data.durasiLipat * 0.5f);
         Keadaan = Status.Lipat;
+    }
+
+    // Celah isian kuning yang terlihat di gambar lipat setengah (relatif lebar martabak, titik tengah = 0).
+    const float CelahAtas = 0.275f, CelahBawah = -0.267f, LebarCelah = 0.19f, PotonganPerCelah = 7;
+
+    // Ukuran potongan di kanvas 640 dijadikan relatif lebar martabak.
+    static float SkalaPotongan(WadahBahan w, Sprite s, float kali) => s.rect.width / 640f * w.skalaPotongan * kali;
+
+    void TaburDiAdonan(WadahBahan w, int jumlah)
+    {
+        for (int i = 0; i < jumlah; i++)
+        {
+            var s = w.potongan[Random.Range(0, w.potongan.Length)];
+            var p = Random.insideUnitCircle;
+            var l = Lapisan(s, new Vector2(p.x * 0.13f, p.y * 0.085f) * rt.rect.width, SkalaPotongan(w, s, 1.25f));   // dalam genangan adonan
+            l.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+        }
+    }
+
+    // Potongan tiap bahan berjajar acak di satu celah, jumlahnya sebanding banyak porsi (minimal 1 per bahan).
+    void IsiCelah(float y)
+    {
+        var daftar = new List<WadahBahan>();
+        foreach (var w in isian.Distinct())
+        {
+            if (w.potongan.Length == 0) continue;
+            int n = Mathf.Clamp(Mathf.RoundToInt(PotonganPerCelah * isian.Count(x => x == w) / (float)isian.Count), 1, (int)PotonganPerCelah);
+            for (int i = 0; i < n; i++) daftar.Add(w);
+        }
+        for (int i = daftar.Count - 1; i > 0; i--) { int j = Random.Range(0, i + 1); (daftar[i], daftar[j]) = (daftar[j], daftar[i]); }
+
+        for (int i = 0; i < daftar.Count; i++)
+        {
+            var w = daftar[i];
+            var s = w.potongan[Random.Range(0, w.potongan.Length)];
+            float x = Mathf.Lerp(-LebarCelah, LebarCelah, (i + 0.5f) / daftar.Count) + Random.Range(-0.015f, 0.015f);
+            var l = Lapisan(s, new Vector2(x, y + Random.Range(-0.01f, 0.01f)) * rt.rect.width, SkalaPotongan(w, s, Random.Range(0.9f, 1.1f)));
+            l.rectTransform.localRotation = Quaternion.Euler(0f, 0f, Random.Range(0f, 360f));
+        }
     }
 
     Image Lapisan(Sprite sprite, Vector2 posisi, float skala = 1f)

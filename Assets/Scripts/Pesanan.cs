@@ -242,13 +242,14 @@ public class Pesanan
         });
         sIsian = Mathf.Clamp01(sIsian - 0.5f * jumlah.Keys.Count(j => !isian.ContainsKey(j)));
 
-        float sMatang = m.kematangan == Kematangan.Matang ? 1f : m.kematangan == Kematangan.KurangMatang ? 0.5f : 0f;
+        float sMatang = m.kematangan == Kematangan.Matang ? 1f : m.kematangan == Kematangan.AgakGosong ? 0.6f
+            : m.kematangan == Kematangan.KurangMatang ? 0.5f : 0f;
         int potongan = (m.potongVertikal + 1) * (m.potongHorizontal + 1);
         float sPotong = potongan == potong ? 1f : potongan > 1 ? 0.3f : 0f;
 
         var bagian = new[]
         {
-            (sMatang, m.kematangan == Kematangan.Gosong ? "Gosong" : "Kurang matang"),
+            (sMatang, m.kematangan == Kematangan.Gosong ? "Gosong" : m.kematangan == Kematangan.AgakGosong ? "Agak gosong" : "Kurang matang"),
             (sTelur, "Telurnya tidak sesuai"),
             (sIsian, "Isiannya tidak sesuai"),
             (sPotong, "Potongannya salah"),

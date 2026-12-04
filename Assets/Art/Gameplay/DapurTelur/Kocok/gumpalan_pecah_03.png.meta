@@ -1,0 +1,548 @@
+fileFormatVersion: 2
+guid: 6371c6e15f8d18148b9811ba5fdcb88a
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -8557481965806496361
+    second: gumpalan_pecah_03_0
+  - first:
+      213: 63578675445859132
+    second: gumpalan_pecah_03_1
+  - first:
+      213: -3278197630626764922
+    second: gumpalan_pecah_03_2
+  - first:
+      213: 6250784266218365068
+    second: gumpalan_pecah_03_3
+  - first:
+      213: 8931890132141109058
+    second: gumpalan_pecah_03_4
+  - first:
+      213: -2596607353897475298
+    second: gumpalan_pecah_03_5
+  - first:
+      213: -8112618360680977206
+    second: gumpalan_pecah_03_6
+  - first:
+      213: -5762251962538504866
+    second: gumpalan_pecah_03_7
+  - first:
+      213: -3764482631536504743
+    second: gumpalan_pecah_03_8
+  - first:
+      213: -1337647015332854489
+    second: gumpalan_pecah_03_9
+  - first:
+      213: 5561166413162661866
+    second: gumpalan_pecah_03_10
+  - first:
+      213: -2833366138365517522
+    second: gumpalan_pecah_03_11
+  - first:
+      213: 5555737706612244286
+    second: gumpalan_pecah_03_12
+  - first:
+      213: -148311895405440803
+    second: gumpalan_pecah_03_13
+  - first:
+      213: -1683085201926030754
+    second: gumpalan_pecah_03_14
+  - first:
+      213: 3580252165223765762
+    second: gumpalan_pecah_03_15
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_0
+      rect:
+        serializedVersion: 2
+        x: 177
+        y: 372
+        width: 42
+        height: 42
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 795da48dd77bd3980800000000000000
+      internalID: -8557481965806496361
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_1
+      rect:
+        serializedVersion: 2
+        x: 310
+        y: 391
+        width: 11
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c338d3de770e1e000800000000000000
+      internalID: 63578675445859132
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_2
+      rect:
+        serializedVersion: 2
+        x: 347
+        y: 353
+        width: 44
+        height: 40
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 687e6f2af908182d0800000000000000
+      internalID: -3278197630626764922
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_3
+      rect:
+        serializedVersion: 2
+        x: 273
+        y: 375
+        width: 13
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c80eb8b0c2f3fb650800000000000000
+      internalID: 6250784266218365068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_4
+      rect:
+        serializedVersion: 2
+        x: 158
+        y: 343
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 24f661380c274fb70800000000000000
+      internalID: 8931890132141109058
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_5
+      rect:
+        serializedVersion: 2
+        x: 99
+        y: 302
+        width: 45
+        height: 23
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e1326c97e5ff6fbd0800000000000000
+      internalID: -2596607353897475298
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_6
+      rect:
+        serializedVersion: 2
+        x: 379
+        y: 302
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: acc6c4d55903a6f80800000000000000
+      internalID: -8112618360680977206
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_7
+      rect:
+        serializedVersion: 2
+        x: 77
+        y: 269
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5d489aae5e5800b0800000000000000
+      internalID: -5762251962538504866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_8
+      rect:
+        serializedVersion: 2
+        x: 380
+        y: 259
+        width: 57
+        height: 24
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9509320edfed1cbc0800000000000000
+      internalID: -3764482631536504743
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_9
+      rect:
+        serializedVersion: 2
+        x: 87
+        y: 192
+        width: 46
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 72549307029bf6de0800000000000000
+      internalID: -1337647015332854489
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_10
+      rect:
+        serializedVersion: 2
+        x: 351
+        y: 168
+        width: 17
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ae7c461736b3d2d40800000000000000
+      internalID: 5561166413162661866
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_11
+      rect:
+        serializedVersion: 2
+        x: 389
+        y: 174
+        width: 13
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e216a1c428cdda8d0800000000000000
+      internalID: -2833366138365517522
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_12
+      rect:
+        serializedVersion: 2
+        x: 146
+        y: 146
+        width: 13
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3fbdd33202f91d40800000000000000
+      internalID: 5555737706612244286
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_13
+      rect:
+        serializedVersion: 2
+        x: 324
+        y: 123
+        width: 40
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd0d46eed1711fdf0800000000000000
+      internalID: -148311895405440803
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_14
+      rect:
+        serializedVersion: 2
+        x: 192
+        y: 106
+        width: 33
+        height: 28
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e5a7b7c1dea74a8e0800000000000000
+      internalID: -1683085201926030754
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: gumpalan_pecah_03_15
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 96
+        width: 11
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2075c72106c9fa130800000000000000
+      internalID: 3580252165223765762
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      gumpalan_pecah_03_0: -8557481965806496361
+      gumpalan_pecah_03_1: 63578675445859132
+      gumpalan_pecah_03_10: 5561166413162661866
+      gumpalan_pecah_03_11: -2833366138365517522
+      gumpalan_pecah_03_12: 5555737706612244286
+      gumpalan_pecah_03_13: -148311895405440803
+      gumpalan_pecah_03_14: -1683085201926030754
+      gumpalan_pecah_03_15: 3580252165223765762
+      gumpalan_pecah_03_2: -3278197630626764922
+      gumpalan_pecah_03_3: 6250784266218365068
+      gumpalan_pecah_03_4: 8931890132141109058
+      gumpalan_pecah_03_5: -2596607353897475298
+      gumpalan_pecah_03_6: -8112618360680977206
+      gumpalan_pecah_03_7: -5762251962538504866
+      gumpalan_pecah_03_8: -3764482631536504743
+      gumpalan_pecah_03_9: -1337647015332854489
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

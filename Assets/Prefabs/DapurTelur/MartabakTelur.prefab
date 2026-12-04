@@ -98,12 +98,11 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2738d52eef1208b43a1bb2a99ca8dc27, type: 3}
   - {fileID: 21300000, guid: 7f767951007dd174a81bf57267645e02, type: 3}
   - {fileID: 21300000, guid: 006bc2060c45b064b80e009c9cb6a457, type: 3}
-  adukAwal: {fileID: 21300000, guid: 82541dbbfad538a4b8509950ea19aed3, type: 3}
-  adukLanjut: {fileID: 21300000, guid: a52b24e0e46b97e41852aa0b7e7c058a, type: 3}
   teraduk: {fileID: 21300000, guid: f1585db870790e1499f1cbaa5adffec5, type: 3}
-  lipatSetengah: {fileID: 21300000, guid: 71e80cd8dedab6d4396fbf386b7f72f7, type: 3}
+  lipatSetengah: {fileID: 21300000, guid: df40633e5ebfd4743874971e97ac7efe, type: 3}
   lipatMentah: {fileID: 21300000, guid: 19e3048e799392e4c8430a794e86edb2, type: 3}
   mentahBalik: {fileID: 21300000, guid: 849cb26aa8a7ced4baf4423af8af89de, type: 3}
   kurangMatang: {fileID: 21300000, guid: a4c4896baaf1aa4478c608faefaa5375, type: 3}
   matang: {fileID: 21300000, guid: 1c8f8b27b590a554f9336b6721688201, type: 3}
   gosong: {fileID: 21300000, guid: 844296796867cf3409336c580b9e4bfc, type: 3}
+  agakGosong: {fileID: 21300000, guid: 27f2cec4e3428584a9050330a757739a, type: 3}
