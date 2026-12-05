@@ -4,36 +4,22 @@ using System.Text;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
-#if ENABLE_INPUT_SYSTEM
-using UnityEngine.InputSystem;
-#endif
 
 /// <summary>
 /// Objek martabak interaktif pada layout dapur ringkas (1 Kompor Martabak Manis + 1 Meja Kerja Utama):
-/// - Mendukung mekanik klik-ambil mengikuti kursor lalu klik-taruh ke tujuan (identik PeganganDapur di DapurTelur)
-///   sekaligus tetap mendukung drag-and-drop.
 /// - Di Wajan: hanya dapat diangkat ke AreaKerjaMartabak jika sudah Matang atau Gosong (namun tahap apa pun bisa dibuang ke Tong Sampah).
 /// - Di AreaKerjaMartabak: dapat ditaburi/diolesi 7 topping secara melimpah (clamped aman di dalam crust),
-///   dipotong beruntun menggunakan Pisau, lalu dipindahkan ke Kotak Pembungkus atau dibuang ke Tong Sampah.
+///   dipotong menggunakan Pisau, lalu di-drag masuk ke Kotak Pembungkus atau dibuang ke Tong Sampah.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform), typeof(Image))]
-public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClickHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerUpHandler
+public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerUpHandler
 {
     public static MartabakSurface MartabakDiMejaKerja { get; private set; }
-    public static MartabakSurface MartabakDipegang { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-<<<<<<< HEAD
-    private static void ResetStatic()
-    {
-        MartabakDiMejaKerja = null;
-        MartabakDipegang = null;
-    }
-=======
     private static void ResetStatic() { MartabakDiMejaKerja = null; sudahDiberiTahuLipat = false; }
     private static bool sudahDiberiTahuLipat;
->>>>>>> origin/main
 
     [Header("Status Martabak")]
     [SerializeField] private TipeAdonan tipeAdonan = TipeAdonan.AdonanCairManis;
@@ -117,18 +103,12 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     private float timerTaburTahan;
 
     private bool sedangDiseretMartabak;
-<<<<<<< HEAD
-    private bool sedangDipegangKlik;
-    private int frameMulaiPegang = -1;
-=======
     private bool sedangMeratakanAdonan;   // seretan diteruskan ke wajan (fase ratakan adonan)
->>>>>>> origin/main
     private Vector2 offsetDragMartabak;
     private Transform parentSebelumDrag;
     private int siblingSebelumDrag;
     private Vector2 anchoredSebelumDrag;
     private Vector3 skalaSebelumDrag = Vector3.one;
-    private Coroutine korutinFeedbackPotong;
 
     public TipeAdonan TipeAdonan => tipeAdonan;
     public TahapKematangan Tahap => tahap;
@@ -170,25 +150,11 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     private void OnDestroy()
     {
         if (MartabakDiMejaKerja == this) MartabakDiMejaKerja = null;
-        if (MartabakDipegang == this)
-        {
-            MartabakDipegang = null;
-            KitchenPanController.SedangMenyeretItem = false;
-        }
     }
 
     private void Update()
     {
-<<<<<<< HEAD
-        if (sedangDipegangKlik)
-        {
-            PerbaruiModePegangKlik();
-            return;
-        }
-
-=======
         PerbaruiGagangLipat();
->>>>>>> origin/main
         if (!sedangMenaburTopping) return;
 
         var manager = ToppingPrepManager.Instance;
@@ -308,25 +274,12 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         progresTuang = Mathf.Clamp01(progres);
     }
 
-    public void SetBisaDiinteraksi(bool bisa)
-    {
-        if (canvasGroup == null)
-        {
-            canvasGroup = GetComponent<CanvasGroup>();
-            if (canvasGroup == null) canvasGroup = gameObject.AddComponent<CanvasGroup>();
-        }
-        canvasGroup.blocksRaycasts = bisa;
-    }
-
-    // ==================== INTERAKSI POINTER, KLIK-PEGANG & DRAG ====================
-
-    private static bool PisauSedangAktif() => PisauController.Instance != null && PisauController.Instance.SedangDipegang;
+    // ==================== INTERAKSI POINTER & DRAG ====================
 
     public void OnPointerDown(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (lokasi == LokasiMartabak.SedangDibuang || lokasi == LokasiMartabak.DalamKotak) return;
-        if (PisauSedangAktif() || sedangDipegangKlik) return;
 
         var manager = ToppingPrepManager.Instance;
         if (manager != null && manager.ToppingAktif != JenisTopping.None)
@@ -344,31 +297,10 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         }
     }
 
-    public void OnPointerClick(PointerEventData eventData)
-    {
-        if (eventData.button != PointerEventData.InputButton.Left) return;
-        if (eventData.dragging || sedangDiseretMartabak || sedangDipegangKlik) return;
-        if (lokasi == LokasiMartabak.SedangDibuang || lokasi == LokasiMartabak.DalamKotak) return;
-        if (PisauSedangAktif()) return;
-
-        var manager = ToppingPrepManager.Instance;
-        if (manager != null && manager.ToppingAktif != JenisTopping.None) return;
-        if (MartabakDipegang != null) return;
-
-        if (lokasi == LokasiMartabak.Wajan && tahap != TahapKematangan.Matang && tahap != TahapKematangan.Gosong)
-        {
-            return;
-        }
-
-        MulaiPegangKlik();
-    }
-
     public void OnBeginDrag(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (lokasi == LokasiMartabak.SedangDibuang || lokasi == LokasiMartabak.DalamKotak) return;
-        if (PisauSedangAktif() || sedangDipegangKlik) return;
-        if (MartabakDipegang != null && MartabakDipegang != this) return;
 
         // Adonan baru dituang: seretan di atasnya = meratakan (diurus wajan)
         if (lokasi == LokasiMartabak.Wajan && wajanAsal != null && wajanAsal.FaseMeratakan)
@@ -397,9 +329,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
             return;
         }
 
-<<<<<<< HEAD
-        // Mode mengangkat/memindahkan martabak dengan seret-lepas (drag-and-drop)
-=======
         if (gagangLipat != null && gagangLipat.gameObject.activeInHierarchy &&
             eventData.pointerPressRaycast.gameObject == gagangLipat.gameObject &&
             CobaKonversiKeLokal(eventData.pressPosition, out Vector2 lokalTekan))
@@ -412,19 +341,28 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         }
 
         // Mode mengangkat/memindahkan martabak (ke meja kerja, kotak pembungkus, atau tong sampah)
->>>>>>> origin/main
         PerbaruiReferensiCanvas();
         sedangDiseretMartabak = true;
         KitchenPanController.SedangMenyeretItem = true;
 
-        SimpanTransformAsalSebelumPindah();
+        parentSebelumDrag = transform.parent;
+        siblingSebelumDrag = transform.GetSiblingIndex();
+        anchoredSebelumDrag = rectTransform.anchoredPosition;
+        skalaSebelumDrag = rectTransform.localScale;
 
         if (wajanAsal != null)
         {
             wajanAsal.SetJedaSementaraSaatDiseret(true);
         }
 
-        NaikKeLayerAtas();
+        Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
+            ? KitchenPanController.Instance.DragOverlayLayer
+            : (rootCanvas != null ? rootCanvas.transform : transform.parent);
+
+        transform.SetParent(layerAtas, true);
+        transform.SetAsLastSibling();
+        rectTransform.localScale = skalaSebelumDrag * 1.05f;
+        canvasGroup.blocksRaycasts = false;
 
         if (rootCanvasRect != null && RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 rootCanvasRect, eventData.position, canvasCamera, out Vector2 pointerCanvas))
@@ -553,249 +491,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         sedangMenaburTopping = false;
     }
 
-    // ==================== MODE KLIK-PEGANG MENGIKUTI KURSOR (SEPERTI DAPUR TELUR) ====================
-
-    private void SimpanTransformAsalSebelumPindah()
-    {
-        parentSebelumDrag = transform.parent;
-        siblingSebelumDrag = transform.GetSiblingIndex();
-        anchoredSebelumDrag = rectTransform.anchoredPosition;
-        skalaSebelumDrag = rectTransform.localScale;
-    }
-
-    private void NaikKeLayerAtas()
-    {
-        Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
-            ? KitchenPanController.Instance.DragOverlayLayer
-            : (rootCanvas != null ? rootCanvas.transform : transform.parent);
-
-        transform.SetParent(layerAtas, true);
-        transform.SetAsLastSibling();
-        rectTransform.localScale = skalaSebelumDrag * 1.05f;
-        canvasGroup.blocksRaycasts = false;
-    }
-
-    private void MulaiPegangKlik()
-    {
-        PerbaruiReferensiCanvas();
-        sedangDipegangKlik = true;
-        MartabakDipegang = this;
-        frameMulaiPegang = Time.frameCount;
-        KitchenPanController.SedangMenyeretItem = true;
-
-        SimpanTransformAsalSebelumPindah();
-        if (wajanAsal != null)
-        {
-            wajanAsal.SetJedaSementaraSaatDiseret(true);
-        }
-
-        NaikKeLayerAtas();
-        IkutiKursorPegang();
-    }
-
-    private void AkhiriStatusPegangKlik()
-    {
-        sedangDipegangKlik = false;
-        if (MartabakDipegang == this) MartabakDipegang = null;
-        KitchenPanController.SedangMenyeretItem = false;
-        if (canvasGroup != null) canvasGroup.blocksRaycasts = true;
-    }
-
-    public void KembalikanDariPegangKeWajan()
-    {
-        AkhiriStatusPegangKlik();
-        if (wajanAsal != null)
-        {
-            wajanAsal.KembalikanMartabakKeTengahWajan();
-        }
-        else
-        {
-            KembalikanKeTempatSebelumDrag();
-        }
-    }
-
-    public void BatalPegangKlik()
-    {
-        if (!sedangDipegangKlik) return;
-        AkhiriStatusPegangKlik();
-
-        if (wajanAsal != null)
-        {
-            wajanAsal.KembalikanMartabakKeTengahWajan();
-        }
-        else
-        {
-            KembalikanKeTempatSebelumDrag();
-        }
-    }
-
-    private void PerbaruiModePegangKlik()
-    {
-        if (DapurManis.I != null && !DapurManis.I.TampilAktif)
-        {
-            BatalPegangKlik();
-            return;
-        }
-
-        IkutiKursorPegang();
-        if (Time.frameCount <= frameMulaiPegang) return;
-
-        if (BacaInputBatal())
-        {
-            BatalPegangKlik();
-            return;
-        }
-
-        if (BacaKlikKiriBaru(out Vector2 screenPos))
-        {
-            if (ApakahKlikDiOverlayHud(screenPos, out bool klikTombolKeluar))
-            {
-                if (klikTombolKeluar) BatalPegangKlik();
-                return;
-            }
-            SelesaikanTaruhDariPegangKlik(screenPos);
-        }
-    }
-
-    private void IkutiKursorPegang()
-    {
-        if (rootCanvasRect == null) PerbaruiReferensiCanvas();
-        if (rootCanvasRect == null) return;
-
-        Vector2 pointer = BacaPosisiPointerLayar();
-        if (RectTransformUtility.ScreenPointToLocalPointInRectangle(rootCanvasRect, pointer, canvasCamera, out Vector2 lokal))
-        {
-            rectTransform.position = rootCanvasRect.TransformPoint(lokal);
-        }
-    }
-
-    private void SelesaikanTaruhDariPegangKlik(Vector2 screenPos)
-    {
-        // 1. Tong Sampah -> telan martabak
-        if (TongSampahInteraksi.Instance != null && TongSampahInteraksi.Instance.ApakahDiAtasTongSampah(screenPos))
-        {
-            AkhiriStatusPegangKlik();
-            BuangMartabakIniKeSampah();
-            return;
-        }
-
-        // 2. Kotak Pembungkus -> kemas martabak
-        if (KotakPembungkusController.Instance != null && KotakPembungkusController.Instance.ApakahDiAtasKotak(screenPos))
-        {
-            if (!KotakPembungkusController.Instance.SiapMenerimaMartabak)
-            {
-                return;
-            }
-            AkhiriStatusPegangKlik();
-            SelesaikanDropMartabak(screenPos);
-            return;
-        }
-
-        // 3. Area Kerja Meja (Talenan / Meja)
-        RectTransform slotMeja = CariSlotMejaKerjaDiTitik(screenPos);
-        if (slotMeja != null)
-        {
-            if (MartabakDiMejaKerja != null && MartabakDiMejaKerja != this)
-            {
-                PesanDapur.Tampil("Masih ada martabak di sini");
-                return;
-            }
-            AkhiriStatusPegangKlik();
-            SelesaikanDropMartabak(screenPos);
-            return;
-        }
-
-        // 4. Diklik kembali ke wajan asal
-        if (wajanAsal != null && wajanAsal.ApakahTitikDiAtasWajan(screenPos))
-        {
-            KembalikanDariPegangKeWajan();
-            return;
-        }
-
-        // 5. Diklik pada wajan yang sedang terisi martabak lain
-        if (rootCanvas != null)
-        {
-            var semuaWajan = rootCanvas.GetComponentsInChildren<WajanMasakController>(true);
-            for (int i = 0; i < semuaWajan.Length; i++)
-            {
-                if (semuaWajan[i] != null && semuaWajan[i].ApakahTitikDiAtasWajan(screenPos))
-                {
-                    if (!semuaWajan[i].SedangKosong)
-                    {
-                        PesanDapur.Tampil("Wajan masih terisi");
-                        return;
-                    }
-                }
-            }
-        }
-
-        // 6. Klik di luar target sah -> batal kembali ke asal (sama seperti DapurTelur)
-        BatalPegangKlik();
-    }
-
-    private static bool ApakahKlikDiOverlayHud(Vector2 screenPos, out bool tombolKeMeja)
-    {
-        tombolKeMeja = false;
-        if (EventSystem.current == null) return false;
-
-        var data = new PointerEventData(EventSystem.current) { position = screenPos };
-        var hasil = new List<RaycastResult>();
-        EventSystem.current.RaycastAll(data, hasil);
-        for (int i = 0; i < hasil.Count; i++)
-        {
-            var go = hasil[i].gameObject;
-            if (go == null) continue;
-            Transform t = go.transform;
-            while (t != null)
-            {
-                string n = t.name;
-                if (n == "TombolKeMeja")
-                {
-                    tombolKeMeja = true;
-                    return true;
-                }
-                if (n == "SlipPesanan" || n == "HpKecil" || n == "KertasPesanan")
-                {
-                    return true;
-                }
-                t = t.parent;
-            }
-        }
-        return false;
-    }
-
-    private static Vector2 BacaPosisiPointerLayar()
-    {
-#if ENABLE_INPUT_SYSTEM
-        if (Pointer.current != null) return Pointer.current.position.ReadValue();
-        if (Mouse.current != null) return Mouse.current.position.ReadValue();
-        return new Vector2(Screen.width * 0.5f, Screen.height * 0.5f);
-#else
-        return Input.mousePosition;
-#endif
-    }
-
-    private static bool BacaKlikKiriBaru(out Vector2 posisi)
-    {
-        posisi = BacaPosisiPointerLayar();
-#if ENABLE_INPUT_SYSTEM
-        return Mouse.current != null && Mouse.current.leftButton.wasPressedThisFrame;
-#else
-        return Input.GetMouseButtonDown(0);
-#endif
-    }
-
-    private static bool BacaInputBatal()
-    {
-#if ENABLE_INPUT_SYSTEM
-        bool esc = Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame;
-        bool kanan = Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame;
-        return esc || kanan;
-#else
-        return Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1);
-#endif
-    }
-
     // ==================== RESOLUSI DROP MARTABAK ====================
 
     private void SelesaikanDropMartabak(Vector2 screenPos)
@@ -855,15 +550,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
                 return;
             }
 
-            if (slotMejaKerja != null)
+            if (slotMejaKerja != null && MartabakDiMejaKerja == null)
             {
-                if (MartabakDiMejaKerja != null && MartabakDiMejaKerja != this)
-                {
-                    PesanDapur.Tampil("Masih ada martabak di sini");
-                    wajanAsal.KembalikanMartabakKeTengahWajan();
-                    return;
-                }
-
                 wajanAsal.LepasMartabakDariWajan(false);
                 PasangKeMeja(slotMejaKerja, LokasiMartabak.MejaKerja);
                 rectTransform.sizeDelta = new Vector2(340f, 265f);
@@ -1009,19 +697,10 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         var garis = BuatGarisPotong(wadahGarisPotong, vertikal, posisi, spriteSayatan,
             spriteSayatan != null ? Color.white : new Color(0.24f, 0.12f, 0.05f, 0.88f));
         garis.name = $"GarisPotong_{jumlahGarisPotong}";
-<<<<<<< HEAD
-        StartCoroutine(MemanjangGarisPotong(garis.rectTransform));
-=======
         StartCoroutine(Memanjang(garis.rectTransform));
->>>>>>> origin/main
 
         if (wadahPanduanPotong != null) TampilkanPanduanPotong(true, spritePanduanTerakhir);   // garis bantu yang sudah terpotong hilang
-        if (korutinFeedbackPotong != null)
-        {
-            StopCoroutine(korutinFeedbackPotong);
-            rectTransform.localScale = Vector3.one;
-        }
-        korutinFeedbackPotong = StartCoroutine(AnimasiFeedbackPotong());
+        StartCoroutine(AnimasiFeedbackPotong());
         return true;
     }
 
@@ -1074,18 +753,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         if (r != null) r.localScale = Vector3.one;
     }
 
-    private static IEnumerator MemanjangGarisPotong(RectTransform r)
-    {
-        const float durasi = 0.12f;
-        for (float t = 0f; t < durasi && r != null; t += Time.deltaTime)
-        {
-            float k = Mathf.SmoothStep(0f, 1f, t / durasi);
-            r.localScale = new Vector3(k, 1f, 1f);
-            yield return null;
-        }
-        if (r != null) r.localScale = Vector3.one;
-    }
-
     private IEnumerator AnimasiFeedbackPotong()
     {
         Vector3 normal = Vector3.one;
@@ -1098,7 +765,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
             yield return null;
         }
         rectTransform.localScale = normal;
-        korutinFeedbackPotong = null;
     }
 
     // ==================== TABURAN TOPPING MELIMPAH & CLAMPED DALAM CRUST ====================
