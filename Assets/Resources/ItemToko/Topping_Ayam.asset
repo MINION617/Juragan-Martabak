@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Ayam
   kategori: 0
   sprite: {fileID: 21300000, guid: 4b5efc3a579bcf342a9de27fa83e813c, type: 3}
-  hargaDasar: 40000
+  hargaDasar: 50000
   levelMaks: 1
-  tahapSyarat: 1
+  hariSyarat: 2
+  ceritaSyarat: {fileID: 11400000, guid: 383a73fdd476b9240ba71095d697039a, type: 2}
   dimilikiAwal: 0
+  slot: 

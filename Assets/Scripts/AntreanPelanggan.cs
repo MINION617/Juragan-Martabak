@@ -37,6 +37,8 @@ public class AntreanPelanggan : MonoBehaviour
 
     void OnDestroy() { if (I == this) I = null; }
 
+    public bool AdaPelanggan => isi.Any(p => p != null);
+
     // Pelanggan yang masih menunggu, urut kedatangan.
     public IEnumerable<Pelanggan> Antre => isi.Where(p => p != null && p.Menunggu).OrderBy(p => p.Datang);
 

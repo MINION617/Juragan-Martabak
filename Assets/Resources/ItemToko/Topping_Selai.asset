@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Selai
   kategori: 0
   sprite: {fileID: 21300000, guid: 25e3c649a5c10d94d9fc420093ff13ae, type: 3}
-  hargaDasar: 40000
+  hargaDasar: 80000
   levelMaks: 1
-  tahapSyarat: 2
+  hariSyarat: 4
+  ceritaSyarat: {fileID: 11400000, guid: e9a4e31aa1afcf4488d27724e33a2616, type: 2}
   dimilikiAwal: 0
+  slot: 

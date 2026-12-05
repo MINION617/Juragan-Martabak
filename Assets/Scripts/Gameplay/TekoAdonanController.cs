@@ -222,6 +222,7 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
 
     private IEnumerator SekuensTuangLaluKembali()
     {
+        DataSuara.Putar(Suara.Tuang);
         sedangAnimasiTuangAtauKembali = true;
         canvasGroup.blocksRaycasts = false;
 

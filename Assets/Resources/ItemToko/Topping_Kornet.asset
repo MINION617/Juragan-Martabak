@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Kornet
   kategori: 0
   sprite: {fileID: 21300000, guid: dd3b3571fd753ef4a9bb1b905ecd0e11, type: 3}
-  hargaDasar: 40000
+  hargaDasar: 80000
   levelMaks: 1
-  tahapSyarat: 2
+  hariSyarat: 4
+  ceritaSyarat: {fileID: 11400000, guid: e9a4e31aa1afcf4488d27724e33a2616, type: 2}
   dimilikiAwal: 0
+  slot: 

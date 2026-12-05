@@ -18,5 +18,5 @@ MonoBehaviour:
   sprite: {fileID: 21300000, guid: e3df181773de47e4b8e8405fcdb25433, type: 3}
   hargaDasar: 40000
   levelMaks: 1
-  tahapSyarat: 0
+  hariSyarat: 0
   dimilikiAwal: 1

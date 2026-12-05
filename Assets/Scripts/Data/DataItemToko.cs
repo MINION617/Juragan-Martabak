@@ -3,7 +3,7 @@ using UnityEngine;
 
 public enum KategoriItem { Topping, Resep, Peralatan, Dekorasi }
 
-// Satu barang di Toko. Harga & syarat dihitung dari rumus GDD Bagian 6, bukan diisi per item.
+// Satu barang di Toko. Topping/resep: harga = hargaDasar; alat & dekorasi naik menurut rumus GDD Bagian 6.
 // Semua aset diletakkan di Assets/Resources/ItemToko agar bisa dimuat tanpa disambung manual.
 [CreateAssetMenu(menuName = "Juragan Martabak/Data Item Toko")]
 public class DataItemToko : ScriptableObject
@@ -14,11 +14,13 @@ public class DataItemToko : ScriptableObject
     public Sprite sprite;
     public int hargaDasar;
     public int levelMaks = 1;   // hanya dipakai Peralatan
-    public int tahapSyarat;
+    [UnityEngine.Serialization.FormerlySerializedAs("tahapSyarat")]
+    public int hariSyarat;      // terkunci sebelum hari ini
+    public DataCerita ceritaSyarat;   // kosong = cukup hariSyarat; terisi = terbuka setelah event cerita itu dilihat
     public bool dimilikiAwal;   // topping gratis sejak awal
     public string slot;         // dekorasi: barang ber-slot sama saling menggantikan (mis. "BumbuMeja"); kosong = tampil begitu dimiliki
 
-    const int KenaikanHargaDekorasi = 50000;
+    const int KenaikanHargaDekorasi = 30000;
 
     public static DataItemToko[] Semua => Resources.LoadAll<DataItemToko>("ItemToko");
 
@@ -28,8 +30,8 @@ public class DataItemToko : ScriptableObject
         {
             switch (kategori)
             {
-                case KategoriItem.Topping:   return hargaDasar * (1 + tahapSyarat);
-                case KategoriItem.Resep:     return hargaDasar * DataPemain.Tahap;
+                case KategoriItem.Topping:
+                case KategoriItem.Resep:     return hargaDasar;
                 case KategoriItem.Peralatan: return hargaDasar * (1 + DataPemain.LevelAlat(id));
                 default: // Dekorasi
                     int dimiliki = Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal);
@@ -38,8 +40,8 @@ public class DataItemToko : ScriptableObject
         }
     }
 
-    // Semua barang dikunci tahap (reputasi tidak dipakai).
-    public bool Terkunci => DataPemain.Tahap < tahapSyarat;
+    // Dikunci hari (reputasi tidak dipakai), topping baru juga menunggu event ceritanya.
+    public bool Terkunci => DataPemain.HariTerbuka < hariSyarat || (ceritaSyarat != null && !DataPemain.CeritaTerbuka(ceritaSyarat.id));
 
     public bool Dimiliki => dimilikiAwal || DataPemain.PunyaItem(id);
 
@@ -60,6 +62,14 @@ public class DataItemToko : ScriptableObject
         }
     }
 
+    // Dekorasi berbayar +3% kesabaran per barang (maks 15%), Papan Pesanan +5% per level di atas 1.
+    public static float KaliKesabaran =>
+        1f + Mathf.Min(0.15f, 0.03f * Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal))
+           + 0.05f * (DataPemain.LevelAlat("PapanPesanan") - 1);
+
+    // Panggangan Manis: wajan manis memasak 15% lebih cepat per level di atas 1.
+    public static float KaliMasakManis => 1f + 0.15f * (DataPemain.LevelAlat("PangganganManis") - 1);
+
     public void Pakai()
     {
         if (BisaDipakai && Dimiliki) DataPemain.PakaiItem(slot, id);
@@ -73,6 +83,7 @@ public class DataItemToko : ScriptableObject
         else DataPemain.BeriItem(id);
         // Bayar setelah barang diberikan: UangBerubah memicu kartu lain menghitung ulang harga (mis. dekorasi berikutnya).
         DataPemain.Belanja(harga);
+        DataSuara.Putar(Suara.BeliToko);
         return true;
     }
 }

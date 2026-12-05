@@ -11,7 +11,7 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 
 ## Arah prototype-2
 - **Tampilan laptop, 1 layar penuh tanpa geser** (teman yang mencoba kurang cocok dengan geser-geser). Kedua dapur sudah 1 layar.
-- **Rencana struktur baru: 10 level = 10 hari cerita, setelah itu pemain boleh terus lanjut hari tanpa batas.** Kode masih memakai sistem lama **3 Tahap × 10 level** (`DataPemain.Tahap`, `LevelPerTahap`, `JumlahTahap`, bintang per level; `DataDapurTelur.stokPerTahap {8,10,12}`; `DataItemToko.tahapSyarat` + harga resep × tahap; `DataTugas.tahapSyarat`, `MisiPerTahap`). Belum dirombak — user memilih **minigame goreng dulu**, rombak ke Hari nanti (tanya dulu, menyentuh simpanan pemain). Belum ada pergantian/penutupan hari.
+- **Sistem Hari (SUDAH JADI 6 Des, lihat "Sistem Hari")**: 10 hari cerita, sesudahnya hari berlanjut tanpa batas dengan angka hari 10. Tahap sudah tidak dipakai di kode.
 - Teman merasa gameplay masih membosankan → sedang menambah minigame (lihat "Berikutnya").
 
 ## Aturan kerja dari user
@@ -21,6 +21,7 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Setelah tiap langkah: kompilasi bersih, ringkasan file, langkah tes manual.
 - Gambar dibuat user lewat GPT dari prompt kita (folder `PromptGPT/<Bagian>/<NN_nama>/prompt.txt` + gambar referensi, dicatat juga di `PROMPT_ASET_*.md`). Chat GPT diawali prompt gaya `00_gaya_tempel_sekali_di_awal`. Jangan unggah screenshot game lain ke GPT; tokoh harus orisinal.
 - User minta skill project dipakai (lihat bawah) — muat skill yang relevan sebelum mengerjakan.
+- **Hemat token (6 Des: sesi baca handoff saja habis ~450k token mentah, 2/3 untuk daftar tool).** Di awal sesi matikan connector & plugin yang tidak berguna untuk pengembangan gim (`ccd_connectors` untuk connector; ekstensi desktop/plugin minta user mematikan). Yang dipakai: **UnityMCP** + skill gim di `.claude/skills/`. Jangan nyalakan lagi kecuali user menyuruh atau tugasnya memang butuh. Hemat panggilan tool (gabungkan perintah). Figma connector & Claude Docs sudah dimatikan 6 Des.
 
 ## Skill Claude
 - Skill di `.claude/skills/` (dari `gamedev-skills/awesome-gamedev-agent-skills`, Apache-2.0): `unity-csharp-scripting`, `unity-scriptableobjects`, `save-systems`, `game-feel`, `game-ui-ux`, `audio-design`, `game-docs`. Untuk minigame goreng muat `game-feel` (juice balik) + `unity-csharp-scripting`.
@@ -64,8 +65,8 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Selama digoreng martabak tidak bisa diklik (klik tembus ke wajan = balik); sesudah selesai klik = angkat. Bar hilang saat selesai.
 - Efek: martabak dipipihkan → ganti sprite → memantul (ease-out-back) dengan sutil menyendok, wajan bergoyang kecil, `cipratan_minyak_01..04`, asap gelap (`Assets/api/Asap_sheet_4x4`) selama ada tanda gosong.
 - Angka di `DataDapurTelur` (per hari, indeks 0 = hari 1, lewat hari 10 tetap angka terakhir): `hijauPerHari` {3,3,3,4,4,4,4,5,5,5}, `sapuanPerHari` (detik ujung ke ujung) 1,4/1,1/0,9, `lebarHijauPerHari` 0,2/0,18/0,14, `lebarMerah` 0,12, `kaliHijauWajan` {1; 1,25; 1,5}. `durasiGoreng` dihapus.
-- **Hari sementara** ditebak dari `DataPemain.Tahap` (1→hari 1, 2→4, 3→8); `Wajan.hariUji` > 0 untuk mencoba hari tertentu.
-- **Upgrade wajan**: `DataPemain.LevelAlat("WajanTelur")` 0 besi / 1 silver / 2 emas (`Alat_WajanTelur.levelMaks` diubah 3 → 2). Tingkat mengganti sprite wajan (`spriteWajan`) + bingkai bar (`spriteBingkai`: besi pakai bar **kayu**, lalu silver, emas) dan melebarkan zona hijau. Belum ada ikon Toko per tingkat.
+- Hari diambil dari `DataPemain.HariIni`; `Wajan.hariUji` > 0 untuk mencoba hari tertentu.
+- **Upgrade wajan**: `DataPemain.LevelAlat("WajanTelur")` 1 besi / 2 silver / 3 emas (level alat mulai 1; `Wajan.Tingkat` = level − 1; `levelMaks` 3 — dibetulkan 6 Des, dulu pemain baru langsung silver). Tingkat mengganti sprite wajan (`spriteWajan`) + bingkai bar (`spriteBingkai`: besi pakai bar **kayu**, lalu silver, emas) dan melebarkan zona hijau. Belum ada ikon Toko per tingkat.
 - Scene: `Wajan1/BarMatang` (620×80, y 340) → `Zona` (kuning) {MerahKiri, MerahKanan, Hijau}, `Bingkai`, `Jalur/Penunjuk`, `Titik` (HorizontalLayout, anak pertama = contoh). Anak baru `Wajan1`: `Cipratan`, `Asap`, `Sutil` (nonaktif). Prefab `Prefabs/DapurTelur/MartabakTelur` dapat sprite `agakGosong`.
 - Aset: `Art/Gameplay/DapurTelur/Goreng/` (bar_goreng_kayu, bar_goreng_kayu_2 cadangan, bar_goreng_silver, bar_goreng_emas, sutil), `Alat/wajan_silver|emas.png`, `Minyak/cipratan_minyak_01..04.png`, `Martabak/martabak_telur_agak_gosong_balik.png` (disamakan ke kanvas 640). Folder `Goreng` masuk `AturImporAsetUI`. `bar_goreng_besi` (prompt 15c) tidak dibuat — tidak perlu.
 - Dites di Play lewat MCP (hijau/merah/agak gosong/gosong, wajan silver). **Belum dites pemain sungguhan**: rasa kecepatan & lebar zona perlu disetel setelah dicoba.
@@ -108,25 +109,60 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - **Bahan manis berbayar** (5 Des, disamakan dengan dapur telur `DataPemain.Belanja` + "Uang tidak cukup"): tuang adonan `TekoAdonanController.hargaAdonan` 4.000 (klik/seret ke wajan kosong), tabur gula `TaburGulaController.harga` 500, topping `KonfigurasiTopping.harga` per taburan/titik olesan yang dihitung (Keju 150, Pisang 200, Selai Blueberry 120, lainnya 100), Mentega 1.000 sekali per martabak (`MartabakSurface.menteganDibayar`). Uang kurang → taburan berhenti. Tidak ada uang kembali kalau dibuang.
 - Minigame **intip kerak bawah** sempat dibuat lalu **dihapus** atas permintaan user ("gak guna, warna sudah berubah di scene"). Jangan dibuat lagi.
 
+## Toko dibetulkan (6 Des 2026)
+- Keputusan user: Dekorasi = sabar + tampil; Panggangan Manis & Papan Pesanan = efek kecil; Resep Spesial disembunyikan; topping manis dipetakan.
+- `DataItemToko.KaliKesabaran`: dekorasi berbayar dimiliki +3% (maks 15%) + Papan Pesanan +5%/level di atas 1 → `Pelanggan` mengurangi `sisa` dengan `deltaTime / kaliKesabaran` (dihitung sekali di `Mulai`).
+- `DataItemToko.KaliMasakManis`: Panggangan Manis +15%/level di atas 1 → `WajanMasakController` timer masak (gula & gosong ikut lebih cepat).
+- Tab Resep disembunyikan di `TokoUI.Buka` (PanelTab pakai layout group, tanpa celah). Aset Resep_Spesial1–3 tetap ada.
+- Topping manis: Meses = Cokelat, 3 selai = Selai, Keju, Kacang; Pisang selalu ada. `Pesanan.AcakManis` hanya memilih topping yang dimiliki (awal: Keju, Meses, Pisang). Wadah topping di dapur tidak dikunci.
+- Dekorasi 1–5 tampil lewat `MejaDepan/DekorasiMeja`: `DekorTanamanPot`, `DekorLampuGantung`, `DekorPapanKapur`, `DekorBendera` (anak `Background`, sebelum `Pelanggan`), `DekorRadio` (anak `MejaDepan`). Gambar `Art/Gameplay/MejaDepan/Dekorasi/dekor_*.png` (prompt `PromptGPT/Gameplay/06..10_dekor_*`).
+- Dites di edit mode (harga & level wajan, topping sebelum/sesudah beli, kali sabar 1,2 & masak 1,3, simpanan dipulihkan). Belum dicoba di Play.
+
+## Sistem Hari (6 Des 2026)
+- Keputusan user: hari selalu lanjut (tidak ada gagal/ulang wajib); Menu Pagi = daftar 10 hari + bintang, hari terbuka bisa diulang; lewat H10 angka tetap H10; topping baru terbuka lewat **event cerita** (tokoh datang membawa bahan) di H2/H4/H7, baru bisa dibeli di Toko.
+- `DataPemain` **versi 2**: `hariTerbuka`, `bintangHari` (terbaik), `HariIni` (static, dipilih di Menu Pagi; bawaan = hari terbuka), `SelesaiHari(hari, bintang)`, `IndeksHari`, `HariCerita` 10. Migrasi v1: tahap 1/2/3 → hari 1/4/8, event di hari yang terlewati dianggap sudah dilihat; bintang lama dibuang. `Tahap`/`SetBintang` dihapus.
+- `HariGim` (GamePlay/GameManajer): Awake = isi ulang stok adonan (`BakiAdonan.IsiUlang`), kosongkan `KotakSiap.Daftar`, tulis "Hari N" di `UI/PanelJam/TxtLevel` (sambungan `GameClock.levelText` dilepas di scene supaya tidak ditimpa "Level 1"); 1,5 dtk kemudian putar event hari itu (sekali). Warung tutup (`GameClock.IsOpen` false) + tidak ada pelanggan → `PanelTutupHari`. Bintang dari untung bersih (uang akhir − awal) vs `targetPerHari` (100rb..250rb, tebakan): ≥100% = 3, ≥60% = 2, ada yang dilayani = 1. Penghitung `HariGim.Dilayani/Kabur/Pendapatan` diisi `Pelanggan`.
+- `PanelTutupHari` (Canvas, sorting 4): judul, 3 bintang, rincian, tombol "Ke Menu Pagi" → `SelesaiHari` + muat `MainMenu`.
+- `DialogCerita` (Canvas, sorting 4): tokoh besar dari bawah layar (`Potret` 620×827, pivot bawah, x −470; mulut bergerak saat mengetik) + **balon chat besar** `Balon` 1050×355 (`balon_ekor_kiri` untuk tokoh, `balon_polos` untuk pemain, meletup tiap baris) berisi `Nama` & `Teks` — kotak kertas lama dihapus (keluhan user 6 Des: tokoh "masuk meja", balon kekecilan); teks diketik, ketuk = lanjut/percepat; `timeScale` 0 selama dialog; baris diawali `>` = ucapan pemain ("Kamu"); baris terakhir otomatis "Asyik! X & Y bisa dibeli di Toko mulai besok pagi." Selesai = `BukaCerita(id)`.
+- `DataCerita` + `hari`, `tokoh`, `dialog[]`. Aset `Resources/Cerita/Event_H2` (Bang Udin/ojek: Kacang & Ayam), `Event_H4` (Bu Ijah: Selai & Kornet), `Event_H7` (Pak Karto/petani: Daging & Telur Bebek). Dialog = **draf Claude**, boleh diganti user. Tampil juga di aplikasi Cerita HP-ku (`Putar` masih hanya log).
+- `DataItemToko`: `tahapSyarat` → `hariSyarat` (FormerlySerializedAs) + `ceritaSyarat`; `Terkunci` = hari belum sampai ATAU cerita belum dilihat. Harga topping = `hargaDasar` (sekarang 50rb/80rb/120rb untuk H2/H4/H7). Kartu: "Buka di Hari N". `DataTugas.tahapSyarat` → `hariSyarat` (MisiTahap 1/4/8; tab berlabel "Utama").
+- `DataDapurTelur.stokPerHari` {8,8,8,10,10,10,10,12,12,12}; `Wajan.Hari` = `DataPemain.HariIni`.
+- Menu Pagi: `TombolMain` → `PanelPilihHari` (`PilihHariUI`: grid 6 kolom, kartu `KartuHari` = Judul, Bintang1-3, Gembok; kartu "Hari N" tambahan sesudah H10) → kartu → `MainMenuManager.MulaiGame`. Bintang `Art/UI/ui_bintang_isi|kosong.png` (dipotong dari lencana Bagus).
+- Dites di Play lewat MCP (event H2 → Kacang/Ayam terbuka, tutup hari 2 bintang, Lanjut → MainMenu, daftar hari 1–3 terbuka). Simpanan user dipulihkan (sekarang versi 2, Hari 1). **Belum dicoba pemain**: target uang, teks dialog, letak panel.
+
+## Sisa pekerjaan yang dibereskan (6 Des 2026, keputusan user)
+- **Wadah terkunci**: wadah bahan (dapur telur) & topping (dapur manis) yang barang Toko-nya belum dimiliki → redup (`GembokWadah.Redup`) + gembok kecil (`ui_gembok`, field `spriteGembok` di tiap `WadahBahan`/`WadahTopping`); ketuk = "Belum punya X. Beli di Toko dulu". Dicek sekali di `Start`. `Pesanan.Tersedia(JenisTopping)` sekarang public. Topping manis: gembok di gambar topping, kotak `kotak` ikut redup.
+- **Buang martabak**: keputusan user = cukup rugi bahan, uang tidak kembali (sudah begitu; tidak diubah).
+- **Pesanan manis 4/6/8 potong** (`DataPesanan.pilihanPotong`, sama dengan telur): kalimat "dipotong empat/enam/delapan", kertas "Potong N", nilai potong = pas 1 / salah jumlah 0,3 / belum 0 ("Potongannya salah"). Garis bantu pisau manis = potong/2 − 1 tegak + 1 mendatar, mengikuti pesanan pelanggan dapur manis (`AntreanPelanggan.PelangganUntukDapur`).
+- **SFX berbasis slot**: `enum Suara` (26 kejadian) + `DataSuara` (`Assets/Resources/DataSuara.asset`, tiap slot: `fileDisarankan`, `klip[]` acak, volume) → `DataSuara.Putar(Suara.X)` lewat `AudioManager.PlaySfx`. **Semua slot masih kosong** — user mengisi file (CC0, mis. Kenney/Freesound). Urutan enum jangan diubah (indeks aset). Kait: pelanggan datang/kabur/bayar/kecewa, uang kurang (`DataPemain.Belanja`), ambil bahan/kulit, bahan & telur ke mangkuk, gumpalan pecah, rata, tuang (mangkuk & teko), minyak, goreng pas/balik/gosong/matang, potong (kedua dapur), kotak tutup (kedua dapur), buang (`TongSampahInteraksi.AnimasiTelan`), tabur gula, oles mentega (sekali), lipat, beli Toko, baris dialog, tutup hari.
+- **Tab Misi** "Per Tahap" → "Utama" (`PanelHPku.prefab`).
+- **Putar ulang Cerita**: `DialogCerita` jadi prefab `Prefabs/UI/DialogCerita.prefab`, terpasang di GamePlay & MainMenu; `CeritaUI.Putar` → `DialogCerita.Putar(c, ulang: true)` (tanpa baris "bisa dibeli"); cerita tanpa dialog (Cerita01/02) masih log.
+
 ## Skrip utama
 - `Assets/Scripts/`: `Stasiun`, `AntreanPelanggan`, `Pelanggan`, `Pesanan`, `BalonChat`, `HpPesanan`, `KotakDiMeja`, `DekorasiMeja`, `DapurManis`, `AudioManager`, `MainMenuCarMotion`.
 - `Assets/Scripts/DapurTelur/`: `Dapur` (tanpa kode geser), `PeganganDapur`, `BakiAdonan`, `WadahBahan`, `MartabakTelur`, `MangkukKocok` (baru), **`LayarKocok`** (baru), `Pengocok` (ketuk = buka layar kocok), `BotolMinyak`, `Wajan`, `AreaPotong` (tanpa oper-seret ke ScrollRect), `Pisau`, `KotakMartabak`, `KotakSiap`, `PesanDapur`, `AnimasiSpriteUI`, **`TempatSampah`** (baru).
 - `Assets/Scripts/Gameplay/` (dapur manis): `MartabakSurface`, `MartabakPrepTypes`, `ToppingPrepManager`, `WadahTopping`, `WajanMasakController` (rasio ukuran martabak), `PisauController`, `KotakPembungkusController`, `TekoAdonanController` (klik = tuang, jadi genangan), **`TaburGulaController`** (baru, toples gula), `KitchenPanController` (terkunci), `TongSampahInteraksi` (muncul saat diseret), dll.
-- `Assets/Scripts/Data/`: `DataDapurTelur`, `DataPesanan`, `DataPelanggan`, `DataItemToko`, `DataPemain` (JSON di PlayerPrefs, belum ada nomor versi).
+- `Assets/Scripts/Data/`: `DataDapurTelur`, `DataPesanan`, `DataPelanggan`, `DataItemToko`, `DataPemain` (JSON di PlayerPrefs, versi 2 + migrasi).
 - Editor: `AturImporAsetUI` (menu **Juragan Martabak/Atur Impor Aset UI**).
 
 ## Aset & data
 - Data: `Assets/Data/DataDapurTelur.asset`, `DataPesanan.asset`, `Data/Pelanggan/*.asset` (12 tokoh), `Resources/ItemToko/*.asset`.
 - Art: `Art/Gameplay/DapurTelur/...` (+ `latar_dapur_telur.png`; `lantai_dapur.png` lama tidak dipakai lagi tapi belum dihapus), `Art/Gameplay/MejaDepan/`, `Art/Makanan/martabak_a_*`, `Sprites/Toppings/Sweet/`, `Art/Karakter/Pelanggan/`, `Art/UI/Pesanan/`, `Art/Bgm/`.
 
+## Sisa kedua (6 Des 2026, keputusan user)
+- **Kotak di meja depan**: `KotakDiMeja` sekarang membuat satu Image per isi `KotakSiap.Daftar`, berjajar (jarak 320) dengan label "Telur"/"Manis" (font di-serialize). Ketuk kotak = pilih, ketuk pelanggan = `KotakDiMeja.I.Ambil()`. Image objek aslinya hanya cetakan. Ketukan pakai `KotakMejaKlik` (dibuat dari kode, satu file dengan KotakDiMeja).
+- **Buang bahan dipegang**: tong dapur telur (`TempatSampah`, field `data` = DataDapurTelur) dan dapur manis (`TongSampahInteraksi`) juga muncul saat memegang bahan/topping; ketuk = bahan ditelan tong dan **harga satu bahan/taburan dipotong** (rugi bahan). Klik kanan/Esc tetap batal gratis.
+- **Potret tokoh event**: `DataCerita.potret` (frame mulut tutup/sedikit/lebar), kosong = sprite tenang pelanggan. Prompt GPT di `PromptGPT/Event/01..03` (hasil ke `Assets/temp/event/`), belum ada gambarnya.
+- **Angka** (hitungan: 1 hari = 11 jam × 45 dtk ≈ 8 mnt; pesanan ±60–80 dtk → pemula ±5, mahir ±9 pesanan; untung bersih ±17–20 rb per pesanan):
+  - Modal awal simpanan baru Rp 50.000 (sebelumnya Rp 0 → pemain baru tidak bisa beli adonan).
+  - Target untung 3 bintang H1–H10: 80/90/100/110/120/130/140/150/160/170 rb (2 bintang = 60%). Di scene GamePlay juga.
+  - Jeda pelanggan 20–35 dtk (dari 12–22; ±15 pelanggan/hari, tetap ada yang kabur).
+  - Toko: topping H2 50 rb, H4 80 rb, H7 120 rb; alat dasar Panggangan 60 rb, Wajan 60 rb, Papan 40 rb (harga = dasar × (level+1)); dekorasi 60 rb + 30 rb per dekorasi yang sudah dibeli.
+  - Kesabaran 150 dtk, tip maks 5 rb, takaran: tidak diubah.
+
 ## Belum dikerjakan / diketahui
-- Rombak Tahap → Hari + pergantian/penutupan hari + lanjut hari tanpa batas.
-- Buang martabak (kedua dapur) belum ada konsekuensi; bahan yang dipegang tidak memunculkan tempat sampah (batal = klik kanan/Esc).
-- Daftar SFX per kejadian — disetujui, belum dikerjakan.
-- `DataPemain` belum punya nomor versi/migrasi (penting sebelum rombak ke Hari).
-- Pesanan manis belum punya jumlah potong sendiri. Lencana grade masih "+REP". Kotak di meja tidak terikat ke pelanggan tertentu.
-- `HpPesanan.cs` memakai `FindFirstObjectByType` (warning CS0618, ganti `FindAnyObjectByType`).
-- Angka harga/kesabaran/tip/takaran masih tebakan.
+- Gambar tokoh event belum ada (prompt siap). File SFX belum ada (slot kosong).
+- Angka di atas hasil hitungan kasar, belum diuji main dengan jam 45 dtk/jam (scene masih 3 dtk/jam untuk tes).
 
 ## Tips tes lewat Unity MCP
 - `execute_code` CodeDom C# 6 (tanpa fungsi lokal; namespace lengkap). **Jangan pakai `action: replay` dengan indeks tebakan** — pernah tak sengaja menjalankan Play.

@@ -22,12 +22,15 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic() => sisa = -1;   // domain reload dimatikan
 
+    // Hari baru: stok adonan penuh lagi.
+    public static void IsiUlang() => sisa = -1;
+
     public int Stok => bola.Count;
     public bool AreaKulitTerisi => areaKulit.childCount > 0;
 
     void Start()
     {
-        int harian = data.StokHarian(DataPemain.Tahap);
+        int harian = data.StokHarian(DataPemain.HariIni);
         if (sisa < 0) sisa = harian;
         SusunBola(harian, sisa);
     }
@@ -73,7 +76,8 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
         bola.RemoveAt(bola.Count - 1);
         sisa = bola.Count;
         Destroy(terakhir);
-        Instantiate(prefabMartabak, areaKulit, false);   // prefab membentang penuh; kulit melebar sendiri di MartabakTelur.Start
+        Instantiate(prefabMartabak, areaKulit, false);
+        DataSuara.Putar(Suara.AmbilKulit);   // prefab membentang penuh; kulit melebar sendiri di MartabakTelur.Start
     }
 
     // Dipakai langkah berikutnya (pindah ke wajan / tempat sampah). Sementara bisa dipanggil dari menu komponen untuk uji.

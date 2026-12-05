@@ -103,6 +103,7 @@ public class MangkukKocok : MonoBehaviour, IPointerClickHandler, IPointerDownHan
     {
         if (w.Telur && telur.Count >= data.telurMaks) { PesanDapur.Tampil("Telurnya sudah cukup"); return false; }
         if (!DataPemain.Belanja(data.HargaBahan(w.jenis))) { PesanDapur.Tampil("Uang tidak cukup"); return false; }
+        DataSuara.Putar(w.Telur ? Suara.TelurPecah : Suara.BahanMasukMangkuk);
 
         var pos = KeLokal(layarPos, 0.22f) + Random.insideUnitCircle * rt.rect.width * acak;
         var go = new GameObject(w.spriteIsian.name, typeof(RectTransform), typeof(Image));
@@ -178,6 +179,7 @@ public class MangkukKocok : MonoBehaviour, IPointerClickHandler, IPointerDownHan
 
     public void Tuang()
     {
+        DataSuara.Putar(Suara.Tuang);
         if (!Rata) return;
         var m = areaKulit.GetComponentInChildren<MartabakTelur>();
         if (m == null) { PesanDapur.Tampil("Adonan siap! Ambil kulit dulu, lalu ketuk mangkuk"); return; }

@@ -1,7 +1,7 @@
 using UnityEngine;
 using UnityEngine.UI;
 
-// Aplikasi Misi: tab Harian | Per Tahap di atas satu daftar.
+// Aplikasi Misi: tab Harian | Utama (MisiPerTahap, dibuka per hari) di atas satu daftar.
 public class MisiUI : MonoBehaviour
 {
     [SerializeField] DaftarTugasUI daftar;

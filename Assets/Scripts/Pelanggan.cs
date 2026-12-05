@@ -33,7 +33,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     public int SkorKepuasanTerakhir { get; private set; }
 
     DataPesanan data;
-    float sisa, kedipBerikut, kedipSampai;
+    float sisa, kedipBerikut, kedipSampai, kaliKesabaran = 1f;
     Suasana suasana;
     Action<Pelanggan> setelahPergi;
 
@@ -46,8 +46,10 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         lencanaGrade.gameObject.SetActive(false);
         teksBayar.gameObject.SetActive(false);
         sisa = d.kesabaran;
+        kaliKesabaran = DataItemToko.KaliKesabaran;
         Datang = Time.time;
         Menunggu = true;
+        DataSuara.Putar(Suara.PelangganDatang);
         kedipBerikut = Time.time + UnityEngine.Random.Range(2f, 5f);
         AturBalon();
         StartCoroutine(Pudar(0f, 1f));
@@ -76,7 +78,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         PerbaruiWajah();
         if (!Menunggu) return;
 
-        sisa -= Time.deltaTime;
+        sisa -= Time.deltaTime / kaliKesabaran;
         float k = Mathf.Clamp01(sisa / data.kesabaran);
         persenKesabaran.text = Mathf.CeilToInt(k * 100f) + "%";
         wajahKesabaran.sprite = k > 0.6f ? wajahSenang : k > 0.35f ? wajahBiasa : k > 0.15f ? wajahCemas : wajahMarah;
@@ -84,6 +86,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         {
             Menunggu = false;
             Bicara("Kelamaan! Aku pergi aja deh.", Suasana.Kesal);
+            HariGim.Kabur++;
+            DataSuara.Putar(Suara.PelangganKabur);
             PesanDapur.Tampil("Pelanggan pergi, kelamaan menunggu");
             StartCoroutine(Pergi(0.5f));
         }
@@ -118,9 +122,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
             PesanDapur.Tampil(KotakSiap.Daftar.Count > 0 ? "Ketuk kotak martabak dulu" : "Martabaknya belum dibuat");
             return;
         }
-        Terima(KotakSiap.Daftar[0]);
-        KotakSiap.Daftar.RemoveAt(0);
-        kotak.Pilih(false);
+        Terima(kotak.Ambil());
     }
 
     public void Terima(KotakSiap.Martabak m)
@@ -134,6 +136,9 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         int bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
         if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
         if (bayar > 0) DataPemain.TambahUang(bayar);
+        HariGim.Dilayani++;
+        DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
+        HariGim.Pendapatan += bayar;
 
         // Tampilkan skor kepuasan (%) dan ikon ekspresi di atas kepala pelanggan
         if (persenKesabaran != null) persenKesabaran.text = skorPersen + "%";

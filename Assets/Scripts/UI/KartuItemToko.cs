@@ -25,7 +25,7 @@ public class KartuItemToko : MonoBehaviour
         item = data;
         nama.text = item.nama;
         ikon.sprite = item.sprite;
-        teksSyarat.text = $"Buka di Tahap {item.tahapSyarat}";
+        teksSyarat.text = $"Buka di Hari {item.hariSyarat}";
 
         bool alat = item.kategori == KategoriItem.Peralatan;
         teksLabel.text = alat ? "Maks" : "Dimiliki";

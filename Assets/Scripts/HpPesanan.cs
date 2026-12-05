@@ -40,7 +40,7 @@ public class HpPesanan : MonoBehaviour
 
     static void BukaHp()
     {
-        var hp = FindFirstObjectByType<HPkuUI>(FindObjectsInactive.Include);
+        var hp = FindAnyObjectByType<HPkuUI>(FindObjectsInactive.Include);
         if (hp != null) hp.Buka();
     }
 

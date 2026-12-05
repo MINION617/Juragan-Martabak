@@ -37,6 +37,7 @@ public class PeganganDapur : MonoBehaviour
 
     public void Pegang(WadahBahan w)
     {
+        DataSuara.Putar(Suara.AmbilBahan);
         if (Martabak != null || Pisau != null) return;
         Bahan = w;
         img.sprite = w.spritePegang;
@@ -44,6 +45,14 @@ public class PeganganDapur : MonoBehaviour
         gambar.SetAsLastSibling();
         gambar.gameObject.SetActive(true);
         Ikuti();
+    }
+
+    // Bahan yang dipegang dibuang: kembalikan salinan gambarnya (untuk animasi tong) lalu lepas.
+    public RectTransform BuangBahan()
+    {
+        var salinan = (RectTransform)Instantiate(gambar.gameObject, gambar.parent).transform;
+        Lepas();
+        return salinan;
     }
 
     public void Lepas()

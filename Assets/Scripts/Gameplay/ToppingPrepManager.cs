@@ -108,6 +108,7 @@ public class ToppingPrepManager : MonoBehaviour
 
     public void ToggleTopping(WadahTopping wadah)
     {
+        DataSuara.Putar(Suara.AmbilBahan);
         if (wadah == null) return;
 
         if (wadahAktif == wadah && ToppingAktif == wadah.Jenis)
@@ -150,6 +151,16 @@ public class ToppingPrepManager : MonoBehaviour
             ikonKursorRect.gameObject.SetActive(ikonKursorImage.sprite != null);
             PerbaruiPosisiIkonKursor();
         }
+    }
+
+    // Topping yang dipegang dibuang ke tong: salinan ikon kursor untuk animasi, lalu lepas.
+    public RectTransform BuangTopping()
+    {
+        RectTransform salinan = null;
+        if (ikonKursorRect != null && ikonKursorRect.gameObject.activeSelf)
+            salinan = (RectTransform)Instantiate(ikonKursorRect.gameObject, ikonKursorRect.parent).transform;
+        LepasTopping();
+        return salinan;
     }
 
     public void LepasTopping()

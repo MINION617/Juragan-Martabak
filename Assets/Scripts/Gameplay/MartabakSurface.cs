@@ -628,12 +628,20 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
 
     // Sama dengan dapur telur: pisau dipegang, gesekan pertama ke atas/bawah = sayatan tegak, ke samping = mendatar,
     // garis mengikuti pisau, dilepas = terpotong. Terlipat = setengah lingkaran di bawah garis lipat y 0; terbuka = lingkaran utuh.
-    private const int GarisBantuTegak = 3;   // 3 tegak + 1 mendatar = 8 potong
+    // Garis tegak mengikuti pesanan: 4/6/8 potong = 1/2/3 tegak + 1 mendatar.
+    private static int GarisBantuTegak
+    {
+        get
+        {
+            int potong = AntreanPelanggan.I?.PelangganUntukDapur(JenisMartabak.Manis)?.Pesanan?.potong ?? 8;
+            return Mathf.Max(1, potong / 2 - 1);
+        }
+    }
     private const float RasioPinggirX = 0.47f, RasioPinggirY = 0.44f;   // pinggir setengah lingkaran yang dipotong
 
     private float LebarPotong => rectTransform.rect.width * RasioPinggirX;
     private float TinggiPotong => rectTransform.rect.height * RasioPinggirY;
-    private float XPanduan(int i) => LebarPotong * (-1f + 2f * (i + 1) / (GarisBantuTegak + 1));
+    private float XPanduan(int i, int tegak) => LebarPotong * (-1f + 2f * (i + 1) / (tegak + 1));
     private float YPanduan => sudahDilipat ? -TinggiPotong * 0.5f : 0f;
 
     // Posisi sayatan dari titik lokal pisau; dekat garis bantu ditarik pas ke garis itu. false = di luar martabak.
@@ -643,7 +651,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (vertikal)
         {
             posisi = titikLokal.x;
-            for (int i = 0; i < GarisBantuTegak; i++) if (Mathf.Abs(posisi - XPanduan(i)) < snap) posisi = XPanduan(i);
+            int tegak = GarisBantuTegak;
+            for (int i = 0; i < tegak; i++) if (Mathf.Abs(posisi - XPanduan(i, tegak)) < snap) posisi = XPanduan(i, tegak);
             return Mathf.Abs(posisi) < LebarPotong * 0.95f;
         }
         posisi = Mathf.Abs(titikLokal.y - YPanduan) < snap ? YPanduan : titikLokal.y;
@@ -661,8 +670,9 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         spritePanduanTerakhir = spriteGaris;
         wadahPanduanPotong = BuatLapisanPenuh("PanduanPotongLayer", transform);
         var warna = new Color(1f, 1f, 1f, 0.9f);
-        for (int i = 0; i < GarisBantuTegak; i++)
-            if (!SudahDipotongDi(true, XPanduan(i))) BuatGarisPotong(wadahPanduanPotong, true, XPanduan(i), spriteGaris, warna);
+        int tegak = GarisBantuTegak;
+        for (int i = 0; i < tegak; i++)
+            if (!SudahDipotongDi(true, XPanduan(i, tegak))) BuatGarisPotong(wadahPanduanPotong, true, XPanduan(i, tegak), spriteGaris, warna);
         if (!SudahDipotongDi(false, YPanduan)) BuatGarisPotong(wadahPanduanPotong, false, YPanduan, spriteGaris, warna);
     }
 
@@ -687,6 +697,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     public bool Potong(bool vertikal, float posisi, Sprite spriteSayatan)
     {
         if (!BisaDipotong || SudahDipotongDi(vertikal, posisi)) return false;
+        DataSuara.Putar(Suara.Potong);
 
         (vertikal ? xSudahDipotong : ySudahDipotong).Add(posisi);
         jumlahGarisPotong++;
@@ -820,7 +831,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (config.dioles) SpawnOlesan(config, terclamp, ukuranAktual);
         if (mentega)
         {
-            if (!menteganDibayar) { DataPemain.Belanja(config.harga); menteganDibayar = true; }
+            if (!menteganDibayar) { DataPemain.Belanja(config.harga); menteganDibayar = true; DataSuara.Putar(Suara.OlesMentega); }
             TandaiMentega(terclamp, ukuranAktual * 0.5f);
             return true;
         }
@@ -1197,6 +1208,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             wadahIsiLipat.gameObject.SetActive(false);
 
         sudahDilipat = true;
+        DataSuara.Putar(Suara.Lipat);
         siapDiberiTopping = false;
         if (gagangLipat != null) Destroy(gagangLipat.gameObject);
         yield return AnimasiFeedbackPotong();   // "plop" kecil saat tertutup

@@ -94,6 +94,7 @@ public class KotakPembungkusController : MonoBehaviour
 
     private IEnumerator SekuensKemasMartabak(MartabakSurface martabak)
     {
+        DataSuara.Putar(Suara.KotakTutup);
         sedangMengemas = true;
         if (ToppingPrepManager.Instance != null)
         {

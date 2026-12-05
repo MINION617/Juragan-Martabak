@@ -65,7 +65,21 @@ public class Pesanan
     // Bahan martabak telur boleh muncul di pesanan hanya kalau pemain sudah memilikinya.
     public static bool Tersedia(JenisBahan j)
     {
-        string id = IdToko[(int)j];
+        return DimilikiToko(IdToko[(int)j]);
+    }
+
+    // Topping manis dapur -> barang Toko. Pisang belum dijual, jadi selalu tersedia.
+    public static bool Tersedia(JenisTopping t) => DimilikiToko(t switch
+    {
+        JenisTopping.Meses => "Cokelat",
+        JenisTopping.Keju => "Keju",
+        JenisTopping.Kacang => "Kacang",
+        JenisTopping.SelaiMerah or JenisTopping.SelaiBlueberry or JenisTopping.SelaiHijau => "Selai",
+        _ => null
+    });
+
+    static bool DimilikiToko(string id)
+    {
         if (id == null) return true;
         var item = DataItemToko.Semua.FirstOrDefault(i => i.id == id);
         return item == null || item.Dimiliki;
@@ -102,11 +116,12 @@ public class Pesanan
             jenis = JenisMartabak.Manis,
             harusDipotong = true,
             harusDilipat = Random.value >= d.peluangManisTidakDilipat,
+            potong = d.pilihanPotong[Random.Range(0, d.pilihanPotong.Length)],
         };
 
         int maksTopping = Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
         int jumlahJenis = Random.Range(1, maksTopping + 1);
-        var pilihan = SemuaToppingManis.OrderBy(_ => Random.value).Take(jumlahJenis).ToList();
+        var pilihan = SemuaToppingManis.Where(Tersedia).OrderBy(_ => Random.value).Take(jumlahJenis).ToList();
 
         foreach (var t in pilihan)
         {
@@ -136,10 +151,10 @@ public class Pesanan
 
     static readonly string[] KalimatMatangDanPotong =
     {
-        "Masaknya sampai matang pas jangan gosong, terus dipotong rapi ya.",
-        "Panggang yang matang empuk jangan sampai gosong, sama sudah dipotong ya.",
-        "Tolong masak matang pas nggak gosong dan jangan lupa dipotong-potong ya.",
-        "Yang matang merata jangan gosong ya, terus dipotong sekalian."
+        "Masaknya sampai matang pas jangan gosong, terus dipotong {0} ya.",
+        "Panggang yang matang empuk jangan sampai gosong, sama dipotong {0} ya.",
+        "Tolong masak matang pas nggak gosong dan jangan lupa dipotong {0}.",
+        "Yang matang merata jangan gosong ya, terus dipotong {0} sekalian."
     };
 
     static readonly string[] KalimatTidakDilipat =
@@ -186,7 +201,7 @@ public class Pesanan
         string gabungTopping = GabungDaftarKata(daftar);
         string awalanTopping = Pilih(new[] { "Toppingnya pakai ", "Dikasih topping ", "Isinya pakai " });
         string lipat = harusDilipat ? "" : " " + Pilih(KalimatTidakDilipat);
-        string s = $"{Pilih(Pembuka)}{Pilih(PesanManisAwal)}. {awalanTopping}{gabungTopping}.{lipat} {Pilih(KalimatMatangDanPotong)} {Pilih(Penutup)}";
+        string s = $"{Pilih(Pembuka)}{Pilih(PesanManisAwal)}. {awalanTopping}{gabungTopping}.{lipat} {string.Format(Pilih(KalimatMatangDanPotong), Angka[potong])} {Pilih(Penutup)}";
         return char.ToUpper(s[0]) + s.Substring(1);
     }
 
@@ -211,7 +226,7 @@ public class Pesanan
                 barisManis.Add($"{nama} ({ket})");
             }
             barisManis.Add(harusDilipat ? "Dilipat" : "Tidak dilipat (terbuka)");
-            if (harusDipotong) barisManis.Add("Sudah dipotong");
+            if (harusDipotong) barisManis.Add($"Potong {potong}");
             return string.Join("\n", barisManis);
         }
 
@@ -317,7 +332,9 @@ public class Pesanan
             alasanTopping = "Ada topping yang tidak dipesan";
         }
 
-        float sPotong = (!harusDipotong || m.sudahDipotongManis) ? 1f : 0f;
+        // sama dengan martabak telur: jumlah pas = 1, salah jumlah = 0,3, belum dipotong = 0
+        int potonganManis = m.sudahDipotongManis ? m.jumlahPotonganManis : 1;
+        float sPotong = !harusDipotong || potonganManis == potong ? 1f : potonganManis > 1 ? 0.3f : 0f;
         float sMentega = Mathf.Clamp01(m.rataMenteganManis / 0.85f);   // 85% tertutup sudah dianggap rata
 
         string pesanMatang = m.kematanganManis == TahapKematangan.Gosong
@@ -328,7 +345,7 @@ public class Pesanan
         {
             (sMatang, pesanMatang),
             (sTopping, alasanTopping),
-            (sPotong, "Martabak belum dipotong"),
+            (sPotong, potonganManis > 1 ? "Potongannya salah" : "Martabak belum dipotong"),
             (sMentega, m.rataMenteganManis < 0.05f ? "Lupa oles mentega" : "Mentega kurang rata"),
             (m.rataAdonanManis, m.rataAdonanManis < 0.05f ? "Adonan tidak diratakan" : "Adonan kurang rata"),
             (m.nilaiGulaManis, m.nilaiGulaManis < 0.05f ? "Lupa tabur gula" : m.gulaTerlambatManis ? "Gula telat ditabur" : "Gula terlalu cepat"),

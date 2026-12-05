@@ -7,7 +7,8 @@ using UnityEngine;
 public static class DataPemain
 {
     const string KunciSimpan = "JuraganMartabak_Save";
-    const int LevelPerTahap = 10, JumlahTahap = 3;
+    const int Versi = 2;           // 1 = tahap 1–3 × 10 level; 2 = hari
+    public const int HariCerita = 10;  // hari bercerita; sesudahnya hari berlanjut dengan angka hari 10
 
     [Serializable] struct LevelAlatEntri { public string id; public int level; }
     [Serializable] struct TugasEntri { public string id; public int progres; public bool diklaim; }
@@ -16,9 +17,11 @@ public static class DataPemain
     [Serializable]
     class Isi
     {
-        public int uang;
-        public int tahap = 1;
-        public int[] bintang = new int[JumlahTahap * LevelPerTahap];
+        public int versi;          // tanpa nilai awal: simpanan lama tidak punya kolom ini -> 0
+        public int uang = 50000;  // modal awal simpanan baru: cukup untuk bahan ±3 pesanan
+        public int tahap = 1;      // hanya untuk migrasi dari versi 1
+        public int hariTerbuka = 1;               // hari terjauh yang boleh dimainkan
+        public List<int> bintangHari = new List<int>();   // indeks 0 = hari 1, hasil terbaik
         public List<string> itemDimiliki = new List<string>();
         public List<LevelAlatEntri> levelAlat = new List<LevelAlatEntri>();
         public List<string> ceritaTerbuka = new List<string>();
@@ -34,10 +37,22 @@ public static class DataPemain
 
     // Domain reload dimatikan di project ini, jadi static harus dikosongkan tiap masuk Play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() { isi = null; UangBerubah = null; DipakaiBerubah = null; }
+    static void ResetStatic() { isi = null; UangBerubah = null; DipakaiBerubah = null; hariIni = 0; }
 
     public static int Uang => D.uang;
-    public static int Tahap { get => D.tahap; set { D.tahap = Mathf.Clamp(value, 1, JumlahTahap); Simpan(); } }
+
+    public static int HariTerbuka => D.hariTerbuka;
+
+    // Hari yang sedang/akan dimainkan (dipilih di Menu Pagi). Tidak disimpan; bawaan = hari terjauh.
+    static int hariIni;
+    public static int HariIni
+    {
+        get => hariIni > 0 ? hariIni : D.hariTerbuka;
+        set => hariIni = Mathf.Clamp(value, 1, D.hariTerbuka);
+    }
+
+    // Indeks angka per hari (0 = hari 1); lewat hari 10 memakai angka hari 10.
+    public static int IndeksHari(int hari) => Mathf.Clamp(hari, 1, HariCerita) - 1;
 
     public static void TambahUang(int jumlah)
     {
@@ -50,7 +65,7 @@ public static class DataPemain
 
     public static bool Belanja(int biaya)
     {
-        if (!BisaBayar(biaya)) return false;
+        if (!BisaBayar(biaya)) { DataSuara.Putar(Suara.UangKurang); return false; }
         TambahUang(-biaya);
         return true;
     }
@@ -134,26 +149,19 @@ public static class DataPemain
         Simpan();
     }
 
-    // tahap 1–3, level 1–10, bintang 0–3. Hanya hasil terbaik yang disimpan.
-    public static void SetBintang(int tahap, int level, int bintang)
+    // Simpan hasil hari (bintang terbaik) dan buka hari berikutnya kalau ini hari terjauh.
+    public static void SelesaiHari(int hari, int bintang)
     {
-        int i = IndeksLevel(tahap, level);
-        bintang = Mathf.Clamp(bintang, 0, 3);
-        if (bintang <= D.bintang[i]) return;
-        D.bintang[i] = bintang;
+        while (D.bintangHari.Count < hari) D.bintangHari.Add(0);
+        D.bintangHari[hari - 1] = Mathf.Max(D.bintangHari[hari - 1], Mathf.Clamp(bintang, 0, 3));
+        if (hari >= D.hariTerbuka) D.hariTerbuka = hari + 1;
+        hariIni = 0;
         Simpan();
     }
 
-    public static int GetBintang(int tahap, int level) => D.bintang[IndeksLevel(tahap, level)];
+    public static int BintangHari(int hari) => hari >= 1 && hari <= D.bintangHari.Count ? D.bintangHari[hari - 1] : 0;
 
-    public static int TotalBintang() => D.bintang.Sum();
-
-    static int IndeksLevel(int tahap, int level)
-    {
-        if (tahap < 1 || tahap > JumlahTahap || level < 1 || level > LevelPerTahap)
-            throw new ArgumentOutOfRangeException($"tahap {tahap}, level {level}");
-        return (tahap - 1) * LevelPerTahap + (level - 1);
-    }
+    public static int TotalBintang() => D.bintangHari.Sum();
 
     public static void Muat()
     {
@@ -164,9 +172,24 @@ public static class DataPemain
             try { JsonUtility.FromJsonOverwrite(json, isi); }
             catch (ArgumentException e) { Debug.LogWarning($"[DataPemain] Data simpan rusak, mulai dari awal: {e.Message}"); isi = new Isi(); }
         }
-        if (isi.bintang == null || isi.bintang.Length != JumlahTahap * LevelPerTahap)
-            Array.Resize(ref isi.bintang, JumlahTahap * LevelPerTahap);
+        if (json == "") isi.versi = Versi;
+        if (isi.versi < Versi) Migrasi();
         UangBerubah?.Invoke();
+    }
+
+    // v1 -> v2: tahap jadi hari terbuka (tahap 1/2/3 = hari 1/4/8, sama dengan tebakan lama di Wajan).
+    // Bintang v1 tidak pernah diisi gim, jadi dibuang.
+    static void Migrasi()
+    {
+        if (isi.versi < 2)
+        {
+            isi.hariTerbuka = new[] { 1, 4, 8 }[Mathf.Clamp(isi.tahap, 1, 3) - 1];
+            // event cerita di hari yang sudah terlewati dianggap sudah dilihat, supaya toppingnya tidak terkunci
+            foreach (var c in DataCerita.Semua)
+                if (c.hari > 0 && c.hari < isi.hariTerbuka && !isi.ceritaTerbuka.Contains(c.id)) isi.ceritaTerbuka.Add(c.id);
+        }
+        isi.versi = Versi;
+        Simpan();
     }
 
     public static void Simpan()
@@ -179,13 +202,14 @@ public static class DataPemain
     {
         PlayerPrefs.DeleteKey(KunciSimpan);
         PlayerPrefs.Save();
-        isi = new Isi();
+        isi = new Isi { versi = Versi };
+        hariIni = 0;
         UangBerubah?.Invoke();
         DipakaiBerubah?.Invoke();
     }
 
     public static string Ringkasan() =>
-        $"Uang Rp {D.uang:N0}, Tahap {D.tahap}, Bintang {TotalBintang()}/{D.bintang.Length * 3}, " +
+        $"Uang Rp {D.uang:N0}, Versi {D.versi}, Hari {D.hariTerbuka}, Bintang {TotalBintang()}, " +
         $"Item [{string.Join(", ", D.itemDimiliki)}], Alat [{string.Join(", ", D.levelAlat.Select(e => $"{e.id}:{e.level}"))}], " +
         $"Cerita [{string.Join(", ", D.ceritaTerbuka)}], Dipakai [{string.Join(", ", D.dipakai.Select(e => $"{e.slot}:{e.id}"))}], " +
         $"Tugas [{string.Join(", ", D.tugas.Select(e => $"{e.id}:{e.progres}{(e.diklaim ? "✓" : "")}"))}]";

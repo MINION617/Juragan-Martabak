@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Panggangan Manis
   kategori: 2
   sprite: {fileID: 21300000, guid: fccd669e9c565f942bb61b9ae5290d6f, type: 3}
-  hargaDasar: 120000
+  hargaDasar: 60000
   levelMaks: 4
-  tahapSyarat: 0
+  hariSyarat: 0
+  ceritaSyarat: {fileID: 0}
   dimilikiAwal: 0
+  slot: 

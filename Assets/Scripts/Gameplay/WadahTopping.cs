@@ -18,6 +18,8 @@ public class WadahTopping : MonoBehaviour, IPointerClickHandler
     [SerializeField] private Color warnaNormal = Color.white;
     [SerializeField] private Color warnaTerpilih = new Color(1f, 0.94f, 0.65f, 1f);
     [SerializeField] private Transform targetSkalaVisual;
+    [SerializeField] private Sprite spriteGembok;
+    private bool terkunci;
     [SerializeField, Min(1f)] private float skalaTerpilih = 1.08f;
 
     private Vector3 skalaAwal = Vector3.one;
@@ -46,6 +48,14 @@ public class WadahTopping : MonoBehaviour, IPointerClickHandler
 
     private void Start()
     {
+        terkunci = !Pesanan.Tersedia(jenis);
+        if (terkunci)
+        {
+            warnaNormal = GembokWadah.Redup;   // SetTerpilih(false) mengembalikan kotak ke warna ini
+            if (targetHighlight != null) targetHighlight.color = warnaNormal;
+            var img = GetComponent<Image>();   // gembok di gambar topping (di atas kotaknya)
+            GembokWadah.Pasang(img != null ? img : targetHighlight, spriteGembok);
+        }
         if (ToppingPrepManager.Instance != null)
         {
             ToppingPrepManager.Instance.DaftarkanWadah(this);
@@ -64,6 +74,7 @@ public class WadahTopping : MonoBehaviour, IPointerClickHandler
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (ToppingPrepManager.Instance == null) return;
+        if (terkunci) { GembokWadah.PesanBelumPunya(Pesanan.NamaToppingManis(jenis)); return; }
 
         ToppingPrepManager.Instance.ToggleTopping(this);
     }

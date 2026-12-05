@@ -14,7 +14,8 @@ public class DataTugas : ScriptableObject
     [TextArea] public string deskripsi;
     public int target = 1;
     public int hadiahUang;
-    public int tahapSyarat = 1;   // Misi Per Tahap terkunci sampai pemain mencapai tahap ini
+    [UnityEngine.Serialization.FormerlySerializedAs("tahapSyarat")]
+    public int hariSyarat = 1;   // Misi Per Tahap terkunci sampai hari ini terbuka
 
     public static DataTugas[] Semua => Resources.LoadAll<DataTugas>("Tugas");
 
@@ -25,7 +26,7 @@ public class DataTugas : ScriptableObject
         get
         {
             if (DataPemain.TugasDiklaim(id)) return StatusTugas.Diklaim;
-            if (DataPemain.Tahap < tahapSyarat) return StatusTugas.Terkunci;
+            if (DataPemain.HariTerbuka < hariSyarat) return StatusTugas.Terkunci;
             return Progres >= target ? StatusTugas.BisaDiklaim : StatusTugas.Aktif;
         }
     }

@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Kacang
   kategori: 0
   sprite: {fileID: 21300000, guid: 0750d09ae1e2564418568ca848396335, type: 3}
-  hargaDasar: 40000
+  hargaDasar: 50000
   levelMaks: 1
-  tahapSyarat: 1
+  hariSyarat: 2
+  ceritaSyarat: {fileID: 11400000, guid: 383a73fdd476b9240ba71095d697039a, type: 2}
   dimilikiAwal: 0
+  slot: 

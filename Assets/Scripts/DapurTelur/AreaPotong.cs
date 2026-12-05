@@ -111,6 +111,7 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
         var m = Isi;
         if (m == null || !Arahkan(m, e.position, out bool vertikal, out float posisi)) return;
         if (!m.Sayat(vertikal, posisi, vertikal ? sayatanVertikal : sayatanHorizontal)) return;
+        DataSuara.Putar(Suara.Potong);
         foreach (var g in daftarGaris)   // garis bantu yang sudah terpotong di dekatnya disembunyikan supaya sayatannya terlihat
             if (g.vertikal == vertikal && Mathf.Abs(g.posisi - posisi) < 0.06f) g.garis.SetActive(false);
     }

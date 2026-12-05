@@ -119,6 +119,18 @@ Transparent background, no readable text.
 
 ---
 
+### Dekorasi versi scene (tampil di meja depan) — ✅ SELESAI 6 Des, di `Art/Gameplay/MejaDepan/Dekorasi/`
+Dekorasi 1–5 sekarang tampil di GamePlay (6 Des), sementara memakai ikon Toko. Gambar scene tanpa kartu/latar, gaya sama dengan barang meja depan.
+Prompt & referensi: `PromptGPT/Gameplay/06..10_dekor_*/` (awali chat dengan `PromptGPT/Gameplay/00_gaya_tempel_sekali_di_awal`). Hasil ke `Assets/temp/dekorasi/`.
+
+| # | Folder | Hasil | Objek scene |
+|---|---|---|---|
+| 1 | `06_dekor_tanaman_pot` | `dekor_tanaman_pot.png` (persegi) | `Background/DekorTanamanPot` |
+| 2 | `07_dekor_lampu_gantung` | `dekor_lampu_gantung.png` (lanskap) | `Background/DekorLampuGantung` |
+| 3 | `08_dekor_papan_kapur` | `dekor_papan_kapur.png` (persegi) | `Background/DekorPapanKapur` |
+| 4 | `09_dekor_radio` | `dekor_radio.png` (persegi) | `MejaDepan/DekorRadio` |
+| 5 | `10_dekor_bendera` | `dekor_bendera.png` (lanskap) | `Background/DekorBendera` |
+
 ## B. Opsional (pemanis tampilan Toko)
 
 ### Papan judul "TOKO"

@@ -5,8 +5,8 @@ using UnityEngine.Serialization;
 [CreateAssetMenu(menuName = "Juragan Martabak/Data Dapur Telur")]
 public class DataDapurTelur : ScriptableObject
 {
-    [Tooltip("Jumlah bola adonan per hari, indeks 0 = Tahap 1.")]
-    public int[] stokPerTahap = { 8, 10, 12 };
+    [Tooltip("Jumlah bola adonan per hari, indeks 0 = hari 1; lewat ujung memakai angka terakhir.")]
+    public int[] stokPerHari = { 8, 8, 8, 10, 10, 10, 10, 12, 12, 12 };
 
     [Min(0.05f)] public float durasiKulit = 0.6f;
     [FormerlySerializedAs("durasiSendok")]
@@ -49,5 +49,5 @@ public class DataDapurTelur : ScriptableObject
     [Tooltip("Batas telur di satu kulit (resep biasa 2, Telur Spesial 4).")]
     [Min(1)] public int telurMaks = 4;
 
-    public int StokHarian(int tahap) => stokPerTahap[Mathf.Clamp(tahap, 1, stokPerTahap.Length) - 1];
+    public int StokHarian(int hari) => stokPerHari[Mathf.Clamp(hari, 1, stokPerHari.Length) - 1];
 }

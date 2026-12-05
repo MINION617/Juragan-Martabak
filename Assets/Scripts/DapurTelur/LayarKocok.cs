@@ -99,6 +99,7 @@ public class LayarKocok : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
         {
             // "Rata!" meletup, cipratan melingkar, lalu jeda sebentar supaya mangkuk rata sempat terlihat
             petunjuk.text = "Rata!";
+            DataSuara.Putar(Suara.AdonanRata);
             pukul = 1f;
             for (int i = 0; i < 12; i++) Tetes(Vector2.zero, Quaternion.Euler(0f, 0f, i * 30f) * Vector2.right, 1.3f);
             const float letup = 0.25f;
@@ -152,6 +153,7 @@ public class LayarKocok : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
         bool rata = mangkuk.Gosok(pos, jarak);
         if (mangkuk.SisaGumpalan < sisaLalu)
         {
+            DataSuara.Putar(Suara.GumpalanPecah);
             pukul = 1f;   // gumpalan pecah: mangkuk tertonjok + cipratan dari kepala pengocok
             for (int i = 0; i < 5; i++) Tetes(KepalaPengocok(), Random.insideUnitCircle.normalized, 1f);
         }

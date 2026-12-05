@@ -1,0 +1,24 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42127c21bd40b5149a974762cad96dd7, type: 3}
+  m_Name: Event_H2
+  m_EditorClassIdentifier: Assembly-CSharp::DataCerita
+  id: EventH2
+  judul: Paket dari Pasar
+  thumbnail: {fileID: 21300000, guid: d1e337fb00dc670469df0dd969f37afe, type: 3}
+  hari: 2
+  tokoh: {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
+  dialog:
+  - Permisi, Juragan! Paket dari Pasar Kembang, atas nama warung ini.
+  - '> Paket? Perasaan saya nggak pesan apa-apa, Bang.'
+  - Titipan pemasok langganan Pak Kumis. Katanya martabak tanpa kacang itu kayak ojek tanpa helm!
+  - Isinya kacang sangrai sama ayam suwir. Mulai sekarang mereka mau kirim ke sini juga.

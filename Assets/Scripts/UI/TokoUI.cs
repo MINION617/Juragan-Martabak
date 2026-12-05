@@ -14,6 +14,7 @@ public class TokoUI : MonoBehaviour
     public void Buka()
     {
         gameObject.SetActive(true);
+        tab[(int)KategoriItem.Resep].gameObject.SetActive(false);   // resep spesial belum dirancang
         PilihTab(0);
     }
 
@@ -26,7 +27,7 @@ public class TokoUI : MonoBehaviour
 
         foreach (Transform anak in isi) Destroy(anak.gameObject);
         var barang = DataItemToko.Semua.Where(d => (int)d.kategori == kategori)
-                                       .OrderBy(d => d.tahapSyarat).ThenBy(d => d.name);
+                                       .OrderBy(d => d.hariSyarat).ThenBy(d => d.name);
         foreach (var item in barang) Instantiate(prefabKartu, isi).Isi(item);
 
         scroll.horizontalNormalizedPosition = 0f;

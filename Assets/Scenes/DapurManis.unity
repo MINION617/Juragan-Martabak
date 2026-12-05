@@ -383,6 +383,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 53290466}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!1 &64640233
 GameObject:
@@ -597,6 +598,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 80025248}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!1 &105437752
 GameObject:
@@ -766,6 +768,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 171755133}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!1 &200212985
 GameObject:
@@ -2358,6 +2361,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 859383702}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!114 &859383704
 MonoBehaviour:
@@ -2989,6 +2993,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 958866244}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!1 &1063544132
 GameObject:
@@ -3307,6 +3312,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 1235386110}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!114 &1235386112
 MonoBehaviour:
@@ -5247,6 +5253,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 1908961032}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!114 &1908961034
 MonoBehaviour:
@@ -5770,6 +5777,7 @@ MonoBehaviour:
   warnaNormal: {r: 1, g: 1, b: 1, a: 1}
   warnaTerpilih: {r: 1, g: 0.94, b: 0.65, a: 1}
   targetSkalaVisual: {fileID: 2098260687}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   skalaTerpilih: 1.08
 --- !u!114 &2098260689
 MonoBehaviour:

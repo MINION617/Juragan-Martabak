@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Papan Pesanan
   kategori: 2
   sprite: {fileID: 21300000, guid: c4f00f6997774c44aa092a9ee3e2e5ce, type: 3}
-  hargaDasar: 50000
+  hargaDasar: 40000
   levelMaks: 5
-  tahapSyarat: 0
+  hariSyarat: 0
+  ceritaSyarat: {fileID: 0}
   dimilikiAwal: 0
+  slot: 

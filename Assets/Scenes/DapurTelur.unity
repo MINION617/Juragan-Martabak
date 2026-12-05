@@ -490,6 +490,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 4
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat:
   - {fileID: 21300000, guid: 160bb054a0b482c44a3a053932c661a4, type: 3}
   - {fileID: 21300000, guid: e9ee5bf3bbf88374bbf24e8bfd4a0ae4, type: 3}
@@ -640,6 +641,9 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::TempatSampah
   posisiMuncul: {x: 780, y: -360}
   kecepatan: 2500
+  offsetMulut: {x: 0, y: 185}
+  durasiBuang: 0.48
+  data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
 --- !u!1 &109322773
 GameObject:
   m_ObjectHideFlags: 0
@@ -1683,6 +1687,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 0
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat: []
   spriteIsian: {fileID: 21300000, guid: 2de766ae0a4fda04eb6d0d62b8ad06de, type: 3}
   skalaIsian: 1
@@ -2613,6 +2618,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 6
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat:
   - {fileID: 21300000, guid: 55b3ff7f48447b4499cc045dbd596209, type: 3}
   - {fileID: 21300000, guid: cc83b5441b2496b41a4f49c88898bc97, type: 3}
@@ -3379,6 +3385,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 2
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat:
   - {fileID: 21300000, guid: 07a0f3fef1822d341a47ac217a72fa8a, type: 3}
   - {fileID: 21300000, guid: ab22b299a5a019949a4e4465903252f6, type: 3}
@@ -3784,6 +3791,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 3
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat:
   - {fileID: 21300000, guid: f8607a0b212309c4ab8edd1f4d5c8469, type: 3}
   - {fileID: 21300000, guid: df62346bd227dde4da3e968fe0ea72ad, type: 3}
@@ -4144,6 +4152,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 5
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat:
   - {fileID: 21300000, guid: 7c9167c59649b784e8278a90a7154523, type: 3}
   - {fileID: 21300000, guid: df32f95c5e3c28043b4aa04c6f699fd8, type: 3}
@@ -5086,6 +5095,7 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::WadahBahan
   jenis: 1
   data: {fileID: 11400000, guid: 2de9f04d324ea714da84b213d1070e40, type: 2}
+  spriteGembok: {fileID: 21300000, guid: 997883563312cea40bae2c8500a4c44a, type: 3}
   frameAngkat: []
   spriteIsian: {fileID: 21300000, guid: 97ca3139807e1594393f4902ea1b5c24, type: 3}
   skalaIsian: 1

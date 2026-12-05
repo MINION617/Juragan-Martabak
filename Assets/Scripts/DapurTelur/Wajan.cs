@@ -54,9 +54,8 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
     float sapuan, lebarHijau, pusatHijau, waktu, posisi, pop, goyang;
     Coroutine balik;
 
-    // shortcut: "hari" ditebak dari Tahap (1→1, 2→4, 3→8) sampai sistem 10 hari dibuat.
-    int Hari => hariUji > 0 ? hariUji : new[] { 1, 4, 8 }[Mathf.Clamp(DataPemain.Tahap, 1, 3) - 1];
-    int Tingkat => Mathf.Clamp(DataPemain.LevelAlat(IdAlat), 0, spriteWajan.Length - 1);
+    int Hari => hariUji > 0 ? hariUji : DataPemain.HariIni;
+    int Tingkat => Mathf.Clamp(DataPemain.LevelAlat(IdAlat) - 1, 0, spriteWajan.Length - 1);
     bool Selesai(MartabakTelur m) => m.Masak >= data.batasMatang;
 
     void Awake()
@@ -68,6 +67,7 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
 
     public void TuangMinyak()
     {
+        DataSuara.Putar(Suara.Minyak);
         Berminyak = true;
         StartCoroutine(MinyakMenyebar());
     }
@@ -126,6 +126,8 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
         bool kenaMerah = !kenaHijau && (posisi < data.lebarMerah || posisi > 1f - data.lebarMerah);
         if (kenaHijau) hijau++;
         if (kenaMerah) m.TandaGosong++;
+        DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);
+        if (hijau >= target && m.TandaGosong < 2) DataSuara.Putar(Suara.Matang);
 
         float masakBaru = m.TandaGosong >= 2 ? 1f : hijau >= target ? data.batasMatang : hijau > 0 ? data.batasKurangMatang : m.Masak;
         if (m.TandaGosong >= 2) PesanDapur.Tampil("Gosong!");

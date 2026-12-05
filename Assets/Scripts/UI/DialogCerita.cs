@@ -1,0 +1,86 @@
+using System.Linq;
+using TMPro;
+using UnityEngine;
+using UnityEngine.EventSystems;
+using UnityEngine.UI;
+
+// Dialog event cerita di meja depan: tokoh besar dari bawah layar + balon chat besar (ekor ke tokoh; ucapan pemain tanpa ekor),
+// nama + teks yang diketik; ketuk = lanjut.
+// Gim dijeda (timeScale 0) selama dialog. Selesai = cerita terbuka -> barang Toko yang menunggu cerita ini terbuka.
+public class DialogCerita : MonoBehaviour, IPointerClickHandler
+{
+    [SerializeField] Image potret;
+    [SerializeField] Image balon;
+    [SerializeField] Sprite balonTokoh, balonPemain;
+    [SerializeField] TMP_Text nama, teks;
+    [SerializeField] float hurufPerDetik = 40f;
+    [SerializeField] float framePerDetik = 8f;
+
+    DataCerita cerita;
+    string[] baris;
+    int indeks;
+    float mulai;
+    bool pemain;
+
+    public bool Tampil => gameObject.activeSelf;
+
+    // ulang = diputar dari aplikasi Cerita: tanpa baris "bisa dibeli".
+    public void Putar(DataCerita c, bool ulang = false)
+    {
+        cerita = c;
+        var buka = ulang ? new string[0] : DataItemToko.Semua.Where(i => i.ceritaSyarat == c).Select(i => i.nama).ToArray();
+        baris = buka.Length == 0 ? c.dialog
+            : c.dialog.Append($"> Asyik! {string.Join(" & ", buka)} bisa dibeli di Toko mulai besok pagi.").ToArray();
+        indeks = -1;
+        Time.timeScale = 0f;
+        gameObject.SetActive(true);
+        transform.SetAsLastSibling();
+        Berikut();
+    }
+
+    void Berikut()
+    {
+        indeks++;
+        if (indeks >= baris.Length) { Selesai(); return; }
+        string b = baris[indeks];
+        pemain = b.StartsWith(">");
+        teks.text = pemain ? b.Substring(1).TrimStart() : b;
+        teks.maxVisibleCharacters = 0;
+        nama.text = pemain ? "Kamu" : cerita.tokoh != null ? cerita.tokoh.nama : "";
+        potret.color = pemain ? new Color(0.55f, 0.55f, 0.55f) : Color.white;
+        balon.sprite = pemain ? balonPemain : balonTokoh;
+        mulai = Time.unscaledTime;
+        DataSuara.Putar(Suara.DialogBaris);
+    }
+
+    bool Mengetik => teks.maxVisibleCharacters < teks.text.Length;
+
+    void Update()
+    {
+        float umur = Time.unscaledTime - mulai;
+        teks.maxVisibleCharacters = Mathf.Min(teks.text.Length, Mathf.FloorToInt(umur * hurufPerDetik));
+        // balon meletup tiap baris baru (ease-out-back)
+        float k = Mathf.Clamp01(umur / 0.18f) - 1f;
+        balon.transform.localScale = Vector3.one * (1f + k * k * (2.7f * k + 1.7f) * 0.15f);
+        var frame = cerita.potret != null && cerita.potret.Length > 0 ? cerita.potret : cerita.tokoh != null ? cerita.tokoh.tenang : null;
+        if (frame == null || frame.Length == 0) return;
+        // mulut bergerak hanya saat tokoh yang bicara
+        int f = Mengetik && !pemain ? Mathf.FloorToInt(Time.unscaledTime * framePerDetik) % frame.Length : 0;
+        potret.sprite = frame[f];
+    }
+
+    public void OnPointerClick(PointerEventData e)
+    {
+        if (Mengetik) teks.maxVisibleCharacters = teks.text.Length;
+        else Berikut();
+    }
+
+    void Selesai()
+    {
+        DataPemain.BukaCerita(cerita.id);
+        Time.timeScale = 1f;
+        gameObject.SetActive(false);
+    }
+
+    void OnDisable() { if (Time.timeScale == 0f) Time.timeScale = 1f; }
+}

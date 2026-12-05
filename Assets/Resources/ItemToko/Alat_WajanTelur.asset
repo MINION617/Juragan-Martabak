@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Wajan Telur
   kategori: 2
   sprite: {fileID: 21300000, guid: 4c679ce0d1d534a45b05340cc351f7a6, type: 3}
-  hargaDasar: 100000
-  levelMaks: 2
-  tahapSyarat: 0
+  hargaDasar: 60000
+  levelMaks: 3
+  hariSyarat: 0
+  ceritaSyarat: {fileID: 0}
   dimilikiAwal: 0
+  slot: 

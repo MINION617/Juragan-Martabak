@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 322c68ff05700bf4b8f4bc2443e79700, type: 3}
   m_Name: DataDapurTelur
   m_EditorClassIdentifier: Assembly-CSharp::DataDapurTelur
-  stokPerTahap: 080000000a0000000c000000i
+  stokPerHari: 0800000008000000080000000a0000000a0000000a0000000a0000000c0000000c0000000c000000
   durasiKulit: 0.6
   durasiAngkat: 0.4
   durasiPecah: 0.6

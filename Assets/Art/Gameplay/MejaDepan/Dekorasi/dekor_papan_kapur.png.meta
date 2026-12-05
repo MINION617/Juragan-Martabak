@@ -1,0 +1,704 @@
+fileFormatVersion: 2
+guid: 91a5c94974a3c8448a6ac891e5433343
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -3676474166329662474
+    second: dekor_papan_kapur_0
+  - first:
+      213: -8840522018944763749
+    second: dekor_papan_kapur_1
+  - first:
+      213: -2040294219813441059
+    second: dekor_papan_kapur_2
+  - first:
+      213: 7508710407880496920
+    second: dekor_papan_kapur_3
+  - first:
+      213: -8371347292069503322
+    second: dekor_papan_kapur_4
+  - first:
+      213: -2599619692189334079
+    second: dekor_papan_kapur_5
+  - first:
+      213: -5504821265495187906
+    second: dekor_papan_kapur_6
+  - first:
+      213: -7948966936000424325
+    second: dekor_papan_kapur_7
+  - first:
+      213: 190494556231705702
+    second: dekor_papan_kapur_8
+  - first:
+      213: 7889135147224174315
+    second: dekor_papan_kapur_9
+  - first:
+      213: -3288279488803447677
+    second: dekor_papan_kapur_10
+  - first:
+      213: 1540420337895251429
+    second: dekor_papan_kapur_11
+  - first:
+      213: -6939147092320210535
+    second: dekor_papan_kapur_12
+  - first:
+      213: 3794290546066109639
+    second: dekor_papan_kapur_13
+  - first:
+      213: 7169665369082172342
+    second: dekor_papan_kapur_14
+  - first:
+      213: 8706262310938767924
+    second: dekor_papan_kapur_15
+  - first:
+      213: 1431712792563127726
+    second: dekor_papan_kapur_16
+  - first:
+      213: 6031406322106793615
+    second: dekor_papan_kapur_17
+  - first:
+      213: -3094792063170635714
+    second: dekor_papan_kapur_18
+  - first:
+      213: 5552057047648457287
+    second: dekor_papan_kapur_19
+  - first:
+      213: 69110195888623095
+    second: dekor_papan_kapur_20
+  - first:
+      213: -4634561030481722133
+    second: dekor_papan_kapur_21
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 0
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: dekor_papan_kapur_0
+      rect:
+        serializedVersion: 2
+        x: 5
+        y: 0
+        width: 1019
+        height: 1020
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6f3250a793a8afcc0800000000000000
+      internalID: -3676474166329662474
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_1
+      rect:
+        serializedVersion: 2
+        x: 445
+        y: 1013
+        width: 14
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9837c71018205580800000000000000
+      internalID: -8840522018944763749
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_2
+      rect:
+        serializedVersion: 2
+        x: 509
+        y: 1015
+        width: 22
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dd1bcbe873b6fa3e0800000000000000
+      internalID: -2040294219813441059
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_3
+      rect:
+        serializedVersion: 2
+        x: 498
+        y: 996
+        width: 19
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 817def6455c443860800000000000000
+      internalID: 7508710407880496920
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_4
+      rect:
+        serializedVersion: 2
+        x: 3
+        y: 888
+        width: 54
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6aed4ccbdfff2db80800000000000000
+      internalID: -8371347292069503322
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_5
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 881
+        width: 7
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1c5c1ffc9ab4cebd0800000000000000
+      internalID: -2599619692189334079
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_6
+      rect:
+        serializedVersion: 2
+        x: 53
+        y: 887
+        width: 16
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e3e942e8932fa93b0800000000000000
+      internalID: -5504821265495187906
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_7
+      rect:
+        serializedVersion: 2
+        x: 68
+        y: 806
+        width: 8
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b769e58efa89fa190800000000000000
+      internalID: -7948966936000424325
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_8
+      rect:
+        serializedVersion: 2
+        x: 75
+        y: 804
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 66426d32ac5c4a200800000000000000
+      internalID: 190494556231705702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_9
+      rect:
+        serializedVersion: 2
+        x: 959
+        y: 807
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: bee88533e96db7d60800000000000000
+      internalID: 7889135147224174315
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_10
+      rect:
+        serializedVersion: 2
+        x: 59
+        y: 771
+        width: 14
+        height: 25
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38cdaab1a3fad52d0800000000000000
+      internalID: -3288279488803447677
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_11
+      rect:
+        serializedVersion: 2
+        x: 945
+        y: 626
+        width: 6
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 5ed9805c22ca06510800000000000000
+      internalID: 1540420337895251429
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_12
+      rect:
+        serializedVersion: 2
+        x: 950
+        y: 623
+        width: 8
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 991b1161c7233bf90800000000000000
+      internalID: -6939147092320210535
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_13
+      rect:
+        serializedVersion: 2
+        x: 996
+        y: 315
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7c4b4ec062708a430800000000000000
+      internalID: 3794290546066109639
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_14
+      rect:
+        serializedVersion: 2
+        x: 998
+        y: 304
+        width: 13
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b3109aaaa4cf7360800000000000000
+      internalID: 7169665369082172342
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_15
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 292
+        width: 13
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 43270eca17bd2d870800000000000000
+      internalID: 8706262310938767924
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_16
+      rect:
+        serializedVersion: 2
+        x: 999
+        y: 166
+        width: 15
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ea59b1503377ed310800000000000000
+      internalID: 1431712792563127726
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_17
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 176
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f8e783d181cd3b350800000000000000
+      internalID: 6031406322106793615
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_18
+      rect:
+        serializedVersion: 2
+        x: 935
+        y: 52
+        width: 14
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e381405f3071d05d0800000000000000
+      internalID: -3094792063170635714
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_19
+      rect:
+        serializedVersion: 2
+        x: 484
+        y: 41
+        width: 11
+        height: 7
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7425ac1087edc0d40800000000000000
+      internalID: 5552057047648457287
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_20
+      rect:
+        serializedVersion: 2
+        x: 70
+        y: 0
+        width: 20
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7fd8c446b5785f000800000000000000
+      internalID: 69110195888623095
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: dekor_papan_kapur_21
+      rect:
+        serializedVersion: 2
+        x: 535
+        y: 0
+        width: 6
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: be4c4483c4bbeafb0800000000000000
+      internalID: -4634561030481722133
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      dekor_papan_kapur_0: -3676474166329662474
+      dekor_papan_kapur_1: -8840522018944763749
+      dekor_papan_kapur_10: -3288279488803447677
+      dekor_papan_kapur_11: 1540420337895251429
+      dekor_papan_kapur_12: -6939147092320210535
+      dekor_papan_kapur_13: 3794290546066109639
+      dekor_papan_kapur_14: 7169665369082172342
+      dekor_papan_kapur_15: 8706262310938767924
+      dekor_papan_kapur_16: 1431712792563127726
+      dekor_papan_kapur_17: 6031406322106793615
+      dekor_papan_kapur_18: -3094792063170635714
+      dekor_papan_kapur_19: 5552057047648457287
+      dekor_papan_kapur_2: -2040294219813441059
+      dekor_papan_kapur_20: 69110195888623095
+      dekor_papan_kapur_21: -4634561030481722133
+      dekor_papan_kapur_3: 7508710407880496920
+      dekor_papan_kapur_4: -8371347292069503322
+      dekor_papan_kapur_5: -2599619692189334079
+      dekor_papan_kapur_6: -5504821265495187906
+      dekor_papan_kapur_7: -7948966936000424325
+      dekor_papan_kapur_8: 190494556231705702
+      dekor_papan_kapur_9: 7889135147224174315
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

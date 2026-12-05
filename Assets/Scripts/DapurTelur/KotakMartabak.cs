@@ -37,6 +37,7 @@ public class KotakMartabak : MonoBehaviour, IPointerClickHandler
 
     IEnumerator TutupLaluAntar(MartabakTelur m)
     {
+        DataSuara.Putar(Suara.KotakTutup);
         sibuk = true;
         yield return new WaitForSeconds(0.25f);
         float tinggi = isi.rectTransform.rect.height;

@@ -15,6 +15,7 @@ public class WadahBahan : MonoBehaviour, IPointerClickHandler
 
     public JenisBahan jenis;
     [SerializeField] DataDapurTelur data;
+    [SerializeField] Sprite spriteGembok;
     [Tooltip("8 frame gundukan naik; frame 1 = wadah penuh. Kosong untuk telur.")]
     [SerializeField] Sprite[] frameAngkat;
     [Tooltip("Gambar yang tertinggal di kulit tiap kali ditaruh.")] public Sprite spriteIsian;
@@ -41,7 +42,16 @@ public class WadahBahan : MonoBehaviour, IPointerClickHandler
     public bool Telur => jenis == JenisBahan.TelurAyam || jenis == JenisBahan.TelurBebek;
     public string Nama => NamaBahan[(int)jenis];
 
+    bool terkunci;
+
     void Awake() => img = GetComponent<Image>();
+
+    // Barang Toko dibeli hanya di Menu Pagi, jadi cukup dicek sekali saat dapur dimuat.
+    void Start()
+    {
+        terkunci = !Pesanan.Tersedia(jenis);
+        if (terkunci) GembokWadah.Pasang(img, spriteGembok);
+    }
 
     void OnDestroy()
     {
@@ -51,6 +61,7 @@ public class WadahBahan : MonoBehaviour, IPointerClickHandler
     public void OnPointerClick(PointerEventData e)
     {
         if (e.button != PointerEventData.InputButton.Left || PeganganDapur.I.Martabak != null || PeganganDapur.I.Pisau != null) return;
+        if (terkunci) { GembokWadah.PesanBelumPunya(Nama); return; }
         if (terangkat != this)
         {
             if (terangkat != null) terangkat.Putar(false);

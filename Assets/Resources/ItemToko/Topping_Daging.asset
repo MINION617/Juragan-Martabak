@@ -16,7 +16,9 @@ MonoBehaviour:
   nama: Daging
   kategori: 0
   sprite: {fileID: 21300000, guid: c298a5eb84075584983043c762a3c1a8, type: 3}
-  hargaDasar: 40000
+  hargaDasar: 120000
   levelMaks: 1
-  tahapSyarat: 3
+  hariSyarat: 7
+  ceritaSyarat: {fileID: 11400000, guid: dc23d038b2ad3554f96e9f583d156911, type: 2}
   dimilikiAwal: 0
+  slot: 

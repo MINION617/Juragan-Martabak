@@ -157,7 +157,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         }
         else if (sedangMemasak && martabakAktif != null && !timerDijedaSementara)
         {
-            timerMasak += Time.deltaTime;
+            timerMasak += Time.deltaTime * DataItemToko.KaliMasakManis;
             PerbaruiTahapBerdasarkanTimer();
             PerbaruiSarang();
         }
@@ -501,6 +501,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     // terlalu cepat = 0,3..0,9; terlambat = turun ke 0,4 menjelang gosong.
     public void TerimaGula()
     {
+        DataSuara.Putar(Suara.TaburGula);
         if (!BisaDitaburGula) return;
         gulaSudahDitabur = true;
         float s = ProgresSarang;

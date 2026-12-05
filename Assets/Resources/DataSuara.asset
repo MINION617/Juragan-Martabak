@@ -1,0 +1,119 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4bb8224e9378c7741b3a405b839f0321, type: 3}
+  m_Name: DataSuara
+  m_EditorClassIdentifier: Assembly-CSharp::DataSuara
+  slot:
+  - nama: PelangganDatang
+    fileDisarankan: sfx_pelanggan_datang (lonceng pintu kecil)
+    klip: []
+    volume: 0.8
+  - nama: PelangganKabur
+    fileDisarankan: sfx_pelanggan_kabur (dengusan kesal / langkah pergi)
+    klip: []
+    volume: 0.8
+  - nama: Bayar
+    fileDisarankan: sfx_bayar (ka-ching kasir + koin)
+    klip: []
+    volume: 0.8
+  - nama: PelangganKecewa
+    fileDisarankan: sfx_pelanggan_kecewa (hmph)
+    klip: []
+    volume: 0.8
+  - nama: UangKurang
+    fileDisarankan: sfx_uang_kurang (bunyi tolak pendek)
+    klip: []
+    volume: 0.8
+  - nama: AmbilBahan
+    fileDisarankan: sfx_ambil_bahan (pop kecil)
+    klip: []
+    volume: 0.8
+  - nama: AmbilKulit
+    fileDisarankan: sfx_ambil_kulit (adonan ditepuk)
+    klip: []
+    volume: 0.8
+  - nama: BahanMasukMangkuk
+    fileDisarankan: sfx_bahan_masuk (plop)
+    klip: []
+    volume: 0.8
+  - nama: TelurPecah
+    fileDisarankan: sfx_telur_pecah (krak)
+    klip: []
+    volume: 0.8
+  - nama: GumpalanPecah
+    fileDisarankan: sfx_gumpalan_pecah (squish)
+    klip: []
+    volume: 0.8
+  - nama: AdonanRata
+    fileDisarankan: sfx_adonan_rata (ting! ceria)
+    klip: []
+    volume: 0.8
+  - nama: Tuang
+    fileDisarankan: sfx_tuang (aliran adonan kental)
+    klip: []
+    volume: 0.8
+  - nama: Minyak
+    fileDisarankan: sfx_minyak (desis minyak)
+    klip: []
+    volume: 0.8
+  - nama: GorengPas
+    fileDisarankan: sfx_goreng_pas (desis + ting)
+    klip: []
+    volume: 0.8
+  - nama: GorengBalik
+    fileDisarankan: sfx_goreng_balik (sutil + desis)
+    klip: []
+    volume: 0.8
+  - nama: GorengGosong
+    fileDisarankan: sfx_goreng_gosong (desis keras / buzzer kecil)
+    klip: []
+    volume: 0.8
+  - nama: Matang
+    fileDisarankan: sfx_matang (ding)
+    klip: []
+    volume: 0.8
+  - nama: Potong
+    fileDisarankan: sfx_potong (pisau memotong)
+    klip: []
+    volume: 0.8
+  - nama: KotakTutup
+    fileDisarankan: sfx_kotak_tutup (kardus ditutup)
+    klip: []
+    volume: 0.8
+  - nama: Buang
+    fileDisarankan: sfx_buang (masuk tong / glek)
+    klip: []
+    volume: 0.8
+  - nama: TaburGula
+    fileDisarankan: sfx_tabur_gula (kerincing butir)
+    klip: []
+    volume: 0.8
+  - nama: OlesMentega
+    fileDisarankan: sfx_oles_mentega (oles licin)
+    klip: []
+    volume: 0.8
+  - nama: Lipat
+    fileDisarankan: sfx_lipat (flap)
+    klip: []
+    volume: 0.8
+  - nama: BeliToko
+    fileDisarankan: sfx_beli_toko (ka-ching beli)
+    klip: []
+    volume: 0.8
+  - nama: DialogBaris
+    fileDisarankan: sfx_dialog (blip ketik)
+    klip: []
+    volume: 0.4
+  - nama: TutupHari
+    fileDisarankan: sfx_tutup_hari (jingle pendek)
+    klip: []
+    volume: 0.8

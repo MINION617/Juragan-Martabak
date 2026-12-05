@@ -6,7 +6,7 @@ using UnityEngine.UI;
 
 /// <summary>
 /// Area Tong Sampah (TongSampah):
-/// - Klik saat memegang topping -> melepas topping aktif.
+/// - Muncul juga saat memegang topping; klik = topping dibuang (rugi harga satu taburan).
 /// - Saat adonan/martabak pada tahap apa pun di-drop ke atas TongSampah -> menjalankan animasi
 ///   masuk ke tengah mulut TongSampah sambil mengecil bertahap hingga 0 dan memudar sebelum dihancurkan.
 /// </summary>
@@ -66,7 +66,9 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     {
         var pan = KitchenPanController.Instance;
         var lapisan = pan != null ? pan.DragOverlayLayer : null;
-        bool muncul = lapisan != null && lapisan.GetComponentInChildren<MartabakSurface>() != null;
+        var tp = ToppingPrepManager.Instance;
+        bool muncul = menelan || (tp != null && tp.ToppingAktif != JenisTopping.None) ||
+                      (lapisan != null && lapisan.GetComponentInChildren<MartabakSurface>() != null);
         rectTransform.anchoredPosition = Vector2.MoveTowards(rectTransform.anchoredPosition, muncul ? posisiMuncul : posisiSembunyi, kecepatanMuncul * Time.deltaTime);
     }
 
@@ -80,11 +82,22 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
 
-        // Melepas topping aktif jika sedang memegang pilihan topping
-        if (ToppingPrepManager.Instance != null && ToppingPrepManager.Instance.ToppingAktif != JenisTopping.None)
-        {
-            ToppingPrepManager.Instance.LepasTopping();
-        }
+        var tp = ToppingPrepManager.Instance;
+        if (tp == null || tp.ToppingAktif == JenisTopping.None || menelan) return;
+        int harga = tp.KonfigurasiAktif.harga;
+        if (harga > 0) DataPemain.TambahUang(-harga);
+        var salinan = tp.BuangTopping();
+        PesanDapur.Tampil(harga > 0 ? $"Topping dibuang (-Rp {HudUang.FormatAngka(harga)})" : "Topping dibuang");
+        if (salinan != null) StartCoroutine(TelanTopping(salinan));
+    }
+
+    private bool menelan;
+
+    private IEnumerator TelanTopping(RectTransform salinan)
+    {
+        menelan = true;   // tong tetap tampil selama menelan
+        yield return AnimasiTelan(salinan, rectTransform, skalaAwalTong, offsetMulutTongSampah, durasiAnimasiBuang);
+        menelan = false;
     }
 
     /// <summary>
@@ -120,6 +133,7 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     /// </summary>
     public static IEnumerator AnimasiTelan(RectTransform objek, RectTransform tong, Vector3 skalaAwalTong, Vector2 offsetMulut, float durasi)
     {
+        DataSuara.Putar(Suara.Buang);
         var cg = objek.GetComponent<CanvasGroup>();
         if (cg == null) cg = objek.gameObject.AddComponent<CanvasGroup>();
         cg.blocksRaycasts = false;

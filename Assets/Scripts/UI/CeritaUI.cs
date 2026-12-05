@@ -27,6 +27,12 @@ public class CeritaUI : MonoBehaviour
         teksKosong.SetActive(terbuka.Count == 0);
     }
 
-    // shortcut: belum ada sistem cut scene, jadi hanya log; sambungkan ke pemutar cut scene saat sudah dibuat.
-    void Putar(DataCerita cerita) => Debug.Log($"[Cerita] Putar: {cerita.judul}");
+    // Event cerita diputar ulang lewat DialogCerita (ada di GamePlay & MainMenu).
+    // shortcut: cerita tanpa dialog (Cerita01/02) hanya log, sampai ada pemutar cut scene.
+    void Putar(DataCerita cerita)
+    {
+        var dialog = FindAnyObjectByType<DialogCerita>(FindObjectsInactive.Include);
+        if (dialog != null && cerita.dialog != null && cerita.dialog.Length > 0) dialog.Putar(cerita, true);
+        else Debug.Log($"[Cerita] Putar: {cerita.judul}");
+    }
 }
