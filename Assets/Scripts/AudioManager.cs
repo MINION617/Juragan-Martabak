@@ -22,11 +22,13 @@ public class AudioManager : MonoBehaviour
     [Header("Komponen & Klip SFX")]
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip sfxButtonClick;
+    [SerializeField] private AudioClip sfxKnifeSlice;
 
     public AudioSource BgmSource => bgmSource;
     public AudioSource SfxSource => sfxSource;
     public AudioClip BgmGameplay => bgmGameplay;
     public AudioClip SfxButtonClick => sfxButtonClick;
+    public AudioClip SfxKnifeSlice => sfxKnifeSlice;
     public float VolumeDasarBgm => volumeDasarBgm;
 
     private void Awake()
@@ -47,6 +49,10 @@ public class AudioManager : MonoBehaviour
             if (sfxButtonClick != null && Instance.sfxButtonClick == null)
             {
                 Instance.sfxButtonClick = sfxButtonClick;
+            }
+            if (sfxKnifeSlice != null && Instance.sfxKnifeSlice == null)
+            {
+                Instance.sfxKnifeSlice = sfxKnifeSlice;
             }
 
             gameObject.SetActive(false);
@@ -112,6 +118,13 @@ public class AudioManager : MonoBehaviour
     {
         AudioClip klip = klipOverride != null ? klipOverride : sfxButtonClick;
         if (klip == null) klip = BuatKlipKlikFallback();
+        PlaySfx(klip, skalaVolume);
+    }
+
+    public void PlayKnifeSlice(AudioClip klipOverride = null, float skalaVolume = 0.75f)
+    {
+        AudioClip klip = klipOverride != null ? klipOverride : sfxKnifeSlice;
+        if (klip == null) klip = BuatKlipIrisPisauFallback();
         PlaySfx(klip, skalaVolume);
     }
 
@@ -197,6 +210,26 @@ public class AudioManager : MonoBehaviour
         var clip = AudioClip.Create("ButtonClickSFX_Runtime", samples, 1, sampleRate, false);
         clip.SetData(data, 0);
         sfxButtonClick = clip;
+        return clip;
+    }
+
+    private AudioClip BuatKlipIrisPisauFallback()
+    {
+        int sampleRate = 22050;
+        int samples = Mathf.RoundToInt(sampleRate * 0.095f);
+        float[] data = new float[samples];
+        var rng = new System.Random(42);
+        for (int i = 0; i < samples; i++)
+        {
+            float progress = (float)i / samples;
+            float env = Mathf.Exp(-progress * 18f);
+            float crisp = ((float)rng.NextDouble() * 2f - 1f) * 0.55f;
+            float thud = Mathf.Sin(2f * Mathf.PI * 145f * (i / (float)sampleRate)) * 0.45f;
+            data[i] = (crisp + thud) * env;
+        }
+        var clip = AudioClip.Create("KnifeSliceSFX_Runtime", samples, 1, sampleRate, false);
+        clip.SetData(data, 0);
+        sfxKnifeSlice = clip;
         return clip;
     }
 }

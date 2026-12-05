@@ -57,9 +57,20 @@ public class DapurManis : MonoBehaviour
         grup.blocksRaycasts = tampil;
         grup.interactable = tampil;
 
-        if (!tampil && ToppingPrepManager.Instance != null)
+        if (!tampil)
         {
-            ToppingPrepManager.Instance.LepasTopping();
+            if (ToppingPrepManager.Instance != null)
+            {
+                ToppingPrepManager.Instance.LepasTopping();
+            }
+            if (PisauController.Instance != null && PisauController.Instance.SedangDipegang)
+            {
+                PisauController.Instance.KembalikanPisau(false);
+            }
+            if (MartabakSurface.MartabakDipegang != null)
+            {
+                MartabakSurface.MartabakDipegang.BatalPegangKlik();
+            }
         }
     }
 }

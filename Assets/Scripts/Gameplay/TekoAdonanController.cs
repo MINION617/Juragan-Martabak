@@ -109,10 +109,15 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (sedangAnimasiTuangAtauKembali) return;
+        if (MartabakSurface.MartabakDipegang != null) return;
 
         if (ToppingPrepManager.Instance != null)
         {
             ToppingPrepManager.Instance.LepasTopping();
+        }
+        if (PisauController.Instance != null && PisauController.Instance.SedangDipegang)
+        {
+            PisauController.Instance.KembalikanPisau(true);
         }
 
         rectTransform.localScale = skalaAsal * 1.06f;
@@ -122,6 +127,7 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (sedangAnimasiTuangAtauKembali) return;
+        if (MartabakSurface.MartabakDipegang != null) return;
 
         sedangDiseret = true;
         KitchenPanController.SedangMenyeretItem = true;
@@ -143,9 +149,11 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (sedangAnimasiTuangAtauKembali || sedangDiseret) return;
+        if (MartabakSurface.MartabakDipegang != null) return;
         if (wajanKecilManis == null || !wajanKecilManis.SedangKosong)
         {
             rectTransform.localScale = skalaAsal;   // wajan masih terisi: tidak menuang
+            PesanDapur.Tampil("Wajan masih terisi");
             return;
         }
         if (!BayarAdonan()) { rectTransform.localScale = skalaAsal; return; }

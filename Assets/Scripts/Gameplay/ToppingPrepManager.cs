@@ -109,6 +109,7 @@ public class ToppingPrepManager : MonoBehaviour
     public void ToggleTopping(WadahTopping wadah)
     {
         if (wadah == null) return;
+        if (MartabakSurface.MartabakDipegang != null) return;
 
         if (wadahAktif == wadah && ToppingAktif == wadah.Jenis)
         {
@@ -122,6 +123,12 @@ public class ToppingPrepManager : MonoBehaviour
     public void PilihTopping(WadahTopping wadah)
     {
         if (wadah == null) return;
+        if (MartabakSurface.MartabakDipegang != null) return;
+
+        if (PisauController.Instance != null && PisauController.Instance.SedangDipegang)
+        {
+            PisauController.Instance.KembalikanPisau(true);
+        }
 
         var config = CariKonfigurasi(wadah.Jenis);
         if (config == null)

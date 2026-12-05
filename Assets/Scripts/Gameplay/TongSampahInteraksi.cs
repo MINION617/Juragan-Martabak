@@ -80,10 +80,14 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
 
-        // Melepas topping aktif jika sedang memegang pilihan topping
+        // Melepas topping aktif atau mengembalikan pisau jika sedang dipegang
         if (ToppingPrepManager.Instance != null && ToppingPrepManager.Instance.ToppingAktif != JenisTopping.None)
         {
             ToppingPrepManager.Instance.LepasTopping();
+        }
+        if (PisauController.Instance != null && PisauController.Instance.SedangDipegang)
+        {
+            PisauController.Instance.KembalikanPisau(true);
         }
     }
 
@@ -111,6 +115,7 @@ public class TongSampahInteraksi : MonoBehaviour, IPointerClickHandler
         objek.SetAsLastSibling();
 
         yield return AnimasiTelan(objek, rectTransform, skalaAwalTong, offsetMulutTongSampah, durasiAnimasiBuang);
+        PesanDapur.Tampil("Martabak dibuang");
         onSelesai?.Invoke();
     }
 
