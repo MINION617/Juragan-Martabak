@@ -11,7 +11,7 @@ public static class AturImporAsetUI
         "Assets/Art/Gameplay/DapurTelur/Adonan", "Assets/Art/Gameplay/DapurTelur/Wadah", "Assets/Art/Gameplay/DapurTelur/Isian",
         "Assets/Art/Gameplay/DapurTelur/Pegang", "Assets/Art/Gameplay/DapurTelur/Alat", "Assets/Art/Gameplay/DapurTelur/Martabak",
         "Assets/Art/Gameplay/DapurTelur/Kotak", "Assets/Art/Gameplay/DapurTelur/Minyak", "Assets/Art/Gameplay/DapurTelur/Potong",
-        "Assets/Art/Gameplay/DapurTelur/Goreng", "Assets/Art/Gameplay/DapurTelur/Kocok",
+        "Assets/Art/Gameplay/DapurTelur/Goreng", "Assets/Art/Gameplay/DapurTelur/Kocok", "Assets/Art/Gameplay/DapurManis",
         "Assets/Art/Karakter/Pelanggan", "Assets/Art/UI/Pesanan" }; // termasuk subfolder; lantai dapur (3200 px) sengaja tidak masuk
     static readonly string[] FileTambahan =
     {

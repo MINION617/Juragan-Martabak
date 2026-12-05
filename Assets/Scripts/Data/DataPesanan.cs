@@ -26,6 +26,8 @@ public class DataPesanan : ScriptableObject
 
     [Header("Isi pesanan martabak manis")]
     [Range(1, 3)] public int maksJenisToppingManis = 3;
+    [Tooltip("Peluang pelanggan minta martabak manis TIDAK dilipat (terbuka).")]
+    [Range(0f, 1f)] public float peluangManisTidakDilipat = 0.3f;
     [Min(0)] public int hargaDasarManis = 24000;
     [Min(0)] public int tambahanPerToppingManis = 4000;
 

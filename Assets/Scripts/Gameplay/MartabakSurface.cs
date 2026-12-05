@@ -24,11 +24,16 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     public static MartabakSurface MartabakDipegang { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+<<<<<<< HEAD
     private static void ResetStatic()
     {
         MartabakDiMejaKerja = null;
         MartabakDipegang = null;
     }
+=======
+    private static void ResetStatic() { MartabakDiMejaKerja = null; sudahDiberiTahuLipat = false; }
+    private static bool sudahDiberiTahuLipat;
+>>>>>>> origin/main
 
     [Header("Status Martabak")]
     [SerializeField] private TipeAdonan tipeAdonan = TipeAdonan.AdonanCairManis;
@@ -88,16 +93,36 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     private readonly List<Vector2> semuaTitikTopping = new List<Vector2>();
     private readonly Dictionary<JenisTopping, List<Vector2>> titikOlesPerJenis = new Dictionary<JenisTopping, List<Vector2>>();   // hanya visual
     private static Sprite spriteOles;   // lingkaran lembut putih, diwarnai per selai
-    private readonly List<float> sudutSudahDipotong = new List<float>();
+    private readonly List<float> xSudahDipotong = new List<float>(), ySudahDipotong = new List<float>();
+    private bool sedangMemotong;
+
+    // Kerataan mentega: titik sampel (dinormalkan ke ukuran martabak) di dalam kerak yang sudah kena olesan mentega.
+    private const float AmbangRataMentega = 0.85f;
+    private readonly List<Vector2> sampelMentega = new List<Vector2>();
+    private readonly List<bool> sampelTertutup = new List<bool>();
+    private int jumlahTertutupMentega;
+
+    // Lipat: belahan atas dilipat menutup belahan bawah, garis lipat di tengah rect.
+    private bool sudahDilipat;
+    private bool sedangMelipat;
+    private float progresLipat;
+    private float yMulaiLipat;
+    private RectTransform wadahIsiLipat, isiLipat, engselLipat, gagangLipat, belahanAtas;
+    private RectMask2D maskerLipat;
 
     private bool sedangMenaburTopping;
+    private bool menteganDibayar;
     private Vector2 posisiKursorTaburTerakhir;
     private Vector2 posisiLayarTerakhir;
     private float timerTaburTahan;
 
     private bool sedangDiseretMartabak;
+<<<<<<< HEAD
     private bool sedangDipegangKlik;
     private int frameMulaiPegang = -1;
+=======
+    private bool sedangMeratakanAdonan;   // seretan diteruskan ke wajan (fase ratakan adonan)
+>>>>>>> origin/main
     private Vector2 offsetDragMartabak;
     private Transform parentSebelumDrag;
     private int siblingSebelumDrag;
@@ -112,9 +137,16 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     public bool SiapDiberiTopping => siapDiberiTopping;
     public int JumlahPotongan => jumlahPotongan;
     public bool SudahDipotong => jumlahGarisPotong > 0;
+    public bool SudahDilipat => sudahDilipat;
+    public float RataMentega => sampelMentega.Count == 0 ? 0f : (float)jumlahTertutupMentega / sampelMentega.Count;
+    // Dicatat wajan manis: kerataan adonan saat diratakan, nilai waktu tabur gula (0 = belum/lupa).
+    public float RataAdonan { get; private set; } = 1f;
+    public float NilaiGula { get; private set; } = 1f;
+    public bool GulaTerlambat { get; private set; }
+    public void CatatRataAdonan(float rata) => RataAdonan = Mathf.Clamp01(rata);
+    public void CatatGula(float nilai, bool terlambat) { NilaiGula = Mathf.Clamp01(nilai); GulaTerlambat = terlambat; }
     public bool BisaDipotong => (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong)
-                                && lokasi == LokasiMartabak.MejaKerja
-                                && jumlahGarisPotong < MaksGarisPotong;
+                                && lokasi == LokasiMartabak.MejaKerja && !sedangMelipat;
     public IReadOnlyList<DataToppingMartabak> DaftarTopping => daftarTopping;
 
     private void Awake()
@@ -147,12 +179,16 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
 
     private void Update()
     {
+<<<<<<< HEAD
         if (sedangDipegangKlik)
         {
             PerbaruiModePegangKlik();
             return;
         }
 
+=======
+        PerbaruiGagangLipat();
+>>>>>>> origin/main
         if (!sedangMenaburTopping) return;
 
         var manager = ToppingPrepManager.Instance;
@@ -334,6 +370,25 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         if (PisauSedangAktif() || sedangDipegangKlik) return;
         if (MartabakDipegang != null && MartabakDipegang != this) return;
 
+        // Adonan baru dituang: seretan di atasnya = meratakan (diurus wajan)
+        if (lokasi == LokasiMartabak.Wajan && wajanAsal != null && wajanAsal.FaseMeratakan)
+        {
+            sedangMeratakanAdonan = true;
+            wajanAsal.OnBeginDrag(eventData);
+            return;
+        }
+
+        // Pisau dipegang: gesekan di martabak = menyayat (seperti dapur telur)
+        if (PisauController.Dipegang != null && lokasi == LokasiMartabak.MejaKerja)
+        {
+            if (BisaDipotong)
+            {
+                sedangMemotong = true;
+                PisauController.Dipegang.MulaiGesek(this, eventData.pressPosition);
+            }
+            return;
+        }
+
         // Jika pemain sedang memilih salah satu dari 7 topping -> drag menaburkan topping di atas martabak
         var manager = ToppingPrepManager.Instance;
         if (manager != null && manager.ToppingAktif != JenisTopping.None)
@@ -342,7 +397,22 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
             return;
         }
 
+<<<<<<< HEAD
         // Mode mengangkat/memindahkan martabak dengan seret-lepas (drag-and-drop)
+=======
+        if (gagangLipat != null && gagangLipat.gameObject.activeInHierarchy &&
+            eventData.pointerPressRaycast.gameObject == gagangLipat.gameObject &&
+            CobaKonversiKeLokal(eventData.pressPosition, out Vector2 lokalTekan))
+        {
+            MulaiLipat();
+            sedangMelipat = true;
+            yMulaiLipat = lokalTekan.y;
+            KitchenPanController.SedangMenyeretItem = true;
+            return;
+        }
+
+        // Mode mengangkat/memindahkan martabak (ke meja kerja, kotak pembungkus, atau tong sampah)
+>>>>>>> origin/main
         PerbaruiReferensiCanvas();
         sedangDiseretMartabak = true;
         KitchenPanController.SedangMenyeretItem = true;
@@ -371,6 +441,25 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     public void OnDrag(PointerEventData eventData)
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
+
+        if (sedangMeratakanAdonan)
+        {
+            if (wajanAsal != null) wajanAsal.OnDrag(eventData);
+            return;
+        }
+
+        if (sedangMemotong)
+        {
+            if (PisauController.Dipegang != null) PisauController.Dipegang.Gesek(eventData.position);
+            return;
+        }
+
+        if (sedangMelipat)
+        {
+            if (CobaKonversiKeLokal(eventData.position, out Vector2 lokalLipat))
+                AturLipat(Mathf.Clamp01((yMulaiLipat - lokalLipat.y) / (rectTransform.rect.height * 0.8f)));
+            return;
+        }
 
         if (sedangMenaburTopping)
         {
@@ -421,9 +510,31 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     {
         if (eventData.button != PointerEventData.InputButton.Left) return;
 
+        if (sedangMeratakanAdonan)
+        {
+            sedangMeratakanAdonan = false;
+            if (wajanAsal != null) wajanAsal.OnEndDrag(eventData);
+            return;
+        }
+
         if (sedangMenaburTopping)
         {
             sedangMenaburTopping = false;
+            return;
+        }
+
+        if (sedangMemotong)
+        {
+            sedangMemotong = false;
+            if (PisauController.Dipegang != null) PisauController.Dipegang.AkhiriGesek(eventData.position);
+            return;
+        }
+
+        if (sedangMelipat)
+        {
+            sedangMelipat = false;
+            KitchenPanController.SedangMenyeretItem = false;
+            StartCoroutine(SelesaikanLipat(progresLipat >= 0.45f));
             return;
         }
 
@@ -827,51 +938,48 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
 
     // ==================== PEMOTONGAN DENGAN PISAU ====================
 
-    // Martabak manis dipotong lewat pusat (diameter), seperti memotong pizza. 4 garis = 8 potong.
-    private const int MaksGarisPotong = 4;
-    private const float SnapKePanduan = 12f;   // derajat; sayatan yang dekat garis bantu ditarik pas ke garis itu
+    // Sama dengan dapur telur: pisau dipegang, gesekan pertama ke atas/bawah = sayatan tegak, ke samping = mendatar,
+    // garis mengikuti pisau, dilepas = terpotong. Terlipat = setengah lingkaran di bawah garis lipat y 0; terbuka = lingkaran utuh.
+    private const int GarisBantuTegak = 3;   // 3 tegak + 1 mendatar = 8 potong
+    private const float RasioPinggirX = 0.47f, RasioPinggirY = 0.44f;   // pinggir setengah lingkaran yang dipotong
 
-    private Vector2 PusatPotong => new Vector2(0f, rectTransform.rect.height * offsetPusatDalamY);
+    private float LebarPotong => rectTransform.rect.width * RasioPinggirX;
+    private float TinggiPotong => rectTransform.rect.height * RasioPinggirY;
+    private float XPanduan(int i) => LebarPotong * (-1f + 2f * (i + 1) / (GarisBantuTegak + 1));
+    private float YPanduan => sudahDilipat ? -TinggiPotong * 0.5f : 0f;
 
-    // Sudut garis (0..180) yang lewat pusat martabak dan titik lokal ini.
-    public float SudutPotongDariTitik(Vector2 titikLokal)
+    // Posisi sayatan dari titik lokal pisau; dekat garis bantu ditarik pas ke garis itu. false = di luar martabak.
+    public bool PosisiPotong(bool vertikal, Vector2 titikLokal, out float posisi)
     {
-        Vector2 arah = titikLokal - PusatPotong;
-        return Mathf.Repeat(Mathf.Atan2(arah.y, arah.x) * Mathf.Rad2Deg, 180f);
-    }
-
-    public bool DekatPusatPotong(Vector2 titikLokal) => (titikLokal - PusatPotong).magnitude < rectTransform.rect.height * 0.08f;
-
-    private static float SelisihGaris(float a, float b) => Mathf.Abs(Mathf.DeltaAngle(a * 2f, b * 2f)) * 0.5f;   // garis: 0° = 180°
-
-    public float SnapSudutPotong(float sudut)
-    {
-        for (int i = 0; i < MaksGarisPotong; i++)
+        float snap = rectTransform.rect.width * 0.06f;
+        if (vertikal)
         {
-            float panduan = i * 180f / MaksGarisPotong;
-            if (SelisihGaris(sudut, panduan) < SnapKePanduan) return panduan;
+            posisi = titikLokal.x;
+            for (int i = 0; i < GarisBantuTegak; i++) if (Mathf.Abs(posisi - XPanduan(i)) < snap) posisi = XPanduan(i);
+            return Mathf.Abs(posisi) < LebarPotong * 0.95f;
         }
-        return sudut;
+        posisi = Mathf.Abs(titikLokal.y - YPanduan) < snap ? YPanduan : titikLokal.y;
+        return sudahDilipat ? posisi < -TinggiPotong * 0.08f && posisi > -TinggiPotong * 0.92f
+                            : Mathf.Abs(posisi) < TinggiPotong * 0.92f;
     }
 
-    // Garis bantu putus-putus di sudut yang belum dipotong (tampil selama pisau dipegang).
+    // Garis bantu putus-putus di posisi yang belum dipotong (tampil selama pisau dipegang).
     public void TampilkanPanduanPotong(bool tampil, Sprite spriteGaris = null)
     {
         if (wadahPanduanPotong != null) Destroy(wadahPanduanPotong.gameObject);
         wadahPanduanPotong = null;
-        if (!tampil) { TampilkanPratinjauPotong(false, 0f, null); return; }
+        if (!tampil) { TampilkanPratinjauPotong(false, false, 0f, null); return; }
 
         spritePanduanTerakhir = spriteGaris;
         wadahPanduanPotong = BuatLapisanPenuh("PanduanPotongLayer", transform);
-        for (int i = 0; i < MaksGarisPotong; i++)
-        {
-            float sudut = i * 180f / MaksGarisPotong;
-            if (!SudutSudahDipakai(sudut)) BuatGarisDiameter(wadahPanduanPotong, sudut, spriteGaris, new Color(1f, 1f, 1f, 0.9f));
-        }
+        var warna = new Color(1f, 1f, 1f, 0.9f);
+        for (int i = 0; i < GarisBantuTegak; i++)
+            if (!SudahDipotongDi(true, XPanduan(i))) BuatGarisPotong(wadahPanduanPotong, true, XPanduan(i), spriteGaris, warna);
+        if (!SudahDipotongDi(false, YPanduan)) BuatGarisPotong(wadahPanduanPotong, false, YPanduan, spriteGaris, warna);
     }
 
     // Garis pratinjau mengikuti pisau; dilepas = terpotong di garis ini.
-    public void TampilkanPratinjauPotong(bool tampil, float sudut, Sprite spriteSayatan)
+    public void TampilkanPratinjauPotong(bool tampil, bool vertikal, float posisi, Sprite spriteSayatan)
     {
         if (!tampil)
         {
@@ -881,29 +989,31 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         }
         if (pratinjauPotong == null)
         {
-            pratinjauPotong = BuatGarisDiameter(transform as RectTransform, sudut, spriteSayatan, new Color(1f, 1f, 1f, 0.55f));
+            pratinjauPotong = BuatGarisPotong(transform as RectTransform, vertikal, posisi, spriteSayatan, new Color(1f, 1f, 1f, 0.55f));
             pratinjauPotong.name = "PratinjauPotong";
         }
-        AturGarisDiameter(pratinjauPotong, sudut);
+        AturGarisPotong(pratinjauPotong, vertikal, posisi);
         pratinjauPotong.transform.SetAsLastSibling();
     }
 
-    public bool PotongDiSudut(float sudut, Sprite spriteSayatan)
+    public bool Potong(bool vertikal, float posisi, Sprite spriteSayatan)
     {
-        if (!BisaDipotong) return false;
-        sudut = SnapSudutPotong(sudut);
-        if (SudutSudahDipakai(sudut)) return false;
+        if (!BisaDipotong || SudahDipotongDi(vertikal, posisi)) return false;
 
-        sudutSudahDipotong.Add(sudut);
+        (vertikal ? xSudahDipotong : ySudahDipotong).Add(posisi);
         jumlahGarisPotong++;
-        jumlahPotongan = jumlahGarisPotong * 2;
+        jumlahPotongan = (xSudahDipotong.Count + 1) * (ySudahDipotong.Count + 1);
 
         PastikanLayerInternal();
         wadahGarisPotong.SetAsLastSibling();
-        var garis = BuatGarisDiameter(wadahGarisPotong, sudut, spriteSayatan,
+        var garis = BuatGarisPotong(wadahGarisPotong, vertikal, posisi, spriteSayatan,
             spriteSayatan != null ? Color.white : new Color(0.24f, 0.12f, 0.05f, 0.88f));
         garis.name = $"GarisPotong_{jumlahGarisPotong}";
+<<<<<<< HEAD
         StartCoroutine(MemanjangGarisPotong(garis.rectTransform));
+=======
+        StartCoroutine(Memanjang(garis.rectTransform));
+>>>>>>> origin/main
 
         if (wadahPanduanPotong != null) TampilkanPanduanPotong(true, spritePanduanTerakhir);   // garis bantu yang sudah terpotong hilang
         if (korutinFeedbackPotong != null)
@@ -915,43 +1025,53 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         return true;
     }
 
-    private bool SudutSudahDipakai(float sudut)
+    private bool SudahDipotongDi(bool vertikal, float posisi)
     {
-        for (int i = 0; i < sudutSudahDipotong.Count; i++)
-        {
-            if (SelisihGaris(sudutSudahDipotong[i], sudut) < 8f) return true;
-        }
+        var daftar = vertikal ? xSudahDipotong : ySudahDipotong;
+        float batas = rectTransform.rect.width * 0.03f;
+        for (int i = 0; i < daftar.Count; i++) if (Mathf.Abs(daftar[i] - posisi) < batas) return true;
         return false;
     }
 
-    private Image BuatGarisDiameter(RectTransform induk, float sudut, Sprite sprite, Color warna)
+    private Image BuatGarisPotong(RectTransform induk, bool vertikal, float posisi, Sprite sprite, Color warna)
     {
-        var go = new GameObject("GarisDiameter", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var go = new GameObject("GarisPotong", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
         var img = go.GetComponent<Image>();
         img.rectTransform.SetParent(induk, false);
         img.sprite = sprite;
         img.color = warna;
         img.raycastTarget = false;
-        AturGarisDiameter(img, sudut);
+        AturGarisPotong(img, vertikal, posisi);
         return img;
     }
 
-    // Panjang garis = diameter permukaan (elips di dalam kerak) pada sudut itu; tebal mengikuti perbandingan sprite.
-    private void AturGarisDiameter(Image img, float sudut)
+    // Tegak: dari garis lipat turun ke pinggir di x itu (terbuka: pinggir atas ke bawah). Mendatar: pinggir kiri ke kanan di y itu.
+    private void AturGarisPotong(Image img, bool vertikal, float posisi)
     {
         Rect r = rectTransform.rect;
-        float rad = sudut * Mathf.Deg2Rad;
-        float rx = r.width * 0.43f;
-        float ry = r.height * 0.36f;
-        float radius = (rx * ry) / Mathf.Max(1f, Mathf.Sqrt(Mathf.Pow(ry * Mathf.Cos(rad), 2f) + Mathf.Pow(rx * Mathf.Sin(rad), 2f)));
-        float panjang = radius * 2f;
-        float tebal = img.sprite != null ? panjang * img.sprite.rect.height / img.sprite.rect.width : 5.5f;
+        float u = vertikal ? posisi / LebarPotong : posisi / TinggiPotong;
+        float sisa = Mathf.Sqrt(Mathf.Max(0f, 1f - u * u));
+        float panjang = (vertikal ? TinggiPotong : 2f * LebarPotong) * sisa * (vertikal && !sudahDilipat ? 2f : 1f);
+        // tebal disamakan dengan sayatan diameter lama, jadi garis pendek tidak ikut menipis
+        float tebal = img.sprite != null ? r.width * 0.86f * img.sprite.rect.height / img.sprite.rect.width : 5.5f;
 
         var rt = img.rectTransform;
         rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
-        rt.anchoredPosition = PusatPotong;
+        rt.anchoredPosition = vertikal ? new Vector2(posisi, sudahDilipat ? -panjang * 0.5f : 0f) : new Vector2(0f, posisi);
         rt.sizeDelta = new Vector2(panjang, tebal);
-        rt.localRotation = Quaternion.Euler(0f, 0f, sudut);
+        rt.localRotation = Quaternion.Euler(0f, 0f, vertikal ? 90f : 0f);
+    }
+
+    // Sayatan muncul memanjang dari tengah, seperti pisau menekan martabak (sama dengan dapur telur).
+    private static IEnumerator Memanjang(RectTransform r)
+    {
+        const float durasi = 0.12f;
+        for (float t = 0f; t < durasi && r != null; t += Time.deltaTime)
+        {
+            r.localScale = new Vector3(Mathf.SmoothStep(0f, 1f, t / durasi), 1f, 1f);
+            yield return null;
+        }
+        if (r != null) r.localScale = Vector3.one;
     }
 
     private static IEnumerator MemanjangGarisPotong(RectTransform r)
@@ -985,7 +1105,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
 
     private bool BolehDitaburiSekarang()
     {
-        if (!siapDiberiTopping) return false;
+        if (!siapDiberiTopping || sudahDilipat) return false;
         return lokasi == LokasiMartabak.MejaKerja ||
                (lokasi == LokasiMartabak.Wajan && (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong));
     }
@@ -1022,11 +1142,26 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
 
         Vector2 terclamp = ClampKeElipsAman(kandidat, pusatDalam, rxAman, ryAman);
 
+        bool mentega = config.jenis == JenisTopping.Mentega;
+        if (!(mentega && menteganDibayar) && !DataPemain.BisaBayar(config.harga))
+        {
+            PesanDapur.Tampil("Uang tidak cukup");
+            sedangMenaburTopping = false;
+            return false;
+        }
+
         // Selai dioles: lapisan digambar mengikuti jari walau titik hitungannya belum bertambah.
         if (config.dioles) SpawnOlesan(config, terclamp, ukuranAktual);
+        if (mentega)
+        {
+            if (!menteganDibayar) { DataPemain.Belanja(config.harga); menteganDibayar = true; }
+            TandaiMentega(terclamp, ukuranAktual * 0.5f);
+            return true;
+        }
 
         if (AdaTitikDekat(titikToppingPerJenis, config.jenis, terclamp, jarakMinimumAntarTopping)) return config.dioles;
 
+        DataPemain.Belanja(config.harga);
         if (config.dioles) CatatTitikTopping(config.jenis, terclamp);
         else SpawnSpriteTopping(config, terclamp, ukuranAktual);
         return true;
@@ -1084,7 +1219,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
     }
 
     // Dibuat sekali; objek runtime ikut hancur saat keluar Play, jadi dicek ulang dengan == null.
-    private static Sprite SpriteOles()
+    public static Sprite SpriteOles()
     {
         if (spriteOles != null) return spriteOles;
         const int n = 64;
@@ -1205,6 +1340,202 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
         }
     }
 
+    // ==================== MENTEGA ====================
+
+    private void TandaiMentega(Vector2 posisi, float radius)
+    {
+        Rect r = rectTransform.rect;
+        if (r.width < 1f || r.height < 1f) return;
+        if (sampelMentega.Count == 0)
+        {
+            // grid 10x10 di dalam elips kerak (90% supaya pinggir tidak mustahil tertutup)
+            const int n = 10;
+            float rx = rasioRadiusDalamX * 0.9f, ry = rasioRadiusDalamY * 0.9f;
+            for (int iy = 0; iy < n; iy++)
+            for (int ix = 0; ix < n; ix++)
+            {
+                var p = new Vector2(Mathf.Lerp(-rx, rx, (ix + 0.5f) / n), Mathf.Lerp(-ry, ry, (iy + 0.5f) / n));
+                if ((p.x * p.x) / (rx * rx) + (p.y * p.y) / (ry * ry) > 1f) continue;
+                sampelMentega.Add(new Vector2(p.x, p.y + offsetPusatDalamY));
+                sampelTertutup.Add(false);
+            }
+        }
+
+        bool sebelumnyaRata = RataMentega >= AmbangRataMentega;
+        float r2 = radius * radius;
+        for (int i = 0; i < sampelMentega.Count; i++)
+        {
+            if (sampelTertutup[i]) continue;
+            float dx = sampelMentega[i].x * r.width - posisi.x;
+            float dy = sampelMentega[i].y * r.height - posisi.y;
+            if (dx * dx + dy * dy > r2) continue;
+            sampelTertutup[i] = true;
+            jumlahTertutupMentega++;
+        }
+        if (!sebelumnyaRata && RataMentega >= AmbangRataMentega) PesanDapur.Tampil("Mentega rata!");
+    }
+
+    // ==================== LIPAT ====================
+
+    private void PerbaruiGagangLipat()
+    {
+        bool tampil = tipeAdonan == TipeAdonan.AdonanCairManis && !sudahDilipat && !sedangMelipat && !sedangDiseretMartabak
+                      && jumlahGarisPotong == 0   // sudah dipotong terbuka = tidak bisa dilipat lagi
+                      && lokasi == LokasiMartabak.MejaKerja
+                      && (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong)
+                      && PisauController.Dipegang == null
+                      && (ToppingPrepManager.Instance == null || ToppingPrepManager.Instance.ToppingAktif == JenisTopping.None);
+        if (gagangLipat == null)
+        {
+            if (!tampil) return;
+            BuatGagangLipat();
+            if (!sudahDiberiTahuLipat)
+            {
+                sudahDiberiTahuLipat = true;
+                PesanDapur.Tampil("Seret panah ke bawah untuk melipat");
+            }
+        }
+        if (gagangLipat.gameObject.activeSelf != tampil) gagangLipat.gameObject.SetActive(tampil);
+        if (!tampil) return;
+        gagangLipat.SetAsLastSibling();
+        gagangLipat.anchoredPosition = new Vector2(0f, rectTransform.rect.height * 0.42f - 8f * Mathf.Abs(Mathf.Sin(Time.time * 3.2f)));
+    }
+
+    private void BuatGagangLipat()
+    {
+        gagangLipat = BuatGambarPolos("GagangLipat", transform, Vector2.zero, Vector2.one * 66f, 0f, new Color(1f, 0.55f, 0.15f, 0.95f), SpriteOles());
+        gagangLipat.GetComponent<Image>().raycastTarget = true;
+        // panah "V" ke bawah dari dua batang
+        BuatGambarPolos("Panah", gagangLipat, new Vector2(-8f, 2f), new Vector2(24f, 7f), -45f, Color.white, null);
+        BuatGambarPolos("Panah", gagangLipat, new Vector2(8f, 2f), new Vector2(24f, 7f), 45f, Color.white, null);
+    }
+
+    private static RectTransform BuatGambarPolos(string nama, Transform induk, Vector2 posisi, Vector2 ukuran, float sudut, Color warna, Sprite sprite)
+    {
+        var go = new GameObject(nama, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var rt = (RectTransform)go.transform;
+        rt.SetParent(induk, false);
+        rt.anchorMin = rt.anchorMax = rt.pivot = new Vector2(0.5f, 0.5f);
+        rt.anchoredPosition = posisi;
+        rt.sizeDelta = ukuran;
+        rt.localRotation = Quaternion.Euler(0f, 0f, sudut);
+        var img = go.GetComponent<Image>();
+        img.sprite = sprite;
+        img.color = warna;
+        img.raycastTarget = false;
+        return rt;
+    }
+
+    // Isi martabak (permukaan + topping + kerak) dipindah ke wadah bermasker; saat melipat wadah ini hanya menampilkan belahan bawah.
+    // Punggung martabak (penutup) dipasang di engsel pada garis lipat lalu dibalik menutup belahan bawah.
+    private void SiapkanLipat()
+    {
+        if (isiLipat != null) return;
+        PastikanLayerInternal();
+
+        // Masker pakai rect setengah (bukan padding): padding RectMask2D tidak ikut skala martabak/engsel.
+        wadahIsiLipat = BuatLapisanSetengah("BelahanBawah", transform, false);
+        wadahIsiLipat.SetSiblingIndex(0);
+        maskerLipat = wadahIsiLipat.gameObject.AddComponent<RectMask2D>();
+        maskerLipat.enabled = false;
+        isiLipat = BuatIsiPenuhDalamSetengah("IsiLipat", wadahIsiLipat, false);
+
+        var permukaan = BuatLapisanPenuh("Permukaan", isiLipat).gameObject.AddComponent<Image>();
+        permukaan.sprite = gambarPermukaan.sprite;
+        permukaan.color = gambarPermukaan.color;
+        permukaan.preserveAspect = true;
+        permukaan.raycastTarget = false;
+        wadahTaburan.SetParent(isiLipat, false);
+        gambarKerak.rectTransform.SetParent(isiLipat, false);
+        var c = gambarPermukaan.color; c.a = 0f;
+        gambarPermukaan.color = c;   // gambar asli tetap menerima klik/seret
+
+        engselLipat = BuatLapisanPenuh("EngselLipat", transform);
+        engselLipat.SetSiblingIndex(1);
+        engselLipat.localScale = new Vector3(1f, 0f, 1f);
+
+        var kulit = ToppingPrepManager.Instance != null ? ToppingPrepManager.Instance.SpriteKulitLipat : null;
+        var penutup = BuatLapisanPenuh("PenutupLipat", engselLipat).gameObject.AddComponent<Image>();
+        penutup.sprite = kulit != null ? kulit : gambarPermukaan.sprite;
+        penutup.color = kulit != null ? Color.white : new Color(0.82f, 0.64f, 0.46f, 1f);
+        if (tahap == TahapKematangan.Gosong) penutup.color *= new Color(0.62f, 0.5f, 0.42f, 1f);
+        penutup.preserveAspect = true;
+        penutup.raycastTarget = false;
+        // gambar kulit lipat digambar seperti hasil akhir (di belahan bawah kanvas), jadi dibalik sekali lagi melawan engsel
+        if (kulit != null) penutup.rectTransform.localScale = new Vector3(1f, -1f, 1f);
+        else
+        {
+            // hanya setengah atas gambar martabak yang dipakai sebagai punggung lipatan
+            penutup.type = Image.Type.Filled;
+            penutup.fillMethod = Image.FillMethod.Vertical;
+            penutup.fillOrigin = (int)Image.OriginVertical.Top;
+            penutup.fillAmount = 0.5f;
+        }
+        var bayangan = penutup.gameObject.AddComponent<Shadow>();
+        bayangan.effectColor = new Color(0.3f, 0.15f, 0.04f, 0.5f);
+        bayangan.effectDistance = new Vector2(0f, kulit != null ? -6f : 6f);   // dihitung dalam ruang yang sudah dibalik, hasilnya selalu ke bawah
+    }
+
+    // Tiap kali mulai melipat: belahan atas disalin (dengan toppingnya) ke engsel sendiri supaya bisa terangkat dan memipih
+    // ke garis lipat, sementara isi asli hanya menampilkan belahan bawah. Salinan dibuang setelah lipat selesai/batal.
+    private void MulaiLipat()
+    {
+        SiapkanLipat();
+        if (belahanAtas != null) Destroy(belahanAtas.gameObject);
+
+        belahanAtas = BuatLapisanSetengah("BelahanAtas", transform, true);   // pivot di garis lipat
+        belahanAtas.SetSiblingIndex(wadahIsiLipat.GetSiblingIndex() + 1);
+        belahanAtas.gameObject.AddComponent<RectMask2D>();
+        var salinan = (RectTransform)Instantiate(isiLipat.gameObject, belahanAtas, false).transform;
+        salinan.name = "SalinanIsi";
+        AturIsiPenuhDalamSetengah(salinan, true);
+
+        maskerLipat.enabled = true;   // isi asli: hanya belahan bawah
+        AturLipat(0f);
+    }
+
+    // p 0..1. Paruh pertama: belahan atas terangkat & memipih ke garis lipat;
+    // paruh kedua: punggungnya rebah menutup belahan bawah.
+    private void AturLipat(float p)
+    {
+        progresLipat = p;
+        float cos = Mathf.Cos(p * Mathf.PI);
+        if (belahanAtas != null)
+        {
+            belahanAtas.localScale = new Vector3(1f, Mathf.Max(0.001f, cos), 1f);
+            belahanAtas.gameObject.SetActive(cos > 0.01f);
+        }
+        engselLipat.localScale = new Vector3(1f, Mathf.Min(0f, cos), 1f);
+    }
+
+    private IEnumerator SelesaikanLipat(bool jadi)
+    {
+        float awal = progresLipat, akhir = jadi ? 1f : 0f;
+        const float durasi = 0.16f;
+        for (float t = 0f; t < durasi; t += Time.deltaTime)
+        {
+            AturLipat(Mathf.Lerp(awal, akhir, Mathf.SmoothStep(0f, 1f, t / durasi)));
+            yield return null;
+        }
+        AturLipat(akhir);
+        if (belahanAtas != null) Destroy(belahanAtas.gameObject);
+        belahanAtas = null;
+        if (!jadi)
+        {
+            maskerLipat.enabled = false;   // terbuka lagi: topping baru masuk ke isi asli
+            yield break;
+        }
+
+        // Kulit lipat sudah menggambar martabak tertutup utuh; isi di bawahnya disembunyikan supaya topping tidak menyembul.
+        if (ToppingPrepManager.Instance != null && ToppingPrepManager.Instance.SpriteKulitLipat != null)
+            wadahIsiLipat.gameObject.SetActive(false);
+
+        sudahDilipat = true;
+        siapDiberiTopping = false;
+        if (gagangLipat != null) Destroy(gagangLipat.gameObject);
+        yield return AnimasiFeedbackPotong();   // "plop" kecil saat tertutup
+    }
+
     // ==================== HELPER INTERNAL ====================
 
     private void CatatTopping(JenisTopping jenis)
@@ -1221,6 +1552,32 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IPointerClick
             }
         }
         daftarTopping.Add(new DataToppingMartabak(jenis, baru));
+    }
+
+    // Lapisan setengah martabak (atas/bawah) dengan pivot di garis lipat.
+    private static RectTransform BuatLapisanSetengah(string nama, Transform induk, bool atas)
+    {
+        var rt = BuatLapisanPenuh(nama, induk);
+        rt.anchorMin = new Vector2(0f, atas ? 0.5f : 0f);
+        rt.anchorMax = new Vector2(1f, atas ? 1f : 0.5f);
+        rt.pivot = new Vector2(0.5f, atas ? 0f : 1f);
+        return rt;
+    }
+
+    private static RectTransform BuatIsiPenuhDalamSetengah(string nama, Transform setengah, bool atas)
+    {
+        var rt = BuatLapisanPenuh(nama, setengah);
+        AturIsiPenuhDalamSetengah(rt, atas);
+        return rt;
+    }
+
+    // Rect isi dibentangkan ke seluruh martabak walau induknya hanya setengah, jadi posisi topping tetap sama.
+    private static void AturIsiPenuhDalamSetengah(RectTransform rt, bool atas)
+    {
+        rt.anchorMin = new Vector2(0f, atas ? -1f : 0f);
+        rt.anchorMax = new Vector2(1f, atas ? 1f : 2f);
+        rt.offsetMin = Vector2.zero;
+        rt.offsetMax = Vector2.zero;
     }
 
     private static RectTransform BuatLapisanPenuh(string nama, Transform induk)

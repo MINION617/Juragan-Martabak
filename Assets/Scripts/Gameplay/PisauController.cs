@@ -8,6 +8,7 @@ using UnityEngine.InputSystem;
 #endif
 
 /// <summary>
+<<<<<<< HEAD
 /// Interaksi Pisau di DapurManis (disamakan dengan Pisau + PeganganDapur + AreaPotong di DapurTelur):
 /// - Klik Pisau (atau mulai seret Pisau) -> Pisau aktif dipegang mengikuti kursor dan TIDAK langsung terlepas
 ///   setelah satu kali sayatan.
@@ -24,13 +25,30 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatic() => Instance = null;
+=======
+/// Pisau dapur manis, sama dengan dapur telur: ketuk pisau = terpegang & mengikuti kursor (klik kanan / Esc = kembali).
+/// Selama dipegang muncul garis bantu di martabak yang sudah dilipat; tekan-seret di martabak: seretan pertama ke atas/bawah
+/// = sayatan tegak, ke samping = mendatar, garis pratinjau mengikuti pisau, dilepas = terpotong.
+/// </summary>
+[DisallowMultipleComponent]
+[RequireComponent(typeof(RectTransform), typeof(Image))]
+public class PisauController : MonoBehaviour, IPointerClickHandler
+{
+    public static PisauController Dipegang { get; private set; }
+
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    private static void ResetStatic() => Dipegang = null;
+>>>>>>> origin/main
 
     [Header("Pengaturan Potong")]
     [SerializeField] private float sudutSaatMemotong = -18f;
+    [Tooltip("Titik mata pisau (lokal) yang ditaruh tepat di kursor.")]
     [SerializeField] private Vector2 offsetMataPisau = new Vector2(-80f, 0f);
-    [Tooltip("Sama dengan dapur telur: sayatan_horizontal & garis_bantu_horizontal (diputar sesuai sudut potong).")]
+    [Tooltip("Sama dengan dapur telur: sayatan_horizontal & garis_bantu_horizontal (diputar sesuai arah potong).")]
     [SerializeField] private Sprite spriteSayatan;
     [SerializeField] private Sprite spriteGarisBantu;
+    [Tooltip("Seretan minimal untuk menentukan arah, relatif lebar martabak (sama dengan dapur telur).")]
+    [SerializeField, Range(0.01f, 0.5f)] private float arahMinimal = 0.05f;
 
     [Header("Audio & Visual Feedback")]
     [SerializeField] private AudioClip suaraPotong;
@@ -51,6 +69,7 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
     private Vector3 skalaAsal;
     private Quaternion rotasiAsal;
 
+<<<<<<< HEAD
     private GameObject dudukanAsalObj;
     private RectTransform dudukanAsalRect;
 
@@ -67,6 +86,12 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
     private Coroutine korutinKembali;
 
     public bool SedangDipegang => sedangDipegang;
+=======
+    private MartabakSurface martabakBerpanduan;
+    private MartabakSurface martabakDisayat;
+    private Vector2 awalGesek;
+    private int arahTerkunci;   // 0 = belum terbaca, 1 = tegak, 2 = mendatar
+>>>>>>> origin/main
 
     private void Awake()
     {
@@ -101,8 +126,14 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
         if (dudukanAsalObj != null) Destroy(dudukanAsalObj);
     }
 
+    private void OnDestroy()
+    {
+        if (Dipegang == this) Dipegang = null;
+    }
+
     private void Update()
     {
+<<<<<<< HEAD
         if (sedangDipegang)
         {
             PerbaruiSaatDipegang();
@@ -112,24 +143,44 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
         if (sedangAnimasiKembali) return;
 
         // Highlight halus pada pisau jika ada martabak siap potong di Area Kerja Tengah Meja
+=======
+>>>>>>> origin/main
         var m = MartabakSurface.MartabakDiMejaKerja;
-        bool aktifSiapPotong = m != null && m.BisaDipotong;
-        if (gambarPisau != null)
+        if (Dipegang == this)
         {
-            if (aktifSiapPotong)
+            if (BatalDitekan() || (DapurManis.I != null && !DapurManis.I.TampilAktif))
             {
-                float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 4.5f);
-                gambarPisau.color = Color.Lerp(Color.white, new Color(1f, 0.96f, 0.72f, 1f), pulse);
+                Kembalikan();
+                return;
             }
-            else
+            IkutiKursor();
+            // garis bantu ikut muncul/hilang bila martabak di talenan berganti atau baru selesai dilipat
+            var target = m != null && m.BisaDipotong ? m : null;
+            if (target != martabakBerpanduan)
             {
-                gambarPisau.color = Color.white;
+                if (martabakBerpanduan != null) martabakBerpanduan.TampilkanPanduanPotong(false);
+                if (target != null) target.TampilkanPanduanPotong(true, spriteGarisBantu);
+                martabakBerpanduan = target;
             }
+            return;
+        }
+
+        // Beri highlight halus pada pisau jika ada martabak siap potong di talenan
+        if (gambarPisau == null) return;
+        if (m != null && m.BisaDipotong)
+        {
+            float pulse = 0.5f + 0.5f * Mathf.Sin(Time.time * 4.5f);
+            gambarPisau.color = Color.Lerp(Color.white, new Color(1f, 0.96f, 0.72f, 1f), pulse);
+        }
+        else
+        {
+            gambarPisau.color = Color.white;
         }
     }
 
-    public void OnPointerDown(PointerEventData eventData)
+    public void OnPointerClick(PointerEventData eventData)
     {
+<<<<<<< HEAD
         if (eventData.button != PointerEventData.InputButton.Left) return;
         if (MartabakSurface.MartabakDipegang != null) return;
 
@@ -210,16 +261,28 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
             dudukanAsalObj.SetActive(true);
         }
 
+=======
+        if (eventData.button != PointerEventData.InputButton.Left || Dipegang != null) return;
+        Pegang();
+    }
+
+    private void Pegang()
+    {
+        if (ToppingPrepManager.Instance != null) ToppingPrepManager.Instance.LepasTopping();
+        StopAllCoroutines();
+        Dipegang = this;
+        martabakBerpanduan = null;
+>>>>>>> origin/main
         if (gambarPisau != null) gambarPisau.color = Color.white;
 
         Transform layerAtas = (KitchenPanController.Instance != null && KitchenPanController.Instance.DragOverlayLayer != null)
             ? KitchenPanController.Instance.DragOverlayLayer
             : (rootCanvas != null ? rootCanvas.transform : transform.parent);
-
         transform.SetParent(layerAtas, true);
         transform.SetAsLastSibling();
         rectTransform.localScale = skalaAsal * 1.08f;
         rectTransform.localRotation = Quaternion.Euler(0f, 0f, sudutSaatMemotong);
+<<<<<<< HEAD
         canvasGroup.blocksRaycasts = false;   // klik & gesekan tembus ke martabak di bawahnya (identik Pisau.cs DapurTelur)
 
         IkutiKursorPisau(BacaPosisiPointer());
@@ -414,11 +477,30 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
         {
             m.TampilkanPanduanPotong(false);
         }
+=======
+        canvasGroup.blocksRaycasts = false;   // klik & gesekan tembus ke martabak di bawahnya
+        IkutiKursor();
     }
 
-    // Sudut garis = arah dari pusat martabak ke mata pisau. Dekat pusat sudutnya tidak stabil, jadi sudut terakhir dipakai.
-    private void PerbaruiPratinjauPotong()
+    public static void LepasYangDipegang()
     {
+        if (Dipegang != null) Dipegang.Kembalikan();
+    }
+
+    private void Kembalikan()
+    {
+        if (martabakBerpanduan != null) martabakBerpanduan.TampilkanPanduanPotong(false);
+        if (martabakDisayat != null) martabakDisayat.TampilkanPratinjauPotong(false, false, 0f, null);
+        martabakBerpanduan = martabakDisayat = null;
+        Dipegang = null;
+        canvasGroup.blocksRaycasts = true;
+        StartCoroutine(AnimasiKembaliKeMejaPotong());
+>>>>>>> origin/main
+    }
+
+    private void IkutiKursor()
+    {
+<<<<<<< HEAD
         var martabak = MartabakSurface.MartabakDiMejaKerja;
         if (martabak == null)
         {
@@ -431,12 +513,16 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
             martabak.TampilkanPratinjauPotong(false, 0f, null);
             return;
         }
+=======
+        if (rootCanvasRect == null) return;
+        if (RectTransformUtility.ScreenPointToWorldPointInRectangle(rootCanvasRect, PosisiPointer(), canvasCamera, out Vector3 dunia))
+            rectTransform.position = dunia - rectTransform.TransformVector(offsetMataPisau);
+    }
+>>>>>>> origin/main
 
-        var martabakRt = martabak.GetComponent<RectTransform>();
-        Vector2 mataPisauScreen = RectTransformUtility.WorldToScreenPoint(canvasCamera, rectTransform.TransformPoint(offsetMataPisau));
-        bool diAtas = RectTransformUtility.RectangleContainsScreenPoint(martabakRt, mataPisauScreen, canvasCamera);
-        RectTransformUtility.ScreenPointToLocalPointInRectangle(martabakRt, mataPisauScreen, canvasCamera, out Vector2 lokal);
+    // ==================== GESEKAN (dipanggil MartabakSurface) ====================
 
+<<<<<<< HEAD
         Rect r = martabakRt.rect;
         float rxToleransi = Mathf.Max(20f, r.width * 0.78f);
         float ryToleransi = Mathf.Max(20f, r.height * 0.78f);
@@ -460,6 +546,66 @@ public class PisauController : MonoBehaviour, IPointerDownHandler, IPointerClick
         }
         adaPratinjau = true;
         martabak.TampilkanPratinjauPotong(true, sudutPratinjau, spriteSayatan);
+=======
+    public void MulaiGesek(MartabakSurface m, Vector2 layarTekan)
+    {
+        martabakDisayat = m;
+        awalGesek = layarTekan;
+        arahTerkunci = 0;
+    }
+
+    public void Gesek(Vector2 layar)
+    {
+        if (martabakDisayat == null) return;
+        if (Arahkan(martabakDisayat, layar, out bool vertikal, out float posisi))
+            martabakDisayat.TampilkanPratinjauPotong(true, vertikal, posisi, spriteSayatan);
+        else
+            martabakDisayat.TampilkanPratinjauPotong(false, false, 0f, null);
+    }
+
+    // Dilepas: langsung terpotong di posisi garis terakhir (lepas di luar martabak = batal).
+    public void AkhiriGesek(Vector2 layar)
+    {
+        var m = martabakDisayat;
+        martabakDisayat = null;
+        if (m == null) return;
+        m.TampilkanPratinjauPotong(false, false, 0f, null);
+        if (Arahkan(m, layar, out bool vertikal, out float posisi) && m.Potong(vertikal, posisi, spriteSayatan)) MainkanSuaraPotong();
+    }
+
+    // Arah dikunci dari seretan pertama (lebih tegak = tegak, lebih mendatar = mendatar); sesudah itu garis mengikuti pisau.
+    private bool Arahkan(MartabakSurface m, Vector2 layar, out bool vertikal, out float posisi)
+    {
+        var mrt = (RectTransform)m.transform;
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(mrt, awalGesek, canvasCamera, out Vector2 a);
+        RectTransformUtility.ScreenPointToLocalPointInRectangle(mrt, layar, canvasCamera, out Vector2 b);
+        if (arahTerkunci == 0 && (b - a).magnitude / Mathf.Max(1f, mrt.rect.width) >= arahMinimal)
+            arahTerkunci = Mathf.Abs(b.y - a.y) > Mathf.Abs(b.x - a.x) ? 1 : 2;
+        vertikal = arahTerkunci == 1;
+        posisi = 0f;
+        return arahTerkunci != 0 && m.PosisiPotong(vertikal, b, out posisi);
+    }
+
+    private static Vector2 PosisiPointer()
+    {
+#if ENABLE_INPUT_SYSTEM
+        if (Pointer.current != null) return Pointer.current.position.ReadValue();
+        if (Mouse.current != null) return Mouse.current.position.ReadValue();
+        return Vector2.zero;
+#else
+        return Input.mousePosition;
+#endif
+    }
+
+    private static bool BatalDitekan()
+    {
+#if ENABLE_INPUT_SYSTEM
+        return (Keyboard.current != null && Keyboard.current.escapeKey.wasPressedThisFrame)
+            || (Mouse.current != null && Mouse.current.rightButton.wasPressedThisFrame);
+#else
+        return Input.GetKeyDown(KeyCode.Escape) || Input.GetMouseButtonDown(1);
+#endif
+>>>>>>> origin/main
     }
 
     private void BuatDudukanAsal()

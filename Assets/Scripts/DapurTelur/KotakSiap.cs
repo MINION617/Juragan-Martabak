@@ -19,6 +19,11 @@ public static class KotakSiap
         public TahapKematangan kematanganManis;
         public bool sudahDipotongManis;
         public int jumlahPotonganManis;
+        public float rataMenteganManis;
+        public bool dilipatManis;
+        public float rataAdonanManis = 1f;
+        public float nilaiGulaManis = 1f;
+        public bool gulaTerlambatManis;
         public List<DataToppingMartabak> toppingManis;
     }
 
@@ -56,6 +61,11 @@ public static class KotakSiap
             kematanganManis = r.tahapKematangan,
             sudahDipotongManis = r.sudahDipotong,
             jumlahPotonganManis = r.jumlahPotongan,
+            rataMenteganManis = r.rataMentega,
+            dilipatManis = r.sudahDilipat,
+            rataAdonanManis = r.rataAdonan,
+            nilaiGulaManis = r.nilaiGula,
+            gulaTerlambatManis = r.gulaTerlambat,
             toppingManis = salinanTopping,
         });
     }

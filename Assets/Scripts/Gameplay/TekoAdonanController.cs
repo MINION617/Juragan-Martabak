@@ -16,6 +16,8 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
     [SerializeField] private WajanMasakController wajanKecilManis;
     [SerializeField] private RectTransform targetWajan;
     [SerializeField] private Sprite spriteAdonanCair;
+    [Tooltip("Harga adonan sekali tuang (dipotong saat menuang, seperti dapur telur).")]
+    [SerializeField, Min(0)] private int hargaAdonan = 4000;
 
     [Header("Pengaturan Miring & Tuang")]
     [SerializeField] private float sudutSiapDiAtasWajan = -20f;
@@ -154,6 +156,7 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
             PesanDapur.Tampil("Wajan masih terisi");
             return;
         }
+        if (!BayarAdonan()) { rectTransform.localScale = skalaAsal; return; }
 
         NaikKeLapisanAtas();
         if (korutinAktif != null) StopCoroutine(korutinAktif);
@@ -193,10 +196,19 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
 
         bool tuangKeWajan = ApakahDiAtasWajanKecil(eventData.position) &&
                             wajanKecilManis != null &&
-                            wajanKecilManis.SedangKosong;
+                            wajanKecilManis.SedangKosong &&
+                            BayarAdonan();
 
         if (korutinAktif != null) StopCoroutine(korutinAktif);
         korutinAktif = StartCoroutine(tuangKeWajan ? SekuensTuangLaluKembali() : SekuensKembaliKeAsal());
+    }
+
+    // Adonan dibayar tiap kali dituang, seperti bola adonan dapur telur.
+    private bool BayarAdonan()
+    {
+        if (DataPemain.Belanja(hargaAdonan)) return true;
+        PesanDapur.Tampil("Uang tidak cukup");
+        return false;
     }
 
     public void OnPointerUp(PointerEventData eventData)
@@ -253,7 +265,7 @@ public class TekoAdonanController : MonoBehaviour, IPointerDownHandler, IPointer
             rectTransform.localRotation = rotTuang;
 
             martabakBaru.SetProgresTuang(u);
-            float skala = Mathf.Lerp(skalaAwalAdonan, 1f, Mathf.SmoothStep(0f, 1f, u));
+            float skala = Mathf.Lerp(skalaAwalAdonan, wajanKecilManis.SkalaGenangan, Mathf.SmoothStep(0f, 1f, u));   // genangan; diratakan pemain
             martabakBaru.transform.localScale = Vector3.one * skala;
 
             PerbaruiVisualAliran(true, wajanRt);
