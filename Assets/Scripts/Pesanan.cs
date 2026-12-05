@@ -31,6 +31,7 @@ public class Pesanan
     // Kriteria Martabak Manis
     public readonly Dictionary<JenisTopping, TakaranTopping> toppingManis = new Dictionary<JenisTopping, TakaranTopping>();
     public bool harusDipotong = true;
+    public bool harusDilipat = true;
 
     public int harga;
     public string kalimat;   // cara pelanggan menyebut pesanannya di balon chat & kertas cek pesanan
@@ -100,6 +101,7 @@ public class Pesanan
         {
             jenis = JenisMartabak.Manis,
             harusDipotong = true,
+            harusDilipat = Random.value >= d.peluangManisTidakDilipat,
         };
 
         int maksTopping = Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
@@ -140,6 +142,13 @@ public class Pesanan
         "Yang matang merata jangan gosong ya, terus dipotong sekalian."
     };
 
+    static readonly string[] KalimatTidakDilipat =
+    {
+        "Nggak usah dilipat ya, dibiarkan terbuka aja.",
+        "Jangan dilipat ya, yang terbuka aja.",
+        "Biarin terbuka, nggak usah dilipat."
+    };
+
     static T Pilih<T>(T[] isi) => isi[Random.Range(0, isi.Length)];
 
     static string TakaranTelur(int porsi) => porsi >= 10 ? " yang banyak" : porsi <= 3 ? " sedikit aja" : "";
@@ -176,7 +185,8 @@ public class Pesanan
             .ToList();
         string gabungTopping = GabungDaftarKata(daftar);
         string awalanTopping = Pilih(new[] { "Toppingnya pakai ", "Dikasih topping ", "Isinya pakai " });
-        string s = $"{Pilih(Pembuka)}{Pilih(PesanManisAwal)}. {awalanTopping}{gabungTopping}. {Pilih(KalimatMatangDanPotong)} {Pilih(Penutup)}";
+        string lipat = harusDilipat ? "" : " " + Pilih(KalimatTidakDilipat);
+        string s = $"{Pilih(Pembuka)}{Pilih(PesanManisAwal)}. {awalanTopping}{gabungTopping}.{lipat} {Pilih(KalimatMatangDanPotong)} {Pilih(Penutup)}";
         return char.ToUpper(s[0]) + s.Substring(1);
     }
 
@@ -200,6 +210,7 @@ public class Pesanan
                 nama = char.ToUpper(nama[0]) + nama.Substring(1);
                 barisManis.Add($"{nama} ({ket})");
             }
+            barisManis.Add(harusDilipat ? "Dilipat" : "Tidak dilipat (terbuka)");
             if (harusDipotong) barisManis.Add("Sudah dipotong");
             return string.Join("\n", barisManis);
         }
@@ -260,7 +271,9 @@ public class Pesanan
         return sMatang == 0f ? total * 0.5f : total;
     }
 
-    // 0..1 Martabak Manis: kematangan 35%, kecocokan jenis & kepadatan topping 45%, status dipotong 20%.
+    // 0..1 Martabak Manis: kematangan 22%, topping 32%, adonan rata 12%, gula 12%, mentega 11%, dipotong 11%
+    // (satu langkah terlupa = paling bagus Bagus);
+    // salah lipat = nilai x0,65 (paling bagus Cukup).
     float NilaiManis(KotakSiap.Martabak m, out string alasan)
     {
         float sMatang = m.kematanganManis == TahapKematangan.Matang ? 1f
@@ -305,6 +318,7 @@ public class Pesanan
         }
 
         float sPotong = (!harusDipotong || m.sudahDipotongManis) ? 1f : 0f;
+        float sMentega = Mathf.Clamp01(m.rataMenteganManis / 0.85f);   // 85% tertutup sudah dianggap rata
 
         string pesanMatang = m.kematanganManis == TahapKematangan.Gosong
             ? "Martabaknya gosong!"
@@ -315,11 +329,18 @@ public class Pesanan
             (sMatang, pesanMatang),
             (sTopping, alasanTopping),
             (sPotong, "Martabak belum dipotong"),
+            (sMentega, m.rataMenteganManis < 0.05f ? "Lupa oles mentega" : "Mentega kurang rata"),
+            (m.rataAdonanManis, m.rataAdonanManis < 0.05f ? "Adonan tidak diratakan" : "Adonan kurang rata"),
+            (m.nilaiGulaManis, m.nilaiGulaManis < 0.05f ? "Lupa tabur gula" : m.gulaTerlambatManis ? "Gula telat ditabur" : "Gula terlalu cepat"),
         };
+        bool lipatCocok = m.dilipatManis == harusDilipat;
         var terburuk = bagian.OrderBy(b => b.Item1).First();
-        alasan = terburuk.Item1 >= 0.98f ? "" : terburuk.Item2;
+        alasan = !lipatCocok ? (harusDilipat ? "Harusnya dilipat" : "Harusnya tidak dilipat")
+               : terburuk.Item1 >= 0.98f ? "" : terburuk.Item2;
 
-        float total = 0.35f * sMatang + 0.45f * sTopping + 0.20f * sPotong;
+        float total = 0.22f * sMatang + 0.32f * sTopping + 0.12f * m.rataAdonanManis + 0.12f * m.nilaiGulaManis
+                    + 0.11f * sMentega + 0.11f * sPotong;
+        if (!lipatCocok) total *= 0.65f;
         return sMatang == 0f ? total * 0.45f : total;   // martabak gosong/mentah tidak layak dapat nilai tinggi
     }
 

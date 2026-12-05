@@ -24,6 +24,11 @@ public class ToppingPrepManager : MonoBehaviour
     [Header("Konfigurasi Topping")]
     [SerializeField] private List<KonfigurasiTopping> daftarKonfigurasi = new List<KonfigurasiTopping>();
 
+    [Header("Lipat Martabak")]
+    [Tooltip("Martabak terlipat seperti hasil akhir (setengah lingkaran di belahan bawah kanvas, ukuran kanvas sama dengan gambar martabak). Kosong = gambar martabak digelapkan.")]
+    [SerializeField] private Sprite spriteKulitLipat;
+    public Sprite SpriteKulitLipat => spriteKulitLipat;
+
     [Header("Ikon Kursor Saat Topping Aktif")]
     [SerializeField, Min(16f)] private float ukuranIkonKursor = 72f;
     [SerializeField] private Vector2 offsetIkonKursor = new Vector2(28f, -24f);
@@ -125,6 +130,7 @@ public class ToppingPrepManager : MonoBehaviour
             return;
         }
 
+        PisauController.LepasYangDipegang();   // satu tangan: memilih topping = pisau dikembalikan
         wadahAktif = wadah;
         konfigurasiAktif = config;
 
@@ -165,7 +171,7 @@ public class ToppingPrepManager : MonoBehaviour
         }
     }
 
-    private KonfigurasiTopping CariKonfigurasi(JenisTopping jenis)
+    public KonfigurasiTopping CariKonfigurasi(JenisTopping jenis)
     {
         for (int i = 0; i < daftarKonfigurasi.Count; i++)
         {

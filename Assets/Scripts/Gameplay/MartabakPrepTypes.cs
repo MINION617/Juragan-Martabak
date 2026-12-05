@@ -11,7 +11,8 @@ public enum JenisTopping
     Kacang = 4,
     SelaiBlueberry = 5,
     SelaiHijau = 6,
-    Pisang = 7
+    Pisang = 7,
+    Mentega = 8   // dioles sebelum topping; dinilai kerataannya, tidak dihitung sebagai topping
 }
 
 public enum TipeAdonan
@@ -63,6 +64,8 @@ public class KonfigurasiTopping
     public Color warnaOles = Color.white;
     [Tooltip("Bayangan tipis di bawah taburan. Cocok untuk potongan besar (irisan pisang); butiran halus jadi kotor.")]
     public bool bayangan;
+    [Tooltip("Harga per taburan/titik olesan yang dihitung (uang dipotong saat menabur, seperti bahan dapur telur). Mentega: per martabak, dibayar sekali saat mulai dioles.")]
+    [Min(0)] public int harga = 100;
 }
 
 [Serializable]
@@ -71,5 +74,10 @@ public class RingkasanMartabakDikemas
     public TahapKematangan tahapKematangan;
     public int jumlahPotongan;
     public bool sudahDipotong;
+    public float rataMentega;
+    public bool sudahDilipat;
+    public float rataAdonan;
+    public float nilaiGula;
+    public bool gulaTerlambat;
     public List<DataToppingMartabak> daftarTopping = new List<DataToppingMartabak>();
 }

@@ -30,6 +30,8 @@ public class KotakPembungkusController : MonoBehaviour
     [Header("Penyesuaian Martabak di Dalam Kotak")]
     [SerializeField] private Vector2 offsetAlasDalamKotak = new Vector2(0f, -64f);
     [SerializeField] private Vector2 ukuranMartabakDalamKotak = new Vector2(215f, 165f);
+    [Tooltip("Lebar martabak TERLIPAT di dalam kotak. Lipatan hanya setengah lingkaran, jadi diskalakan menurut bentuk lipatnya supaya tidak tampak kecil.")]
+    [SerializeField] private float lebarLipatanDalamKotak = 250f;
     [SerializeField, Min(0.1f)] private float durasiMasukKotak = 0.28f;
     [SerializeField, Min(4f)] private float fpsTutupKotak = 14f;
     [SerializeField, Min(0.2f)] private float jedaTampilKotakTertutup = 0.35f;
@@ -104,6 +106,11 @@ public class KotakPembungkusController : MonoBehaviour
             tahapKematangan = martabak.Tahap,
             jumlahPotongan = martabak.JumlahPotongan,
             sudahDipotong = martabak.SudahDipotong,
+            sudahDilipat = martabak.SudahDilipat,
+            rataAdonan = martabak.RataAdonan,
+            nilaiGula = martabak.NilaiGula,
+            gulaTerlambat = martabak.GulaTerlambat,
+            rataMentega = martabak.RataMentega,
             daftarTopping = new List<DataToppingMartabak>()
         };
         for (int i = 0; i < martabak.DaftarTopping.Count; i++)
@@ -120,6 +127,13 @@ public class KotakPembungkusController : MonoBehaviour
         // Diperkecil lewat skala (bukan sizeDelta) supaya topping, kerak & garis potong ikut mengecil bersama martabak.
         Vector2 ukuran = martabakRt.rect.size;
         float k = Mathf.Min(ukuranMartabakDalamKotak.x / Mathf.Max(1f, ukuran.x), ukuranMartabakDalamKotak.y / Mathf.Max(1f, ukuran.y));
+        Vector2 posAkhir = offsetAlasDalamKotak;
+        if (martabak.SudahDilipat)
+        {
+            // isi lipatan ada di belahan bawah rect (y -h/2..0): skala menurut setengah tinggi lalu digeser ke tengah alas
+            k = Mathf.Min(lebarLipatanDalamKotak / Mathf.Max(1f, ukuran.x), ukuranMartabakDalamKotak.y / Mathf.Max(1f, ukuran.y * 0.5f));
+            posAkhir += new Vector2(0f, ukuran.y * 0.25f * k);
+        }
         Vector3 skalaAkhir = Vector3.one * k;
 
         float t = 0f;
@@ -127,11 +141,11 @@ public class KotakPembungkusController : MonoBehaviour
         {
             t += Time.deltaTime;
             float u = Mathf.SmoothStep(0f, 1f, Mathf.Clamp01(t / durasiMasukKotak));
-            martabakRt.anchoredPosition = Vector2.Lerp(posMulai, offsetAlasDalamKotak, u);
+            martabakRt.anchoredPosition = Vector2.Lerp(posMulai, posAkhir, u);
             martabakRt.localScale = Vector3.Lerp(skalaMulai, skalaAkhir, u);
             yield return null;
         }
-        martabakRt.anchoredPosition = offsetAlasDalamKotak;
+        martabakRt.anchoredPosition = posAkhir;
         martabakRt.localScale = skalaAkhir;
 
         yield return new WaitForSeconds(0.10f);
