@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: abah
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Abah
+  tenang:
+  - {fileID: 21300000, guid: 487efa69598c412a83255012b207d9ff, type: 3}
+  - {fileID: 21300000, guid: 868d6cd4c23849f98a7a63f6a73196de, type: 3}
+  - {fileID: 21300000, guid: c4d4a06bc8be4ef6a735b3058904bb33, type: 3}
+  kedip: {fileID: 21300000, guid: c77cf261f7054fa38c90c6d55566f6f8, type: 3}
+  senang:
+  - {fileID: 21300000, guid: 6f53d6faea64422cb6500c87426f58e4, type: 3}
+  - {fileID: 21300000, guid: 84c786be331046ca9c5add4c0a14f5b1, type: 3}
+  - {fileID: 21300000, guid: 57b862772601489780f746bb7698b42a, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: bd3ed0908ee2457eacb87a0b015ce5ca, type: 3}
+  - {fileID: 21300000, guid: 9bff2311b7254594938ba722f48224ab, type: 3}
+  - {fileID: 21300000, guid: 02ca7a35a5fc49b9ad2352b94fddd26d, type: 3}
+  kedipSenang: {fileID: 21300000, guid: b0653ffbd8ef4d87b1c45453b930ab48, type: 3}
+  kedipKesal: {fileID: 21300000, guid: 1c3987841f2242b09df1ebecedd197f1, type: 3}

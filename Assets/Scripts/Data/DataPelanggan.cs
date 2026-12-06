@@ -9,4 +9,8 @@ public class DataPelanggan : ScriptableObject
     public Sprite kedip;
     public Sprite[] senang;   // tutup, buka (setengah buka bila ada)
     public Sprite[] kesal;
+    [Tooltip("Opsional: mata terpejam senang (tertawa / puas). Kosong = tidak dipakai.")]
+    public Sprite kedipSenang;
+    [Tooltip("Opsional: mata terpejam kesal (\"hmph\"). Kosong = tidak dipakai.")]
+    public Sprite kedipKesal;
 }

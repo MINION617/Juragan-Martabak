@@ -173,7 +173,7 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Editor: `AturImporAsetUI` (menu **Juragan Martabak/Atur Impor Aset UI**).
 
 ## Aset & data
-- Data: `Assets/Data/DataDapurTelur.asset`, `DataPesanan.asset`, `Data/Pelanggan/*.asset` (12 tokoh), `Resources/ItemToko/*.asset`.
+- Data: `Assets/Data/DataDapurTelur.asset`, `DataPesanan.asset`, `Data/Pelanggan/*.asset` (13 tokoh anime aktif + 12 lama nonaktif), `Resources/ItemToko/*.asset`.
 - Art: `Art/Gameplay/DapurTelur/...` (+ `latar_dapur_telur.png`; `lantai_dapur.png` lama tidak dipakai lagi tapi belum dihapus), `Art/Gameplay/MejaDepan/`, `Art/Makanan/martabak_a_*`, `Sprites/Toppings/Sweet/`, `Art/Karakter/Pelanggan/`, `Art/UI/Pesanan/`, `Art/Bgm/`.
 
 ## Sisa kedua (6 Des 2026, keputusan user)
@@ -216,3 +216,27 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Data: `DataPemain.dekorTerpasang` (beli di Toko = belum terpasang) dan `posisiDekor` (posisi lokal Background GamePlay; tanpa entri = posisi bawaan). Simpanan baru / lama (`versiDekor` < `VersiDekor`): hanya barang gratis awal (Garam & Merica) yang terpasang; dekorasi yang sudah dibeli masuk menu. `DataItemToko.Dipakai` dekorasi = dimiliki && terpasang; tombol Pakai di Toko (barang ber-slot) = `PasangDekor`. Bonus kesabaran dekorasi hanya dari dekorasi berbayar yang terpasang.
 - `DekorasiMeja` (GamePlay) menampilkan dekorasi terpasang di posisi tersimpan lewat `acuan` (kosong = induk MejaDepan = Background).
 - Kalau posisi bawaan dekorasi di GamePlay diubah, samakan juga salinannya di Pratinjau (posisi bawaan untuk Atur Ulang diambil dari Pratinjau).
+- Transisi kamera (`Scripts/UI/TransisiDekorasi.cs`, komponen di `PanelAturDekorasi`, ditautkan ke `AturDekorasiUI.transisi`): masuk scene = pratinjau mulai penuh layar (skala 1.1) lalu meluncur mundur sambil berayun ke posisi editor (0.9 dtk, smootherstep), bingkai muncul menjelang akhir, judul/petunjuk/tombol/menu meluncur dari tepi layar terdekat berurutan. Simpan/Kembali = kebalikannya + layar meredup lalu pindah scene. Tirai transparan memblokir input selama transisi. Semua angka bisa diatur di Inspector.
+
+## Pelanggan Dinda (gaya anime)
+- Sheet asli: `Assets/temp/pelanggan/pelanggan_remaja_belanja_sheet.png` (Dreamina AI, transparan; prompt `13_remaja_belanja` di PROMPT_ASET_PELANGGAN.md). Watermark "AI" & garis tepi putih sisa penghapus latar dibuang.
+- Baris 1–2 di sheet hanya sampai dada, jadi semua 12 frame = kepala sel masing-masing (diselaraskan otomatis) + badan acuan dari baris 3 kolom 1, disambung di leher (y 318 sel). Frame 384x512 seperti pelanggan lain.
+- `Art/Karakter/Pelanggan/remaja_belanja_01..12.png`; `Data/Pelanggan/remaja_belanja.asset` (nama "Dinda"): tenang 01–03, kedip 04, senang 05–07, kesal 09–11, kedipSenang 08, kedipKesal 12.
+- **Sementara hanya Dinda yang datang**: `AntreanPelanggan.tokoh` (GamePlay) berisi Dinda saja. 12 pelanggan lama dinonaktifkan (asetnya tetap ada di `Data/Pelanggan/`); untuk memakainya lagi tambahkan kembali ke daftar `tokoh` di Inspector AntreanPelanggan. Guid lama: 8e3b5985493f3dd4095b2c72301d5fd5, d0343bd570bf836429ac1ea6c11cae4a, 2019e589e29cf6648b624ecd748d7ee5, 2d948bb848e78fd44ab1cd0ee439818d, d78f67c5832b27a4095a9848ff603670, fcdc4710816132545bb155c719a4a275, 93986d9bcacf2eb4585708ebd1841e66, 8b165dac92696a44e881e92a7c5ce9ff, 11488b9d61229544a9b14fd040d16d54, e623d6aadfd89d546b30a1aeb6a1453b, 62bfcf4ec39cce4418bf23cde97742fe, 01f38fb4816a1cf41a20039a4adaab9f.
+
+## Pelanggan anime (13 tokoh)
+- Frame di `Art/Karakter/anime/<id>_01..12.png` (384x512, transparan), data di `Data/Pelanggan/<id>.asset`, sheet asli di `temp/pelanggan/pelanggan_<id>_sheet.png`.
+- Tokoh: Dinda (`remaja_belanja`), Mbak Sari (`sari`), Raka (`raka`), Nayla (`nayla`), Juna (`juna`), Putri (`putri`), Kirana (`kirana`), Oma Lastri (`oma_lastri`), Salsa (`salsa`), Dimas (`dimas`), Bayu (`bayu`), Laras (`laras`), Abah (`abah`, bapak berpeci + celemek). Semua terdaftar di `AntreanPelanggan.tokoh`; 12 pelanggan lama tetap nonaktif.
+- Urutan frame sama untuk semua sheet 4x3: baris 1 tenang (tutup, setengah, lebar, pejam=kedip), baris 2 senang (... pejam=kedipSenang), baris 3 kesal (... pejam=kedipKesal).
+- Dinda diganti ke sheet baru (`pelanggan_remaja_belanja_sheet_v2.png`, gaya dada-ke-atas seperti tokoh lain); nama file & guid frame tetap. Sheet lama masih ada di `temp/pelanggan/`.
+- Dimas juga diganti ke sheet baru (`pelanggan_dimas_sheet_v2.png`); nama file & guid frame tetap.
+- Pemotongan (skrip Python di luar proyek): sel dipotong di celah kosong / tepi bawah dada bila tokoh bersentuhan, bintik & potongan tokoh tetangga dibuang, kepala tiap sel diselaraskan otomatis (geser + skala) ke sel 1 supaya kepala tidak melompat saat ganti ekspresi; dasar dada di dasar frame (tertutup meja).
+
+## Ekspresi pelanggan
+- `Scripts/EkspresiPelanggan.cs` (komponen di root prefab `Pelanggan`, dipanggil dari `Pelanggan.cs`) menggerakkan `Tubuh` & memunculkan stiker simbol (anak Tubuh, dibuat saat jalan):
+  - datang: turun dari atas lalu mendarat (squash); diam: napas pelan; bicara: memantul kecil mengikuti mulut.
+  - kesabaran < 35%: tetes keringat + napas cepat; < 25%: wajah diam jadi cemberut (frame kesal); < 15%: urat marah berdenyut + goyang tiap ±2 detik.
+  - reaksi: Sempurna = lompat 2x + hati + kilau; Bagus = lompat 2x + kilau; Cukup = angguk; Gagal/kabur = goyang + urat marah + uap.
+  - setelah bicara reaksi, wajah ditahan di `kedipSenang` (mata terpejam bahagia) / `kedipKesal` ("hmph") bila frame-nya ada di DataPelanggan.
+- Stiker orisinal (digambar ulang, bukan dari video contoh): `Art/UI/Emote/emote_hati|kilau|keringat|marah|uap.png`. Posisi (`posisiPipi/Dahi/Atas`, 0..1 dalam kotak Tubuh) & batas kesabaran bisa diatur di Inspector.
+- Belum dites di Play Mode (Unity MCP tidak tersambung).

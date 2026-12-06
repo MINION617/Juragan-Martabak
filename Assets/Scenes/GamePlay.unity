@@ -3596,18 +3596,19 @@ MonoBehaviour:
   - {fileID: 118256433}
   - {fileID: 162152403}
   tokoh:
-  - {fileID: 11400000, guid: 8e3b5985493f3dd4095b2c72301d5fd5, type: 2}
-  - {fileID: 11400000, guid: d0343bd570bf836429ac1ea6c11cae4a, type: 2}
-  - {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
-  - {fileID: 11400000, guid: 2d948bb848e78fd44ab1cd0ee439818d, type: 2}
-  - {fileID: 11400000, guid: d78f67c5832b27a4095a9848ff603670, type: 2}
-  - {fileID: 11400000, guid: fcdc4710816132545bb155c719a4a275, type: 2}
-  - {fileID: 11400000, guid: 93986d9bcacf2eb4585708ebd1841e66, type: 2}
-  - {fileID: 11400000, guid: 8b165dac92696a44e881e92a7c5ce9ff, type: 2}
-  - {fileID: 11400000, guid: 11488b9d61229544a9b14fd040d16d54, type: 2}
-  - {fileID: 11400000, guid: e623d6aadfd89d546b30a1aeb6a1453b, type: 2}
-  - {fileID: 11400000, guid: 62bfcf4ec39cce4418bf23cde97742fe, type: 2}
-  - {fileID: 11400000, guid: 01f38fb4816a1cf41a20039a4adaab9f, type: 2}
+  - {fileID: 11400000, guid: 10bf5af76d9d470bbe4d5ae9c988c7d4, type: 2}
+  - {fileID: 11400000, guid: 785925a8fb63471fb5edc7b52974f8ac, type: 2}
+  - {fileID: 11400000, guid: ada619edc6e34841816c7a7ea178b4d3, type: 2}
+  - {fileID: 11400000, guid: 8332479dc2af4caba64cebfc8365ae8c, type: 2}
+  - {fileID: 11400000, guid: 146a04c6194046afa56239610111d867, type: 2}
+  - {fileID: 11400000, guid: 26b23ade194e4db1ab1b5d0d694657e3, type: 2}
+  - {fileID: 11400000, guid: abd4e978b97d4f39a52bac786d262172, type: 2}
+  - {fileID: 11400000, guid: dc80cb053bce4893bc04e5a77a653811, type: 2}
+  - {fileID: 11400000, guid: 572c327e31f24b899bbd09eee9d7fa33, type: 2}
+  - {fileID: 11400000, guid: 7b4157943e504d91a26a876b0a6cb7e1, type: 2}
+  - {fileID: 11400000, guid: 4af52c016394421689a40710ef92b036, type: 2}
+  - {fileID: 11400000, guid: 7e064f05a9be45578b128628fd961d4e, type: 2}
+  - {fileID: 11400000, guid: 9b1ec5c376dd41e6827118a244842bdf, type: 2}
   tombolBuat: {fileID: 1950717161}
   labelTombolBuat: {fileID: 1388178665}
 --- !u!114 &1173700532

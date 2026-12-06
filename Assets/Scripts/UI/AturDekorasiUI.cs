@@ -33,6 +33,8 @@ public class AturDekorasiUI : MonoBehaviour
     [SerializeField, Range(0f, 1f)] float alfaKartuDisimpan = 0.6f;
 
     [SerializeField] string sceneKembali = "MainMenu";
+    [Tooltip("Opsional: transisi kamera saat masuk/keluar scene. Kosong = langsung pindah.")]
+    [SerializeField] TransisiDekorasi transisi;
 
     Vector2[] posisiAwal;
     readonly HashSet<string> terpasang = new HashSet<string>();
@@ -127,6 +129,7 @@ public class AturDekorasiUI : MonoBehaviour
 
     void Simpan()
     {
+        if (transisi != null && transisi.Berjalan) return;
         for (int i = 0; i < dekor.Length; i++)
         {
             var e = dekor[i];
@@ -137,12 +140,19 @@ public class AturDekorasiUI : MonoBehaviour
         }
         DataPemain.SelesaiAturDekor();
         DataSuara.Putar(Suara.BeliToko);
-        SceneManager.LoadScene(sceneKembali);
+        Pindah();
     }
 
     void Kembali()
     {
+        if (transisi != null && transisi.Berjalan) return;
         DataSuara.Putar(Suara.AmbilBahan);
-        SceneManager.LoadScene(sceneKembali);
+        Pindah();
+    }
+
+    void Pindah()
+    {
+        if (transisi != null) transisi.Keluar(() => SceneManager.LoadScene(sceneKembali));
+        else SceneManager.LoadScene(sceneKembali);
     }
 }

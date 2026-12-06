@@ -1,0 +1,30 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: a3a8a15ed294db14093ebaf38efdfdd7, type: 3}
+  m_Name: salsa
+  m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
+  nama: Salsa
+  tenang:
+  - {fileID: 21300000, guid: 8e02906c0a944321b3c210c10cf55e2d, type: 3}
+  - {fileID: 21300000, guid: b7bd60847cd84467b37b73a862ea0380, type: 3}
+  - {fileID: 21300000, guid: 7c85cee453c14bbf9b919f023c8a7a46, type: 3}
+  kedip: {fileID: 21300000, guid: d0f981111c38438dbe70cd7472fa978f, type: 3}
+  senang:
+  - {fileID: 21300000, guid: bb5a764f42894f56a1fa82b8b0810d6a, type: 3}
+  - {fileID: 21300000, guid: 236215989275437286fa9624bdf9fb4e, type: 3}
+  - {fileID: 21300000, guid: 234565fbd95b45d6901bf0d5fa770ea6, type: 3}
+  kesal:
+  - {fileID: 21300000, guid: 1002042de28e4584ac96f99fd5aefb58, type: 3}
+  - {fileID: 21300000, guid: 36a1783dc8594c898c41a77ca9c6f8e5, type: 3}
+  - {fileID: 21300000, guid: 7615f537ef9c4347ba384e570e3f0c5f, type: 3}
+  kedipSenang: {fileID: 21300000, guid: 515288b92c334600a1f2e0f9d3fdbdd7, type: 3}
+  kedipKesal: {fileID: 21300000, guid: ca0bcb5a4f1d4fd6909b57529f12d641, type: 3}

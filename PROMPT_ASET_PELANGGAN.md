@@ -486,3 +486,99 @@ Top row, left to right, only the face changes:
 4) annoyed, eyes closed (blink) with a closed frown.
 Keep the eyebrows of each mood exactly as in the attached sheet. Transparent background, no grid lines, no text.
 ```
+
+## 13_remaja_belanja (gaya anime, pelanggan spesial)
+
+Beda dari pelanggan lain: digambar **gaya anime** (permintaan user), jadi **jangan** dipakai di chat GPT yang sudah ditempeli prompt `00` gaya kartun. Buka chat GPT **baru**, tempel prompt di bawah saja.
+
+- Ukuran: landscape (1536x1024)
+- Unggah: **tidak ada**. Jangan unggah gambar contoh anime dari game lain, supaya GPT tidak menyalin tokohnya; deskripsi di prompt sudah cukup.
+- Simpan sebagai: `Assets/temp/pelanggan/pelanggan_remaja_belanja_sheet.png`
+- Kalau ukuran/posisi tokoh di sel berbeda, minta ulang: "Keep the character exactly the same size and position in all cells, only change the face."
+
+```
+Create ONE landscape image: a sprite sheet of the SAME character 12 times in a 4 columns x 3 rows grid of equal cells,
+transparent background, no grid lines, no text.
+Art style: polished modern anime / visual-novel illustration: clean thin dark-brown line art, soft cel shading with gentle gradients,
+glossy hair highlights, big expressive eyes with shiny highlights, rosy blush, warm bright colors, a soft pastel glow. Not chibi:
+natural teen proportions, head about 30% of the visible height.
+The character is an ORIGINAL cheerful Indonesian teenage girl (about 16) who just came back from shopping and stops by a martabak stall:
+shoulder-length dark brown hair with soft auburn highlights and a side-swept fringe, a mustard-yellow polka-dot bandana headband tied
+in a small bow on top, warm tan skin, an oversized sage-green T-shirt with a small cute martabak doodle on the chest, a thin denim
+jacket tied around her shoulders, and two brown paper shopping bags hanging from her left shoulder by their rope handles.
+Do not copy any existing game, anime or celebrity character; she is a new original person.
+Straight-on front view, bust portrait from the top of the head down to the waist (a shop counter hides everything below), hands not
+visible or resting low at the bottom edge.
+In EVERY cell the character has exactly the same size, pose, clothes and position (centered, top of the head near the top of the cell,
+waist at the bottom edge); ONLY the face changes, so the frames can be swapped to animate talking.
+Each row is one mood, with the same 4 faces: mouth closed, mouth slightly open, mouth wide open as if speaking a vowel, eyes closed (blink).
+Keep the eyebrows of the mood the same in its 4 frames; only the mouth or eyelids change.
+Row 1: calm (soft friendly smile). Row 2: happy (big open-mouthed grin, sparkling eyes). Row 3: annoyed (pouting frown, angry eyebrows).
+Order left-to-right, top-to-bottom. No background, no text, no logos, no brand names, no shadow under the character.
+```
+
+## 14_mbak_pita (gaya anime glossy "ilustrasi AI", pelanggan spesial)
+
+Gaya mengkilap khas gambar AI anime (rambut & kulit berkilau, mata besar detail, cahaya lembut). Tokoh orisinal: perempuan dewasa (±20 tahun, mahasiswi), berpakaian sopan sehari-hari. Chat GPT **baru**, tanpa prompt `00`, tanpa unggah gambar contoh.
+
+- Ukuran: landscape (1536x1024)
+- Simpan sebagai: `Assets/temp/pelanggan/pelanggan_mbak_pita_sheet.png`
+
+```
+Create ONE landscape image: a sprite sheet of the SAME character 12 times in a 4 columns x 3 rows grid of equal cells,
+transparent background, no grid lines, no text.
+Art style: glossy high-detail anime illustration: very smooth soft gradients, strong glossy specular highlights on the hair, soft skin
+shading with a subtle shine, large detailed eyes with layered irises and multiple catchlights, long eyelashes, light peach blush,
+soft warm rim light, clean thin line art. Semi-realistic adult proportions (not chibi, not childlike).
+The character is an ORIGINAL friendly Indonesian university student, a young adult woman about 20 years old: long wavy ash-blonde hair
+with straight-cut bangs, light blue eyes, a large dark-red ribbon bow with thin gold trim on the back of her head, a modest cream knit
+cardigan buttoned over a dark-red high-collar blouse, a small tote bag strap on one shoulder. Fully and modestly dressed.
+Do not copy any existing game, anime or celebrity character; she is a new original person.
+Straight-on front view, bust portrait from the top of the head down to the waist (a shop counter hides everything below), hands not visible.
+In EVERY cell the character has exactly the same size, pose, clothes and position (centered, top of the head near the top of the cell,
+waist at the bottom edge); ONLY the face changes, so the frames can be swapped to animate talking.
+Each row is one mood, with the same 4 faces: mouth closed, mouth slightly open, mouth wide open as if speaking a vowel, eyes closed (blink).
+Keep the eyebrows of the mood the same in its 4 frames; only the mouth or eyelids change.
+Row 1: calm (gentle closed-mouth smile). Row 2: happy (bright open smile). Row 3: annoyed (pout, frowning eyebrows).
+Order left-to-right, top-to-bottom. No background, no text, no watermark, no logos, no shadow under the character.
+```
+
+### 14_mbak_pita: versi Stable Diffusion (alternatif tanpa GPT)
+
+Buat **satu** gambar dasar dulu (bukan sheet), lalu frame wajah lain dibuat dengan **inpainting** hanya di area mulut / mata, supaya badan & rambut identik di semua frame.
+
+- Positive: `masterpiece, best quality, 1girl, solo, adult woman, 20 years old, upper body, front view, looking at viewer, long wavy ash blonde hair, blunt bangs, light blue eyes, dark red hair ribbon with gold trim, cream knit cardigan, dark red high collar blouse, tote bag strap, gentle smile, glossy hair, shiny skin, detailed eyes, soft lighting, rim light, simple white background`
+- Negative: `nsfw, cleavage, bare shoulders, child, loli, lowres, bad anatomy, bad hands, extra fingers, text, watermark, signature, logo, cropped head`
+- Inpaint per frame (denoise ±0.5, masker hanya mulut/mata): `mouth slightly open` / `open mouth, talking` / `closed eyes` / `grin, happy` / `pout, frown, angry eyebrows`.
+- Latar putih dihapus jadi transparan (mis. rembg / remove.bg) sebelum disimpan.
+
+## Templat pelanggan anime (untuk tokoh berikutnya, gaya seperti Dinda)
+
+Salin prompt di bawah, ganti **hanya** bagian `[DESKRIPSI TOKOH]`. Dibanding prompt 13, ada tambahan dari pengalaman sheet Dinda:
+- Dreamina memotong baris 1–2 di dada dan baris 3 sampai pinggang, jadi kini ditegaskan semua sel sampai pinggang dengan ukuran sama.
+- Minta latar transparan langsung (lebih bersih daripada latar putih). Watermark & garis tepi putih tetap kubersihkan saat memotong.
+- Satu tokoh per chat baru, tanpa unggah gambar dari game/AI lain.
+- Simpan sebagai `Assets/temp/pelanggan/pelanggan_<nama>_sheet.png`, lalu bilang ke aku; aku yang memotong & memasang.
+
+```
+Create ONE landscape image (1536x1024 or 1792x1344): a character expression sheet of the SAME character 12 times in a 4 columns x 3 rows
+grid of EQUAL cells, transparent background, no grid lines, no text, no watermark.
+Art style: polished modern anime / visual-novel illustration: clean thin dark-brown line art, soft cel shading with gentle gradients,
+glossy hair highlights, big expressive eyes with shiny highlights, rosy blush, warm bright colors. Not chibi: natural proportions,
+head about 30% of the visible height.
+The character is an ORIGINAL [DESKRIPSI TOKOH: umur, pekerjaan/peran, rambut, wajah, warna kulit, pakaian, 1 benda khas].
+Do not copy any existing game, anime or celebrity character; this is a new original person. Fully and modestly dressed.
+Straight-on front view, bust portrait from the top of the head down to the WAIST in EVERY cell (all 12 cells show exactly the same
+amount of body, down to the waist; a shop counter hides everything below), hands not visible.
+Leave a small empty margin above the head in every cell; nothing may overlap into the neighbouring cell.
+In EVERY cell the character has exactly the same size, pose, clothes and position; ONLY the face changes, so the frames can be swapped
+to animate talking.
+Each row is one mood, with the same 4 faces: mouth closed, mouth slightly open, mouth wide open as if speaking a vowel, eyes closed (blink).
+Keep the eyebrows of the mood the same in its 4 frames; only the mouth or eyelids change.
+Row 1: calm (soft friendly smile). Row 2: happy (big open smile, sparkling eyes). Row 3: annoyed (frown, angry eyebrows).
+Order left-to-right, top-to-bottom. No background, no shadow under the character.
+```
+
+Contoh isi `[DESKRIPSI TOKOH]`:
+- `friendly Indonesian street-food delivery courier in his 20s, short spiky black hair, light brown skin, an orange cap worn backwards, a plain teal jacket with no logo, a small delivery bag strap on one shoulder`
+- `gentle Indonesian grandmother in her 70s, grey hair in a low bun, warm brown skin, round glasses, a batik-patterned blouse in soft green, a small woven handbag`

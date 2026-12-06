@@ -11,6 +11,7 @@ GameObject:
   - component: {fileID: 2167769427074661629}
   - component: {fileID: 803154581517484710}
   - component: {fileID: 2199271796799467125}
+  - component: {fileID: 7385102947716390551}
   m_Layer: 0
   m_Name: Pelanggan
   m_TagString: Untagged
@@ -84,6 +85,30 @@ MonoBehaviour:
   gradeCukup: {fileID: 21300000, guid: 9aad924399c3ff848a45cdb848fd3238, type: 3}
   gradeGagal: {fileID: 21300000, guid: 2fc32a765011b3e4ca5b8211289317bd, type: 3}
   framePerDetik: 9
+--- !u!114 &7385102947716390551
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 404829680118250913}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 726b9e2b284648beb47bceabbfba4416, type: 3}
+  m_Name:
+  m_EditorClassIdentifier: Assembly-CSharp::EkspresiPelanggan
+  tubuh: {fileID: 2654001199392787758}
+  kilau: {fileID: 21300000, guid: 85d10dd34ced4c0ea0389dee56bccc0b, type: 3}
+  hati: {fileID: 21300000, guid: f73b02049a6b4c51aa3c01ccaa729af0, type: 3}
+  keringat: {fileID: 21300000, guid: 1c84b34855ce4c2ba75344343481698b, type: 3}
+  marah: {fileID: 21300000, guid: 8726bb25b7da43fca8f5ea7007d78875, type: 3}
+  uap: {fileID: 21300000, guid: 8083037db7724dafa23fcee00448f46b, type: 3}
+  ukuranSimbol: 92
+  posisiPipi: {x: 0.86, y: 0.7}
+  posisiDahi: {x: 0.8, y: 0.88}
+  posisiAtas: {x: 0.18, y: 0.86}
+  batasCemas: 0.35
+  batasMarah: 0.15
 --- !u!1 &855693493593255219
 GameObject:
   m_ObjectHideFlags: 0

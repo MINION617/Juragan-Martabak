@@ -25,6 +25,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     [SerializeField] TMP_Text teksBayar;
     [SerializeField] Sprite gradeSempurna, gradeBagus, gradeCukup, gradeGagal;
     [SerializeField, Min(1f)] float framePerDetik = 9f;
+    [Tooltip("Di bawah sisa kesabaran ini wajah diam berganti cemberut (frame kesal).")]
+    [SerializeField, Range(0f, 1f)] float batasCemberut = 0.25f;
 
     public Pesanan Pesanan { get; private set; }
     public DataPelanggan Tokoh { get; private set; }
@@ -41,7 +43,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     public void Sorot(bool ya) => disorot = ya;
 
     DataPesanan data;
-    float sisa, kedipBerikut, kedipSampai, kaliKesabaran = 1f;
+    float sisa, kedipBerikut, kedipSampai, kaliKesabaran = 1f, kesabaranK = 1f;
+    EkspresiPelanggan ekspresi;
     Suasana suasana;
     Action<Pelanggan> setelahPergi;
 
@@ -62,6 +65,9 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         DataSuara.Putar(Suara.PelangganDatang);
         kedipBerikut = Time.time + UnityEngine.Random.Range(2f, 5f);
         AturBalon();
+        ekspresi = GetComponent<EkspresiPelanggan>();
+        if (ekspresi == null) ekspresi = gameObject.AddComponent<EkspresiPelanggan>();
+        ekspresi.Datang();
         StartCoroutine(Pudar(0f, 1f));
         Bicara(pesanan.kalimat, Suasana.Tenang);
     }
@@ -86,18 +92,22 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     void Update()
     {
         PerbaruiWajah();
+        if (ekspresi != null) ekspresi.Bicara(balon.Berbicara);
         float skala = disorot && Menunggu ? 1.06f + 0.015f * Mathf.Sin(Time.time * 5f) : 1f;
         transform.localScale = Vector3.Lerp(transform.localScale, skalaAsal * skala, 1f - Mathf.Exp(-12f * Time.deltaTime));
         if (!Menunggu) return;
 
         sisa -= Time.deltaTime / kaliKesabaran;
         float k = Mathf.Clamp01(sisa / data.kesabaran);
+        kesabaranK = k;
+        ekspresi.Kesabaran(k);
         persenKesabaran.text = Mathf.CeilToInt(k * 100f) + "%";
         wajahKesabaran.sprite = k > 0.6f ? wajahSenang : k > 0.35f ? wajahBiasa : k > 0.15f ? wajahCemas : wajahMarah;
         if (sisa <= 0f)
         {
             Menunggu = false;
             Bicara("Kelamaan! Aku pergi aja deh.", Suasana.Kesal);
+            ekspresi.Tampilkan(EkspresiPelanggan.Reaksi.Kesal);
             HariGim.Kabur++;
             DataSuara.Putar(Suara.PelangganKabur);
             if (GameModeManager.IsRushMode)
@@ -112,9 +122,13 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     }
 
     // Saat bicara: mulut bergantian sesuai frame suasana (Senang, Tenang/Netral, atau Kesal/Marah).
+    // Saat diam: frame pertama suasana + kedip. Menunggu terlalu lama = cemberut; setelah reaksi
+    // senang matanya terpejam bahagia, setelah reaksi kesal terpejam "hmph" (bila frame-nya ada).
     void PerbaruiWajah()
     {
-        var mulut = suasana == Suasana.Senang ? Tokoh.senang : suasana == Suasana.Kesal ? Tokoh.kesal : Tokoh.tenang;
+        bool cemberut = Menunggu && suasana == Suasana.Tenang && kesabaranK < batasCemberut && Tokoh.kesal.Length > 0;
+        var s = cemberut ? Suasana.Kesal : suasana;
+        var mulut = s == Suasana.Senang ? Tokoh.senang : s == Suasana.Kesal ? Tokoh.kesal : Tokoh.tenang;
         if (balon.Berbicara)
         {
             int n = Mathf.FloorToInt(Time.time * framePerDetik);
@@ -123,10 +137,12 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
             tubuh.sprite = mulut[i < mulut.Length ? i : siklus - i];
             return;
         }
-        if (suasana == Suasana.Tenang && Tokoh.kedip != null)
+        var pejam = s == Suasana.Senang ? Tokoh.kedipSenang : s == Suasana.Kesal ? Tokoh.kedipKesal : Tokoh.kedip;
+        if (!Menunggu && s != Suasana.Tenang && pejam != null) { tubuh.sprite = pejam; return; }   // ekspresi akhir ditahan
+        if (pejam != null)
         {
             if (Time.time >= kedipBerikut) { kedipSampai = Time.time + 0.12f; kedipBerikut = Time.time + UnityEngine.Random.Range(2.5f, 5.5f); }
-            if (Time.time < kedipSampai) { tubuh.sprite = Tokoh.kedip; return; }
+            if (Time.time < kedipSampai) { tubuh.sprite = pejam; return; }
         }
         tubuh.sprite = mulut[0];
     }
@@ -197,10 +213,14 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         }
 
         // Ekspresi karakter: Senang (Sempurna/Bagus), Tenang/Netral (Cukup), Kesal/Marah (Gagal)
-        Suasana ekspresi = grade <= Grade.Bagus ? Suasana.Senang
+        Suasana raut = grade <= Grade.Bagus ? Suasana.Senang
             : grade == Grade.Cukup ? Suasana.Tenang
             : Suasana.Kesal;
-        Bicara(Pesanan.Reaksi(grade), ekspresi);
+        Bicara(Pesanan.Reaksi(grade), raut);
+        ekspresi.Tampilkan(grade == Grade.Sempurna ? EkspresiPelanggan.Reaksi.Puas
+            : grade == Grade.Bagus ? EkspresiPelanggan.Reaksi.Senang
+            : grade == Grade.Cukup ? EkspresiPelanggan.Reaksi.Netral
+            : EkspresiPelanggan.Reaksi.Kesal);
 
         if (!string.IsNullOrEmpty(alasan)) PesanDapur.Tampil($"{alasan} (Kepuasan {skorPersen}%)");
         else PesanDapur.Tampil($"Pesanan pas! Kepuasan {skorPersen}%");
