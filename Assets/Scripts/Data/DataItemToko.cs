@@ -59,21 +59,12 @@ public class DataItemToko : ScriptableObject
 
     public bool BisaDipakai => !string.IsNullOrEmpty(slot);
 
-    // Belum pernah memilih di slot ini -> barang gratis (dimilikiAwal) di slot itu yang dipakai.
-    public bool Dipakai
-    {
-        get
-        {
-            if (!Dimiliki) return false;
-            if (!BisaDipakai) return true;
-            string dipakai = DataPemain.ItemDipakai(slot) ?? Semua.FirstOrDefault(i => i.slot == slot && i.dimilikiAwal)?.id;
-            return dipakai == id;
-        }
-    }
+    // Dekorasi tampil di toko hanya bila dimiliki DAN dipasang (scene AturDekorasi / tombol Pakai). Beli = belum terpasang.
+    public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || DataPemain.DekorTerpasang(id));
 
-    // Dekorasi berbayar +3% kesabaran per barang (maks 15%), Papan Pesanan +5% per level di atas 1.
+    // Dekorasi berbayar yang terpasang +3% kesabaran per barang (maks 15%), Papan Pesanan +5% per level di atas 1.
     public static float KaliKesabaran =>
-        1f + Mathf.Min(0.15f, 0.03f * Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal))
+        1f + Mathf.Min(0.15f, 0.03f * Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dipakai && !i.dimilikiAwal))
            + 0.05f * (DataPemain.LevelAlat("PapanPesanan") - 1);
 
     // Panggangan Manis: wajan manis memasak 15% lebih cepat per level di atas 1.
@@ -81,7 +72,7 @@ public class DataItemToko : ScriptableObject
 
     public void Pakai()
     {
-        if (BisaDipakai && Dimiliki) DataPemain.PakaiItem(slot, id);
+        if (BisaDipakai && Dimiliki) DataPemain.PasangDekor(this, true);
     }
 
     public bool Beli()

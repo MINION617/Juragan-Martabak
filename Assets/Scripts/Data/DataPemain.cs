@@ -7,12 +7,16 @@ using UnityEngine;
 public static class DataPemain
 {
     const string KunciSimpan = "JuraganMartabak_Save";
+    const int VersiDekor = 1;      // naikkan untuk mengulang SiapkanDekorTerpasang pada semua simpanan
     const int Versi = 2;           // 1 = tahap 1–3 × 10 level; 2 = hari
     public const int HariCerita = 10;  // hari bercerita; sesudahnya hari berlanjut dengan angka hari 10
 
     [Serializable] struct LevelAlatEntri { public string id; public int level; }
     [Serializable] struct TugasEntri { public string id; public int progres; public bool diklaim; }
+#pragma warning disable 0649   // diisi JsonUtility dari simpanan lama
     [Serializable] struct DipakaiEntri { public string slot, id; }
+#pragma warning restore 0649
+    [Serializable] struct PosisiDekorEntri { public string id; public float x, y; }
 
     [Serializable]
     class Isi
@@ -29,7 +33,10 @@ public static class DataPemain
         public List<LevelAlatEntri> levelAlat = new List<LevelAlatEntri>();
         public List<string> ceritaTerbuka = new List<string>();
         public List<TugasEntri> tugas = new List<TugasEntri>();
-        public List<DipakaiEntri> dipakai = new List<DipakaiEntri>();
+        public List<DipakaiEntri> dipakai = new List<DipakaiEntri>();   // lama (slot BumbuMeja); hanya untuk migrasi ke dekorTerpasang
+        public List<PosisiDekorEntri> posisiDekor = new List<PosisiDekorEntri>();   // diatur di scene AturDekorasi
+        public List<string> dekorTerpasang = new List<string>();   // dekorasi yang tampil di toko (beli = belum terpasang)
+        public int versiDekor;                                      // < VersiDekor = isi ulang dekorTerpasang (lihat SiapkanDekorTerpasang)
     }
 
     static Isi isi;
@@ -87,18 +94,57 @@ public static class DataPemain
         Simpan();
     }
 
-    // Barang yang sedang dipakai di satu slot dekorasi (null = belum pernah memilih).
-    public static string ItemDipakai(string slot)
+    // Dekorasi yang dipasang di toko. Beli di Toko hanya menambah ke milik; pemasangan lewat scene AturDekorasi
+    // (atau tombol Pakai di Toko untuk barang ber-slot). Barang ber-slot sama saling menggantikan.
+    public static bool DekorTerpasang(string id) => D.dekorTerpasang.Contains(id);
+
+    public static void PasangDekor(DataItemToko item, bool pasang, bool simpan = true)
     {
-        int i = D.dipakai.FindIndex(e => e.slot == slot);
-        return i < 0 ? null : D.dipakai[i].id;
+        D.dekorTerpasang.Remove(item.id);
+        if (pasang)
+        {
+            if (!string.IsNullOrEmpty(item.slot))
+                foreach (var lain in DataItemToko.Semua)
+                    if (lain.slot == item.slot) D.dekorTerpasang.Remove(lain.id);
+            D.dekorTerpasang.Add(item.id);
+        }
+        if (simpan) SelesaiAturDekor();
     }
 
-    public static void PakaiItem(string slot, string id)
+    // Simpanan baru / simpanan lama sebelum ada daftar terpasang: hanya barang gratis awal (Garam & Merica) yang terpasang.
+    // Dekorasi yang sudah dibeli masuk "Dekorasi Milikku" dan dipasang sendiri lewat scene AturDekorasi.
+    static void SiapkanDekorTerpasang()
     {
-        int i = D.dipakai.FindIndex(e => e.slot == slot);
-        var entri = new DipakaiEntri { slot = slot, id = id };
-        if (i < 0) D.dipakai.Add(entri); else D.dipakai[i] = entri;
+        isi.dekorTerpasang.Clear();
+        var slotTerisi = new HashSet<string>();
+        foreach (var it in DataItemToko.Semua)
+        {
+            if (it.kategori != KategoriItem.Dekorasi || !it.dimilikiAwal) continue;
+            if (!string.IsNullOrEmpty(it.slot) && !slotTerisi.Add(it.slot)) continue;
+            isi.dekorTerpasang.Add(it.id);
+        }
+        isi.versiDekor = VersiDekor;
+        Simpan();
+    }
+
+    // Posisi dekorasi yang diatur pemain (koordinat lokal "Background" di GamePlay = kanvas 1920x1080, titik tengah 0,0).
+    // Tidak ada entri = dekorasi di posisi bawaan scene.
+    public static bool AmbilPosisiDekor(string id, out Vector2 posisi)
+    {
+        int i = D.posisiDekor.FindIndex(e => e.id == id);
+        posisi = i < 0 ? Vector2.zero : new Vector2(D.posisiDekor[i].x, D.posisiDekor[i].y);
+        return i >= 0;
+    }
+
+    // null = kembali ke posisi bawaan. Simpan() dipanggil pemanggil sekali setelah semua dekorasi diatur.
+    public static void AturPosisiDekor(string id, Vector2? posisi)
+    {
+        D.posisiDekor.RemoveAll(e => e.id == id);
+        if (posisi.HasValue) D.posisiDekor.Add(new PosisiDekorEntri { id = id, x = posisi.Value.x, y = posisi.Value.y });
+    }
+
+    public static void SelesaiAturDekor()
+    {
         Simpan();
         DipakaiBerubah?.Invoke();
     }
@@ -222,6 +268,7 @@ public static class DataPemain
         }
         if (json == "") isi.versi = Versi;
         if (isi.versi < Versi) Migrasi();
+        if (isi.versiDekor < VersiDekor) SiapkanDekorTerpasang();
         UangBerubah?.Invoke();
     }
 
@@ -252,6 +299,7 @@ public static class DataPemain
         PlayerPrefs.Save();
         isi = new Isi { versi = Versi };
         hariIni = 0;
+        SiapkanDekorTerpasang();   // barang gratis awal (Garam & Merica) terpasang lagi
         UangBerubah?.Invoke();
         DipakaiBerubah?.Invoke();
     }

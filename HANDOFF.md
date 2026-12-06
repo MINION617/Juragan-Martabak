@@ -206,3 +206,13 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Kalimat cerita di `DialogCerita.KalimatBuka` menyebut hari Rush yang diperlukan.
 - Uji cepat: F1 → "Buka semua hari + barang Toko".
 - Panel dev juga punya "Reset semua data" (klik 2× dalam 3 detik): `DataPemain.HapusSemua()` lalu kembali ke MainMenu.
+
+## Atur Dekorasi (scene sendiri)
+- Main Menu: `Canvas/TombolDekorasi` (+ logo `IkonDekorasi`, sprite `Art/MainMenu/ui_tombol_dekorasi.png` & `ui_ikon_dekorasi.png`) → `MainMenuManager.BukaDekorasi` → scene `Assets/Scenes/AturDekorasi.unity` (terdaftar di Build Settings).
+- Scene AturDekorasi: Main Camera, Global Light 2D, EventSystem, `Canvas/PanelAturDekorasi` (komponen `AturDekorasiUI`).
+  - `Pratinjau` (skala 0.64, RectMask2D) = salinan Background GamePlay + 7 dekorasi + `Zona*` penanda HUD GamePlay (posisi zona diperkirakan dari tangkapan layar).
+  - `MenuDekorasi` (sprite `Art/UI/Dekorasi/ui_menu_dekorasi.png`) = "Dekorasi Milikku": `IsiMenu` (HorizontalLayoutGroup) berisi kartu dari `TemplatKartu` (nonaktif; anak Ikon/Nama/Status) untuk tiap dekorasi yang dimiliki. Ketuk kartu = pasang/lepas; barang ber-slot (Garam/Sambal) saling menggantikan.
+  - Seret dekorasi terpasang (`DekorGeser`) untuk memindahkan. Simpan (posisi + daftar terpasang, lalu ke MainMenu) / Atur Ulang (reset: semua dekorasi dilepas ke menu + posisi bawaan; berlaku setelah Simpan) / Kembali (tanpa simpan).
+- Data: `DataPemain.dekorTerpasang` (beli di Toko = belum terpasang) dan `posisiDekor` (posisi lokal Background GamePlay; tanpa entri = posisi bawaan). Simpanan baru / lama (`versiDekor` < `VersiDekor`): hanya barang gratis awal (Garam & Merica) yang terpasang; dekorasi yang sudah dibeli masuk menu. `DataItemToko.Dipakai` dekorasi = dimiliki && terpasang; tombol Pakai di Toko (barang ber-slot) = `PasangDekor`. Bonus kesabaran dekorasi hanya dari dekorasi berbayar yang terpasang.
+- `DekorasiMeja` (GamePlay) menampilkan dekorasi terpasang di posisi tersimpan lewat `acuan` (kosong = induk MejaDepan = Background).
+- Kalau posisi bawaan dekorasi di GamePlay diubah, samakan juga salinannya di Pratinjau (posisi bawaan untuk Atur Ulang diambil dari Pratinjau).

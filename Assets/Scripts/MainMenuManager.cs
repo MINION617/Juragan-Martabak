@@ -16,6 +16,7 @@ public class MainMenuManager : MonoBehaviour
 {
     [Header("Tujuan Scene")]
     [SerializeField] private string namaSceneGameplay = "GamePlay";
+    [SerializeField] private string namaSceneDekorasi = "AturDekorasi";
 
     [Header("Referensi Tombol Utama")]
     [SerializeField] private Button tombolMain;
@@ -68,6 +69,16 @@ public class MainMenuManager : MonoBehaviour
         if (sedangMemuat) return;
         GameModeManager.MulaiRush(hari);
         Muat();
+    }
+
+    // Tombol "Dekorasi": buka scene AturDekorasi (pasang & atur letak dekorasi milik pemain).
+    public void BukaDekorasi()
+    {
+        if (sedangMemuat) return;
+        sedangMemuat = true;
+        Time.timeScale = 1f;
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick(sfxButtonClick, volumeKlik);
+        SceneManager.LoadScene(namaSceneDekorasi);
     }
 
     private void Muat()
