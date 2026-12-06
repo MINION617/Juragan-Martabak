@@ -138,6 +138,33 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - **Tab Misi** "Per Tahap" → "Utama" (`PanelHPku.prefab`).
 - **Putar ulang Cerita**: `DialogCerita` jadi prefab `Prefabs/UI/DialogCerita.prefab`, terpasang di GamePlay & MainMenu; `CeritaUI.Putar` → `DialogCerita.Putar(c, ulang: true)` (tanpa baris "bisa dibeli"); cerita tanpa dialog (Cerita01/02) masih log.
 
+## Dapur manis seperti dapur telur + jam + pilih pelanggan (6 Des 2026, branch `fixing-setengah-tidur`)
+- **Masak manis = minigame tekan** (keputusan user: sama dengan dapur telur, gula tetap). `WajanMasakController`: sesudah meratakan, sutil menyapu bar; klik wajan/martabak atau Spasi (hanya saat dapur manis tampil). Hijau +1, merah = tanda gosong (`MartabakSurface.TandaGosong`), 2 merah = gosong, tidak ditekan = tidak gosong sendiri. Angka per hari di komponen (`hijauPerHari`, `sapuanPerHari`, `lebarHijauPerHari`, `lebarMerah`, sama dengan `DataDapurTelur`). Upgrade Panggangan Manis (`KaliMasakManis`) sekarang **melebarkan zona hijau**. Zona merah kiri disalin dari `Merah` saat Awake; baris titik `Titik` dibuat dari kode di bawah bar. Bar hanya tampil selama minigame. Martabak tidak bisa diangkat selama digoreng.
+- Sarang bertambah tiap hijau (`ProgresSarang` = hijau/(target−1)); gula pas saat ≥ `sarangPasGula` sampai `toleransiGulaSesudahMatang` dtk sesudah matang; telat turun ke 0,4 selama (`waktuKeGosong` − `waktuKeMatang` − toleransi). Timer lama hanya dipakai untuk angka itu.
+- 1 tanda merah + matang = agak gosong: `RingkasanMartabakDikemas.tandaGosong` → `KotakSiap.Martabak.tandaGosongManis` → `Pesanan.NilaiManis` matang 0,6, alasan "Agak gosong".
+- **Pisau manis**: `PisauController` membaca pointer sendiri selama dipegang; seretan boleh mulai di mana saja di area kerja (induk martabak) seperti `AreaPotong`. `MartabakSurface` tidak lagi meneruskan seretan pisau. Pisau tetap dipegang sesudah memotong.
+- **Jam** (permintaan user, menggantikan larangan ubah `GameClock`): field `menitNyataPerHari` (10) menggantikan `realSecondsPerGameHour` → 1 jam gim ≈ 54,5 dtk. Angka lama di scene (3) tidak dipakai lagi.
+- **Pilih pelanggan**: ketuk pelanggan tanpa kotak dipilih = `AntreanPelanggan.Pilih` → pesanan itu dibuat dulu (pelanggan target disorot membesar bila antre > 1). Kotak yang dikemas menandai pemiliknya (`Pelanggan.SudahDibuatkan`, lewat `KotakSiap` → `CatatKotakDibuat`); kotak yang diserahkan ke orang lain melepas tanda pelanggan bertanda terakhir (`RapikanTanda`). `AreaPotong` memakai `PelangganUntukDapur(Telur)`.
+- Belum dites di Play.
+
+## Mode Rush di HP-ku (6 Des 2026, belum dites di Play)
+- **MAIN!** sekarang langsung `MainMenuManager.MulaiGame` (mode cerita, hari terjauh). Sambungan tombol di `MainMenu.unity` diganti dari `PilihHariUI.Buka`.
+- `PanelPilihHari` + `PilihHariUI` = aplikasi **Mode Rush**: dipasang dari `MainMenuManager.Start` → `PilihHariUI.PasangKeHp()` saat runtime (dipindah ke `LayarHP`, diperkecil agar muat, judul "Mode Rush"; ikon `IkonModeRush` = salinan ikon pertama di `BerandaHP`, gambar bintang). Hierarki scene/prefab tidak diubah. Kembali = beranda HP (`HPkuUI.KembaliKeBeranda`).
+- `GameModeManager` (static): `IsRushMode`, `HariRush`, `MulaiRush`, `KeModeNormal` (dipanggil `MainMenuManager.Awake` dan `PanelTutupHari.Lanjut`). `DataPemain.HariIni` = hari Rush saat Rush (kesulitan wajan & stok ikut).
+- Progres Rush terpisah: `DataPemain.rushTerbuka`, `bintangRush`, `SelesaiRush` (selesai hari N = buka N+1, maks 10).
+- Aturan (angka di `DataPesanan`, bagian Mode Rush): jeda datang 1,5–3 dtk, kesabaran turun 2,25x, Sempurna/Bagus = harga × 3, Cukup = × 0,3, Gagal/gosong/kabur = denda harga × 1 (atau `dendaTetapRush`), saldo minimal 0. Teks `teksBayar` hijau "+Rp … (3x!)" / merah "-Rp …" melayang. Tanpa tip di Rush. Suara memakai slot yang ada (`Bayar`, `PelangganKecewa`, `PelangganKabur`).
+- Akhir hari Rush: `PanelTutupHari.TampilRush`, bintang dari pendapatan (bayaran − denda) vs `HariGim.targetRushPerHari` (300rb..570rb, tebakan). Event cerita tidak diputar saat Rush.
+
+## Riwayat pendapatan di akhir hari santai (6 Des 2026, belum dites di Play)
+- Keputusan user: riwayat pendapatan tiap hari + total semua hari. `DataPemain.pendapatanHari` (indeks 0 = hari 1, -1 = belum selesai; main ulang menimpa), `CatatPendapatanHari` dipanggil di `PanelTutupHari.Tampil` (sebelum Lanjut), `TotalPendapatan()` = jumlah semua hari.
+- GamePlay `PanelTutupHari`: `Kartu` 1500×800; bintang, `Rincian`, `TombolLanjut` digeser ke kolom kiri (x −340). Baru: `StrukRiwayat` (Image `Art/UI/Pesanan/struk_riwayat.png`, 440×625 di (370, −20)) → `JudulRiwayat`, `IsiRiwayat` (TMP, maks 7 baris; hari lama digabung "Hari 1-N"), `IkonRupiah` (`ui_ikon_rupiah`), `TotalPendapatan`. Disembunyikan di Mode Rush.
+- `struk_riwayat.png` = salinan `struk_kecil.png` dengan garis abu dihapus (skrip PIL), impor sama.
+- `IkonModeRush` (prefab PanelHPku/BerandaHP, nonaktif; dinyalakan `PilihHariUI` di MainMenu). Grid beranda 4 kolom, jarak 40.
+
+## Panel developer F1 (6 Des 2026, belum dites di Play)
+- `DevPanel.cs` (IMGUI, dibuat otomatis `AfterSceneLoad` di DontDestroyOnLoad, hanya bila `Debug.isDebugBuild` = Editor/Development Build). F1 buka/tutup, jendela bisa diseret; EventSystem dimatikan selama kursor di atas panel supaya klik tidak tembus.
+- Isi: info scene/mode/hari/jam/uang; uang tanpa batas (`DataPemain.UangTakTerbatas`: `BisaBayar` selalu true, `Belanja` tidak memotong, tidak disimpan), +10rb/+100rb/+1jt/jadi 0; akhiri hari (`HariGim.PaksaTutup` → `GameClock.TutupSekarang`, ringkasan muncul walau pelanggan masih ada); maju 1 jam (`GameClock.MajuJam`); pelanggan datang (`AntreanPelanggan.DatangkanSekarang`); timeScale 0,5–8x; buka semua hari cerita & Rush (`DataPemain.DevBukaSemuaHari`); ke Menu Pagi.
+
 ## Skrip utama
 - `Assets/Scripts/`: `Stasiun`, `AntreanPelanggan`, `Pelanggan`, `Pesanan`, `BalonChat`, `HpPesanan`, `KotakDiMeja`, `DekorasiMeja`, `DapurManis`, `AudioManager`, `MainMenuCarMotion`.
 - `Assets/Scripts/DapurTelur/`: `Dapur` (tanpa kode geser), `PeganganDapur`, `BakiAdonan`, `WadahBahan`, `MartabakTelur`, `MangkukKocok` (baru), **`LayarKocok`** (baru), `Pengocok` (ketuk = buka layar kocok), `BotolMinyak`, `Wajan`, `AreaPotong` (tanpa oper-seret ke ScrollRect), `Pisau`, `KotakMartabak`, `KotakSiap`, `PesanDapur`, `AnimasiSpriteUI`, **`TempatSampah`** (baru).
@@ -171,3 +198,11 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Scene yang tidak terbuka bisa diedit dengan `EditorSceneManager.OpenScene(..., Additive)` → ubah → `SaveScene` → `CloseScene`. Cek dulu `isDirty`: menyimpan scene ikut menyimpan perubahan user yang belum disimpan.
 - **Pratinjau canvas**: ekspor tiap Image aktif (`nama|path sprite|rect sprite|preserveAspect|4 sudut koordinat canvas`) ke `images.txt`, lalu `python -I .claude/render_kanvas.py <folder images.txt> <root project> <nama.jpg>` (PIL, affine).
 - Kalau tes mengubah uang pemain, kembalikan saldo (simpanan user, jangan `HapusSemua`).
+
+## Toko: barang terbuka lewat Mode Rush
+- `DataItemToko.rushSyarat` (> 0) menggantikan syarat hari: barang terbuka setelah Rush Hari N selesai (`DataPemain.RushSelesai` = jumlah hari Rush yang punya bintang). Teks kartu: "Selesaikan Rush Hari N" (`TeksSyarat`, TMP auto-size 18–28).
+- Ayam & Kacang = Rush 1, Kornet & Selai = Rush 3, Daging & Telur Bebek = Rush 6 (atur di `Assets/Resources/ItemToko/Topping_*.asset`).
+- Setelah terbuka, tombol Beli aktif hanya kalau uang cukup. Urutan kartu memakai `UrutanSyarat`.
+- Kalimat cerita di `DialogCerita.KalimatBuka` menyebut hari Rush yang diperlukan.
+- Uji cepat: F1 → "Buka semua hari + barang Toko".
+- Panel dev juga punya "Reset semua data" (klik 2× dalam 3 detik): `DataPemain.HapusSemua()` lalu kembali ke MainMenu.

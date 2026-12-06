@@ -2,20 +2,21 @@ using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.EventSystems;
+using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 /// <summary>
 /// Mengatur proses memasak di atas penggorengan:
 /// - KomporMartabakManis (wajan kecil, menerima TekoAdonan)
 /// - KomporMartabakTelor (wajan besar, menerima Adonan Bulat / Pipih)
-/// Mengatur progres waktu: Baru Dituang -> Setengah Matang -> Matang (zona hijau) -> Peringatan -> Gosong
-/// beserta Progress Bar Kematangan di atas kompor dan animasi asap panas.
-/// Wajan manis: adonan dituang jadi genangan → pemain meratakan (seret melingkar) → timer jalan →
-/// saat setengah matang sarang (lubang) muncul bertahap → gula ditabur (TaburGulaController) → matang.
+/// Minigame goreng sama dengan dapur telur (Wajan.cs): sutil menyapu bar bolak-balik, tekan (klik wajan / Spasi):
+/// hijau = +1 menuju matang, kuning = dibalik saja, merah = 1 tanda gosong (2 tanda = gosong). Tidak ditekan = tidak gosong sendiri.
+/// Wajan manis: adonan dituang jadi genangan → pemain meratakan (seret melingkar) → minigame mulai →
+/// tiap tekan hijau sarang (lubang) makin banyak → gula ditabur saat bersarang (TaburGulaController) → hijau terakhir = matang.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform))]
-public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler
+public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     private static void ResetStatic() { sudahDiberiTahuRatakan = false; sudahDiberiTahuGula = false; }
@@ -38,8 +39,22 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     [SerializeField] private Sprite spriteKerakMatang;
     [SerializeField] private Sprite spriteKerakGosong;
 
-    [Header("Timer Memasak (Detik)")]
-    [SerializeField, Min(0.5f)] private float waktuKeSetengahMatang = 3.5f;
+    [Header("Minigame Goreng (sama dengan dapur telur, indeks 0 = hari 1)")]
+    [Tooltip("Isi > 0 untuk mencoba hari tertentu. 0 = ikut permainan.")]
+    [SerializeField, Min(0)] private int hariUji;
+    [Tooltip("Jumlah tekan hijau sampai matang.")]
+    [SerializeField] private int[] hijauPerHari = { 3, 3, 3, 4, 4, 4, 4, 5, 5, 5 };
+    [Tooltip("Detik sutil dari ujung ke ujung bar.")]
+    [SerializeField] private float[] sapuanPerHari = { 1.4f, 1.4f, 1.4f, 1.1f, 1.1f, 1.1f, 1.1f, 0.9f, 0.9f, 0.9f };
+    [Tooltip("Lebar zona hijau (bagian bar). Dikali upgrade Panggangan Manis.")]
+    [SerializeField] private float[] lebarHijauPerHari = { 0.2f, 0.2f, 0.2f, 0.18f, 0.18f, 0.18f, 0.18f, 0.14f, 0.14f, 0.14f };
+    [SerializeField, Range(0f, 0.3f)] private float lebarMerah = 0.12f;
+    [Tooltip("Titik per tekan hijau (opsional; kosong = dibuat otomatis di atas bar).")]
+    [SerializeField] private RectTransform wadahTitik;
+    [SerializeField] private Color warnaTitikIsi = new Color(0.4f, 0.8f, 0.35f), warnaTitikKosong = new Color(0.25f, 0.2f, 0.25f, 0.5f);
+
+    [Header("Gula telat (detik sesudah matang)")]
+    [Tooltip("Dulu timer; sekarang hanya menilai gula: selisih kedua angka = detik nilai gula telat turun ke 0,4.")]
     [SerializeField, Min(1f)] private float waktuKeMatang = 9.0f;
     [SerializeField, Min(2f)] private float waktuKeGosong = 18.0f;
 
@@ -53,10 +68,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     [SerializeField] private RectTransform penunjukBar;
     [SerializeField] private Color warnaMentah = new Color(0.90f, 0.90f, 0.90f, 1f);
     [SerializeField] private Color warnaSetengahMatang = new Color(1.00f, 0.80f, 0.20f, 1f);
-    [SerializeField] private Color warnaMatang = new Color(0.35f, 0.85f, 0.30f, 1f);
     [SerializeField] private Color warnaPeringatanGosong = new Color(1.00f, 0.45f, 0.12f, 1f);
-    [SerializeField] private Color warnaGosong = new Color(0.85f, 0.20f, 0.15f, 1f);
-    [SerializeField, Range(0.55f, 0.95f)] private float rasioMulaiPeringatanGosong = 0.78f;
 
     [Header("Visual Asap Panas")]
     [SerializeField] private AsapPanciUI asapPanci;
@@ -95,6 +107,16 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     private readonly List<float> ambangSarang = new List<float>();
     private bool gulaSudahDitabur;
 
+    // minigame goreng
+    private int hijau, target = 1, tandaGosong;
+    private float sapuan = 1f, lebarHijau = 0.2f, pusatHijau = 0.5f, waktuSapu, posisi, pop, sesudahMatang, sarangTampil;
+    private RectTransform zonaMerahKiri;
+    // Selama digoreng martabak tidak bisa diangkat (sama dengan dapur telur); klik = balik.
+    public bool MinigameBerjalan => MinigameJalan;
+    private bool MinigameJalan => martabakAktif != null && sedangMemasak && !faseMeratakan
+                                  && martabakAktif.Tahap != TahapKematangan.Matang && martabakAktif.Tahap != TahapKematangan.Gosong;
+    private int Hari => hariUji > 0 ? hariUji : DataPemain.HariIni;
+
     public TipeAdonan TipeWajan => tipeWajan;
     public RectTransform RectWajan => rectTransform;
     public Vector2 UkuranMartabakDiWajan => Vector2.Scale(((RectTransform)transform).rect.size, rasioMartabakDiWajan);
@@ -105,12 +127,14 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     public float SkalaGenangan => tipeWajan == TipeAdonan.AdonanCairManis ? skalaGenangan : 1f;
     public bool FaseMeratakan => faseMeratakan;
     public bool SudahDitaburGula => gulaSudahDitabur;
-    // 0..1 sepanjang setengah matang; > 1 sesudah matang.
-    public float ProgresSarang => (timerMasak - waktuKeSetengahMatang) / Mathf.Max(0.1f, waktuKeMatang - waktuKeSetengahMatang);
+    // 0 = belum ada hijau; naik tiap tekan hijau, 1 = satu hijau lagi matang (sarang penuh).
+    public float ProgresSarang => hijau <= 0 ? 0f : target <= 1 ? 1f : Mathf.Clamp01(hijau / (float)(target - 1));
+    private bool SudahMatang => martabakAktif != null && martabakAktif.Tahap == TahapKematangan.Matang;
     public bool BisaDitaburGula => martabakAktif != null && sedangMemasak && !faseMeratakan && !gulaSudahDitabur
-                                   && tipeWajan == TipeAdonan.AdonanCairManis && timerMasak >= waktuKeSetengahMatang;
+                                   && tipeWajan == TipeAdonan.AdonanCairManis && hijau > 0
+                                   && martabakAktif.Tahap != TahapKematangan.Gosong;
     public bool SarangPasUntukGula => BisaDitaburGula && ProgresSarang >= sarangPasGula
-                                      && timerMasak <= waktuKeMatang + toleransiGulaSesudahMatang;
+                                      && (!SudahMatang || sesudahMatang <= toleransiGulaSesudahMatang);
 
     private void Awake()
     {
@@ -143,7 +167,13 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         }
         if (barKematangan != null && penunjukBar == null) penunjukBar = barKematangan.Find("Jalur/Penunjuk") as RectTransform;
 
-        SinkronkanZonaHijau();
+        if (zonaMerahIndikator != null && zonaMerahKiri == null)
+        {
+            // bar dapur telur punya merah di kedua ujung; scene manis hanya punya satu, jadi salin untuk kiri
+            zonaMerahKiri = Instantiate(zonaMerahIndikator.gameObject, zonaMerahIndikator.parent).GetComponent<RectTransform>();
+            zonaMerahKiri.name = "MerahKiri";
+        }
+        AturZona();
         PerbaruiVisualBarKematangan();
     }
 
@@ -157,12 +187,110 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         }
         else if (sedangMemasak && martabakAktif != null && !timerDijedaSementara)
         {
-            timerMasak += Time.deltaTime * DataItemToko.KaliMasakManis;
-            PerbaruiTahapBerdasarkanTimer();
+            timerMasak += Time.deltaTime;
+            if (MinigameJalan)
+            {
+                waktuSapu += Time.deltaTime;
+                posisi = Mathf.PingPong(waktuSapu / Mathf.Max(0.1f, sapuan), 1f);
+                if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame
+                    && (Stasiun.I == null || Stasiun.I.DiDapurManis)) Tekan();
+            }
+            else if (SudahMatang) sesudahMatang += Time.deltaTime;
             PerbaruiSarang();
         }
 
+        pop = Mathf.Max(0f, pop - Time.deltaTime * 6f);
         PerbaruiVisualBarKematangan();
+    }
+
+    // Klik wajan (atau martabak di atasnya) = balik martabak. Seretan (meratakan / mengangkat) tidak dihitung.
+    public void OnPointerClick(PointerEventData eventData)
+    {
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging) return;
+        if (MinigameJalan) Tekan();
+    }
+
+    private void ResetGoreng()
+    {
+        hijau = 0;
+        tandaGosong = 0;
+        sesudahMatang = 0f;
+        sarangTampil = 0f;
+    }
+
+    private void MulaiGoreng()
+    {
+        int hari = Hari;
+        hijau = 0;
+        tandaGosong = 0;
+        sesudahMatang = 0f;
+        sarangTampil = 0f;
+        target = Mathf.Max(1, DataDapurTelur.PerHari(hijauPerHari, hari));
+        sapuan = DataDapurTelur.PerHari(sapuanPerHari, hari);
+        // upgrade Panggangan Manis: zona hijau lebih lebar (dulu: masak lebih cepat)
+        lebarHijau = Mathf.Min(0.6f, DataDapurTelur.PerHari(lebarHijauPerHari, hari) * DataItemToko.KaliMasakManis);
+        pusatHijau = 0.5f;
+        waktuSapu = 0f;
+        martabakAktif.CatatTandaGosong(0);
+        AturZona();
+        PerbaruiTitik();
+    }
+
+    private void Tekan()
+    {
+        var m = martabakAktif;
+        bool kenaHijau = Mathf.Abs(posisi - pusatHijau) <= lebarHijau / 2f;
+        bool kenaMerah = !kenaHijau && (posisi < lebarMerah || posisi > 1f - lebarMerah);
+        if (kenaHijau) hijau++;
+        if (kenaMerah) m.CatatTandaGosong(++tandaGosong);
+        DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);
+
+        if (tandaGosong >= 2) PesanDapur.Tampil("Gosong!");
+        else if (hijau >= target) { DataSuara.Putar(Suara.Matang); PesanDapur.Tampil(tandaGosong > 0 ? "Matang, agak gosong" : "Matang!"); }
+        else if (kenaMerah) PesanDapur.Tampil("Awas, hampir gosong!");
+
+        if (kenaHijau && hijau < target)
+        {
+            pusatHijau = Random.Range(lebarMerah + lebarHijau / 2f, 1f - lebarMerah - lebarHijau / 2f);
+            AturZona();
+        }
+        pop = 1f;
+        PerbaruiTitik();
+        PerbaruiTahap();
+    }
+
+    private void PerbaruiTitik()
+    {
+        if (barKematangan == null) return;
+        if (wadahTitik == null) BuatWadahTitik();
+        for (int i = wadahTitik.childCount; i < target; i++) Instantiate(wadahTitik.GetChild(0).gameObject, wadahTitik);
+        for (int i = 0; i < wadahTitik.childCount; i++)
+        {
+            var t = wadahTitik.GetChild(i);
+            t.gameObject.SetActive(i < target);
+            t.GetComponent<Image>().color = i < hijau ? warnaTitikIsi : warnaTitikKosong;
+        }
+    }
+
+    // Baris titik di bawah bar (sama dengan dapur telur), dibuat dari kode karena scene manis belum punya.
+    private void BuatWadahTitik()
+    {
+        wadahTitik = new GameObject("Titik", typeof(RectTransform), typeof(HorizontalLayoutGroup)).GetComponent<RectTransform>();
+        wadahTitik.SetParent(barKematangan, false);
+        wadahTitik.anchorMin = wadahTitik.anchorMax = new Vector2(0.5f, 0f);
+        wadahTitik.pivot = new Vector2(0.5f, 1f);
+        wadahTitik.anchoredPosition = new Vector2(0f, -6f);
+        wadahTitik.sizeDelta = new Vector2(200f, 18f);
+        var lg = wadahTitik.GetComponent<HorizontalLayoutGroup>();
+        lg.spacing = 8f;
+        lg.childAlignment = TextAnchor.MiddleCenter;
+        lg.childControlWidth = lg.childControlHeight = false;
+        lg.childForceExpandWidth = lg.childForceExpandHeight = false;
+        var titik = new GameObject("Titik", typeof(RectTransform), typeof(CanvasRenderer), typeof(Image)).GetComponent<Image>();
+        titik.rectTransform.SetParent(wadahTitik, false);
+        titik.rectTransform.sizeDelta = new Vector2(18f, 18f);
+        titik.sprite = MartabakSurface.SpriteOles();
+        titik.raycastTarget = false;
     }
 
     public bool ApakahTitikDiAtasWajan(Vector2 screenPoint)
@@ -245,6 +373,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         timerDijedaSementara = false;
         gulaSudahDitabur = false;
         HapusSarang();
+        ResetGoreng();
 
         if (tipeWajan == TipeAdonan.AdonanCairManis)
         {
@@ -262,8 +391,9 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
                 PesanDapur.Tampil("Seret melingkar di wajan untuk meratakan adonan!");
             }
         }
+        else MulaiGoreng();
 
-        PerbaruiTahapBerdasarkanTimer();
+        PerbaruiTahap();
         PerbaruiVisualBarKematangan();
     }
 
@@ -295,6 +425,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
 
     public void LepasMartabakDariWajan(bool dibuangKeSampah)
     {
+        ResetGoreng();
         faseMeratakan = false;
         sedangDigosok = false;
         HapusSarang();
@@ -405,6 +536,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         martabakAktif.CatatRataAdonan(rata);
         PesanDapur.Tampil(rata >= 0.9f ? "Adonan rata!" : rata < 0.05f ? "Adonan tidak diratakan..." : "Adonan kurang rata");
         StartCoroutine(AnimasiMengembang(martabakAktif));
+        MulaiGoreng();
     }
 
     // Sisa genangan mengembang sendiri sampai penuh (nilai kerataan sudah dicatat).
@@ -429,16 +561,18 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
 
     // ==================== SARANG & GULA ====================
 
-    // Lubang sarang muncul satu per satu sepanjang setengah matang; hilang saat gambar matang (sudah berlubang) dipasang.
+    // Lubang sarang muncul bertahap tiap tekan hijau; hilang saat gambar matang (sudah berlubang) dipasang.
     private void PerbaruiSarang()
     {
         if (tipeWajan != TipeAdonan.AdonanCairManis || martabakAktif == null) return;
-        float s = ProgresSarang;
-        if (s < 0f || martabakAktif.Tahap == TahapKematangan.Matang || martabakAktif.Tahap == TahapKematangan.Gosong)
+        if (hijau <= 0 || martabakAktif.Tahap == TahapKematangan.Matang || martabakAktif.Tahap == TahapKematangan.Gosong)
         {
             HapusSarang();
+            sarangTampil = 0f;
             return;
         }
+        sarangTampil = Mathf.MoveTowards(sarangTampil, ProgresSarang, Time.deltaTime * 1.5f);   // tumbuh halus, bukan melompat
+        float s = sarangTampil;
 
         if (wadahSarang == null) BuatSarang();
         for (int i = 0; i < sarang.Count; i++)
@@ -505,7 +639,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         if (!BisaDitaburGula) return;
         gulaSudahDitabur = true;
         float s = ProgresSarang;
-        float lewat = timerMasak - (waktuKeMatang + toleransiGulaSesudahMatang);
+        float lewat = SudahMatang ? sesudahMatang - toleransiGulaSesudahMatang : 0f;
         if (s < sarangPasGula)
         {
             martabakAktif.CatatGula(Mathf.Lerp(0.3f, 0.9f, Mathf.Clamp01(s / Mathf.Max(0.01f, sarangPasGula))), false);
@@ -534,105 +668,86 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         if (asapPanci != null && asapPanci.transform.parent == rectTransform) asapPanci.transform.SetAsLastSibling();
     }
 
-    // Posisi di bar (0..1) untuk detik memasak; 6% awal dipakai saat menuang.
-    private float BarDari(float detik) => Mathf.Clamp01(0.06f + 0.94f * detik / Mathf.Max(1f, waktuKeGosong));
-    private float BatasPeringatanBar => Mathf.Clamp(rasioMulaiPeringatanGosong, BarDari(waktuKeMatang) + 0.05f, 0.98f);
-
-    // Bar 0..waktuKeGosong: kuning (latar) = belum matang, hijau = matang, merah = menjelang gosong.
-    private void SinkronkanZonaHijau()
+    // Zona bar sama dengan dapur telur: [merah | kuning | hijau (pindah acak) | kuning | merah].
+    private void AturZona()
     {
-        if (zonaHijauIndikator == null || waktuKeGosong <= 0.1f) return;
-        float mulaiHijau = BarDari(waktuKeMatang);
-        float batasPeringatan = BatasPeringatanBar;
-        zonaHijauIndikator.anchorMin = new Vector2(mulaiHijau, 0f);
-        zonaHijauIndikator.anchorMax = new Vector2(batasPeringatan, 1f);
-        Vector2 sela = penunjukBar != null ? Vector2.zero : new Vector2(0f, 3f);   // gaya lama: sedikit menjorok
-        zonaHijauIndikator.offsetMin = sela;
-        zonaHijauIndikator.offsetMax = -sela;
+        if (zonaHijauIndikator != null)
+        {
+            zonaHijauIndikator.anchorMin = new Vector2(pusatHijau - lebarHijau / 2f, 0f);
+            zonaHijauIndikator.anchorMax = new Vector2(pusatHijau + lebarHijau / 2f, 1f);
+            zonaHijauIndikator.offsetMin = zonaHijauIndikator.offsetMax = Vector2.zero;
+        }
         if (zonaMerahIndikator != null)
         {
-            zonaMerahIndikator.anchorMin = new Vector2(batasPeringatan, 0f);
+            zonaMerahIndikator.anchorMin = new Vector2(1f - lebarMerah, 0f);
             zonaMerahIndikator.anchorMax = Vector2.one;
             zonaMerahIndikator.offsetMin = zonaMerahIndikator.offsetMax = Vector2.zero;
         }
+        if (zonaMerahKiri != null)
+        {
+            zonaMerahKiri.anchorMin = Vector2.zero;
+            zonaMerahKiri.anchorMax = new Vector2(lebarMerah, 1f);
+            zonaMerahKiri.offsetMin = zonaMerahKiri.offsetMax = Vector2.zero;
+        }
     }
 
+    // Bar tampil hanya selama minigame berjalan (seperti dapur telur); hilang saat matang/gosong.
     private void PerbaruiVisualBarKematangan()
     {
         if (barKematangan == null) return;
 
-        bool tampil = martabakAktif != null;
-        if (barKematangan.gameObject.activeSelf != tampil)
-        {
-            barKematangan.gameObject.SetActive(tampil);
-        }
-        if (!tampil)
-        {
-            if (barKematangan.localScale != Vector3.one) barKematangan.localScale = Vector3.one;
-            return;
-        }
-
-        float durasiTotal = Mathf.Max(1f, waktuKeGosong);
-        // Saat adonan sedang dituang dari teko: 0..5% awal bar
-        float progres = !sedangMemasak ? Mathf.Lerp(0.02f, 0.06f, martabakAktif.ProgresTuang) : BarDari(timerMasak);
-        bool gosong = martabakAktif.Tahap == TahapKematangan.Gosong || timerMasak >= durasiTotal;
-        bool peringatan = !gosong && sedangMemasak && progres >= BatasPeringatanBar;
-        float kedip = peringatan ? Mathf.PingPong(Time.time * 6.5f, 1f) : 0f;
-        barKematangan.localScale = Vector3.one * (1f + 0.05f * kedip);   // berdenyut menjelang gosong
+        bool tampil = MinigameJalan;
+        if (barKematangan.gameObject.activeSelf != tampil) barKematangan.gameObject.SetActive(tampil);
+        if (!tampil) return;
 
         if (penunjukBar != null)
         {
-            // gaya dapur telur: sutil berjalan di atas zona, bergoyang saat hampir gosong
-            penunjukBar.anchorMin = new Vector2(progres, penunjukBar.anchorMin.y);
-            penunjukBar.anchorMax = new Vector2(progres, penunjukBar.anchorMax.y);
-            penunjukBar.localRotation = Quaternion.Euler(0f, 0f, peringatan || gosong ? Mathf.Sin(Time.time * 30f) * 8f : 0f);
-            return;
+            penunjukBar.anchorMin = new Vector2(posisi, penunjukBar.anchorMin.y);
+            penunjukBar.anchorMax = new Vector2(posisi, penunjukBar.anchorMax.y);
+            penunjukBar.localScale = Vector3.one * (1f + 0.3f * pop);
+            penunjukBar.localRotation = Quaternion.identity;
         }
-        if (isiBarKematangan == null) return;
-
-        var rtIsi = isiBarKematangan.rectTransform;
-        rtIsi.anchorMin = Vector2.zero;
-        rtIsi.anchorMax = new Vector2(Mathf.Max(0.02f, progres), 1f);
-        isiBarKematangan.color = gosong ? warnaGosong
-            : peringatan ? Color.Lerp(warnaPeringatanGosong, warnaGosong, kedip)
-            : martabakAktif.Tahap == TahapKematangan.Matang || (sedangMemasak && timerMasak >= waktuKeMatang) ? warnaMatang
-            : martabakAktif.Tahap == TahapKematangan.SetengahMatang || (sedangMemasak && timerMasak >= waktuKeSetengahMatang) ? warnaSetengahMatang
-            : warnaMentah;
+        else if (isiBarKematangan != null)
+        {
+            // gaya lama tanpa sutil: isi bar menunjukkan posisi sapuan
+            var rtIsi = isiBarKematangan.rectTransform;
+            rtIsi.anchorMin = Vector2.zero;
+            rtIsi.anchorMax = new Vector2(Mathf.Max(0.02f, posisi), 1f);
+            isiBarKematangan.color = tandaGosong > 0 ? warnaPeringatanGosong : hijau > 0 ? warnaSetengahMatang : warnaMentah;
+        }
     }
 
-    private void PerbaruiTahapBerdasarkanTimer()
+    // Tahap dari hasil tekan: 2 merah = gosong, hijau cukup = matang, ada hijau = setengah matang, belum = mentah.
+    private void PerbaruiTahap()
     {
         if (martabakAktif == null) return;
 
-        if (timerMasak >= waktuKeGosong)
+        if (tandaGosong >= 2)
         {
             if (martabakAktif.Tahap != TahapKematangan.Gosong)
-            {
                 martabakAktif.SetTahapKematangan(TahapKematangan.Gosong, spriteGosong, spriteKerakGosong);
-            }
             if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.Gosong);
         }
-        else if (timerMasak >= waktuKeMatang)
+        else if (hijau >= target && sedangMemasak && !faseMeratakan)
         {
             if (martabakAktif.Tahap != TahapKematangan.Matang)
             {
                 martabakAktif.SetTahapKematangan(TahapKematangan.Matang, spriteMatang, spriteKerakMatang);
+                sesudahMatang = 0f;
             }
-            if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.MemasakPenuh);
+            if (asapPanci != null) asapPanci.SetMode(tandaGosong > 0 ? AsapPanciUI.ModeAsap.Gosong : AsapPanciUI.ModeAsap.MemasakPenuh);
         }
-        else if (timerMasak >= waktuKeSetengahMatang)
+        else if (hijau > 0)
         {
             if (martabakAktif.Tahap != TahapKematangan.SetengahMatang)
-            {
                 martabakAktif.SetTahapKematangan(TahapKematangan.SetengahMatang, spriteSetengahMatang);
-            }
-            if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.MemasakRingan);
+            if (asapPanci != null) asapPanci.SetMode(tandaGosong > 0 ? AsapPanciUI.ModeAsap.Gosong : AsapPanciUI.ModeAsap.MemasakRingan);
         }
         else
         {
             Sprite spAwal = spriteBaruDituang != null ? spriteBaruDituang : spriteSetengahMatang;
             martabakAktif.SetTahapKematangan(TahapKematangan.Mentah, spAwal);
-            if (asapPanci != null) asapPanci.SetMode(AsapPanciUI.ModeAsap.MemasakRingan);
+            if (asapPanci != null) asapPanci.SetMode(tandaGosong > 0 ? AsapPanciUI.ModeAsap.Gosong : AsapPanciUI.ModeAsap.MemasakRingan);
         }
     }
 }

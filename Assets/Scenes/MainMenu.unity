@@ -6566,9 +6566,9 @@ MonoBehaviour:
   m_OnClick:
     m_PersistentCalls:
       m_Calls:
-      - m_Target: {fileID: 612347687}
-        m_TargetAssemblyTypeName: PilihHariUI, Assembly-CSharp
-        m_MethodName: Buka
+      - m_Target: {fileID: 1598628957}
+        m_TargetAssemblyTypeName: MainMenuManager, Assembly-CSharp
+        m_MethodName: MulaiGame
         m_Mode: 0
         m_Arguments:
           m_ObjectArgument: {fileID: 0}

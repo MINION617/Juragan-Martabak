@@ -79,5 +79,6 @@ public class RingkasanMartabakDikemas
     public float rataAdonan;
     public float nilaiGula;
     public bool gulaTerlambat;
+    public int tandaGosong;
     public List<DataToppingMartabak> daftarTopping = new List<DataToppingMartabak>();
 }

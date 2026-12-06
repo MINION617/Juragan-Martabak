@@ -31,6 +31,14 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     public bool Menunggu { get; private set; }
     public float Datang { get; private set; }   // urutan kedatangan
     public int SkorKepuasanTerakhir { get; private set; }
+    // Martabaknya sudah dikemas di dapur (kotak menunggu di meja), jadi pesanan berikutnya pindah ke pelanggan lain.
+    public bool SudahDibuatkan { get; set; }
+
+    bool disorot;
+    Vector3 skalaAsal = Vector3.one;
+
+    // Disorot = pesanan pelanggan ini yang akan dibuat (membesar sedikit).
+    public void Sorot(bool ya) => disorot = ya;
 
     DataPesanan data;
     float sisa, kedipBerikut, kedipSampai, kaliKesabaran = 1f;
@@ -47,8 +55,10 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         teksBayar.gameObject.SetActive(false);
         sisa = d.kesabaran;
         kaliKesabaran = DataItemToko.KaliKesabaran;
+        if (GameModeManager.IsRushMode) kaliKesabaran /= Mathf.Max(1f, d.kaliKesabaranRush);   // Rush: mood turun ±2,25x lebih cepat
         Datang = Time.time;
         Menunggu = true;
+        skalaAsal = transform.localScale;
         DataSuara.Putar(Suara.PelangganDatang);
         kedipBerikut = Time.time + UnityEngine.Random.Range(2f, 5f);
         AturBalon();
@@ -76,6 +86,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     void Update()
     {
         PerbaruiWajah();
+        float skala = disorot && Menunggu ? 1.06f + 0.015f * Mathf.Sin(Time.time * 5f) : 1f;
+        transform.localScale = Vector3.Lerp(transform.localScale, skalaAsal * skala, 1f - Mathf.Exp(-12f * Time.deltaTime));
         if (!Menunggu) return;
 
         sisa -= Time.deltaTime / kaliKesabaran;
@@ -88,7 +100,13 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
             Bicara("Kelamaan! Aku pergi aja deh.", Suasana.Kesal);
             HariGim.Kabur++;
             DataSuara.Putar(Suara.PelangganKabur);
-            PesanDapur.Tampil("Pelanggan pergi, kelamaan menunggu");
+            if (GameModeManager.IsRushMode)
+            {
+                int denda = Denda();
+                TampilUang(-denda, "");
+                PesanDapur.Tampil($"Pelanggan kabur! Denda Rp {HudUang.FormatAngka(denda)}");
+            }
+            else PesanDapur.Tampil("Pelanggan pergi, kelamaan menunggu");
             StartCoroutine(Pergi(0.5f));
         }
     }
@@ -119,7 +137,13 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         var kotak = KotakDiMeja.I;
         if (kotak == null || !kotak.Dipilih)
         {
-            PesanDapur.Tampil(KotakSiap.Daftar.Count > 0 ? "Ketuk kotak martabak dulu" : "Martabaknya belum dibuat");
+            // tanpa kotak dipilih: ketuk = pilih pesanan pelanggan ini untuk dibuat dulu
+            if (AntreanPelanggan.I != null && AntreanPelanggan.I.Pilih(this))
+            {
+                DataSuara.Putar(Suara.AmbilBahan);
+                PesanDapur.Tampil($"Pesanan {Tokoh.nama} dibuat dulu");
+            }
+            else PesanDapur.Tampil(KotakSiap.Daftar.Count > 0 ? "Ketuk kotak martabak dulu" : "Martabaknya belum dibuat");
             return;
         }
         Terima(kotak.Ambil());
@@ -133,12 +157,26 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         SkorKepuasanTerakhir = skorPersen;
 
         var grade = Pesanan.GradeDari(nilai);
-        int bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
-        if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
-        if (bayar > 0) DataPemain.TambahUang(bayar);
+        if (GameModeManager.IsRushMode && Gosong(m)) grade = Grade.Gagal;   // Rush: gosong selalu dianggap salah
+        int bayar;
         HariGim.Dilayani++;
-        DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
-        HariGim.Pendapatan += bayar;
+        if (GameModeManager.IsRushMode)
+        {
+            // Rush: sesuai = 3x harga, kurang sesuai = bayaran rendah, salah/gosong = denda (saldo minimal 0)
+            if (grade <= Grade.Bagus) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRush);
+            else if (grade == Grade.Cukup) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRendahRush);
+            else bayar = -Denda();
+            if (bayar > 0) { DataPemain.TambahUang(bayar); HariGim.Pendapatan += bayar; }
+            DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
+        }
+        else
+        {
+            bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
+            if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
+            if (bayar > 0) DataPemain.TambahUang(bayar);
+            DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
+            HariGim.Pendapatan += bayar;
+        }
 
         // Tampilkan skor kepuasan (%) dan ikon ekspresi di atas kepala pelanggan
         if (persenKesabaran != null) persenKesabaran.text = skorPersen + "%";
@@ -151,8 +189,12 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
 
         lencanaGrade.sprite = grade == Grade.Sempurna ? gradeSempurna : grade == Grade.Bagus ? gradeBagus : grade == Grade.Cukup ? gradeCukup : gradeGagal;
         lencanaGrade.gameObject.SetActive(true);
-        teksBayar.text = bayar > 0 ? $"+Rp {HudUang.FormatAngka(bayar)} ({skorPersen}%)" : $"Tidak dibayar ({skorPersen}%)";
-        teksBayar.gameObject.SetActive(true);
+        if (GameModeManager.IsRushMode) TampilUang(bayar, grade <= Grade.Bagus ? " (3x!)" : $" ({skorPersen}%)");
+        else
+        {
+            teksBayar.text = bayar > 0 ? $"+Rp {HudUang.FormatAngka(bayar)} ({skorPersen}%)" : $"Tidak dibayar ({skorPersen}%)";
+            teksBayar.gameObject.SetActive(true);
+        }
 
         // Ekspresi karakter: Senang (Sempurna/Bagus), Tenang/Netral (Cukup), Kesal/Marah (Gagal)
         Suasana ekspresi = grade <= Grade.Bagus ? Suasana.Senang
@@ -164,6 +206,45 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         else PesanDapur.Tampil($"Pesanan pas! Kepuasan {skorPersen}%");
 
         StartCoroutine(Pergi(1.2f));
+    }
+
+    // ===== Mode Rush =====
+
+    static bool Gosong(KotakSiap.Martabak m) => m != null &&
+        (m.jenis == JenisMartabak.Manis ? m.kematanganManis == TahapKematangan.Gosong : m.kematangan == Kematangan.Gosong);
+
+    // Denda dipotong dari saldo (DataPemain menjaga saldo minimal 0); yang benar-benar terpotong dicatat di pendapatan hari.
+    int Denda()
+    {
+        int denda = Mathf.Min(data.DendaRush(Pesanan.harga), DataPemain.Uang);
+        if (denda > 0) DataPemain.TambahUang(-denda);
+        HariGim.Pendapatan -= denda;
+        return denda;
+    }
+
+    // Teks melayang di atas pelanggan: hijau "+Rp ... (3x!)", merah "-Rp ...".
+    void TampilUang(int jumlah, string akhiran)
+    {
+        if (teksBayar == null) return;
+        teksBayar.text = jumlah > 0 ? $"+Rp {HudUang.FormatAngka(jumlah)}{akhiran}"
+                       : jumlah < 0 ? $"-Rp {HudUang.FormatAngka(-jumlah)}"
+                       : $"Tidak dibayar{akhiran}";
+        teksBayar.color = jumlah > 0 ? new Color(0.2f, 0.75f, 0.25f) : jumlah < 0 ? new Color(0.9f, 0.2f, 0.15f) : Color.white;
+        teksBayar.gameObject.SetActive(true);
+        StartCoroutine(Melayang(teksBayar.rectTransform));
+    }
+
+    IEnumerator Melayang(RectTransform r)
+    {
+        Vector2 awal = r.anchoredPosition;
+        for (float t = 0f; t < 0.8f && r != null; t += Time.deltaTime)
+        {
+            float k = Mathf.SmoothStep(0f, 1f, t / 0.8f);
+            r.anchoredPosition = awal + Vector2.up * 40f * k;
+            r.localScale = Vector3.one * (1f + 0.25f * Mathf.Sin(Mathf.Min(1f, t / 0.25f) * Mathf.PI));
+            yield return null;
+        }
+        if (r != null) { r.anchoredPosition = awal + Vector2.up * 40f; r.localScale = Vector3.one; }
     }
 
     IEnumerator Pergi(float tunda)

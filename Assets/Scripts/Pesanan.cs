@@ -291,7 +291,9 @@ public class Pesanan
     // salah lipat = nilai x0,65 (paling bagus Cukup).
     float NilaiManis(KotakSiap.Martabak m, out string alasan)
     {
-        float sMatang = m.kematanganManis == TahapKematangan.Matang ? 1f
+        // sama dengan martabak telur: matang dengan 1 tanda merah = agak gosong (0,6)
+        bool agakGosong = m.kematanganManis == TahapKematangan.Matang && m.tandaGosongManis > 0;
+        float sMatang = m.kematanganManis == TahapKematangan.Matang ? (agakGosong ? 0.6f : 1f)
             : m.kematanganManis == TahapKematangan.SetengahMatang ? 0.4f : 0f;
 
         var petaTopping = new Dictionary<JenisTopping, int>();
@@ -337,8 +339,8 @@ public class Pesanan
         float sPotong = !harusDipotong || potonganManis == potong ? 1f : potonganManis > 1 ? 0.3f : 0f;
         float sMentega = Mathf.Clamp01(m.rataMenteganManis / 0.85f);   // 85% tertutup sudah dianggap rata
 
-        string pesanMatang = m.kematanganManis == TahapKematangan.Gosong
-            ? "Martabaknya gosong!"
+        string pesanMatang = m.kematanganManis == TahapKematangan.Gosong ? "Martabaknya gosong!"
+            : agakGosong ? "Agak gosong"
             : "Martabak belum matang";
 
         var bagian = new[]

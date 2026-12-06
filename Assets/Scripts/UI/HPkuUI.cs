@@ -10,6 +10,10 @@ public class HPkuUI : MonoBehaviour
 
     GameObject aplikasiAktif;
 
+    // Untuk aplikasi yang dipasang dari kode (Mode Rush): layar HP & beranda tempat ikon.
+    public GameObject Beranda => beranda;
+    public RectTransform Layar => beranda != null ? beranda.transform.parent as RectTransform : null;
+
     public void Buka()
     {
         gameObject.SetActive(true);
@@ -30,6 +34,8 @@ public class HPkuUI : MonoBehaviour
         if (aplikasiAktif != null) KeBeranda();
         else Tutup();
     }
+
+    public void KembaliKeBeranda() => KeBeranda();
 
     void KeBeranda()
     {

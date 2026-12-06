@@ -80,7 +80,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     private readonly Dictionary<JenisTopping, List<Vector2>> titikOlesPerJenis = new Dictionary<JenisTopping, List<Vector2>>();   // hanya visual
     private static Sprite spriteOles;   // lingkaran lembut putih, diwarnai per selai
     private readonly List<float> xSudahDipotong = new List<float>(), ySudahDipotong = new List<float>();
-    private bool sedangMemotong;
 
     // Kerataan mentega: titik sampel (dinormalkan ke ukuran martabak) di dalam kerak yang sudah kena olesan mentega.
     private const float AmbangRataMentega = 0.85f;
@@ -125,6 +124,9 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     public bool GulaTerlambat { get; private set; }
     public void CatatRataAdonan(float rata) => RataAdonan = Mathf.Clamp01(rata);
     public void CatatGula(float nilai, bool terlambat) { NilaiGula = Mathf.Clamp01(nilai); GulaTerlambat = terlambat; }
+    // Tanda merah dari minigame goreng manis (1 = agak gosong, 2 = gosong), sama dengan MartabakTelur.TandaGosong.
+    public int TandaGosong { get; private set; }
+    public void CatatTandaGosong(int tanda) => TandaGosong = Mathf.Max(0, tanda);
     public bool BisaDipotong => (tahap == TahapKematangan.Matang || tahap == TahapKematangan.Gosong)
                                 && lokasi == LokasiMartabak.MejaKerja && !sedangMelipat;
     public IReadOnlyList<DataToppingMartabak> DaftarTopping => daftarTopping;
@@ -310,16 +312,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             return;
         }
 
-        // Pisau dipegang: gesekan di martabak = menyayat (seperti dapur telur)
-        if (PisauController.Dipegang != null && lokasi == LokasiMartabak.MejaKerja)
-        {
-            if (BisaDipotong)
-            {
-                sedangMemotong = true;
-                PisauController.Dipegang.MulaiGesek(this, eventData.pressPosition);
-            }
-            return;
-        }
+        // Pisau dipegang: sayatan dibaca PisauController langsung dari pointer (boleh mulai di talenan); martabak tidak ikut terseret
+        if (PisauController.Dipegang != null && lokasi == LokasiMartabak.MejaKerja) return;
 
         // Jika pemain sedang memilih salah satu dari 7 topping -> drag menaburkan topping di atas martabak
         var manager = ToppingPrepManager.Instance;
@@ -328,6 +322,8 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             sedangMenaburTopping = BolehDitaburiSekarang();
             return;
         }
+
+        if (lokasi == LokasiMartabak.Wajan && wajanAsal != null && wajanAsal.MinigameBerjalan) return;   // masih digoreng
 
         if (gagangLipat != null && gagangLipat.gameObject.activeInHierarchy &&
             eventData.pointerPressRaycast.gameObject == gagangLipat.gameObject &&
@@ -386,11 +382,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             return;
         }
 
-        if (sedangMemotong)
-        {
-            if (PisauController.Dipegang != null) PisauController.Dipegang.Gesek(eventData.position);
-            return;
-        }
 
         if (sedangMelipat)
         {
@@ -461,12 +452,6 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             return;
         }
 
-        if (sedangMemotong)
-        {
-            sedangMemotong = false;
-            if (PisauController.Dipegang != null) PisauController.Dipegang.AkhiriGesek(eventData.position);
-            return;
-        }
 
         if (sedangMelipat)
         {

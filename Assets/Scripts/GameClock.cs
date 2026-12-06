@@ -1,21 +1,27 @@
 using UnityEngine;
 using TMPro;
 
-// Jam gim: 10.00-21.00, 1 jam gim = 45 detik nyata (GDD). Tampil seperti "5:45 PM".
+// Jam gim: 10.00-21.00, satu hari penuh = menitNyataPerHari menit nyata (bawaan 10 → 1 jam gim ≈ 54,5 detik). Tampil seperti "5:45 PM".
 public class GameClock : MonoBehaviour
 {
     [SerializeField] TMP_Text clockText;
     [SerializeField] TMP_Text levelText;                    // opsional: tampil "Level 1"
     [SerializeField] int level = 1;                         // nomor level yang ditampilkan
-    [SerializeField] float realSecondsPerGameHour = 45f;    // turunkan (mis. 3) saat testing
+    [Tooltip("Lama satu hari (buka sampai tutup) dalam menit nyata. Turunkan (mis. 1) saat testing.")]
+    [SerializeField, Min(0.1f)] float menitNyataPerHari = 10f;
     [SerializeField] float startHour = 10f;
     [SerializeField] float endHour = 21f;
     [SerializeField] int minutesPerStep = 15;               // jam bergeser per 15 menit gim (1 = per menit)
 
     float elapsed;
+    float realSecondsPerGameHour => menitNyataPerHari * 60f / Mathf.Max(0.01f, endHour - startHour);
 
     public bool IsOpen { get; private set; } = true;
     public float GameHour => startHour + elapsed / realSecondsPerGameHour;
+
+    // Panel developer: majukan jam (dalam jam gim) atau langsung tutup warung.
+    public void MajuJam(float jam) => elapsed += jam * realSecondsPerGameHour;
+    public void TutupSekarang() => elapsed = (endHour - startHour) * realSecondsPerGameHour;
 
     void Start()
     {

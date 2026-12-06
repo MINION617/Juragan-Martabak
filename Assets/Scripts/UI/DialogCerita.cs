@@ -28,14 +28,24 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
     public void Putar(DataCerita c, bool ulang = false)
     {
         cerita = c;
-        var buka = ulang ? new string[0] : DataItemToko.Semua.Where(i => i.ceritaSyarat == c).Select(i => i.nama).ToArray();
+        var buka = ulang ? new DataItemToko[0] : DataItemToko.Semua.Where(i => i.ceritaSyarat == c).ToArray();
         baris = buka.Length == 0 ? c.dialog
-            : c.dialog.Append($"> Asyik! {string.Join(" & ", buka)} bisa dibeli di Toko mulai besok pagi.").ToArray();
+            : c.dialog.Append(KalimatBuka(buka)).ToArray();
         indeks = -1;
         Time.timeScale = 0f;
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
         Berikut();
+    }
+
+    // Baris terakhir pemain: barang dari tokoh ini dan kapan bisa dibeli (setelah Rush Hari N, atau besok pagi).
+    static string KalimatBuka(DataItemToko[] buka)
+    {
+        string nama = string.Join(" & ", buka.Select(i => i.nama));
+        int rush = buka.Max(i => i.rushSyarat);
+        return rush > 0
+            ? $"> Asyik! {nama} bisa dibeli di Toko setelah aku menyelesaikan Rush Hari {rush}."
+            : $"> Asyik! {nama} bisa dibeli di Toko mulai besok pagi.";
     }
 
     void Berikut()

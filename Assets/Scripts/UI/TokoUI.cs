@@ -27,7 +27,7 @@ public class TokoUI : MonoBehaviour
 
         foreach (Transform anak in isi) Destroy(anak.gameObject);
         var barang = DataItemToko.Semua.Where(d => (int)d.kategori == kategori)
-                                       .OrderBy(d => d.hariSyarat).ThenBy(d => d.name);
+                                       .OrderBy(d => d.UrutanSyarat).ThenBy(d => d.name);
         foreach (var item in barang) Instantiate(prefabKartu, isi).Isi(item);
 
         scroll.horizontalNormalizedPosition = 0f;

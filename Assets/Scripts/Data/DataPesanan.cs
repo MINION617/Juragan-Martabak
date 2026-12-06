@@ -37,4 +37,20 @@ public class DataPesanan : ScriptableObject
     [Min(0)] public int tambahanPerIsian = 5000;
     [Tooltip("Tip penuh kalau dilayani saat kesabaran masih penuh; berkurang sebanding sisa kesabaran.")]
     [Min(0)] public int tipMaks = 5000;
+
+    [Header("Mode Rush (dipilih dari HP-ku)")]
+    [Tooltip("Jeda acak antar pelanggan di Mode Rush (detik): min, maks. Pelanggan datang terus selama ada slot kosong.")]
+    public Vector2 jedaDatangRush = new Vector2(1.5f, 3f);
+    [Tooltip("Kesabaran turun sekian kali lebih cepat di Mode Rush.")]
+    [Min(1f)] public float kaliKesabaranRush = 2.25f;
+    [Tooltip("Pesanan sesuai (Sempurna/Bagus): bayaran = harga x angka ini.")]
+    [Min(0f)] public float kaliBayarRush = 3f;
+    [Tooltip("Pesanan kurang sesuai (Cukup, tidak gosong): bayaran = harga x angka ini.")]
+    [Min(0f)] public float kaliBayarRendahRush = 0.3f;
+    [Tooltip("Pesanan salah / gosong / pelanggan kabur: saldo dikurangi harga x angka ini (saldo tidak bisa minus).")]
+    [Min(0f)] public float kaliDendaRush = 1f;
+    [Tooltip("Bila > 0, denda memakai angka tetap ini, bukan harga x kaliDendaRush.")]
+    [Min(0)] public int dendaTetapRush = 0;
+
+    public int DendaRush(int harga) => dendaTetapRush > 0 ? dendaTetapRush : Mathf.RoundToInt(harga * kaliDendaRush);
 }

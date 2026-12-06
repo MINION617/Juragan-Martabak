@@ -51,7 +51,8 @@ public class AreaPotong : MonoBehaviour, IPointerClickHandler, IBeginDragHandler
         garisBantu = new GameObject("GarisBantu", typeof(RectTransform)).GetComponent<RectTransform>();
         garisBantu.SetParent(transform, false);
         daftarGaris.Clear();
-        var pesanan = AntreanPelanggan.I != null ? AntreanPelanggan.I.PesananDibuat : null;
+        var pemesan = AntreanPelanggan.I != null ? AntreanPelanggan.I.PelangganUntukDapur(JenisMartabak.Telur) : null;
+        var pesanan = pemesan != null ? pemesan.Pesanan : null;
         int jumlahPotong = pesanan != null ? pesanan.potong : data.jumlahPotong;   // tanpa pesanan: angka bawaan data
         int vertikal = Mathf.Max(1, jumlahPotong / 2 - 1);   // 4 = 1+1, 6 = 2+1, 8 = 3+1
         var bidang = MartabakTelur.BidangAtas;

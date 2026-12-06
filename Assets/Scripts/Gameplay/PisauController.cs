@@ -8,8 +8,9 @@ using UnityEngine.InputSystem;
 
 /// <summary>
 /// Pisau dapur manis, sama dengan dapur telur: ketuk pisau = terpegang & mengikuti kursor (klik kanan / Esc = kembali).
-/// Selama dipegang muncul garis bantu di martabak yang sudah dilipat; tekan-seret di martabak: seretan pertama ke atas/bawah
-/// = sayatan tegak, ke samping = mendatar, garis pratinjau mengikuti pisau, dilepas = terpotong.
+/// Selama dipegang muncul garis bantu di martabak; tekan-seret di mana saja di talenan (seperti AreaPotong dapur telur):
+/// seretan pertama ke atas/bawah = sayatan tegak, ke samping = mendatar, garis pratinjau mengikuti pisau, dilepas = terpotong.
+/// Pisau tetap dipegang sesudah memotong.
 /// </summary>
 [DisallowMultipleComponent]
 [RequireComponent(typeof(RectTransform), typeof(Image))]
@@ -104,6 +105,7 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
                 if (target != null) target.TampilkanPanduanPotong(true, spriteGarisBantu);
                 martabakBerpanduan = target;
             }
+            BacaGesekan(target);
             return;
         }
 
@@ -167,7 +169,43 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
             rectTransform.position = dunia - rectTransform.TransformVector(offsetMataPisau);
     }
 
-    // ==================== GESEKAN (dipanggil MartabakSurface) ====================
+    // ==================== GESEKAN ====================
+
+    // Dibaca langsung dari pointer, jadi tekan boleh mulai di luar martabak asal masih di talenan (area kerja).
+    private void BacaGesekan(MartabakSurface target)
+    {
+        if (!TekanSekarang(out bool ditekan, out bool dilepas)) return;
+        Vector2 layar = PosisiPointer();
+        if (ditekan && martabakDisayat == null)
+        {
+            if (target != null && DiAreaPotong(target, layar)) MulaiGesek(target, layar);
+            return;
+        }
+        if (martabakDisayat == null) return;
+        if (dilepas) AkhiriGesek(layar);
+        else Gesek(layar);
+    }
+
+    private bool DiAreaPotong(MartabakSurface m, Vector2 layar)
+    {
+        if (RectTransformUtility.RectangleContainsScreenPoint((RectTransform)m.transform, layar, canvasCamera)) return true;
+        return m.transform.parent is RectTransform area && RectTransformUtility.RectangleContainsScreenPoint(area, layar, canvasCamera);
+    }
+
+    // false = tidak ada pointer. ditekan = baru ditekan frame ini, dilepas = baru dilepas frame ini.
+    private static bool TekanSekarang(out bool ditekan, out bool dilepas)
+    {
+#if ENABLE_INPUT_SYSTEM
+        var p = Pointer.current;
+        ditekan = p != null && p.press.wasPressedThisFrame;
+        dilepas = p != null && p.press.wasReleasedThisFrame;
+        return p != null && (ditekan || dilepas || p.press.isPressed);
+#else
+        ditekan = Input.GetMouseButtonDown(0);
+        dilepas = Input.GetMouseButtonUp(0);
+        return ditekan || dilepas || Input.GetMouseButton(0);
+#endif
+    }
 
     public void MulaiGesek(MartabakSurface m, Vector2 layarTekan)
     {

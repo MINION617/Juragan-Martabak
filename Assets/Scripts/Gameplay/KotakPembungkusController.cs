@@ -111,6 +111,7 @@ public class KotakPembungkusController : MonoBehaviour
             rataAdonan = martabak.RataAdonan,
             nilaiGula = martabak.NilaiGula,
             gulaTerlambat = martabak.GulaTerlambat,
+            tandaGosong = martabak.TandaGosong,
             rataMentega = martabak.RataMentega,
             daftarTopping = new List<DataToppingMartabak>()
         };

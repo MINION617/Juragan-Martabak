@@ -24,6 +24,7 @@ public static class KotakSiap
         public float rataAdonanManis = 1f;
         public float nilaiGulaManis = 1f;
         public bool gulaTerlambatManis;
+        public int tandaGosongManis;
         public List<DataToppingMartabak> toppingManis;
     }
 
@@ -32,7 +33,19 @@ public static class KotakSiap
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic() => Daftar.Clear();   // domain reload dimatikan
 
-    public static void Tambah(MartabakTelur m) => Daftar.Add(new Martabak
+    // Kotak baru menjadi milik pelanggan yang sedang dibuatkan (lihat AntreanPelanggan.CatatKotakDibuat).
+    static void CatatPemilik(JenisMartabak jenis)
+    {
+        if (AntreanPelanggan.I != null) AntreanPelanggan.I.CatatKotakDibuat(jenis);
+    }
+
+    public static void Tambah(MartabakTelur m)
+    {
+        CatatPemilik(JenisMartabak.Telur);
+        TambahTelur(m);
+    }
+
+    static void TambahTelur(MartabakTelur m) => Daftar.Add(new Martabak
     {
         jenis = JenisMartabak.Telur,
         kematangan = m.Kematangan,
@@ -45,6 +58,7 @@ public static class KotakSiap
     public static void TambahManis(RingkasanMartabakDikemas r)
     {
         if (r == null) return;
+        CatatPemilik(JenisMartabak.Manis);
         var salinanTopping = new List<DataToppingMartabak>();
         if (r.daftarTopping != null)
         {
@@ -66,6 +80,7 @@ public static class KotakSiap
             rataAdonanManis = r.rataAdonan,
             nilaiGulaManis = r.nilaiGula,
             gulaTerlambatManis = r.gulaTerlambat,
+            tandaGosongManis = r.tandaGosong,
             toppingManis = salinanTopping,
         });
     }

@@ -9,6 +9,7 @@ using UnityEngine.UI;
 /// mencegah klik ganda, memutar efek suara klik melalui AudioManager,
 /// menampilkan overlay transisi loading ("MEMUAT KEDAI...") dengan progress bar dinamis,
 /// lalu berpindah mulus ke scene GamePlay.
+/// MAIN! = mode cerita/harian biasa (hari terjauh). Mode Rush dimulai dari HP-ku (PilihHariUI -> MulaiRush).
 /// </summary>
 [DisallowMultipleComponent]
 public class MainMenuManager : MonoBehaviour
@@ -39,15 +40,38 @@ public class MainMenuManager : MonoBehaviour
     private void Awake()
     {
         sedangMemuat = false;
+        GameModeManager.KeModeNormal();   // kembali ke Menu Pagi dari Rush mana pun = mode biasa lagi
         if (panelLoadingOverlay != null)
         {
             panelLoadingOverlay.SetActive(false);
         }
     }
 
+    private void Start()
+    {
+        // Panel Pilih Hari pindah ke HP-ku sebagai aplikasi Mode Rush
+        var rush = FindAnyObjectByType<PilihHariUI>(FindObjectsInactive.Include);
+        if (rush != null) rush.PasangKeHp();
+    }
+
+    // Tombol MAIN!: langsung main hari cerita terjauh (mode biasa).
     public void MulaiGame()
     {
         if (sedangMemuat) return;
+        GameModeManager.KeModeNormal();
+        Muat();
+    }
+
+    // Kartu hari di aplikasi Mode Rush (HP-ku).
+    public void MulaiRush(int hari)
+    {
+        if (sedangMemuat) return;
+        GameModeManager.MulaiRush(hari);
+        Muat();
+    }
+
+    private void Muat()
+    {
         sedangMemuat = true;
 
         // 1. Halangi klik ganda pada tombol MAIN!

@@ -17,6 +17,8 @@ public class DataItemToko : ScriptableObject
     [UnityEngine.Serialization.FormerlySerializedAs("tahapSyarat")]
     public int hariSyarat;      // terkunci sebelum hari ini
     public DataCerita ceritaSyarat;   // kosong = cukup hariSyarat; terisi = terbuka setelah event cerita itu dilihat
+    [Tooltip("> 0 = terbuka setelah Rush Hari ini selesai (menggantikan hariSyarat & ceritaSyarat). 0 = pakai syarat hari/cerita.")]
+    public int rushSyarat;
     public bool dimilikiAwal;   // topping gratis sejak awal
     public string slot;         // dekorasi: barang ber-slot sama saling menggantikan (mis. "BumbuMeja"); kosong = tampil begitu dimiliki
 
@@ -40,8 +42,15 @@ public class DataItemToko : ScriptableObject
         }
     }
 
-    // Dikunci hari (reputasi tidak dipakai), topping baru juga menunggu event ceritanya.
-    public bool Terkunci => DataPemain.HariTerbuka < hariSyarat || (ceritaSyarat != null && !DataPemain.CeritaTerbuka(ceritaSyarat.id));
+    // Barang ber-rushSyarat terbuka setelah Rush Hari itu selesai; lainnya dikunci hari (+ event cerita bila diisi).
+    public bool Terkunci => rushSyarat > 0
+        ? DataPemain.RushSelesai < rushSyarat
+        : DataPemain.HariTerbuka < hariSyarat || (ceritaSyarat != null && !DataPemain.CeritaTerbuka(ceritaSyarat.id));
+
+    public string TeksSyarat => rushSyarat > 0 ? $"Selesaikan Rush Hari {rushSyarat}" : $"Buka di Hari {hariSyarat}";
+
+    // Urutan di Toko: barang yang lebih cepat terbuka di depan.
+    public int UrutanSyarat => rushSyarat > 0 ? rushSyarat + 1 : hariSyarat;
 
     public bool Dimiliki => dimilikiAwal || DataPemain.PunyaItem(id);
 

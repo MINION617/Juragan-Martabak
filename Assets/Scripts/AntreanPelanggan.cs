@@ -3,7 +3,8 @@ using System.Linq;
 using TMPro;
 using UnityEngine;
 
-// Pelanggan datang selama warung buka sampai slot penuh. Mengatur tombol aksi di kasir depan:
+// Pelanggan datang selama warung buka sampai slot penuh. Ketuk pelanggan = pilih pesanan yang dibuat dulu (disorot).
+// Mengatur tombol aksi di kasir depan:
 // - "Buat Martabak Telur" jika pesanan aktif adalah Martabak Telur -> membuka Dapur Telur.
 // - "Buat Martabak Manis" jika pesanan aktif adalah Martabak Manis -> membuka Dapur Manis.
 public class AntreanPelanggan : MonoBehaviour
@@ -19,7 +20,8 @@ public class AntreanPelanggan : MonoBehaviour
     public static AntreanPelanggan I { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() => I = null;
+    static void ResetStatic() { I = null; sudahDiberiTahuPilih = false; }
+    static bool sudahDiberiTahuPilih;
 
     Pelanggan[] isi;
     float tunggu;
@@ -28,7 +30,7 @@ public class AntreanPelanggan : MonoBehaviour
     {
         I = this;
         isi = new Pelanggan[slot.Length];
-        tunggu = data.jedaPertama;
+        tunggu = GameModeManager.IsRushMode ? Mathf.Min(data.jedaPertama, data.jedaDatangRush.x) : data.jedaPertama;
         if (labelTombolBuat == null && tombolBuat != null)
         {
             labelTombolBuat = tombolBuat.GetComponentInChildren<TMP_Text>(true);
@@ -39,53 +41,73 @@ public class AntreanPelanggan : MonoBehaviour
 
     public bool AdaPelanggan => isi.Any(p => p != null);
 
+    // Panel developer: pelanggan berikutnya datang sekarang (kalau ada slot kosong & warung buka).
+    public void DatangkanSekarang() => tunggu = 0f;
+
     // Pelanggan yang masih menunggu, urut kedatangan.
     public IEnumerable<Pelanggan> Antre => isi.Where(p => p != null && p.Menunggu).OrderBy(p => p.Datang);
 
-    // Pelanggan menunggu paling awal yang belum memiliki kotak siap sejenis di meja depan.
-    public Pelanggan PelangganDibuat => CariPelangganBelumAdaKotak();
+    // Pelanggan yang dipilih pemain (ketuk pelanggan di meja depan) untuk dibuatkan lebih dulu.
+    public Pelanggan Dipilih { get; private set; }
+
+    static bool BisaDibuat(Pelanggan p) => p != null && p.Menunggu && !p.SudahDibuatkan && p.Pesanan != null;
+
+    // Pesanan yang dibuat berikutnya: pilihan pemain, atau pelanggan paling awal yang belum dibuatkan.
+    public Pelanggan PelangganDibuat => BisaDibuat(Dipilih) ? Dipilih : CariBerikutnya(null);
     public Pesanan PesananDibuat => PelangganDibuat != null ? PelangganDibuat.Pesanan : null;
 
+    // Pelanggan yang pesanannya sedang dikerjakan di dapur jenis ini (untuk kertas pesanan & garis potong).
     public Pelanggan PelangganUntukDapur(JenisMartabak jenisDapur)
     {
-        if (Stasiun.I != null && Stasiun.I.PelangganAktif != null
-            && Stasiun.I.PelangganAktif.Menunggu
-            && Stasiun.I.PelangganAktif.Pesanan != null
-            && Stasiun.I.PelangganAktif.Pesanan.jenis == jenisDapur)
-        {
-            return Stasiun.I.PelangganAktif;
-        }
-
-        int sedia = KotakSiap.Daftar.Count(k => k.jenis == jenisDapur);
-        foreach (var p in Antre)
-        {
-            if (p.Pesanan != null && p.Pesanan.jenis == jenisDapur)
-            {
-                if (sedia > 0) { sedia--; continue; }
-                return p;
-            }
-        }
-
-        return Antre.FirstOrDefault(p => p.Pesanan != null && p.Pesanan.jenis == jenisDapur) ?? PelangganDibuat;
+        var aktif = Stasiun.I != null ? Stasiun.I.PelangganAktif : null;
+        if (BisaDibuat(aktif) && aktif.Pesanan.jenis == jenisDapur) return aktif;
+        if (BisaDibuat(Dipilih) && Dipilih.Pesanan.jenis == jenisDapur) return Dipilih;
+        return CariBerikutnya(jenisDapur);
     }
 
-    Pelanggan CariPelangganBelumAdaKotak()
+    public bool Pilih(Pelanggan p)
     {
-        int sediaTelur = KotakSiap.Daftar.Count(k => k.jenis == JenisMartabak.Telur);
-        int sediaManis = KotakSiap.Daftar.Count(k => k.jenis == JenisMartabak.Manis);
+        if (!BisaDibuat(p)) return false;
+        Dipilih = p;
+        return true;
+    }
 
-        foreach (var p in Antre)
+    // Dipanggil KotakSiap sebelum kotak baru masuk: kotak itu milik pelanggan yang sedang dibuatkan.
+    public void CatatKotakDibuat(JenisMartabak jenis)
+    {
+        var p = PelangganUntukDapur(jenis);
+        if (BisaDibuat(p) && p.Pesanan.jenis == jenis) p.SudahDibuatkan = true;
+    }
+
+    // Kotak bisa diserahkan ke pelanggan lain: bila tanda "sudah dibuatkan" lebih banyak dari kotak sejenis di meja,
+    // pelanggan bertanda yang datang paling akhir dibuatkan lagi.
+    void RapikanTanda()
+    {
+        foreach (JenisMartabak j in new[] { JenisMartabak.Telur, JenisMartabak.Manis })
         {
-            if (p.Pesanan != null && p.Pesanan.jenis == JenisMartabak.Manis)
-            {
-                if (sediaManis > 0) { sediaManis--; continue; }
-                return p;
-            }
-            else
-            {
-                if (sediaTelur > 0) { sediaTelur--; continue; }
-                return p;
-            }
+            var bertanda = Antre.Where(p => p.SudahDibuatkan && p.Pesanan != null && p.Pesanan.jenis == j).ToList();
+            int lebih = bertanda.Count - KotakSiap.Daftar.Count(k => k.jenis == j);
+            for (int i = 0; i < lebih; i++) bertanda[bertanda.Count - 1 - i].SudahDibuatkan = false;
+        }
+    }
+
+    // Urut kedatangan, lewati yang sudah dibuatkan; kotak sejenis yang belum bertuan (mis. pemiliknya kabur)
+    // dianggap untuk pelanggan paling awal.
+    Pelanggan CariBerikutnya(JenisMartabak? jenis)
+    {
+        var antre = Antre.Where(p => p.Pesanan != null).ToList();
+        int sediaTelur = KotakSiap.Daftar.Count(k => k.jenis == JenisMartabak.Telur)
+                         - antre.Count(p => p.SudahDibuatkan && p.Pesanan.jenis == JenisMartabak.Telur);
+        int sediaManis = KotakSiap.Daftar.Count(k => k.jenis == JenisMartabak.Manis)
+                         - antre.Count(p => p.SudahDibuatkan && p.Pesanan.jenis == JenisMartabak.Manis);
+
+        foreach (var p in antre)
+        {
+            if (p.SudahDibuatkan) continue;
+            bool manis = p.Pesanan.jenis == JenisMartabak.Manis;
+            if (manis && sediaManis > 0) { sediaManis--; continue; }
+            if (!manis && sediaTelur > 0) { sediaTelur--; continue; }
+            if (jenis == null || p.Pesanan.jenis == jenis) return p;
         }
         return null;
     }
@@ -97,10 +119,20 @@ public class AntreanPelanggan : MonoBehaviour
         if (tunggu <= 0f && kosong >= 0 && kosong < data.maksPelanggan && jam.IsOpen)
         {
             Datangkan(kosong);
-            tunggu = Random.Range(data.jedaDatang.x, data.jedaDatang.y);
+            var jeda = GameModeManager.IsRushMode ? data.jedaDatangRush : data.jedaDatang;   // Rush: datang terus dengan cepat
+            tunggu = Random.Range(jeda.x, jeda.y);
         }
 
-        var pesananAktif = PesananDibuat;
+        RapikanTanda();
+        var dibuat = PelangganDibuat;
+        var pesananAktif = dibuat != null ? dibuat.Pesanan : null;
+        bool diMeja = Stasiun.I == null || !Stasiun.I.DiDapur;
+        foreach (var p in isi) if (p != null) p.Sorot(diMeja && p == dibuat && Antre.Count() > 1);
+        if (diMeja && !sudahDiberiTahuPilih && Antre.Count(BisaDibuat) > 1)
+        {
+            sudahDiberiTahuPilih = true;
+            PesanDapur.Tampil("Ketuk pelanggan untuk memilih pesanan yang dibuat dulu");
+        }
         bool tampilTombol = pesananAktif != null && (Stasiun.I == null || !Stasiun.I.DiDapur);
         if (tombolBuat != null)
         {

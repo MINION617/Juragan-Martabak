@@ -20,5 +20,6 @@ MonoBehaviour:
   levelMaks: 1
   hariSyarat: 7
   ceritaSyarat: {fileID: 11400000, guid: dc23d038b2ad3554f96e9f583d156911, type: 2}
+  rushSyarat: 6
   dimilikiAwal: 0
   slot: 

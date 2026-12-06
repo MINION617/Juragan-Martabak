@@ -22,6 +22,9 @@ public static class DataPemain
         public int tahap = 1;      // hanya untuk migrasi dari versi 1
         public int hariTerbuka = 1;               // hari terjauh yang boleh dimainkan
         public List<int> bintangHari = new List<int>();   // indeks 0 = hari 1, hasil terbaik
+        public List<int> pendapatanHari = new List<int>(); // mode santai: indeks 0 = hari 1, pendapatan main terakhir hari itu
+        public int rushTerbuka = 1;                        // Mode Rush: hari terjauh yang terbuka (terpisah dari cerita)
+        public List<int> bintangRush = new List<int>();    // Mode Rush: indeks 0 = hari 1, hasil terbaik
         public List<string> itemDimiliki = new List<string>();
         public List<LevelAlatEntri> levelAlat = new List<LevelAlatEntri>();
         public List<string> ceritaTerbuka = new List<string>();
@@ -37,17 +40,21 @@ public static class DataPemain
 
     // Domain reload dimatikan di project ini, jadi static harus dikosongkan tiap masuk Play.
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() { isi = null; UangBerubah = null; DipakaiBerubah = null; hariIni = 0; }
+    static void ResetStatic() { isi = null; UangBerubah = null; DipakaiBerubah = null; hariIni = 0; UangTakTerbatas = false; }
+
+    // Panel developer (F1): belanja tidak memotong uang. Tidak disimpan.
+    public static bool UangTakTerbatas;
 
     public static int Uang => D.uang;
 
     public static int HariTerbuka => D.hariTerbuka;
 
-    // Hari yang sedang/akan dimainkan (dipilih di Menu Pagi). Tidak disimpan; bawaan = hari terjauh.
+    // Hari yang sedang/akan dimainkan. Tidak disimpan; bawaan = hari terjauh. Di Mode Rush = hari Rush yang dipilih
+    // (dipakai juga untuk tingkat kesulitan wajan & stok adonan).
     static int hariIni;
     public static int HariIni
     {
-        get => hariIni > 0 ? hariIni : D.hariTerbuka;
+        get => GameModeManager.IsRushMode ? GameModeManager.HariRush : hariIni > 0 ? hariIni : D.hariTerbuka;
         set => hariIni = Mathf.Clamp(value, 1, D.hariTerbuka);
     }
 
@@ -61,11 +68,12 @@ public static class DataPemain
         UangBerubah?.Invoke();
     }
 
-    public static bool BisaBayar(int biaya) => biaya >= 0 && D.uang >= biaya;
+    public static bool BisaBayar(int biaya) => biaya >= 0 && (UangTakTerbatas || D.uang >= biaya);
 
     public static bool Belanja(int biaya)
     {
         if (!BisaBayar(biaya)) { DataSuara.Putar(Suara.UangKurang); return false; }
+        if (UangTakTerbatas) return true;
         TambahUang(-biaya);
         return true;
     }
@@ -156,6 +164,46 @@ public static class DataPemain
         D.bintangHari[hari - 1] = Mathf.Max(D.bintangHari[hari - 1], Mathf.Clamp(bintang, 0, 3));
         if (hari >= D.hariTerbuka) D.hariTerbuka = hari + 1;
         hariIni = 0;
+        Simpan();
+    }
+
+    // ===== Riwayat pendapatan mode santai =====
+    // Dicatat saat hari tutup; main ulang hari yang sama menimpa angkanya. -1 = hari itu belum pernah selesai.
+    public static void CatatPendapatanHari(int hari, int pendapatan)
+    {
+        if (hari < 1) return;
+        while (D.pendapatanHari.Count < hari) D.pendapatanHari.Add(-1);
+        D.pendapatanHari[hari - 1] = Mathf.Max(0, pendapatan);
+        Simpan();
+    }
+
+    public static int PendapatanHari(int hari) => hari >= 1 && hari <= D.pendapatanHari.Count ? D.pendapatanHari[hari - 1] : -1;
+    public static int JumlahHariTercatat => D.pendapatanHari.Count;
+    public static int TotalPendapatan() => D.pendapatanHari.Where(x => x > 0).Sum();
+
+    // ===== Mode Rush (progres terpisah dari cerita) =====
+    public static int RushTerbuka => Mathf.Max(1, D.rushTerbuka);
+
+    // Rush Hari terjauh yang sudah diselesaikan (0 = belum ada). Syarat buka barang Toko (DataItemToko.rushSyarat).
+    public static int RushSelesai => D.bintangRush.Count;
+
+    public static int BintangRush(int hari) => hari >= 1 && hari <= D.bintangRush.Count ? D.bintangRush[hari - 1] : 0;
+
+    // Simpan bintang terbaik hari Rush dan buka hari Rush berikutnya.
+    public static void SelesaiRush(int hari, int bintang)
+    {
+        while (D.bintangRush.Count < hari) D.bintangRush.Add(0);
+        D.bintangRush[hari - 1] = Mathf.Max(D.bintangRush[hari - 1], Mathf.Clamp(bintang, 0, 3));
+        if (hari >= D.rushTerbuka) D.rushTerbuka = Mathf.Min(hari + 1, HariCerita);
+        Simpan();
+    }
+
+    // Panel developer: buka semua hari cerita & Rush (Rush dianggap selesai, bintang tidak diubah).
+    public static void DevBukaSemuaHari()
+    {
+        D.hariTerbuka = Mathf.Max(D.hariTerbuka, HariCerita);
+        D.rushTerbuka = HariCerita;
+        while (D.bintangRush.Count < HariCerita) D.bintangRush.Add(0);   // semua Rush dianggap selesai -> barang Toko terbuka
         Simpan();
     }
 
