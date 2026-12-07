@@ -35,6 +35,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     public int SkorKepuasanTerakhir { get; private set; }
     // Martabaknya sudah dikemas di dapur (kotak menunggu di meja), jadi pesanan berikutnya pindah ke pelanggan lain.
     public bool SudahDibuatkan { get; set; }
+    // Tutorial: kesabaran tidak berkurang (santai, nggak usah buru-buru).
+    public bool SabarTanpaBatas { get; set; }
 
     bool disorot;
     Vector3 skalaAsal = Vector3.one;
@@ -97,7 +99,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         transform.localScale = Vector3.Lerp(transform.localScale, skalaAsal * skala, 1f - Mathf.Exp(-12f * Time.deltaTime));
         if (!Menunggu) return;
 
-        sisa -= Time.deltaTime / kaliKesabaran;
+        if (!SabarTanpaBatas) sisa -= Time.deltaTime / kaliKesabaran;
         float k = Mathf.Clamp01(sisa / data.kesabaran);
         kesabaranK = k;
         ekspresi.Kesabaran(k);

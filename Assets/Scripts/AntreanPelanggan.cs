@@ -20,8 +20,12 @@ public class AntreanPelanggan : MonoBehaviour
     public static AntreanPelanggan I { get; private set; }
 
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() { I = null; sudahDiberiTahuPilih = false; }
+    static void ResetStatic() { I = null; sudahDiberiTahuPilih = false; Ditahan = false; }
     static bool sudahDiberiTahuPilih;
+
+    // Tutorial Abah: pelanggan acak tidak datang (pelanggan pertama didatangkan tutorial lewat DatangkanKhusus).
+    public static bool Ditahan;
+    public DataPesanan Data => data;
 
     Pelanggan[] isi;
     float tunggu;
@@ -114,13 +118,18 @@ public class AntreanPelanggan : MonoBehaviour
 
     void Update()
     {
-        tunggu -= Time.deltaTime;
-        int kosong = System.Array.IndexOf(isi, null);
-        if (tunggu <= 0f && kosong >= 0 && kosong < data.maksPelanggan && jam.IsOpen)
+        bool rush = GameModeManager.IsRushMode;
+        if (!Ditahan)
         {
-            Datangkan(kosong);
-            var jeda = GameModeManager.IsRushMode ? data.jedaDatangRush : data.jedaDatang;   // Rush: datang terus dengan cepat
-            tunggu = Random.Range(jeda.x, jeda.y);
+            // Santai: jeda baru dihitung setelah meja kosong, jadi pelanggan datang satu per satu tanpa menumpuk.
+            if (rush || !AdaPelanggan) tunggu -= Time.deltaTime;
+            int kosong = SlotKosong(rush);
+            if (tunggu <= 0f && kosong >= 0 && jam.IsOpen)
+            {
+                Datangkan(kosong);
+                var jeda = rush ? data.jedaDatangRush : data.jedaDatangSantai;   // Rush: datang terus dengan cepat
+                tunggu = Random.Range(jeda.x, jeda.y);
+            }
         }
 
         RapikanTanda();
@@ -144,6 +153,33 @@ public class AntreanPelanggan : MonoBehaviour
                     : "Buat Martabak Telur";
             }
         }
+    }
+
+    // Rush: slot kosong pertama (maks data.maksPelanggan). Santai: maks data.maksPelangganSantai, mulai dari slot tengah.
+    int SlotKosong(bool rush)
+    {
+        if (rush)
+        {
+            int k = System.Array.IndexOf(isi, null);
+            return k < data.maksPelanggan ? k : -1;
+        }
+        if (isi.Count(p => p != null) >= data.maksPelangganSantai) return -1;
+        int tengah = isi.Length / 2;
+        if (isi[tengah] == null) return tengah;
+        return System.Array.IndexOf(isi, null);
+    }
+
+    // Tutorial: pelanggan tertentu dengan pesanan tertentu (slot tengah bila kosong).
+    public Pelanggan DatangkanKhusus(DataPelanggan t, Pesanan pesanan)
+    {
+        int i = SlotKosong(false);
+        if (i < 0) i = System.Array.IndexOf(isi, null);
+        if (i < 0 || pesanan == null) return null;
+        if (t == null) t = tokoh[Random.Range(0, tokoh.Length)];
+        var p = Instantiate(prefab, slot[i], false);
+        isi[i] = p;
+        p.Mulai(pesanan, data, t, pergi => isi[i] = null);
+        return p;
     }
 
     void Datangkan(int i)

@@ -5,10 +5,15 @@ using UnityEngine;
 public class DataPesanan : ScriptableObject
 {
     [Header("Kedatangan")]
+    [Tooltip("Mode Rush: jumlah pelanggan maksimal di meja sekaligus.")]
     [Min(1)] public int maksPelanggan = 3;
+    [Tooltip("Mode santai: jumlah pelanggan di meja sekaligus (1 = satu per satu, yang berikut datang setelah yang ini pergi).")]
+    [Min(1)] public int maksPelangganSantai = 1;
+    [Tooltip("Mode santai: jeda acak (detik) setelah pelanggan sebelumnya pergi sampai pelanggan berikutnya datang.")]
+    public Vector2 jedaDatangSantai = new Vector2(3f, 6f);
     [Tooltip("Detik sebelum pelanggan pertama datang.")]
     [Min(0f)] public float jedaPertama = 3f;
-    [Tooltip("Jeda acak antar pelanggan (detik): min, maks.")]
+    [Tooltip("Tidak dipakai lagi (mode santai kini satu per satu, lihat jedaDatangSantai). Disimpan agar aset lama tetap terbaca.")]
     public Vector2 jedaDatang = new Vector2(12f, 22f);
     [Tooltip("Lama pelanggan mau menunggu (detik).")]
     [Min(10f)] public float kesabaran = 150f;

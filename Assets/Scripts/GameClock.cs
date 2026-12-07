@@ -17,6 +17,11 @@ public class GameClock : MonoBehaviour
     float realSecondsPerGameHour => menitNyataPerHari * 60f / Mathf.Max(0.01f, endHour - startHour);
 
     public bool IsOpen { get; private set; } = true;
+
+    // Tutorial Abah: jam berhenti (warung belum dibuka) sampai papan dibalik jadi BUKA.
+    public static bool Ditahan;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic() => Ditahan = false;
     public float GameHour => startHour + elapsed / realSecondsPerGameHour;
 
     // Panel developer: majukan jam (dalam jam gim) atau langsung tutup warung.
@@ -32,7 +37,7 @@ public class GameClock : MonoBehaviour
     {
         if (!IsOpen) return;
 
-        elapsed += Time.deltaTime;
+        if (!Ditahan) elapsed += Time.deltaTime;
 
         if (GameHour >= endHour)
         {

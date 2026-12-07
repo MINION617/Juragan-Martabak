@@ -19,8 +19,19 @@ using UnityEngine.UI;
 public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandler, IEndDragHandler, IPointerClickHandler
 {
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    private static void ResetStatic() { sudahDiberiTahuRatakan = false; sudahDiberiTahuGula = false; }
+    private static void ResetStatic()
+    {
+        sudahDiberiTahuRatakan = false; sudahDiberiTahuGula = false;
+        ModeTutorial = false; InputDitahan = false; TekanMerah = null;
+    }
     private static bool sudahDiberiTahuRatakan, sudahDiberiTahuGula;
+
+    // Tutorial Abah (aturan santai): tekan di zona merah tidak menambah tanda gosong (TekanMerah dipanggil untuk
+    // dialog reaksi), dan waktu meratakan adonan diperpanjang.
+    public static bool ModeTutorial;
+    // Tutorial sedang menampilkan penjelasan: klik/Spasi tidak menekan wajan & waktu meratakan berhenti.
+    public static bool InputDitahan;
+    public static event System.Action TekanMerah;
 
     [Header("Jenis Wajan")]
     [SerializeField] private TipeAdonan tipeWajan = TipeAdonan.AdonanCairManis;
@@ -181,9 +192,9 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     {
         if (faseMeratakan && martabakAktif != null)
         {
-            timerMeratakan += Time.deltaTime;
+            if (!InputDitahan) timerMeratakan += Time.deltaTime;
             PerbaruiVisualGenangan(false);
-            if (timerMeratakan >= batasWaktuMeratakan) SelesaiMeratakan();
+            if (timerMeratakan >= batasWaktuMeratakan * (ModeTutorial ? 4f : 1f)) SelesaiMeratakan();
         }
         else if (sedangMemasak && martabakAktif != null && !timerDijedaSementara)
         {
@@ -192,7 +203,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
             {
                 waktuSapu += Time.deltaTime;
                 posisi = Mathf.PingPong(waktuSapu / Mathf.Max(0.1f, sapuan), 1f);
-                if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame
+                if (Keyboard.current != null && Keyboard.current.spaceKey.wasPressedThisFrame && !InputDitahan
                     && (Stasiun.I == null || Stasiun.I.DiDapurManis)) Tekan();
             }
             else if (SudahMatang) sesudahMatang += Time.deltaTime;
@@ -206,7 +217,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     // Klik wajan (atau martabak di atasnya) = balik martabak. Seretan (meratakan / mengangkat) tidak dihitung.
     public void OnPointerClick(PointerEventData eventData)
     {
-        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging) return;
+        if (eventData.button != PointerEventData.InputButton.Left || eventData.dragging || InputDitahan) return;
         if (MinigameJalan) Tekan();
     }
 
@@ -241,6 +252,15 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         var m = martabakAktif;
         bool kenaHijau = Mathf.Abs(posisi - pusatHijau) <= lebarHijau / 2f;
         bool kenaMerah = !kenaHijau && (posisi < lebarMerah || posisi > 1f - lebarMerah);
+        if (kenaMerah && ModeTutorial)
+        {
+            // tutorial: tidak jadi gosong, Abah menegur pelan
+            DataSuara.Putar(Suara.GorengBalik);
+            PesanDapur.Tampil("Sabar... tunggu zona hijau");
+            pop = 1f;
+            TekanMerah?.Invoke();
+            return;
+        }
         if (kenaHijau) hijau++;
         if (kenaMerah) m.CatatTandaGosong(++tandaGosong);
         DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);

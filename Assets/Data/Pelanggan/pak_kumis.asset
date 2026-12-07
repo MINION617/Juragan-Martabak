@@ -14,13 +14,17 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DataPelanggan
   nama: Pak Kumis
   tenang:
-  - {fileID: 21300000, guid: c9f7bb0db8076f14ebf0610d682a19b5, type: 3}
-  - {fileID: 21300000, guid: e7692e5cc4da10d4d8a2b57445fb283a, type: 3}
-  - {fileID: 21300000, guid: 83a4c0a7e7a14b24cae782eb76d1ab6f, type: 3}
-  kedip: {fileID: 21300000, guid: d748e173064694e41918f25217160332, type: 3}
+  - {fileID: 21300000, guid: 8ebb2f63782e4dd3b87bc880930eff3c, type: 3}
+  - {fileID: 21300000, guid: c8b4fcbb79f74a1cb88d3e2ce7ec2825, type: 3}
+  - {fileID: 21300000, guid: cd21aa4f34384b498710c48697291982, type: 3}
+  kedip: {fileID: 21300000, guid: 0d1deec8ccf44704a5f55b4bb2404ddb, type: 3}
   senang:
-  - {fileID: 21300000, guid: 7b7f22ef60c311742bc2681e60a53c1e, type: 3}
-  - {fileID: 21300000, guid: 42c77e00dad0e634799f12b50bf8ce94, type: 3}
+  - {fileID: 21300000, guid: 689ba14c106543b8853678acc33ec54e, type: 3}
+  - {fileID: 21300000, guid: 5b6d232d4b0e400092ca6b475bd0b1c8, type: 3}
+  - {fileID: 21300000, guid: 95c1f59695e045889898142c671621ca, type: 3}
   kesal:
-  - {fileID: 21300000, guid: b07fe35b65bb57146af9a72913f63594, type: 3}
-  - {fileID: 21300000, guid: ebc2ff23869cb2448b1564a4c242c2a7, type: 3}
+  - {fileID: 21300000, guid: 5acd45e035614aac972e602187e2166d, type: 3}
+  - {fileID: 21300000, guid: 59e95032e166445eb6b2454e1598a25b, type: 3}
+  - {fileID: 21300000, guid: ba7e175747574d16ba1d58e1f5c5a390, type: 3}
+  kedipSenang: {fileID: 21300000, guid: 4bbdd7c63cbc4bdb955d9c91ef140248, type: 3}
+  kedipKesal: {fileID: 21300000, guid: 231ef9a98e444a609cd50a7dbfa40359, type: 3}

@@ -1,0 +1,392 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9d82726ae49544719ff50bf840dca5fd, type: 3}
+  m_Name: Tutorial_Abah
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialSequence
+  tutorialId: tutorial_abah
+  beats:
+  - catatan: "Tahap 1: Kenalan dapur"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Idle_Happy
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Nah, ini dia medan tempur kita! Sederhana, tapi semua yang kamu butuhin udah siap di meja."
+      stageAction: 1
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 6
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: 1dabaaf9de744d7b85c80eaf633746f2, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Kompor sama wajannya udah Abah nyalain dari tadi, apinya sedang. Jangan terlalu besar ya, martabak enak itu butuh panas yang sabar."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 2
+    langkah: 0
+    petunjuk: ""
+  - catatan: "Tahap 2: Tuang adonan"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Left
+      moodIcon: {fileID: 21300000, guid: 156fbeaa7e2d46c4a8d11217a1bca222, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Wajannya udah hangat! Sekarang klik teko adonan, biar adonannya dituang ke dalam wajan."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 7
+    langkah: 1
+    petunjuk: "Klik teko adonan, nanti adonannya dituang sendiri ke wajan."
+  - catatan: "Tahap 2: Ratakan adonan"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Warm_Heart
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Wih, dengar desisnya? Itu tandanya suhu wajannya udah klop banget!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 6
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: 50cb6a62e0e84adf9a83bacd5bf6ef3a, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Adonannya masih numpuk di tengah. Seret melingkar di atas wajan sampai adonannya rata ke pinggir, ya."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 2
+    langkah: 2
+    petunjuk: "Seret melingkar di atas wajan sampai adonan rata ke pinggir."
+  - catatan: "Tahap 3: Masak sampai bersarang"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Idle_Curious
+      moodIcon: {fileID: 21300000, guid: 50cb6a62e0e84adf9a83bacd5bf6ef3a, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Sekarang perhatikan bar di atas wajan. Sutilnya jalan bolak-balik, klik wajan atau tekan Spasi pas sutilnya di zona hijau."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 7
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: FistPump
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Tiap kena hijau, lubang-lubang sarangnya makin banyak. Tenang, hari ini Abah jagain biar nggak gosong!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 3
+    langkah: 3
+    petunjuk: "Klik wajan (atau tekan Spasi) saat sutil ada di zona hijau."
+  - catatan: "Tahap 3: Tabur gula"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Clap_Happy
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Lihat, sarangnya udah muncul! Ini saat paling pas buat tabur gula. Klik toples gulanya, ya."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 6
+    langkah: 4
+    petunjuk: "Klik toples gula untuk menabur gula ke martabak."
+  - catatan: "Tahap 3: Matangkan"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Warm_Heart
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Pinter! Gulanya meleleh masuk ke lubang sarang. Satu kali lagi kena hijau, martabaknya matang."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 6
+    langkah: 5
+    petunjuk: "Sekali lagi: klik wajan saat sutil ada di zona hijau."
+  - catatan: "Tahap 3: Angkat ke talenan"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: FistPump
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Warnanya udah keemasan, wangi matangnya keluar! Sekarang seret martabaknya dari wajan ke talenan."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 3
+    langkah: 6
+    petunjuk: "Seret martabak dari wajan ke talenan."
+  - catatan: "Tahap 4: Oles mentega"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Clap_Happy
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Mantap! Pinggirannya garing, tengahnya lembut bersarang. Bakat alami nih kayaknya!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 4
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: 1dabaaf9de744d7b85c80eaf633746f2, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Mumpung masih panas, rahasia wanginya ada di sini! Klik mentega, terus oleskan ke seluruh martabak biar meresap ke semua pori-porinya."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 2
+    langkah: 7
+    petunjuk: "Klik mentega, lalu oleskan ke seluruh permukaan martabak."
+  - catatan: "Tahap 4: Tabur cokelat"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: HandsClasped
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Harum banget, kan? Sekarang kita bikin menu klasik paling laris: martabak cokelat! Klik meses cokelat, terus taburin di atas martabak."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 5
+    langkah: 8
+    petunjuk: "Klik meses cokelat, lalu taburkan di atas martabak."
+  - catatan: "Tahap 5: Lipat"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: WrySmile
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Aduh, Abah yang lihat aja langsung ngiler... Nanti kalau uang udah kumpul, kita bisa beli kacang, selai, sampai isian martabak telur yang lebih spesial!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 4
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Left
+      moodIcon: {fileID: 21300000, guid: 50cb6a62e0e84adf9a83bacd5bf6ef3a, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Langkah terakhir di dapur! Pertama, lipat dulu martabaknya: seret panah oranye di atasnya ke bawah."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 2
+    langkah: 9
+    petunjuk: "Seret panah oranye di atas martabak ke bawah untuk melipat."
+  - catatan: "Tahap 5: Potong"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: 50cb6a62e0e84adf9a83bacd5bf6ef3a, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Sip! Sekarang ambil pisau, terus potong mengikuti garis bantu sampai jadi 8 potong."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 6
+    langkah: 10
+    petunjuk: "Klik pisau, lalu seret di atas martabak mengikuti garis bantu sampai jadi 8 potong."
+  - catatan: "Tahap 5: Kemas"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Left
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Rapi banget! Terakhir, seret martabaknya ke kotak pembungkus biar siap disajikan."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 6
+    langkah: 11
+    petunjuk: "Seret martabak ke kotak pembungkus."
+  - catatan: "Tahap 5: Kembali ke depan"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Clap_Happy
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Wah... sempurna! Resmi deh, kamu udah lulus bikin martabak pertama!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 3
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Yuk, kita balik ke depan. Klik tombol kembali di pojok kiri atas."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 6
+    langkah: 12
+    petunjuk: "Klik tombol kembali di pojok kiri atas."
+  - catatan: "Tahap 6: Balik papan BUKA"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Point_Right
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Sekarang waktunya yang paling ditunggu! Coba klik papan TUTUP di depan buat balik jadi BUKA!"
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 2
+    langkah: 13
+    petunjuk: "Klik papan TUTUP untuk membalik jadi BUKA."
+  - catatan: "Tahap 6: Pembeli pertama"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Idle_Curious
+      moodIcon: {fileID: 21300000, guid: 0d06b270fe134e7ca4d7c6e7823378a8, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Eh, lihat tuh! Langsung ada pelanggan lama Abah yang mampir, {tamu}! Lihat pesanan di balon atas kepalanya, ya."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 0
+      gerak: 1
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Warm_Heart
+      moodIcon: {fileID: 21300000, guid: 1dabaaf9de744d7b85c80eaf633746f2, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Pas banget, martabak buatanmu sesuai sama pesanannya! Klik kotak martabak di meja, terus klik {tamu} buat nyerahin. Santai aja, nggak usah buru-buru!"
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 1
+      gerak: 6
+    langkah: 14
+    petunjuk: "Klik kotak martabak di meja, lalu klik {tamu}."
+  - catatan: "Penutup"
+    lines:
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: HandsClasped
+      moodIcon: {fileID: 21300000, guid: bcc321aa15d4416d80a36e2440eb2f7b, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Luar biasa! Pelanggan pertamamu pulang bawa senyum. Nanti di akhir hari, uangnya bisa kamu pakai buat beli topping baru, upgrade alat, atau dandanin kios ini."
+      stageAction: 0
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 6
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: Wave_Goodbye
+      moodIcon: {fileID: 21300000, guid: 1dabaaf9de744d7b85c80eaf633746f2, type: 3}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Abah mau duduk santai sambil nyeruput teh di belakang dulu, ya. Semangat, Juragan baru!"
+      stageAction: 2
+      raut: 1
+      pejamSetelahBicara: 1
+      gerak: 5
+    langkah: 0
+    petunjuk: ""
+  reaksiTerlaluCepat:
+    speaker: 1
+    speakerDisplayName: Abah
+    animationTrigger: WrySmile
+    moodIcon: {fileID: 21300000, guid: 90723adbd7fe447eac3280a75006ec08, type: 3}
+    voiceCueSfx: {fileID: 0}
+    customSfx: {fileID: 0}
+    dialogueText: "Eh, sabar dulu, Nak! Sutilnya belum masuk zona hijau. Tunggu sedikit lagi, ya!"
+    stageAction: 0
+    raut: 0
+    pejamSetelahBicara: 0
+    gerak: 8
+  reaksiMenteganDulu:
+    speaker: 1
+    speakerDisplayName: Abah
+    animationTrigger: Idle_Curious
+    moodIcon: {fileID: 21300000, guid: 156fbeaa7e2d46c4a8d11217a1bca222, type: 3}
+    voiceCueSfx: {fileID: 0}
+    customSfx: {fileID: 0}
+    dialogueText: "Jangan lupa menteganya dulu! Tanpa mentega nanti kurang wangi, lho."
+    stageAction: 0
+    raut: 0
+    pejamSetelahBicara: 0
+    gerak: 7
+  reaksiDibuang:
+    speaker: 1
+    speakerDisplayName: Abah
+    animationTrigger: Sigh_HandOnFace
+    moodIcon: {fileID: 21300000, guid: e5241631e8eb49ff887efa9bc3d07f16, type: 3}
+    voiceCueSfx: {fileID: 0}
+    customSfx: {fileID: 0}
+    dialogueText: "Yah, dibuang... Nggak apa-apa, kita ulang dari tuang adonan, ya."
+    stageAction: 0
+    raut: 0
+    pejamSetelahBicara: 0
+    gerak: 9
+  reaksiSalahTempat:
+    speaker: 1
+    speakerDisplayName: Abah
+    animationTrigger: Idle_Curious
+    moodIcon: {fileID: 21300000, guid: 156fbeaa7e2d46c4a8d11217a1bca222, type: 3}
+    voiceCueSfx: {fileID: 0}
+    customSfx: {fileID: 0}
+    dialogueText: "Yang itu nanti dulu, Nak. Ikutin yang Abah tunjuk, ya!"
+    stageAction: 0
+    raut: 0
+    pejamSetelahBicara: 0
+    gerak: 7

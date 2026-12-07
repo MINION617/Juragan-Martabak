@@ -230,6 +230,7 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 - Urutan frame sama untuk semua sheet 4x3: baris 1 tenang (tutup, setengah, lebar, pejam=kedip), baris 2 senang (... pejam=kedipSenang), baris 3 kesal (... pejam=kedipKesal).
 - Dinda diganti ke sheet baru (`pelanggan_remaja_belanja_sheet_v2.png`, gaya dada-ke-atas seperti tokoh lain); nama file & guid frame tetap. Sheet lama masih ada di `temp/pelanggan/`.
 - Dimas juga diganti ke sheet baru (`pelanggan_dimas_sheet_v2.png`); nama file & guid frame tetap.
+- Putri juga diganti ke sheet baru (`pelanggan_putri_sheet_v2.png`); nama file & guid frame tetap.
 - Pemotongan (skrip Python di luar proyek): sel dipotong di celah kosong / tepi bawah dada bila tokoh bersentuhan, bintik & potongan tokoh tetangga dibuang, kepala tiap sel diselaraskan otomatis (geser + skala) ke sel 1 supaya kepala tidak melompat saat ganti ekspresi; dasar dada di dasar frame (tertutup meja).
 
 ## Ekspresi pelanggan
@@ -240,3 +241,34 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
   - setelah bicara reaksi, wajah ditahan di `kedipSenang` (mata terpejam bahagia) / `kedipKesal` ("hmph") bila frame-nya ada di DataPelanggan.
 - Stiker orisinal (digambar ulang, bukan dari video contoh): `Art/UI/Emote/emote_hati|kilau|keringat|marah|uap.png`. Posisi (`posisiPipi/Dahi/Atas`, 0..1 dalam kotak Tubuh) & batas kesabaran bisa diatur di Inspector.
 - Belum dites di Play Mode (Unity MCP tidak tersambung).
+
+## Cutscene pembuka Hari 1 (7 Des 2026, belum dites di Play)
+- Naskah: `Juragan_Martabak_Opening_Script.pdf` dari user (12 baris, Pak Kumis lalu Abah). Data: `Assets/Data/Cutscene/Opening_Day1.asset` (`DialogueSequence`), dibuat menu **Juragan Martabak > Generate Opening Dialogue Asset**.
+- SUDAH TERPASANG di GamePlay.unity & `Opening_Day1.asset` sudah ada (ditulis langsung ke YAML, 7 Des 2026). Menu berikut hanya untuk membangun ulang. HUD yang disembunyikan dicari otomatis saat runtime (anak Canvas kecuali `kecualiHud`).
+- Bangun ulang: menu **Juragan Martabak > Pasang Cutscene Pembuka di GamePlay** (membuka GamePlay, membangun semua objek & menyambungkan referensi, menyimpan scene; aman diulang). Membuat:
+  - `Background/AktorCutscene` (`CutsceneStageController`): `Aktor_PakKumis` & `Aktor_Abah` di tengah, di belakang `MejaDepan`; frame dari `Data/Pelanggan/pak_kumis.asset` & `abah.asset`.
+  - `Background/PapanTutup`: papan gantung TUTUP/BUKA (teks TMP). Di luar cutscene mengikuti jam: BUKA saat warung buka, TUTUP setelah tutup.
+  - `Canvas/CutscenePembuka` (`OpeningCutsceneManager`) > `Layar` (`DialogueUIController`, penangkap ketukan, kotak dialog, tombol Log/Auto/Skip, `PanelLog`) + `LayarHitam`.
+- Skrip: `Scripts/Cutscene/DialogueSequence.cs` (+ `DialogueLine`, enum `Speaker`, `StageAction`, `RautCutscene`, `GerakCutscene`), `CutsceneStageController.cs`, `DialogueUIController.cs`, `OpeningCutsceneManager.cs`; builder `Scripts/Editor/CutscenePembukaBuilder.cs`.
+- Diputar sekali per save saat Hari 1 (bukan Rush), ditandai `DataPemain.BukaCerita("opening_day1")`; F1 > Reset untuk melihat lagi (atau matikan `hanyaSekali`). Gim dijeda (timeScale 0) selama cutscene, HUD disembunyikan lewat CanvasGroup.
+- Pose: proyek 2D tanpa Animator, jadi tiap baris memakai `raut` (Tenang/Senang/Kesal = baris sheet), `pejamSetelahBicara` (frame kedip; Pak Kumis = kedip sebelah mata) dan `gerak` prosedural. Bila slot tokoh diberi Animator, `animationTrigger` juga dikirim.
+- Blip suara dibuat otomatis (nada Pak Kumis lebih rendah); `voiceCueSfx`/`customSfx` per baris & `bgmCutscene` opsional (belum ada klipnya).
+- `OnCutsceneCompleted` (UnityEvent) tersambung ke `TutorialAbahManager.Mulai` (lihat bagian tutorial). Akhir cutscene papan dibalik jadi BUKA, kecuali tutorial menahannya (`OpeningCutsceneManager.TahanPapan`).
+- Seni UI orisinal (PIL): `Art/UI/Cutscene/cs_*.png` (kotak/tag/tombol 9-slice) & `mood_*.png` (10 ikon mood).
+- Pak Kumis: `Data/Pelanggan/pak_kumis.asset` (guid lama 01f38fb4..., salah satu dari 12 pelanggan lama) isinya diganti ke frame anime `pak_kumis_01..12`; frame lamanya tidak dihapus. Tidak masuk daftar pelanggan `AntreanPelanggan.tokoh`.
+
+## Tutorial "Martabak Pertama Bersama Abah" (7 Des 2026, belum dites di Play)
+- Naskah: `Juragan_Martabak_Tutorial_Script.pdf` dari user. Keputusan user: **ikuti dapur sekarang** (tidak ada tombol kompor; tahap kompor jadi penjelasan saja; tetap ada ratakan adonan, minigame tekan zona hijau, tabur gula) dan **topping cokelat saja** (baris susu kental manis dihapus; baris "beli keju, kacang" diganti "kacang, selai" karena keju & cokelat sudah dimiliki dari awal).
+- Data: `Assets/Data/Cutscene/Tutorial_Abah.asset` (`TutorialSequence`: beat = baris penjelasan Abah + `langkah` interaktif + teks `petunjuk`; plus 4 dialog reaksi). `{tamu}` diganti nama pelanggan pertama. Bebas diedit di Inspector.
+- Objek: kanvas akar baru `TutorialAbah` di GamePlay.unity (Screen Space Overlay, sorting order 6, di atas dapur & semua HUD), ditulis langsung ke YAML: `Redup`, `Penghalang` (`PenghalangTutorial`), `Sorotan/Sorot` + `Panah`, `Panggung/Aktor_Abah` (`CutsceneStageController` sendiri), `Petunjuk` (balon kecil), `Layar` (`DialogueUIController` kedua: Log/Auto/Skip).
+- Skrip baru: `Scripts/Cutscene/TutorialSequence.cs` (+ enum `LangkahTutorial`, `BeatTutorial`), `TutorialAbahManager.cs`, `PenghalangTutorial.cs`. Seni orisinal: `Art/UI/Cutscene/tut_sorot.png` (cincin 9-slice) & `tut_panah.png`.
+- Alur: setelah cutscene (atau langsung bila cutscene sudah pernah ditonton) -> pindah ke Dapur Manis -> tuang adonan -> ratakan -> tekan hijau sampai bersarang -> tabur gula -> tekan hijau sampai matang -> angkat ke talenan -> oles mentega -> tabur meses cokelat -> lipat -> potong 8 -> kemas -> kembali ke meja -> klik papan TUTUP (berputar jadi BUKA, jam mulai jalan) -> 1 detik kemudian Oma Lastri datang -> serahkan kotak -> Abah pamit -> `OnTutorialCompleted`, ditandai `DataPemain.BukaCerita("tutorial_abah")`.
+- Mode penjelasan: Abah besar di kanan + kotak dialog, layar diredupkan, target disorot. Mode interaksi: Abah mengecil ke pojok kanan bawah + balon petunjuk, target berkedip + panah; selain target dikunci `PenghalangTutorial` (`ICanvasRaycastFilter`), ketukan di tempat terkunci = reaksi Abah. Langkah selesai dibaca dari state dapur (bukan event), jadi melipat/memotong lebih dulu tidak bikin macet; martabak dibuang = mundur ke tuang adonan.
+- Aturan santai selama tutorial (flag statis, dilepas saat selesai/Skip): `GameClock.Ditahan` (jam berhenti sampai papan dibalik), `AntreanPelanggan.Ditahan` (pelanggan acak tidak datang), `WajanMasakController.ModeTutorial` (tekan merah tidak menambah gosong, memicu reaksi "sabar dulu, Nak"; batas waktu meratakan x4), `WajanMasakController.InputDitahan` (klik/Spasi tidak menekan wajan saat dialog tampil), `Pelanggan.SabarTanpaBatas` untuk tamu pertama.
+- Tamu pertama: `AntreanPelanggan.DatangkanKhusus(tokoh, pesanan)`; pesanannya dibuat dari kotak yang baru dikemas (takaran meses, lipat, jumlah potong mengikuti martabaknya), jadi selalu cocok. Ganti tokohnya di field `tamuPertama`.
+- Skip di kotak dialog = tutorial langsung selesai (papan dibuka, jam & pelanggan jalan). F1 > Reset untuk mengulang. Posisi Abah/balon (`posPenjelasan`, `posMini`, `skalaMini`) dan syarat langkah (`menteganMinimal`, `mesesMinimal`, `potonganMinimal`) bisa disetel di Inspector `TutorialAbah`.
+- Catatan: menu "Pasang Cutscene Pembuka di GamePlay" membangun ulang `CutscenePembuka`; sambungan `OnCutsceneCompleted` -> `Mulai` bisa hilang, tapi tutorial tetap mulai sendiri (`mulaiOtomatis`).
+
+## Mode santai: pelanggan satu per satu (7 Des 2026, belum dites di Play)
+- `AntreanPelanggan`: di mode santai maksimal `DataPesanan.maksPelangganSantai` (bawaan 1) pelanggan di meja, berdiri di slot tengah. Jeda `jedaDatangSantai` (bawaan 3-6 detik) baru dihitung setelah meja kosong, jadi pelanggan tidak menumpuk.
+- Mode Rush tidak berubah (`maksPelanggan` 3, `jedaDatangRush`). `jedaDatang` lama tidak dipakai lagi.
