@@ -30,7 +30,7 @@ public class LayarKocok : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     Image gambarMangkuk, gambarPusaran;
     MangkukKocok mangkuk;
     Vector2 posLalu, posMangkukAwal, laju, geserFrame;
-    float kecepatan, jarakFrame, pukul, skalaDasar = 1f, sudutPusaran, jedaTetes;
+    float kecepatan, jarakFrame, pukul, skalaDasar = 1f, sudutPusaran, jedaTetes, waktuSuaraKocok = -10f;
     int sisaLalu;
     bool menggosok, menutup;
 
@@ -225,6 +225,7 @@ public class LayarKocok : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
 
         // tetesan adonan terciprat dari kepala pengocok
         if (s < 0.25f) return;
+        DataSuara.PutarBerjeda(Suara.KocokTelur, ref waktuSuaraKocok, Mathf.Lerp(0.42f, 0.32f, s));   // klip 0,44 dtk: paling banyak 2 lapis
         jedaTetes -= dt;
         if (jedaTetes > 0f) return;
         jedaTetes = Mathf.Lerp(0.12f, 0.03f, s);

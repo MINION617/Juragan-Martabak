@@ -31,9 +31,8 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
     [Tooltip("Seretan minimal untuk menentukan arah, relatif lebar martabak (sama dengan dapur telur).")]
     [SerializeField, Range(0.01f, 0.5f)] private float arahMinimal = 0.05f;
 
-    [Header("Audio & Visual Feedback")]
-    [SerializeField] private AudioClip suaraPotong;
-    [SerializeField, Range(0f, 1f)] private float volumeSuaraPotong = 0.65f;
+    [Header("Visual Feedback")]
+    // Suara potong diputar MartabakSurface.Potong (Suara.Potong), sama seperti dapur telur.
     [SerializeField, Min(0.05f)] private float durasiKembali = 0.24f;
 
     private RectTransform rectTransform;
@@ -42,7 +41,6 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
     private Canvas rootCanvas;
     private RectTransform rootCanvasRect;
     private Camera canvasCamera;
-    private AudioSource audioSource;
 
     private Transform parentAsal;
     private int siblingAsal;
@@ -77,8 +75,6 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
             rootCanvasRect = rootCanvas.transform as RectTransform;
             canvasCamera = rootCanvas.renderMode == RenderMode.ScreenSpaceOverlay ? null : rootCanvas.worldCamera;
         }
-
-        SiapkanAudioPotong();
     }
 
     private void OnDestroy()
@@ -230,7 +226,7 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
         martabakDisayat = null;
         if (m == null) return;
         m.TampilkanPratinjauPotong(false, false, 0f, null);
-        if (Arahkan(m, layar, out bool vertikal, out float posisi) && m.Potong(vertikal, posisi, spriteSayatan)) MainkanSuaraPotong();
+        if (Arahkan(m, layar, out bool vertikal, out float posisi)) m.Potong(vertikal, posisi, spriteSayatan);
     }
 
     // Arah dikunci dari seretan pertama (lebih tegak = tegak, lebih mendatar = mendatar); sesudah itu garis mengikuti pisau.
@@ -310,40 +306,5 @@ public class PisauController : MonoBehaviour, IPointerClickHandler
             return hasil;
         }
         return parentAsal != null ? parentAsal.TransformPoint(anchoredAsal) : (Vector3)anchoredAsal;
-    }
-
-    private void SiapkanAudioPotong()
-    {
-        audioSource = GetComponent<AudioSource>();
-        if (audioSource == null) audioSource = gameObject.AddComponent<AudioSource>();
-        audioSource.playOnAwake = false;
-
-        // Jika belum ada aset suara potong eksternal, sintesis suara iris pisau singkat agar selalu ada feedback audio
-        if (suaraPotong == null)
-        {
-            int sampleRate = 22050;
-            int samples = Mathf.RoundToInt(sampleRate * 0.095f);
-            float[] data = new float[samples];
-            System.Random rng = new System.Random(42);
-            for (int i = 0; i < samples; i++)
-            {
-                float progress = (float)i / samples;
-                float env = Mathf.Exp(-progress * 18f);
-                float crisp = ((float)rng.NextDouble() * 2f - 1f) * 0.55f;
-                float thud = Mathf.Sin(2f * Mathf.PI * 145f * (i / (float)sampleRate)) * 0.45f;
-                data[i] = (crisp + thud) * env;
-            }
-            suaraPotong = AudioClip.Create("SliceSFX_Runtime", samples, 1, sampleRate, false);
-            suaraPotong.SetData(data, 0);
-        }
-    }
-
-    private void MainkanSuaraPotong()
-    {
-        if (audioSource != null && suaraPotong != null)
-        {
-            audioSource.pitch = Random.Range(0.94f, 1.08f);
-            audioSource.PlayOneShot(suaraPotong, volumeSuaraPotong);
-        }
     }
 }

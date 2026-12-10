@@ -113,6 +113,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
     private float timerMeratakan;
     private bool sedangDigosok;
     private Vector2 titikGosokTerakhir;   // dinormalkan ke setengah ukuran martabak
+    private float waktuSuaraRatakan = -10f;
     private RectTransform wadahSarang;
     private readonly List<RectTransform> sarang = new List<RectTransform>();
     private readonly List<float> ambangSarang = new List<float>();
@@ -188,8 +189,14 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         PerbaruiVisualBarKematangan();
     }
 
+    private void OnDisable() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
+    private void OnDestroy() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
+
     private void Update()
     {
+        bool desisAktif = martabakAktif != null && sedangMemasak && (Stasiun.I == null || Stasiun.I.DiDapurManis);
+        DataSuara.AturLoop(this, Suara.DesisWajan, desisAktif);
+
         if (faseMeratakan && martabakAktif != null)
         {
             if (!InputDitahan) timerMeratakan += Time.deltaTime;
@@ -490,6 +497,7 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         TambahSektor(i, dorong, batas);
         TambahSektor((i + 1) % SektorRata, dorong * 0.5f, batas);
         TambahSektor((i + SektorRata - 1) % SektorRata, dorong * 0.5f, batas);
+        if (dorong > 0.005f) DataSuara.PutarBerjeda(Suara.KocokRatakan, ref waktuSuaraRatakan, 0.26f);   // klip 0,30 dtk
 
         float min = 1f;
         for (int k = 0; k < SektorRata; k++) min = Mathf.Min(min, rataSektor[k]);

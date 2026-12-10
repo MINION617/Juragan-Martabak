@@ -166,6 +166,7 @@ public class MartabakTelur : MonoBehaviour, IPointerClickHandler
 
         // lipat setengah polos + potongan bahan yang sebenarnya di dua celah kuning
         HapusLapisan();
+        DataSuara.Putar(Suara.Lipat);
         img.sprite = lipatSetengah;
         IsiCelah(CelahAtas);
         IsiCelah(CelahBawah);

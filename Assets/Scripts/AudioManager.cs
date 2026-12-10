@@ -23,6 +23,9 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioSource sfxSource;
     [SerializeField] private AudioClip sfxButtonClick;
 
+    private AudioSource sfxLoopSource;
+    private float skalaLoopSfx = 0.5f;
+
     public AudioSource BgmSource => bgmSource;
     public AudioSource SfxSource => sfxSource;
     public AudioClip BgmGameplay => bgmGameplay;
@@ -115,6 +118,23 @@ public class AudioManager : MonoBehaviour
         PlaySfx(klip, skalaVolume);
     }
 
+    public void PutarLoopSfx(AudioClip klip, float skalaVolume = 0.5f)
+    {
+        if (klip == null) { HentikanLoopSfx(); return; }
+        PastikanSumberLoopSfx();
+        if (sfxLoopSource == null) return;
+
+        skalaLoopSfx = Mathf.Clamp01(skalaVolume);
+        if (sfxLoopSource.clip != klip) sfxLoopSource.clip = klip;
+        SinkronkanVolume();
+        if (!sfxLoopSource.isPlaying) sfxLoopSource.Play();
+    }
+
+    public void HentikanLoopSfx()
+    {
+        if (sfxLoopSource != null && sfxLoopSource.isPlaying) sfxLoopSource.Stop();
+    }
+
     private void SiapkanDanPutarBgm()
     {
         if (bgmSource == null) bgmSource = GetComponent<AudioSource>();
@@ -143,7 +163,7 @@ public class AudioManager : MonoBehaviour
         var semua = GetComponents<AudioSource>();
         for (int i = 0; i < semua.Length; i++)
         {
-            if (semua[i] != null && semua[i] != bgmSource)
+            if (semua[i] != null && semua[i] != bgmSource && semua[i] != sfxLoopSource)
             {
                 sfxSource = semua[i];
                 break;
@@ -159,6 +179,17 @@ public class AudioManager : MonoBehaviour
         sfxSource.loop = false;
         sfxSource.spatialBlend = 0f;
         sfxSource.volume = MartabakMenuUI.SfxVolume;
+    }
+
+    private void PastikanSumberLoopSfx()
+    {
+        if (sfxLoopSource != null && sfxLoopSource != bgmSource && sfxLoopSource != sfxSource) return;
+
+        sfxLoopSource = gameObject.AddComponent<AudioSource>();
+        sfxLoopSource.playOnAwake = false;
+        sfxLoopSource.loop = true;
+        sfxLoopSource.spatialBlend = 0f;
+        sfxLoopSource.volume = Mathf.Clamp01(skalaLoopSfx * MartabakMenuUI.SfxVolume);
     }
 
     private void SinkronkanVolume()
@@ -178,6 +209,15 @@ public class AudioManager : MonoBehaviour
             if (!Mathf.Approximately(sfxSource.volume, targetSfx))
             {
                 sfxSource.volume = targetSfx;
+            }
+        }
+
+        if (sfxLoopSource != null)
+        {
+            float targetLoop = Time.timeScale <= 0f ? 0f : Mathf.Clamp01(skalaLoopSfx * MartabakMenuUI.SfxVolume);
+            if (!Mathf.Approximately(sfxLoopSource.volume, targetLoop))
+            {
+                sfxLoopSource.volume = targetLoop;
             }
         }
     }

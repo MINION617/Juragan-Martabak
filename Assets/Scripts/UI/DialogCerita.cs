@@ -4,15 +4,22 @@ using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.UI;
 
-// Dialog event cerita di meja depan: tokoh besar dari bawah layar + balon chat besar (ekor ke tokoh; ucapan pemain tanpa ekor),
-// nama + teks yang diketik; ketuk = lanjut.
+// Dialog event cerita di meja depan: tokoh besar dari bawah layar + kotak dialog bawah bergaya cutscene Abah/Pak Kumis
+// (tag nama berwarna, teks diketik, panah lanjut); ketuk = lanjut.
 // Gim dijeda (timeScale 0) selama dialog. Selesai = cerita terbuka -> barang Toko yang menunggu cerita ini terbuka.
 public class DialogCerita : MonoBehaviour, IPointerClickHandler
 {
     [SerializeField] Image potret;
     [SerializeField] Image balon;
+    [Tooltip("Opsional (gaya balon lama): sprite balon tokoh / pemain. Kosong = sprite kotak tidak diganti.")]
     [SerializeField] Sprite balonTokoh, balonPemain;
+    [Tooltip("Balon meletup tiap baris baru (gaya balon lama).")]
+    [SerializeField] bool letupTiapBaris;
     [SerializeField] TMP_Text nama, teks;
+    [Header("Gaya kotak dialog cutscene")]
+    [SerializeField] Image tagNama;
+    [SerializeField] Color warnaTagTokoh = new Color(0.27f, 0.42f, 0.62f), warnaTagPemain = new Color(0.78f, 0.47f, 0.16f);
+    [SerializeField] RectTransform panahLanjut;
     [SerializeField] float hurufPerDetik = 40f;
     [SerializeField] float framePerDetik = 8f;
 
@@ -21,6 +28,8 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
     int indeks;
     float mulai;
     bool pemain;
+    Vector2 posPanah;
+    bool posPanahDiambil;
 
     public bool Tampil => gameObject.activeSelf;
 
@@ -58,7 +67,9 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
         teks.maxVisibleCharacters = 0;
         nama.text = pemain ? "Kamu" : cerita.tokoh != null ? cerita.tokoh.nama : "";
         potret.color = pemain ? new Color(0.55f, 0.55f, 0.55f) : Color.white;
-        balon.sprite = pemain ? balonPemain : balonTokoh;
+        var spriteBalon = pemain ? balonPemain : balonTokoh;
+        if (spriteBalon != null) balon.sprite = spriteBalon;
+        if (tagNama != null) tagNama.color = pemain ? warnaTagPemain : warnaTagTokoh;
         mulai = Time.unscaledTime;
         DataSuara.Putar(Suara.DialogBaris);
     }
@@ -69,9 +80,19 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
     {
         float umur = Time.unscaledTime - mulai;
         teks.maxVisibleCharacters = Mathf.Min(teks.text.Length, Mathf.FloorToInt(umur * hurufPerDetik));
-        // balon meletup tiap baris baru (ease-out-back)
-        float k = Mathf.Clamp01(umur / 0.18f) - 1f;
-        balon.transform.localScale = Vector3.one * (1f + k * k * (2.7f * k + 1.7f) * 0.15f);
+        if (letupTiapBaris)
+        {
+            // balon meletup tiap baris baru (ease-out-back)
+            float k = Mathf.Clamp01(umur / 0.18f) - 1f;
+            balon.transform.localScale = Vector3.one * (1f + k * k * (2.7f * k + 1.7f) * 0.15f);
+        }
+        if (panahLanjut != null)
+        {
+            if (!posPanahDiambil) { posPanah = panahLanjut.anchoredPosition; posPanahDiambil = true; }
+            bool tampil = !Mengetik;
+            if (panahLanjut.gameObject.activeSelf != tampil) panahLanjut.gameObject.SetActive(tampil);
+            if (tampil) panahLanjut.anchoredPosition = posPanah + Vector2.right * 7f * Mathf.Abs(Mathf.Sin(Time.unscaledTime * 6f));
+        }
         var frame = cerita.potret != null && cerita.potret.Length > 0 ? cerita.potret : cerita.tokoh != null ? cerita.tokoh.tenang : null;
         if (frame == null || frame.Length == 0) return;
         // mulut bergerak hanya saat tokoh yang bicara
