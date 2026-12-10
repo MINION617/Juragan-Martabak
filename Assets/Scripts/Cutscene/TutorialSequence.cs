@@ -2,7 +2,8 @@ using System;
 using System.Collections.Generic;
 using UnityEngine;
 
-// Langkah interaktif tutorial "Martabak Pertama Bersama Abah" (lanjutan cutscene pembuka Hari 1).
+// Langkah interaktif tutorial bersama Abah: martabak manis (lanjutan cutscene pembuka Hari 1)
+// dan martabak telur (awal Hari 2).
 // Disesuaikan dengan dapur manis sekarang: kompor tidak punya tombol (cukup dijelaskan), adonan diratakan,
 // minigame tekan zona hijau, gula ditabur saat bersarang, topping cokelat saja.
 public enum LangkahTutorial
@@ -21,7 +22,19 @@ public enum LangkahTutorial
     Kemas,              // seret martabak ke kotak pembungkus
     KembaliKeMeja,      // tombol Ke Meja
     BalikPapan,         // klik papan TUTUP -> BUKA, lalu pelanggan pertama datang
-    SerahkanKotak       // ketuk kotak di meja lalu ketuk pelanggan
+    SerahkanKotak,      // ketuk kotak di meja lalu ketuk pelanggan
+
+    // ----- Tutorial martabak telur (Hari 2). Ditambah di akhir supaya angka langkah lama tetap. -----
+    AmbilKulit,             // ketuk baki -> kulit melebar di talenan
+    MasukkanTelur,          // telur ayam ke mangkuk (minimal telurMinimal butir)
+    MasukkanIsian,          // isian contoh (daun bawang) ke mangkuk
+    KocokAdonan,            // ketuk mangkuk, gosok sampai rata -> tertuang & terlipat sendiri
+    TuangMinyak,            // ketuk botol minyak
+    TaruhDiWajan,           // ketuk martabak, ketuk wajan
+    GorengTelur,            // tekan zona hijau sampai matang
+    AngkatTelurKeTalenan,   // ketuk martabak di wajan, ketuk talenan
+    PotongTelur,            // pegang pisau, minimal 1 sayatan tegak + 1 mendatar
+    KemasTelur              // ketuk martabak, ketuk kotak (kotak dibawa sendiri ke meja depan)
 }
 
 [Serializable]

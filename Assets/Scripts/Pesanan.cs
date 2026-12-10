@@ -85,9 +85,14 @@ public class Pesanan
         return item == null || item.Dimiliki;
     }
 
+    // Martabak telur baru dipesan pelanggan acak setelah tutorial telur Abah (awal Hari 2) selesai atau dilewati.
+    public const string IdTutorialTelur = "tutorial_telur";
+    public static bool TelurTerkunci => !GameModeManager.IsRushMode && DataPemain.HariIni <= 2
+                                        && !DataPemain.CeritaTerbuka(IdTutorialTelur);
+
     public static Pesanan Acak(DataPesanan d)
     {
-        bool pilihManis = Random.value < d.peluangMartabakManis;
+        bool pilihManis = TelurTerkunci || Random.value < d.peluangMartabakManis;
         return pilihManis ? AcakManis(d) : AcakTelur(d);
     }
 

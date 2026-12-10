@@ -22,5 +22,7 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 19dd2a8d6c39d7249b54a793d6638eab, type: 3}
   - {fileID: 21300000, guid: e61363913f45bb747a839ae746594154, type: 3}
   kesal:
-  - {fileID: 21300000, guid: 9e5766fd302973849a2863cba4451911, type: 3}
-  - {fileID: 21300000, guid: af097f8d9ae7f78498da1960eada768e, type: 3}
+  - {fileID: 21300000, guid: 4cfe316fef5c40369792d9340d565a80, type: 3}
+  - {fileID: 21300000, guid: 9d2d08ff4810437aadae265894ffc726, type: 3}
+  kedipSenang: {fileID: 21300000, guid: af097f8d9ae7f78498da1960eada768e, type: 3}
+  kedipKesal: {fileID: 21300000, guid: 8fb5a54cfc10426ba198ba60c783d28d, type: 3}

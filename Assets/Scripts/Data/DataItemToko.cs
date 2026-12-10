@@ -81,6 +81,7 @@ public class DataItemToko : ScriptableObject
         if (Terkunci || Habis || !DataPemain.BisaBayar(harga)) return false;
         if (kategori == KategoriItem.Peralatan) DataPemain.NaikkanLevelAlat(id);
         else DataPemain.BeriItem(id);
+        if (kategori == KategoriItem.Topping || kategori == KategoriItem.Dekorasi) DataPemain.TambahKiriman(id);   // diantar Bang Udin
         // Bayar setelah barang diberikan: UangBerubah memicu kartu lain menghitung ulang harga (mis. dekorasi berikutnya).
         DataPemain.Belanja(harga);
         DataSuara.Putar(Suara.BeliToko);

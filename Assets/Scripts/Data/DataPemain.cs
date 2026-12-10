@@ -37,6 +37,7 @@ public static class DataPemain
         public List<PosisiDekorEntri> posisiDekor = new List<PosisiDekorEntri>();   // diatur di scene AturDekorasi
         public List<string> dekorTerpasang = new List<string>();   // dekorasi yang tampil di toko (beli = belum terpasang)
         public int versiDekor;                                      // < VersiDekor = isi ulang dekorTerpasang (lihat SiapkanDekorTerpasang)
+        public List<string> kirimanTertunda = new List<string>();   // topping/dekorasi dibeli di Toko, belum diantar Bang Udin
     }
 
     static Isi isi;
@@ -147,6 +148,26 @@ public static class DataPemain
     {
         Simpan();
         DipakaiBerubah?.Invoke();
+    }
+
+    // Kiriman Toko: barang Topping/Dekorasi yang dibeli diantar Bang Udin saat hari berikutnya dimulai (HariGim).
+    public static bool AdaKiriman => D.kirimanTertunda != null && D.kirimanTertunda.Count > 0;
+
+    public static void TambahKiriman(string id)
+    {
+        if (D.kirimanTertunda == null) D.kirimanTertunda = new List<string>();
+        if (D.kirimanTertunda.Contains(id)) return;
+        D.kirimanTertunda.Add(id);
+        Simpan();
+    }
+
+    // Diambil sekali saat Bang Udin datang; daftar dikosongkan.
+    public static List<string> AmbilKiriman()
+    {
+        var hasil = new List<string>(D.kirimanTertunda ?? new List<string>());
+        D.kirimanTertunda?.Clear();
+        Simpan();
+        return hasil;
     }
 
     public static bool CeritaTerbuka(string id) => D.ceritaTerbuka.Contains(id);

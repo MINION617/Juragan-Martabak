@@ -3629,6 +3629,7 @@ MonoBehaviour:
   panelTutup: {fileID: 545006279}
   targetPerHari: 80380100905f0100a0860100b0ad0100c0d40100d0fb0100e0220200f04902000071020010980200i
   jedaEvent: 1.5
+  kurir: {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
 --- !u!1 &1207207269
 GameObject:
   m_ObjectHideFlags: 0
@@ -8967,6 +8968,7 @@ GameObject:
   - component: {fileID: 1311135627}
   - component: {fileID: 1599350579}
   - component: {fileID: 1223299015}
+  - component: {fileID: 1223299016}
   m_Layer: 5
   m_Name: TutorialAbah
   m_TagString: Untagged
@@ -12392,6 +12394,48 @@ MonoBehaviour:
   tamuPertama: {fileID: 11400000, guid: dc80cb053bce4893bc04e5a77a653811, type: 2}
   hariPutar: 1
   mulaiOtomatis: 1
+  posPenjelasan: {x: -400, y: 40}
+  posMini: {x: -150, y: 0}
+  skalaMini: 0.42
+  redupPenjelasan: 0.35
+  menteganMinimal: 0.75
+  mesesMinimal: 12
+  potonganMinimal: 8
+  OnTutorialCompleted:
+    m_PersistentCalls:
+      m_Calls: []
+--- !u!114 &1223299016
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 846975112}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 9f0f4b01c02c456cabd310a85ce28038, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::TutorialAbahManager
+  sequence: {fileID: 11400000, guid: 1c85ce39711847be9fa39f5e8708a5a1, type: 2}
+  stage: {fileID: 1498328023}
+  ui: {fileID: 279412131}
+  layar: {fileID: 268203052}
+  penghalang: {fileID: 618935311}
+  redup: {fileID: 482059730}
+  sorot: {fileID: 757067895}
+  panah: {fileID: 370599942}
+  petunjuk: {fileID: 1989265027}
+  teksPetunjuk: {fileID: 1756368326}
+  pembuka: {fileID: 1674554012}
+  tamuPertama: {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
+  ceritaTamu: {fileID: 11400000, guid: 383a73fdd476b9240ba71095d697039a, type: 2}
+  kalimatPesananTelur: "Lagi istirahat antar pesanan nih, lapar! Martabak telur satu ya, Juragan, {telur}.{isi} Dipotong {potong}, mau dibawa ke pangkalan."
+  jenis: 0
+  telurMinimal: 2
+  isianContoh: 6
+  hariPutar: 2
+  mulaiOtomatis: 1
+  jedaAwal: 1.8
   posPenjelasan: {x: -400, y: 40}
   posMini: {x: -150, y: 0}
   skalaMini: 0.42

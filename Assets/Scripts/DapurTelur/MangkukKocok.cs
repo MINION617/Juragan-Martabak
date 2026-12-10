@@ -45,6 +45,8 @@ public class MangkukKocok : MonoBehaviour, IPointerClickHandler, IPointerDownHan
     public bool Rata => Jumlah > 0 && gumpalan.Count == 0;
     public Sprite Gambar => img.sprite;
     public int SisaGumpalan => gumpalan.Count;
+    public int JumlahTelur => telur.Count;
+    public int JumlahIsian => isian.Count;
     public RectTransform WadahGumpalan => wadahGumpalan;
 
     void Awake()

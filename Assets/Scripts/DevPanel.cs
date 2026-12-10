@@ -1,3 +1,4 @@
+using System.Linq;
 using UnityEngine;
 using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
@@ -7,7 +8,7 @@ using UnityEngine.SceneManagement;
 // Dibuat otomatis saat gim mulai (objek "DevPanel" di DontDestroyOnLoad), jadi tidak perlu dipasang di scene.
 public class DevPanel : MonoBehaviour
 {
-    const float Lebar = 430f, Tinggi = 680f;
+    const float Lebar = 430f, Tinggi = 720f;
 
     static DevPanel I;
     bool tampil;
@@ -186,6 +187,19 @@ public class DevPanel : MonoBehaviour
         if (GUILayout.Button("Maju 1 jam", tombol)) jam.MajuJam(1f);
         GUI.enabled = AntreanPelanggan.I != null;
         if (GUILayout.Button("Pelanggan datang", tombol)) AntreanPelanggan.I.DatangkanSekarang();
+        GUILayout.EndHorizontal();
+
+        // Pesanan pelanggan langsung selesai (nilai Sempurna, dibayar seperti biasa) tanpa membuat martabak.
+        var antre = AntreanPelanggan.I;
+        var menunggu = antre != null ? antre.Antre.ToList() : new System.Collections.Generic.List<Pelanggan>();
+        var sasaran = antre != null && antre.Dipilih != null && antre.Dipilih.Menunggu ? antre.Dipilih : menunggu.FirstOrDefault();
+        GUILayout.BeginHorizontal();
+        GUI.enabled = sasaran != null;
+        if (GUILayout.Button(sasaran != null ? $"Selesaikan {sasaran.Tokoh?.nama ?? "pesanan"}" : "Selesaikan pesanan", tombol))
+            sasaran.DevSelesaikan();
+        GUI.enabled = menunggu.Count > 0;
+        if (GUILayout.Button($"Selesaikan semua ({menunggu.Count})", tombol))
+            foreach (var p in menunggu) p.DevSelesaikan();
         GUILayout.EndHorizontal();
         GUI.enabled = true;
 

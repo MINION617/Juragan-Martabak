@@ -13,12 +13,14 @@ MonoBehaviour:
   m_Name: Event_H2
   m_EditorClassIdentifier: Assembly-CSharp::DataCerita
   id: EventH2
-  judul: Paket dari Pasar
+  judul: Kenalan dengan Bang Udin
   thumbnail: {fileID: 21300000, guid: d1e337fb00dc670469df0dd969f37afe, type: 3}
-  hari: 2
+  hari: 0
   tokoh: {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
+  potret: []
   dialog:
-  - Permisi, Juragan! Paket dari Pasar Kembang, atas nama warung ini.
-  - '> Paket? Perasaan saya nggak pesan apa-apa, Bang.'
-  - Titipan pemasok langganan Pak Kumis. Katanya martabak tanpa kacang itu kayak ojek tanpa helm!
-  - Isinya kacang sangrai sama ayam suwir. Mulai sekarang mereka mau kirim ke sini juga.
+  - Wah, martabak telurnya wangi banget! Makasih, Juragan.
+  - Kenalin, saya Udin. Ojek langganan daerah sini, seharian antar pesanan keliling pasar.
+  - '> Salam kenal, Bang Udin! Mampir lagi, ya.'
+  - Pasti! Oh iya, kalau Juragan belanja di Toko, saya yang antar barangnya ke sini. Mau topping, mau dekorasi, beres!
+  - Tadi di pasar juga ada titipan pesan dari pemasok langganan Pak Kumis. Kacang sangrai sama ayam suwir sekarang bisa dipesan.

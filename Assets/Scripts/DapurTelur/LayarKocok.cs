@@ -34,6 +34,9 @@ public class LayarKocok : MonoBehaviour, IPointerDownHandler, IDragHandler, IPoi
     int sisaLalu;
     bool menggosok, menutup;
 
+    // Sedang tampil (dipakai tutorial: selama mengocok seluruh layar boleh disentuh).
+    public bool Terbuka => grup != null && grup.blocksRaycasts;
+
     void Awake()
     {
         grup = GetComponent<CanvasGroup>();

@@ -6,7 +6,9 @@ using UnityEngine;
 using UnityEngine.Events;
 using UnityEngine.UI;
 
-// Tutorial "Martabak Pertama Bersama Abah" (Hari 1, sekali per save), lanjutan cutscene pembuka.
+// Tutorial bersama Abah (sekali per save). Jenis Manis = "Martabak Pertama Bersama Abah" (Hari 1, lanjutan cutscene
+// pembuka, di dapur manis). Jenis Telur = martabak telur (awal Hari 2, sesudah event cerita hari itu, di dapur telur).
+// Dua komponen ini boleh ada di objek yang sama; hanya yang harinya cocok yang berjalan.
 // Mode penjelasan: Abah besar di kanan + kotak dialog (Log/Auto/Skip), layar sedikit diredupkan, target disorot.
 // Mode interaksi (mini-guide): Abah mengecil ke pojok kanan bawah dengan balon petunjuk, target berkedip,
 // selain target dikunci oleh PenghalangTutorial (anti soft-lock). Langkah selesai = dibaca langsung dari state dapur.
@@ -32,11 +34,27 @@ public class TutorialAbahManager : MonoBehaviour
     [SerializeField] OpeningCutsceneManager pembuka;
     [Tooltip("Pelanggan pertama (pelanggan lama Abah).")]
     [SerializeField] DataPelanggan tamuPertama;
+    [Tooltip("Opsional: cerita (DialogCerita) yang diputar begitu pelanggan pertama menerima martabaknya, mis. Bang Udin " +
+             "memperkenalkan diri. Ditandai terbuka juga bila tutorial dilewati.")]
+    [SerializeField] DataCerita ceritaTamu;
+    [Tooltip("Telur: kalimat pesanan pelanggan. {telur} = \"dua telur ayam\", {isi} = \" Isinya daun bawang.\", {potong} = \"empat\".")]
+    [TextArea(2, 4)]
+    [SerializeField] string kalimatPesananTelur = "Kak, katanya sekarang ada martabak telur ya? Satu dong, {telur}.{isi} Dipotong {potong} ya!";
+
+    [Header("Jenis tutorial")]
+    [Tooltip("Manis = dapur manis. Telur = dapur telur (baki, mangkuk kocok, minyak, wajan, pisau, kotak).")]
+    [SerializeField] JenisMartabak jenis = JenisMartabak.Manis;
+    [Tooltip("Telur: telur ayam minimal di mangkuk.")]
+    [SerializeField, Min(1)] int telurMinimal = 2;
+    [Tooltip("Telur: isian yang diajarkan (harus sudah dimiliki di hari itu).")]
+    [SerializeField] JenisBahan isianContoh = JenisBahan.DaunBawang;
 
     [Header("Kapan diputar")]
     [SerializeField, Min(1)] int hariPutar = 1;
     [Tooltip("Mulai sendiri setelah cutscene pembuka selesai (atau langsung bila cutscene sudah pernah ditonton).")]
     [SerializeField] bool mulaiOtomatis = true;
+    [Tooltip("Jeda sebelum mulai (detik), supaya event cerita hari itu sempat muncul duluan; tutorial menunggu event selesai.")]
+    [SerializeField, Min(0f)] float jedaAwal = 0f;
 
     [Header("Posisi Abah (anchor kanan bawah)")]
     [SerializeField] Vector2 posPenjelasan = new Vector2(-400f, 40f);
@@ -52,10 +70,15 @@ public class TutorialAbahManager : MonoBehaviour
     public UnityEvent OnTutorialCompleted;
 
     public static bool Berjalan { get; private set; }
+    // Ada tutorial yang akan / sedang berjalan hari ini (kiriman Bang Udin menunggu sampai selesai).
+    public static bool AdaTutorial => menunggu > 0;
+    static int menunggu;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() => Berjalan = false;
+    static void ResetStatic() { Berjalan = false; menunggu = 0; }
 
     bool aktif, selesai, papanDiklik, lewati;
+    bool jalanku;   // tutorial INI yang sedang berjalan (Berjalan statis dipakai bersama komponen lain)
+    bool Telur => jenis == JenisMartabak.Telur;
     LangkahTutorial langkahAktif = LangkahTutorial.None;
     Coroutine jalan, reaksi;
     float jedaReaksi;
@@ -73,6 +96,19 @@ public class TutorialAbahManager : MonoBehaviour
     PisauController pisau;
     RectTransform areaKerja, tombolKeMeja;
 
+    // dapur telur
+    BakiAdonan baki;
+    MangkukKocok mangkuk;
+    Pengocok pengocok;
+    LayarKocok layarKocok;
+    BotolMinyak botol;
+    Wajan[] wajanTelur = new Wajan[0];
+    AreaPotong areaPotong;
+    Pisau pisauTelur;
+    KotakMartabak kotakTelur;
+    MartabakTelur martabakTelur;
+    bool pernahAdaTelur;
+
     bool HarusMain => sequence != null && sequence.beats.Count > 0 && !GameModeManager.IsRushMode
                       && DataPemain.HariIni == hariPutar && !DataPemain.CeritaTerbuka(sequence.tutorialId);
 
@@ -82,6 +118,7 @@ public class TutorialAbahManager : MonoBehaviour
         if (ui != null) ui.SkipDiminta += Lewati;
         if (penghalang != null) penghalang.Diklik += KlikTerhalang;
         WajanMasakController.TekanMerah += SaatTekanMerah;
+        Wajan.TekanMerah += SaatTekanMerah;
         if (sorot != null) { cincin.Add(sorot); sorot.gameObject.SetActive(false); }
         if (panah != null) panah.gameObject.SetActive(false);
         SetPetunjuk(0f);
@@ -90,8 +127,12 @@ public class TutorialAbahManager : MonoBehaviour
         if (penghalang != null) penghalang.Aktif = false;
 
         aktif = HarusMain;
+        // tutorial sudah pernah selesai tapi ceritanya belum tercatat (simpanan lama): catat supaya barangnya terbuka
+        if (!aktif && ceritaTamu != null && sequence != null && DataPemain.CeritaTerbuka(sequence.tutorialId))
+            DataPemain.BukaCerita(ceritaTamu.id);
         if (aktif)
         {
+            menunggu++;
             Tahan(true);
             if (pembuka != null) pembuka.SetPapan(false);
         }
@@ -104,6 +145,12 @@ public class TutorialAbahManager : MonoBehaviour
         yield return null;
         while (OpeningCutsceneManager.Berjalan) yield return null;
         yield return Tunggu(0.9f);   // layar cutscene selesai terang & HUD muncul
+        if (jedaAwal > 0f)
+        {
+            yield return Tunggu(jedaAwal);
+            while (FindObjectsByType<DialogCerita>().Any(d => d.Tampil)) yield return null;   // event cerita hari ini dulu
+            yield return Tunggu(0.4f);
+        }
         Mulai();
     }
 
@@ -112,16 +159,31 @@ public class TutorialAbahManager : MonoBehaviour
         if (ui != null) ui.SkipDiminta -= Lewati;
         if (penghalang != null) penghalang.Diklik -= KlikTerhalang;
         WajanMasakController.TekanMerah -= SaatTekanMerah;
-        if (Berjalan || aktif) { Berjalan = false; Tahan(false); }
+        Wajan.TekanMerah -= SaatTekanMerah;
+        if (jalanku || aktif)
+        {
+            if (jalanku) Berjalan = false;
+            Tahan(false);
+        }
+        if (aktif && !selesai) menunggu = Mathf.Max(0, menunggu - 1);
     }
 
     // Juga bisa dipanggil dari OpeningCutsceneManager.OnCutsceneCompleted (aman dipanggil berulang).
     public void Mulai()
     {
         if (!aktif || Berjalan || selesai) return;
-        Berjalan = true;
+        Berjalan = jalanku = true;
         jalan = StartCoroutine(Jalan());
     }
+
+    void KeDapurIni()
+    {
+        if (Stasiun.I == null) return;
+        if (Telur) { if (!Stasiun.I.DiDapurTelur) Stasiun.I.KeDapurTelur(); }
+        else if (!Stasiun.I.DiDapurManis) Stasiun.I.KeDapurManis();
+    }
+
+    LangkahTutorial LangkahAwalDapur => Telur ? LangkahTutorial.AmbilKulit : LangkahTutorial.TuangAdonan;
 
     static void Tahan(bool ya)
     {
@@ -136,9 +198,9 @@ public class TutorialAbahManager : MonoBehaviour
 
     IEnumerator Jalan()
     {
-        // pindah ke dapur manis di balik layar gelap
+        // pindah ke dapur (manis / telur) di balik layar gelap
         yield return Redup(1f, 0.3f);
-        if (Stasiun.I != null) Stasiun.I.KeDapurManis();
+        KeDapurIni();
         CariReferensiDapur();
         yield return Tunggu(0.15f);
 
@@ -151,7 +213,7 @@ public class TutorialAbahManager : MonoBehaviour
             if (b.langkah == LangkahTutorial.None) continue;
             int ulang = -1;
             yield return Interaksi(b, x => ulang = x);
-            if (ulang >= 0) i = ulang - 1;   // martabak dibuang: kembali ke tuang adonan
+            if (ulang >= 0) i = ulang - 1;   // martabak dibuang: kembali ke tuang adonan / ambil kulit
         }
         jalan = null;
         yield return Akhiri();
@@ -164,6 +226,7 @@ public class TutorialAbahManager : MonoBehaviour
         WajanMasakController.InputDitahan = true;
         PisauController.LepasYangDipegang();
         if (ToppingPrepManager.Instance != null) ToppingPrepManager.Instance.LepasTopping();
+        if (PeganganDapur.I != null && PeganganDapur.I.Martabak == null) PeganganDapur.I.Batal();   // lepas bahan / kembalikan pisau
         if (penghalang != null) penghalang.Aktif = false;
         HentikanReaksi();
         StartCoroutine(PudarPetunjuk(0f));
@@ -200,8 +263,9 @@ public class TutorialAbahManager : MonoBehaviour
         StartCoroutine(Redup(0f, 0.25f));
         WajanMasakController.InputDitahan = false;
         if (l == LangkahTutorial.Kemas) PisauController.LepasYangDipegang();   // martabak tidak bisa diseret selama pisau dipegang
+        if (l == LangkahTutorial.KemasTelur && PeganganDapur.I != null && PeganganDapur.I.Pisau != null) PeganganDapur.I.KembalikanPisau();
         if (l == LangkahTutorial.BalikPapan) papanDiklik = false;
-        if (Dapur(l) && Stasiun.I != null && !Stasiun.I.DiDapurManis) Stasiun.I.KeDapurManis();
+        if (Dapur(l)) KeDapurIni();
         CariReferensiDapur();
 
         teksPetunjukAktif = Ganti(b.petunjuk);
@@ -221,7 +285,10 @@ public class TutorialAbahManager : MonoBehaviour
                 if (penghalang != null) penghalang.Aktif = false;
                 yield return Reaksi(sequence.reaksiDibuang, 2.6f);
                 martabak = null;
-                ulangDari(sequence.beats.FindIndex(x => x.langkah == LangkahTutorial.TuangAdonan));
+                martabakTelur = null;
+                pernahAdaTelur = false;
+                var awal = LangkahAwalDapur;
+                ulangDari(sequence.beats.FindIndex(x => x.langkah == awal));
                 yield break;
             }
             yield return null;
@@ -249,6 +316,14 @@ public class TutorialAbahManager : MonoBehaviour
             case LangkahTutorial.Kemas:
                 yield return Tunggu(0.8f);
                 break;
+            case LangkahTutorial.KocokAdonan:
+                yield return Tunggu(0.6f);   // kulit selesai terlipat
+                break;
+            case LangkahTutorial.KemasTelur:
+                // kotak terbang ke atas lalu layar pindah sendiri ke meja depan
+                for (float t = 0f; t < 4f && Stasiun.I != null && Stasiun.I.DiDapur; t += Time.unscaledDeltaTime) yield return null;
+                yield return Tunggu(0.4f);
+                break;
             case LangkahTutorial.KembaliKeMeja:
                 yield return Tunggu(0.3f);
                 break;
@@ -261,6 +336,20 @@ public class TutorialAbahManager : MonoBehaviour
                 yield return Tunggu(1.6f);
                 break;
             case LangkahTutorial.SerahkanKotak:
+                if (ceritaTamu != null && !DataPemain.CeritaTerbuka(ceritaTamu.id))
+                {
+                    // pelanggan masih di meja (gim dijeda selama cerita), lalu cerita perkenalannya diputar
+                    yield return Tunggu(0.8f);
+                    var dialogCerita = FindAnyObjectByType<DialogCerita>(FindObjectsInactive.Include);
+                    if (dialogCerita != null)
+                    {
+                        StartCoroutine(PudarPetunjuk(0f));
+                        if (stage.Tampil(Speaker.Abah)) yield return stage.Keluar(Speaker.Abah, true);
+                        dialogCerita.Putar(ceritaTamu);
+                        yield return null;
+                        while (dialogCerita.Tampil) yield return null;
+                    }
+                }
                 // tunggu reaksi pelanggan & pelanggan pergi
                 for (float t = 0f; t < 4f && tamu != null; t += Time.unscaledDeltaTime) yield return null;
                 break;
@@ -272,7 +361,7 @@ public class TutorialAbahManager : MonoBehaviour
 
     void Lewati()
     {
-        if (!Berjalan || selesai) return;
+        if (!jalanku || selesai) return;
         lewati = true;
         if (jalan != null) StopCoroutine(jalan);
         jalan = null;
@@ -297,20 +386,25 @@ public class TutorialAbahManager : MonoBehaviour
         if (pembuka != null) pembuka.BukaPapan();
         if (tamu != null) tamu.SabarTanpaBatas = false;
         DataPemain.BukaCerita(sequence.tutorialId);
-        Berjalan = false;
+        if (ceritaTamu != null) DataPemain.BukaCerita(ceritaTamu.id);   // dilewati: barang dari cerita itu tetap terbuka
+        Berjalan = jalanku = false;
+        menunggu = Mathf.Max(0, menunggu - 1);
         rectSorot.Clear();
         GambarSorot();
         if (penghalang != null) penghalang.lolos.Clear();
-        if (lewati && Stasiun.I != null && Stasiun.I.DiDapur && KotakSiap.Daftar.Count == 0 && martabak == null) Stasiun.I.KeMeja();
+        if (lewati && Stasiun.I != null && Stasiun.I.DiDapur && KotakSiap.Daftar.Count == 0 && martabak == null
+            && martabakTelur == null) Stasiun.I.KeMeja();
         OnTutorialCompleted?.Invoke();
     }
 
     // ===================== LANGKAH =====================
 
-    static bool Dapur(LangkahTutorial l) => l >= LangkahTutorial.TuangAdonan && l <= LangkahTutorial.Kemas;
+    static bool Dapur(LangkahTutorial l) => (l >= LangkahTutorial.TuangAdonan && l <= LangkahTutorial.Kemas)
+                                            || (l >= LangkahTutorial.AmbilKulit && l <= LangkahTutorial.KemasTelur);
 
     bool SudahSelesai(LangkahTutorial l)
     {
+        if (l >= LangkahTutorial.AmbilKulit) return SudahSelesaiTelur(l);
         var m = martabak;
         bool dalamKotak = m != null && m.Lokasi == LokasiMartabak.DalamKotak;
         bool dikemas = KotakSiap.Daftar.Any(k => k.jenis == JenisMartabak.Manis);
@@ -352,11 +446,65 @@ public class TutorialAbahManager : MonoBehaviour
         return true;
     }
 
+    // ----- langkah martabak telur -----
+    bool DikemasTelur => KotakSiap.Daftar.Any(k => k.jenis == JenisMartabak.Telur);
+
+    MartabakTelur CariMartabakTelur()
+    {
+        if (martabakTelur == null)
+        {
+            martabakTelur = FindObjectsByType<MartabakTelur>().FirstOrDefault(x => x.isActiveAndEnabled);
+            if (martabakTelur != null) pernahAdaTelur = true;
+        }
+        return martabakTelur;
+    }
+
+    bool DiWajan(MartabakTelur m) => m != null && m.GetComponentInParent<Wajan>() != null;
+    bool DiTalenan(MartabakTelur m) => m != null && m.GetComponentInParent<AreaPotong>() != null;
+    bool Dipegang(MartabakTelur m) => m != null && PeganganDapur.I != null && PeganganDapur.I.Martabak == m;
+
+    static bool MatangTelur(MartabakTelur m) => m.Kematangan == Kematangan.Matang || m.Kematangan == Kematangan.AgakGosong
+                                                 || m.Kematangan == Kematangan.Gosong;
+
+    bool SudahSelesaiTelur(LangkahTutorial l)
+    {
+        var m = CariMartabakTelur();
+        bool dikemas = DikemasTelur;
+        bool terlipat = m != null && m.Keadaan == MartabakTelur.Status.Lipat;
+        switch (l)
+        {
+            case LangkahTutorial.AmbilKulit:
+                return m != null || dikemas;
+            case LangkahTutorial.MasukkanTelur:
+                if (m == null) return dikemas;
+                return (mangkuk != null && mangkuk.JumlahTelur >= telurMinimal) || m.Keadaan >= MartabakTelur.Status.Diaduk;
+            case LangkahTutorial.MasukkanIsian:
+                if (m == null) return dikemas;
+                return (mangkuk != null && mangkuk.JumlahIsian >= 1) || m.Keadaan >= MartabakTelur.Status.Diaduk;
+            case LangkahTutorial.KocokAdonan:
+                return m == null ? dikemas : terlipat && (layarKocok == null || !layarKocok.Terbuka);
+            case LangkahTutorial.TuangMinyak:
+                return m == null ? dikemas : wajanTelur.Any(w => w != null && w.Berminyak) || DiWajan(m) || m.Masak > 0f;
+            case LangkahTutorial.TaruhDiWajan:
+                return m == null ? dikemas : DiWajan(m) || m.Masak > 0f;
+            case LangkahTutorial.GorengTelur:
+                return m == null ? dikemas : MatangTelur(m);
+            case LangkahTutorial.AngkatTelurKeTalenan:
+                return m == null ? dikemas : m.Masak > 0f && DiTalenan(m);
+            case LangkahTutorial.PotongTelur:
+                return m == null ? dikemas : m.PotongVertikal.Count >= 1 && m.PotongHorizontal.Count >= 1;
+            case LangkahTutorial.KemasTelur:
+                return dikemas;
+        }
+        return true;
+    }
+
     static bool Matang(MartabakSurface m) => m.Tahap == TahapKematangan.Matang || m.Tahap == TahapKematangan.Gosong;
 
     // Martabak yang sedang dibuat dibuang ke tong (atau hilang) sebelum dikemas.
     bool MartabakHilang()
     {
+        if (Telur) return langkahAktif != LangkahTutorial.AmbilKulit && pernahAdaTelur && martabakTelur == null && !DikemasTelur;
         if (KotakSiap.Daftar.Any(k => k.jenis == JenisMartabak.Manis)) return false;
         if (martabak == null)
             return langkahAktif != LangkahTutorial.TuangAdonan && (wajan == null || wajan.SedangKosong)
@@ -370,7 +518,7 @@ public class TutorialAbahManager : MonoBehaviour
     {
         var antre = AntreanPelanggan.I;
         if (antre == null) return;
-        tamu = antre.DatangkanKhusus(tamuPertama, PesananTamu(antre.Data));
+        tamu = antre.DatangkanKhusus(tamuPertama, Telur ? PesananTamuTelur(antre.Data, kalimatPesananTelur) : PesananTamu(antre.Data));
         if (tamu != null) tamu.SabarTanpaBatas = true;   // santai, nggak usah buru-buru
     }
 
@@ -391,12 +539,45 @@ public class TutorialAbahManager : MonoBehaviour
         return p;
     }
 
+    // Pesanan pelanggan martabak telur = persis yang baru dibuat (telur, isian, jumlah potong mengikuti kotaknya).
+    static Pesanan PesananTamuTelur(DataPesanan d, string kalimat)
+    {
+        var kotak = KotakSiap.Daftar.LastOrDefault(k => k.jenis == JenisMartabak.Telur);
+        var p = new Pesanan { jenis = JenisMartabak.Telur, telur = JenisBahan.TelurAyam, jumlahTelur = 2, potong = 4 };
+        if (kotak != null)
+        {
+            if (kotak.telur != null && kotak.telur.Count > 0)
+            {
+                p.telur = kotak.telur[0];
+                p.jumlahTelur = kotak.telur.Count;
+            }
+            if (kotak.isian != null) foreach (var g in kotak.isian.GroupBy(j => j)) p.isian[g.Key] = g.Count();
+            int potongan = (kotak.potongVertikal + 1) * (kotak.potongHorizontal + 1);
+            if (potongan == 4 || potongan == 6 || potongan == 8) p.potong = potongan;
+        }
+        else p.isian[JenisBahan.DaunBawang] = 1;
+        int harga = d != null ? d.hargaDasar + p.isian.Count * d.tambahanPerIsian : 30000;
+        p.harga = harga;
+
+        string angkaTelur = p.jumlahTelur switch { 1 => "satu", 2 => "dua", 3 => "tiga", 4 => "empat", _ => p.jumlahTelur.ToString() };
+        string jenisTelur = p.telur == JenisBahan.TelurBebek ? "bebek" : "ayam";
+        var isi = p.isian.Keys.Select(j => NamaIsian[(int)j]).ToList();
+        string kalimatIsi = isi.Count == 0 ? "" : " Isinya " + string.Join(" sama ", isi) + ".";
+        string angkaPotong = p.potong == 4 ? "empat" : p.potong == 6 ? "enam" : "delapan";
+        p.kalimat = (kalimat ?? "").Replace("{telur}", $"{angkaTelur} telur {jenisTelur}").Replace("{isi}", kalimatIsi)
+                                   .Replace("{potong}", angkaPotong);
+        return p;
+    }
+
+    static readonly string[] NamaIsian = { "telur ayam", "telur bebek", "ayam", "kornet", "daging sapi", "sosis", "daun bawang" };
+
     string NamaTamu => tamu != null && tamu.Tokoh != null ? tamu.Tokoh.nama : tamuPertama != null ? tamuPertama.nama : "pelanggan";
 
     // ===================== TARGET, SOROT & PENGHALANG =====================
 
     void CariReferensiDapur()
     {
+        if (Telur) { CariReferensiDapurTelur(); return; }
         if (wajan == null) wajan = FindObjectsByType<WajanMasakController>().FirstOrDefault(w => w.TipeWajan == TipeAdonan.AdonanCairManis);
         if (teko == null) teko = FindAnyObjectByType<TekoAdonanController>();
         if (toplesGula == null) toplesGula = FindAnyObjectByType<TaburGulaController>();
@@ -405,6 +586,59 @@ public class TutorialAbahManager : MonoBehaviour
         {
             if (areaKerja == null) areaKerja = CariAnak(DapurManis.I.transform, "AreaKerjaMartabak") ?? CariAnak(DapurManis.I.transform, "Talenan");
             if (tombolKeMeja == null) tombolKeMeja = CariAnak(DapurManis.I.transform, "TombolKeMeja");
+        }
+    }
+
+    void CariReferensiDapurTelur()
+    {
+        if (baki == null) baki = FindAnyObjectByType<BakiAdonan>();
+        if (mangkuk == null) mangkuk = FindAnyObjectByType<MangkukKocok>();
+        if (pengocok == null) pengocok = FindAnyObjectByType<Pengocok>();
+        if (layarKocok == null) layarKocok = FindAnyObjectByType<LayarKocok>();
+        if (botol == null) botol = FindAnyObjectByType<BotolMinyak>();
+        if (wajanTelur.Length == 0 || wajanTelur.Any(w => w == null)) wajanTelur = FindObjectsByType<Wajan>();
+        if (areaPotong == null) areaPotong = FindAnyObjectByType<AreaPotong>();
+        if (pisauTelur == null) pisauTelur = FindAnyObjectByType<Pisau>();
+        if (kotakTelur == null) kotakTelur = FindAnyObjectByType<KotakMartabak>();
+    }
+
+    static RectTransform WadahBahanDari(JenisBahan j)
+    {
+        var w = FindObjectsByType<WadahBahan>().FirstOrDefault(x => x.jenis == j && x.isActiveAndEnabled);
+        return w != null ? (RectTransform)w.transform : null;
+    }
+
+    // Persegi target dapur telur (diloloskan penghalang sekaligus disorot).
+    void TargetTelur(LangkahTutorial l, List<Rect> hasil)
+    {
+        var m = martabakTelur;
+        bool bisaDitunjuk = m != null && !Dipegang(m);
+        switch (l)
+        {
+            case LangkahTutorial.AmbilKulit: Tambah(hasil, baki); break;
+            case LangkahTutorial.MasukkanTelur: Tambah(hasil, WadahBahanDari(JenisBahan.TelurAyam)); Tambah(hasil, mangkuk); break;
+            case LangkahTutorial.MasukkanIsian: Tambah(hasil, WadahBahanDari(isianContoh)); Tambah(hasil, mangkuk); break;
+            case LangkahTutorial.KocokAdonan:
+                if (layarKocok != null && layarKocok.Terbuka) { hasil.Add(new Rect(0f, 0f, Screen.width, Screen.height)); break; }
+                Tambah(hasil, mangkuk); Tambah(hasil, pengocok);
+                break;
+            case LangkahTutorial.TuangMinyak:
+                foreach (var b in FindObjectsByType<BotolMinyak>()) Tambah(hasil, b);
+                break;
+            case LangkahTutorial.TaruhDiWajan:
+                if (bisaDitunjuk) Tambah(hasil, m);
+                foreach (var w in wajanTelur) if (w != null && w.Berminyak) Tambah(hasil, w);
+                if (!wajanTelur.Any(w => w != null && w.Berminyak)) foreach (var w in wajanTelur) Tambah(hasil, w);
+                break;
+            case LangkahTutorial.GorengTelur:
+                { var w = m != null ? m.GetComponentInParent<Wajan>() : null; if (w != null) Tambah(hasil, w); else foreach (var x in wajanTelur) Tambah(hasil, x); }
+                break;
+            case LangkahTutorial.AngkatTelurKeTalenan:
+                if (bisaDitunjuk && DiWajan(m)) Tambah(hasil, m.GetComponentInParent<Wajan>());
+                Tambah(hasil, areaPotong);
+                break;
+            case LangkahTutorial.PotongTelur: Tambah(hasil, pisauTelur); Tambah(hasil, areaPotong); break;
+            case LangkahTutorial.KemasTelur: Tambah(hasil, areaPotong); Tambah(hasil, kotakTelur); break;
         }
     }
 
@@ -424,6 +658,7 @@ public class TutorialAbahManager : MonoBehaviour
     void TargetLolos(LangkahTutorial l, List<Rect> hasil)
     {
         hasil.Clear();
+        if (l >= LangkahTutorial.AmbilKulit) { TargetTelur(l, hasil); return; }
         RectTransform wjn = wajan != null ? wajan.RectWajan : null;
         switch (l)
         {
@@ -453,6 +688,7 @@ public class TutorialAbahManager : MonoBehaviour
     void TargetSorot(LangkahTutorial l, List<Rect> hasil)
     {
         if (l == LangkahTutorial.BalikPapan) { hasil.Clear(); if (pembuka != null) Tambah(hasil, pembuka.Papan); return; }
+        if (l == LangkahTutorial.KocokAdonan && layarKocok != null && layarKocok.Terbuka) { hasil.Clear(); return; }   // layar kocok penuh: tanpa cincin
         TargetLolos(l, hasil);
     }
 
@@ -497,7 +733,7 @@ public class TutorialAbahManager : MonoBehaviour
 
     void LateUpdate()
     {
-        if (!Berjalan) return;
+        if (!jalanku) return;
         if (penghalang != null)
         {
             if (penghalang.Aktif) TargetLolos(langkahAktif, penghalang.lolos);
@@ -556,6 +792,7 @@ public class TutorialAbahManager : MonoBehaviour
 
     void KlikTerhalang(Vector2 layar)
     {
+        if (!jalanku) return;
         if (langkahAktif == LangkahTutorial.BalikPapan && pembuka != null && pembuka.Papan != null
             && Layar(pembuka.Papan).Contains(layar))
         {
@@ -573,7 +810,7 @@ public class TutorialAbahManager : MonoBehaviour
 
     void SaatTekanMerah()
     {
-        if (Berjalan && langkahAktif != LangkahTutorial.None) MulaiReaksi(sequence.reaksiTerlaluCepat, 3.4f);
+        if (jalanku && langkahAktif != LangkahTutorial.None) MulaiReaksi(sequence.reaksiTerlaluCepat, 3.4f);
     }
 
     // ===================== REAKSI & PETUNJUK =====================

@@ -44,6 +44,11 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
     [Tooltip("Gelembung minyak di sekeliling martabak selama digoreng.")]
     [SerializeField] GameObject desis;
 
+    // Tutorial Abah: tekan di zona merah dimaafkan (lihat WajanMasakController.ModeTutorial), tutorial diberi tahu untuk reaksi.
+    public static event System.Action TekanMerah;
+    [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
+    static void ResetStatic() => TekanMerah = null;   // domain reload dimatikan
+
     public bool Berminyak { get; private set; }
     MartabakTelur Isi => GetComponentInChildren<MartabakTelur>();
 
@@ -124,6 +129,8 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
 
         bool kenaHijau = Mathf.Abs(posisi - pusatHijau) <= lebarHijau / 2f;
         bool kenaMerah = !kenaHijau && (posisi < data.lebarMerah || posisi > 1f - data.lebarMerah);
+        bool merahDimaafkan = kenaMerah && WajanMasakController.ModeTutorial;   // tutorial Abah: tidak jadi gosong
+        if (merahDimaafkan) { kenaMerah = false; PesanDapur.Tampil("Sabar... tunggu zona hijau"); TekanMerah?.Invoke(); }
         if (kenaHijau) hijau++;
         if (kenaMerah) m.TandaGosong++;
         DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);

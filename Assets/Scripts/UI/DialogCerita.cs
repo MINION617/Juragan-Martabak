@@ -87,7 +87,7 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
 
     void Selesai()
     {
-        DataPemain.BukaCerita(cerita.id);
+        if (!string.IsNullOrEmpty(cerita.id)) DataPemain.BukaCerita(cerita.id);   // kiriman Bang Udin: tanpa id
         Time.timeScale = 1f;
         gameObject.SetActive(false);
     }

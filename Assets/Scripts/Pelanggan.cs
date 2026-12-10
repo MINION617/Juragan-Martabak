@@ -200,10 +200,19 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         Terima(kotak.Ambil());
     }
 
-    public void Terima(KotakSiap.Martabak m)
+    public void Terima(KotakSiap.Martabak m) => Layani(m, false);
+
+    // Panel developer: pesanan langsung selesai dengan nilai sempurna, tanpa kotak (bayaran & reaksi seperti biasa).
+    public void DevSelesaikan()
+    {
+        if (Menunggu && Pesanan != null) Layani(null, true);
+    }
+
+    void Layani(KotakSiap.Martabak m, bool sempurna)
     {
         Menunggu = false;
-        float nilai = Pesanan.Nilai(m, out string alasan);
+        string alasan = "";
+        float nilai = sempurna ? 1f : Pesanan.Nilai(m, out alasan);
         int skorPersen = Mathf.RoundToInt(Mathf.Clamp01(nilai) * 100f);
         SkorKepuasanTerakhir = skorPersen;
 
