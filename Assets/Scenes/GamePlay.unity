@@ -456,7 +456,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: -392}
+  m_AnchoredPosition: {x: 0, y: -332}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &162152402
@@ -491,7 +491,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 520, y: -392}
+  m_AnchoredPosition: {x: 520, y: -332}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &165190636
@@ -3609,7 +3609,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: 7b4157943e504d91a26a876b0a6cb7e1, type: 2}
   - {fileID: 11400000, guid: 4af52c016394421689a40710ef92b036, type: 2}
   - {fileID: 11400000, guid: 7e064f05a9be45578b128628fd961d4e, type: 2}
-  - {fileID: 11400000, guid: 9b1ec5c376dd41e6827118a244842bdf, type: 2}
   tombolBuat: {fileID: 1950717161}
   labelTombolBuat: {fileID: 1388178665}
 --- !u!114 &1173700532
@@ -3662,7 +3661,7 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -520, y: -392}
+  m_AnchoredPosition: {x: -520, y: -332}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1210692093

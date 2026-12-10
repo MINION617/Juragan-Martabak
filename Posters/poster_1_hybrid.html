@@ -1,0 +1,705 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<title>Poster 1 — Juragan Martabak (Hybrid: Key Art AI + Aset Asli & Layout Cetak)</title>
+<style>
+  @font-face {
+    font-family: 'FredokaBold';
+    src: url('../Assets/Fonts/Fredoka-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+  @font-face {
+    font-family: 'LilitaOne';
+    src: url('../Assets/Fonts/LilitaOne-Regular.ttf') format('truetype');
+    font-weight: 400;
+  }
+  @font-face {
+    font-family: 'RobotoBold';
+    src: url('../Assets/TextMesh Pro/Examples & Extras/Fonts/Roboto-Bold.ttf') format('truetype');
+    font-weight: 700;
+  }
+
+  * {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+  }
+
+  html, body {
+    width: 1240px;
+    height: 1754px;
+    overflow: hidden;
+    background: #2C140A;
+    font-family: 'FredokaBold', 'Segoe UI', sans-serif;
+    color: #3D1C0E;
+  }
+
+  .poster {
+    position: relative;
+    width: 1240px;
+    height: 1754px;
+    background: #FFF7E8;
+    display: flex;
+    flex-direction: column;
+    overflow: hidden;
+  }
+
+  /* Outer subtle gold-cocoa frame */
+  .poster::after {
+    content: "";
+    position: absolute;
+    inset: 0;
+    border: 12px solid #3D1A0D;
+    pointer-events: none;
+    z-index: 50;
+  }
+
+  /* ================= HERO KEY ART SECTION ================= */
+  .hero {
+    position: relative;
+    width: 100%;
+    height: 858px;
+    overflow: hidden;
+    background: #2C150C;
+  }
+
+  .hero-art {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: center 92%;
+  }
+
+  /* Top subtle dark-warm gradient so header & logo pop without washing out characters */
+  .hero-top-scrim {
+    position: absolute;
+    top: 0;
+    left: 0;
+    right: 0;
+    height: 290px;
+    background: linear-gradient(180deg, rgba(42, 16, 7, 0.72) 0%, rgba(42, 16, 7, 0.25) 55%, rgba(42, 16, 7, 0) 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .hero-bottom-scrim {
+    position: absolute;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    height: 135px;
+    background: linear-gradient(0deg, rgba(44, 18, 9, 0.88) 0%, rgba(44, 18, 9, 0.35) 58%, rgba(44, 18, 9, 0) 100%);
+    pointer-events: none;
+    z-index: 3;
+  }
+
+  .top-badge-bar {
+    position: relative;
+    z-index: 10;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 24px 36px 0;
+  }
+
+  .event-pill {
+    background: rgba(56, 22, 10, 0.9);
+    color: #FFE49E;
+    font-size: 16px;
+    letter-spacing: 2px;
+    padding: 8px 22px;
+    border-radius: 999px;
+    border: 2.5px solid #FFD166;
+    text-transform: uppercase;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  .genre-pill {
+    background: #C94230;
+    color: #FFF7E8;
+    font-size: 15px;
+    letter-spacing: 1.2px;
+    padding: 8px 20px;
+    border-radius: 999px;
+    border: 2.5px solid #FFE49E;
+    text-transform: uppercase;
+    box-shadow: 0 5px 14px rgba(0, 0, 0, 0.35);
+  }
+
+  /* Official Game Logo positioned high in sky/roof band so characters stay 100% clear */
+  .hero-logo {
+    position: absolute;
+    top: 16px;
+    left: 52%;
+    transform: translateX(-50%);
+    width: 475px;
+    z-index: 12;
+  }
+
+  .hero-logo img {
+    width: 100%;
+    height: auto;
+    filter:
+      drop-shadow(0 0 22px rgba(255, 224, 140, 0.72))
+      drop-shadow(0 10px 18px rgba(32, 12, 5, 0.7));
+  }
+
+  /* Perfect Grade Stamp */
+  .stamp-badge {
+    position: absolute;
+    bottom: 92px;
+    right: 34px;
+    width: 124px;
+    transform: rotate(10deg);
+    z-index: 12;
+    filter: drop-shadow(0 8px 14px rgba(28, 10, 4, 0.55));
+  }
+
+  /* Bottom Tagline Overlay inside Hero */
+  .hero-tagline-bar {
+    position: absolute;
+    bottom: 22px;
+    left: 36px;
+    right: 36px;
+    z-index: 11;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 18px;
+  }
+
+  .tagline-main {
+    font-family: 'LilitaOne', 'FredokaBold', sans-serif;
+    font-size: 31px;
+    color: #FFF7E4;
+    text-shadow: 0 4px 0 #3D1A0D, 0 8px 18px rgba(0, 0, 0, 0.65);
+    letter-spacing: 0.5px;
+    line-height: 1.15;
+  }
+
+  .tagline-main span {
+    color: #FFD166;
+  }
+
+  /* ================= EDITORIAL SHOWCASE LOWER HALF ================= */
+  .body-panel {
+    position: relative;
+    flex: 1;
+    background:
+      radial-gradient(circle at 92% 18%, rgba(255, 209, 102, 0.22), transparent 36%),
+      linear-gradient(180deg, #FFF7E8 0%, #FDEFD4 100%);
+    border-top: 7px solid #3D1A0D;
+    padding: 24px 36px 20px;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+  }
+
+  .body-panel::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background-image: radial-gradient(rgba(139, 69, 32, 0.07) 1.5px, transparent 1.5px);
+    background-size: 20px 20px;
+    pointer-events: none;
+  }
+
+  /* Top Summary + 4-Step Gameplay Flow */
+  .summary-strip {
+    position: relative;
+    z-index: 2;
+    background: #FFFDF8;
+    border: 4px solid #3D1A0D;
+    border-radius: 20px;
+    padding: 16px 22px;
+    box-shadow: 0 6px 0 rgba(61, 26, 13, 0.16);
+    display: flex;
+    flex-direction: column;
+    gap: 13px;
+  }
+
+  .summary-top {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+  }
+
+  .summary-desc {
+    font-family: 'RobotoBold', sans-serif;
+    font-size: 16px;
+    line-height: 1.46;
+    color: #4D2414;
+    flex: 1;
+  }
+
+  .summary-desc strong {
+    color: #B93827;
+  }
+
+  .flow-row {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 12px;
+    padding-top: 10px;
+    border-top: 2.5px dashed rgba(139, 69, 32, 0.25);
+  }
+
+  .flow-step {
+    background: linear-gradient(180deg, #FFF3D4 0%, #FDE2A6 100%);
+    border: 3px solid #3D1A0D;
+    border-radius: 14px;
+    padding: 9px 12px;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .flow-num {
+    flex-shrink: 0;
+    width: 32px;
+    height: 32px;
+    border-radius: 50%;
+    background: #C94230;
+    color: #FFF8E7;
+    border: 2.5px solid #3D1A0D;
+    font-family: 'LilitaOne', sans-serif;
+    font-size: 18px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .flow-text {
+    font-size: 13.5px;
+    line-height: 1.2;
+    color: #442012;
+  }
+
+  /* 2x2 Feature Cards */
+  .features-header {
+    position: relative;
+    z-index: 2;
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    margin-bottom: -6px;
+  }
+
+  .features-pill {
+    background: #3D1A0D;
+    color: #FFD166;
+    font-family: 'LilitaOne', sans-serif;
+    font-size: 20px;
+    letter-spacing: 1px;
+    padding: 6px 22px;
+    border-radius: 999px;
+    text-transform: uppercase;
+  }
+
+  .features-rule {
+    flex: 1;
+    height: 4px;
+    background: repeating-linear-gradient(90deg, #3D1A0D 0 10px, transparent 10px 18px);
+    opacity: 0.3;
+  }
+
+  .feature-grid {
+    position: relative;
+    z-index: 2;
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 18px;
+    flex: 1;
+  }
+
+  .feature-card {
+    background: #FFFDF8;
+    border: 4px solid #3D1A0D;
+    border-radius: 22px;
+    padding: 20px 22px;
+    box-shadow: 0 7px 0 rgba(61, 26, 13, 0.18);
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .feature-thumb {
+    flex-shrink: 0;
+    width: 148px;
+    height: 148px;
+    border-radius: 22px;
+    border: 3.5px solid #3D1A0D;
+    position: relative;
+    overflow: hidden;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+
+  .feature-thumb.warm {
+    background: radial-gradient(circle at 50% 40%, #FFF2C9 0%, #F7C35F 100%);
+  }
+
+  .feature-thumb.terracotta {
+    background: radial-gradient(circle at 50% 40%, #FFE6D5 0%, #F2A57E 100%);
+  }
+
+  .feature-thumb.sage {
+    background: radial-gradient(circle at 50% 40%, #E7F5E1 0%, #A9D29B 100%);
+  }
+
+  .feature-thumb.sky {
+    background: radial-gradient(circle at 50% 40%, #FFF0D2 0%, #EAB865 100%);
+  }
+
+  /* Custom mini collages inside thumbs */
+  .thumb-manis {
+    position: absolute;
+    width: 92px;
+    top: 8px;
+    left: 6px;
+    filter: drop-shadow(0 4px 5px rgba(55, 22, 8, 0.35));
+  }
+
+  .thumb-telur {
+    position: absolute;
+    width: 78px;
+    bottom: 8px;
+    right: 8px;
+    filter: drop-shadow(0 4px 5px rgba(55, 22, 8, 0.35));
+  }
+
+  .thumb-char-left {
+    position: absolute;
+    height: 112px;
+    bottom: -8px;
+    left: -2px;
+    filter: drop-shadow(0 4px 6px rgba(55, 22, 8, 0.32));
+  }
+
+  .thumb-char-right {
+    position: absolute;
+    height: 108px;
+    bottom: -8px;
+    right: -4px;
+    filter: drop-shadow(0 4px 6px rgba(55, 22, 8, 0.32));
+  }
+
+  .thumb-single {
+    width: 98px;
+    height: 98px;
+    object-fit: contain;
+    filter: drop-shadow(0 5px 6px rgba(55, 22, 8, 0.32));
+  }
+
+  .thumb-star {
+    position: absolute;
+    top: 6px;
+    right: 6px;
+    width: 34px;
+    filter: drop-shadow(0 3px 4px rgba(55, 22, 8, 0.3));
+  }
+
+  .thumb-wajan {
+    position: absolute;
+    width: 112px;
+    bottom: 4px;
+    left: 6px;
+    filter: drop-shadow(0 5px 6px rgba(55, 22, 8, 0.32));
+  }
+
+  .thumb-dekor {
+    position: absolute;
+    width: 74px;
+    top: 6px;
+    right: 6px;
+    filter: drop-shadow(0 4px 5px rgba(55, 22, 8, 0.32));
+  }
+
+  .feature-copy {
+    flex: 1;
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+  }
+
+  .feature-tag {
+    display: inline-block;
+    align-self: flex-start;
+    background: #FDE2A6;
+    color: #8A3315;
+    font-size: 11.5px;
+    letter-spacing: 1px;
+    text-transform: uppercase;
+    padding: 3px 10px;
+    border-radius: 999px;
+    border: 2px solid #D98A2B;
+  }
+
+  .feature-title {
+    font-family: 'LilitaOne', sans-serif;
+    font-size: 24.5px;
+    line-height: 1.12;
+    color: #3D1A0D;
+  }
+
+  .feature-desc {
+    font-family: 'RobotoBold', sans-serif;
+    font-size: 15.4px;
+    line-height: 1.44;
+    color: #5C2E1B;
+  }
+
+  /* ================= FOOTER ================= */
+  .footer {
+    position: relative;
+    z-index: 10;
+    background: linear-gradient(90deg, #3A180B 0%, #4E2312 50%, #3A180B 100%);
+    color: #FFF5E2;
+    padding: 18px 36px;
+    border-top: 6px solid #F6A623;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 24px;
+  }
+
+  .footer-left {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .footer-heading {
+    font-size: 13px;
+    letter-spacing: 1.8px;
+    color: #FFD166;
+    text-transform: uppercase;
+  }
+
+  .spec-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+  }
+
+  .spec-chip {
+    background: rgba(255, 214, 122, 0.14);
+    border: 2px solid #F6A623;
+    color: #FFF2D6;
+    font-size: 13.5px;
+    padding: 4px 13px;
+    border-radius: 999px;
+  }
+
+  .footer-right {
+    display: flex;
+    align-items: center;
+    gap: 20px;
+  }
+
+  .team-card {
+    text-align: right;
+    border-right: 3px solid rgba(255, 209, 102, 0.4);
+    padding-right: 20px;
+  }
+
+  .team-title {
+    font-family: 'LilitaOne', sans-serif;
+    font-size: 20px;
+    color: #FFD166;
+    letter-spacing: 0.6px;
+  }
+
+  .team-names {
+    font-family: 'RobotoBold', sans-serif;
+    font-size: 14px;
+    color: #FCE9C8;
+    margin-top: 3px;
+  }
+
+  .cta-pill {
+    background: linear-gradient(180deg, #FFD166 0%, #F29C2B 100%);
+    color: #3D1A0D;
+    border: 3px solid #FFF7E4;
+    border-radius: 16px;
+    padding: 10px 18px;
+    text-align: center;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.35);
+  }
+
+  .cta-top {
+    font-family: 'LilitaOne', sans-serif;
+    font-size: 18px;
+    line-height: 1.1;
+  }
+
+  .cta-sub {
+    font-family: 'RobotoBold', sans-serif;
+    font-size: 12px;
+    margin-top: 2px;
+  }
+</style>
+</head>
+<body>
+  <div class="poster">
+    <!-- TOP HALF: AI HERO KEY ART + REAL OFFICIAL LOGO -->
+    <section class="hero">
+      <img class="hero-art" src="assets/hero_keyart_hybrid.jpg" alt="Juragan Martabak Key Art" />
+      <div class="hero-top-scrim"></div>
+      <div class="hero-bottom-scrim"></div>
+
+      <div class="top-badge-bar">
+        <div class="event-pill">★ Game Showcase • PGIM Semester 5 ★</div>
+        <div class="genre-pill">2D Cooking Simulation</div>
+      </div>
+
+      <div class="hero-logo">
+        <img src="../Assets/Art/Latar/Gemini_Generated_Image_85gmse85gmse85gm-Photoroom.png" alt="Logo Juragan Martabak" />
+      </div>
+
+      <img class="stamp-badge" src="../Assets/Art/UI/ui_grade_perfect.png" alt="Sempurna" />
+
+      <div class="hero-tagline-bar">
+        <div class="tagline-main">
+          Teruskan Kios Warisan Abah, <span>Taklukkan Rival Pak Kumis!</span>
+        </div>
+      </div>
+    </section>
+
+    <!-- BOTTOM HALF: SHARP PRINT EXHIBITION INFO -->
+    <section class="body-panel">
+      <!-- Synopsis & Gameplay Loop -->
+      <div class="summary-strip">
+        <div class="summary-top">
+          <p class="summary-desc">
+            <strong>Juragan Martabak</strong> menghadirkan serunya mengelola warung martabak kaki lima khas Indonesia.
+            Racik <strong>Martabak Manis</strong> dan <strong>Martabak Telur</strong> dari nol lewat minigame memasak yang taktil,
+            layani pelanggan berkarakter unik dari siang hingga malam, dan bangun kios legendaris di depan kedai sainganmu!
+          </p>
+        </div>
+
+        <div class="flow-row">
+          <div class="flow-step">
+            <div class="flow-num">1</div>
+            <div class="flow-text">Terima Pesanan<br>&amp; Cek Kesabaran</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">2</div>
+            <div class="flow-text">Masak Interaktif<br>&amp; Minigame Zona</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">3</div>
+            <div class="flow-text">Topping, Lipat<br>&amp; Potong Presisi</div>
+          </div>
+          <div class="flow-step">
+            <div class="flow-num">4</div>
+            <div class="flow-text">Kumpul Cuan,<br>Upgrade &amp; Dekor!</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Features Heading -->
+      <div class="features-header">
+        <div class="features-pill">Fitur Utama Game</div>
+        <div class="features-rule"></div>
+      </div>
+
+      <!-- 2x2 Feature Cards -->
+      <div class="feature-grid">
+        <!-- Feature 1 -->
+        <div class="feature-card">
+          <div class="feature-thumb warm">
+            <img class="thumb-manis" src="../Assets/Art/Makanan/martabak_a_matang.png" alt="Martabak Manis" />
+            <img class="thumb-telur" src="../Assets/Art/Gameplay/DapurTelur/Martabak/martabak_25d_matang.png" alt="Martabak Telur" />
+          </div>
+          <div class="feature-copy">
+            <span class="feature-tag">2 Dapur Taktil</span>
+            <div class="feature-title">Dapur Manis &amp; Dapur Telur</div>
+            <p class="feature-desc">
+              Ratakan adonan melingkar, tabur gula saat bersarang, oles mentega &amp; lipat di Dapur Manis —
+              plus kocok adonan telur dan minigame balik sutil di Dapur Telur!
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 2 -->
+        <div class="feature-card">
+          <div class="feature-thumb terracotta">
+            <img class="thumb-char-left" src="../Assets/Art/Karakter/anime/remaja_belanja_05.png" alt="Dinda" />
+            <img class="thumb-char-right" src="../Assets/Art/Karakter/anime/oma_lastri_05.png" alt="Oma Lastri" />
+          </div>
+          <div class="feature-copy">
+            <span class="feature-tag">Karakter Hidup</span>
+            <div class="feature-title">13 Pelanggan Unik &amp; Cerita</div>
+            <p class="feature-desc">
+              Dinda, Oma Lastri, Raka hingga 13 tokoh bergaya anime dengan ekspresi &amp; emote dinamis,
+              cutscene pembuka Pak Kumis, serta tutorial interaktif bersama Abah.
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 3 -->
+        <div class="feature-card">
+          <div class="feature-thumb sky">
+            <img class="thumb-single" src="../Assets/Art/MainMenu/ui_ikon_hpku.png" alt="HP-ku" />
+            <img class="thumb-star" src="../Assets/Art/UI/ui_bintang_isi.png" alt="Bintang" />
+          </div>
+          <div class="feature-copy">
+            <span class="feature-tag">Dual Mode</span>
+            <div class="feature-title">Mode Cerita 10 Hari &amp; Rush</div>
+            <p class="feature-desc">
+              Main santai mengikuti dinamika siang–sore–malam dan riwayat struk harian, atau uji refleks di
+              <strong>Mode Rush</strong> dengan bayaran <strong>3× lipat</strong> untuk membuka topping baru!
+            </p>
+          </div>
+        </div>
+
+        <!-- Feature 4 -->
+        <div class="feature-card">
+          <div class="feature-thumb sage">
+            <img class="thumb-wajan" src="../Assets/Art/Gameplay/DapurTelur/Alat/wajan_emas.png" alt="Wajan Emas" />
+            <img class="thumb-dekor" src="../Assets/Art/MainMenu/ui_ikon_dekorasi.png" alt="Dekorasi" />
+          </div>
+          <div class="feature-copy">
+            <span class="feature-tag">Progresi Warung</span>
+            <div class="feature-title">Upgrade Alat &amp; Atur Dekorasi</div>
+            <p class="feature-desc">
+              Tingkatkan Wajan Besi → Silver → Emas dan Panggangan Manis, lalu geser-tata bebas dekorasi kios
+              (lampu, bendera, radio, papan kapur) untuk bonus kesabaran pelanggan!
+            </p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+      <div class="footer-left">
+        <div class="footer-heading">Spesifikasi Teknis</div>
+        <div class="spec-row">
+          <span class="spec-chip">Unity 6 (URP 2D)</span>
+          <span class="spec-chip">C# Scripting</span>
+          <span class="spec-chip">PC Desktop 16:9</span>
+          <span class="spec-chip">Single-Screen UI</span>
+        </div>
+      </div>
+
+      <div class="footer-right">
+        <div class="team-card">
+          <div class="team-title">PGIM — SEMESTER 5 (2026)</div>
+          <div class="team-names">Tim Pengembang: [Nama Anggota / NIM]</div>
+        </div>
+        <div class="cta-pill">
+          <div class="cta-top">COBA DEMO!</div>
+          <div class="cta-sub">Mainkan Sekarang</div>
+        </div>
+      </div>
+    </footer>
+  </div>
+</body>
+</html>

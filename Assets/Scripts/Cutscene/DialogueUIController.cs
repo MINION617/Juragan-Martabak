@@ -29,6 +29,8 @@ public class DialogueUIController : MonoBehaviour, IPointerClickHandler
     [SerializeField] Image tagNama;
     [SerializeField] TMP_Text teksNama;
     [SerializeField] Image ikonMood;
+    [Tooltip("Ikon mood (!!, ?, dll.) di samping tag nama. Mati = tidak pernah tampil di semua dialog.")]
+    [SerializeField] bool tampilkanIkonMood = false;
     [SerializeField] TMP_Text teksDialog;
     [SerializeField] RectTransform panahLanjut;
     [SerializeField] GayaTokoh[] gaya;
@@ -84,6 +86,7 @@ public class DialogueUIController : MonoBehaviour, IPointerClickHandler
         tombolSkip?.onClick.AddListener(() => { Klik(); SkipDiminta?.Invoke(); });
         tombolTutupLog?.onClick.AddListener(TutupLog);
         if (panelLog != null) panelLog.SetActive(false);
+        if (ikonMood != null && !tampilkanIkonMood) ikonMood.enabled = false;
         SetPanel(0f);
         PerbaruiAuto();
     }
@@ -126,8 +129,8 @@ public class DialogueUIController : MonoBehaviour, IPointerClickHandler
         if (ikonMood != null)
         {
             ikonMood.sprite = baris.moodIcon;
-            ikonMood.enabled = baris.moodIcon != null;
-            StartCoroutine(Letup(ikonMood.rectTransform, 0.3f));
+            ikonMood.enabled = tampilkanIkonMood && baris.moodIcon != null;
+            if (ikonMood.enabled) StartCoroutine(Letup(ikonMood.rectTransform, 0.3f));
         }
         StartCoroutine(Letup(kotak, 0.18f, 0.04f));
         teksDialog.text = baris.dialogueText;

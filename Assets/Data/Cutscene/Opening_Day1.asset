@@ -22,7 +22,7 @@ MonoBehaviour:
     customSfx: {fileID: 0}
     dialogueText: "Walah! Mataku nggak salah lihat, nih? Kios tua ini akhirnya buka lagi?"
     stageAction: 1
-    raut: 0
+    raut: 2
     pejamSetelahBicara: 0
     gerak: 1
   - speaker: 0

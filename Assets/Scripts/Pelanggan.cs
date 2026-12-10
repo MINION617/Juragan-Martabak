@@ -16,6 +16,10 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     [SerializeField] BalonChat balon;
     [Tooltip("Ekor balon menunjuk kepala pelanggan; balon selalu di atas kepala, melebar ke arah luar meja.")]
     [SerializeField] Sprite balonEkorKiri, balonEkorKanan, balonEkorTengah;
+    [Tooltip("Balon gaya baru: jarak tepi balon dari tengah pelanggan (ke samping) dan tinggi tengah balon dari kaki.")]
+    [SerializeField] float jarakBalonSamping = 185f, tinggiBalonSamping = 330f;
+    [Tooltip("Ukuran lencana nilai (BAGUS, dll.) saat menempel di tepi balon.")]
+    [SerializeField] float ukuranLencanaDiBalon = 130f;
     [Header("Kesabaran")]
     [SerializeField] Image wajahKesabaran;
     [SerializeField] TMP_Text persenKesabaran;
@@ -78,17 +82,46 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     {
         float x = transform.parent is RectTransform slot ? slot.anchoredPosition.x : 0f;
         var r = (RectTransform)balon.transform;
-        var img = balon.GetComponent<Image>();
         r.anchorMin = r.anchorMax = new Vector2(0.5f, 1f);
+        if (balon.GayaBaru)
+        {
+            // balon di samping kanan kepala, ekor menunjuk wajah. Pelanggan di slot kanan: balon di kiri
+            // (kalau di kanan keluar layar). Diukur dari tepi bawah-tengah tubuh.
+            bool diKiri = x > 100f;
+            r.anchorMin = r.anchorMax = new Vector2(0.5f, 0f);
+            r.pivot = new Vector2(diKiri ? 1f : 0f, 0.5f);
+            r.anchoredPosition = new Vector2(diKiri ? -jarakBalonSamping : jarakBalonSamping, tinggiBalonSamping);
+            balon.AturEkorSamping(diKiri);
+            return;
+        }
+        var img = balon.GetComponent<Image>();
         if (x < -100f) { img.sprite = balonEkorKanan; r.pivot = new Vector2(1f, 0f); r.anchoredPosition = new Vector2(45f, 90f); }
         else if (x > 100f) { img.sprite = balonEkorKiri; r.pivot = new Vector2(0f, 0f); r.anchoredPosition = new Vector2(-45f, 90f); }
         else { img.sprite = balonEkorTengah; r.pivot = new Vector2(0.5f, 0f); r.anchoredPosition = new Vector2(0f, 90f); }
     }
 
+    // Balon gaya baru: lencana nilai menempel di tepi luar balon (bukan di wajah), ikut muncul & hilang bersama balon.
+    void TempelLencanaKeBalon()
+    {
+        if (!balon.GayaBaru) return;
+        var r = lencanaGrade.rectTransform;
+        var b = (RectTransform)balon.transform;
+        bool keKanan = b.pivot.x < 0.5f;   // balon melebar ke kanan -> lencana di tepi kanan
+        r.SetParent(b, false);
+        r.anchorMin = r.anchorMax = new Vector2(keKanan ? 1f : 0f, 0.5f);
+        r.pivot = new Vector2(0.5f, 0.5f);
+        r.sizeDelta = new Vector2(ukuranLencanaDiBalon, ukuranLencanaDiBalon);
+        r.anchoredPosition = new Vector2(keKanan ? 40f : -40f, 0f);
+        r.localEulerAngles = new Vector3(0f, 0f, keKanan ? -10f : 10f);
+        r.SetAsLastSibling();
+    }
+
     public void Bicara(string teks, Suasana s)
     {
         suasana = s;
-        balon.Tampilkan(teks);
+        // yang sedang bicara digambar paling depan, supaya balonnya tidak tertutup pelanggan sebelahnya
+        if (balon.GayaBaru && transform.parent != null) transform.parent.SetAsLastSibling();
+        balon.Tampilkan(teks, Tokoh != null ? Tokoh.nama : null);
     }
 
     void Update()
@@ -207,6 +240,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
 
         lencanaGrade.sprite = grade == Grade.Sempurna ? gradeSempurna : grade == Grade.Bagus ? gradeBagus : grade == Grade.Cukup ? gradeCukup : gradeGagal;
         lencanaGrade.gameObject.SetActive(true);
+        TempelLencanaKeBalon();
         if (GameModeManager.IsRushMode) TampilUang(bayar, grade <= Grade.Bagus ? " (3x!)" : $" ({skorPersen}%)");
         else
         {

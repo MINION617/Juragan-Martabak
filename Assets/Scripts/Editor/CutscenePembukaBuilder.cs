@@ -32,7 +32,7 @@ public static class CutscenePembukaBuilder
 
     static readonly B[] Naskah =
     {
-        new B(Speaker.PakKumis, "Surprised", "shock", RautCutscene.Tenang, GerakCutscene.Kaget, false, StageAction.EnterFromRight,
+        new B(Speaker.PakKumis, "Surprised", "shock", RautCutscene.Kesal, GerakCutscene.Kaget, false, StageAction.EnterFromRight,
             "Walah! Mataku nggak salah lihat, nih? Kios tua ini akhirnya buka lagi?"),
         new B(Speaker.PakKumis, "Smug_Mustache", "smug", RautCutscene.Senang, GerakCutscene.Angguk, true, StageAction.None,
             "Oh, jadi kamu anak muda yang nerusin kios Abah? Kenalin, aku Pak Kumis dari seberang jalan."),
@@ -72,7 +72,7 @@ public static class CutscenePembukaBuilder
             speaker = b.s,
             speakerDisplayName = b.s == Speaker.PakKumis ? "Pak Kumis" : "Abah",
             animationTrigger = b.trig,
-            moodIcon = AssetDatabase.LoadAssetAtPath<Sprite>(Seni + "mood_" + b.mood + ".png"),
+            moodIcon = string.IsNullOrEmpty(b.mood) ? null : AssetDatabase.LoadAssetAtPath<Sprite>(Seni + "mood_" + b.mood + ".png"),   // null = tanpa ikon
             dialogueText = b.teks,
             stageAction = b.aksi,
             raut = b.raut,
