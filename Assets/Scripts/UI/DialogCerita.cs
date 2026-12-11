@@ -64,6 +64,7 @@ public class DialogCerita : MonoBehaviour
                 speakerDisplayName = pemain ? "Kamu" : namaTokoh,
                 dialogueText = pemain ? b.Substring(1).TrimStart() : b
             };
+            DataSuara.Putar(Suara.DialogBaris);
             yield return layar.Tampilkan(l, ya => bicara = ya && !pemain);
         }
         yield return layar.Hilang();
