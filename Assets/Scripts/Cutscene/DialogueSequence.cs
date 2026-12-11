@@ -5,7 +5,7 @@ using UnityEngine;
 // Data cutscene dialog (mis. pembuka Hari 1). Dibuat otomatis lewat menu
 // "Juragan Martabak/Generate Opening Dialogue Asset", lalu bebas diedit di Inspector.
 
-public enum Speaker { PakKumis, Abah }
+public enum Speaker { PakKumis, Abah, Pelanggan, Pemain }   // Pelanggan/Pemain: warna tag nama di DialogCerita
 
 // Masuk dijalankan SEBELUM baris tampil; keluar dijalankan SETELAH baris ditutup.
 public enum StageAction { None, EnterFromRight, ExitToRight, EnterFromLeft, ExitToLeft }

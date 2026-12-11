@@ -1,0 +1,28 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42127c21bd40b5149a974762cad96dd7, type: 3}
+  m_Name: Event_H10
+  m_EditorClassIdentifier: Assembly-CSharp::DataCerita
+  id: EventH10
+  judul: Festival Kuliner Kampung
+  thumbnail: {fileID: 21300000, guid: 487efa69598c412a83255012b207d9ff, type: 3}
+  hari: 10
+  tokoh: {fileID: 11400000, guid: 9b1ec5c376dd41e6827118a244842bdf, type: 2}
+  potret: []
+  dialog:
+  - "Nak! Hari ini Abah datang bukan sebagai guru, tapi sebagai pembeli pertamamu di hari festival."
+  - "Juri festival itu warga yang mampir hari ini. Layani mereka sebaik-baiknya, ya."
+  - "> Siap, Bah! Kemarin Pak Kumis cerita, katanya Abah yang dulu mengajari dia bikin adonan."
+  - "...Si Kumis cerita begitu? Hehe. Dulu kami sama-sama keras kepala. Nanti malam Abah yang menyapa dia duluan."
+  - "Kamu sudah bikin kios ini hidup lagi. Mulai hari ini, kamu benar-benar Juragan Martabak."
+  - "> Makasih, Bah. Semua ini berkat Abah."
+  - "Nah, sekarang Abah pesan satu. Bikin yang paling enak, ya, Juragan!"

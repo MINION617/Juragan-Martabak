@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: b1f65b44b8374506808c7a74e1e79dc1, type: 3}
   kedipSenang: {fileID: 21300000, guid: 6079f9c7e5d8414db0dcf9b024e84599, type: 3}
   kedipKesal: {fileID: 21300000, guid: 5bb86722ade84cac88ead943033f82f4, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Yo, Juragan! Raka. Baru selesai main sama teman, lapar banget.\n> Main game sampai sore, ya?\nHehe, ketahuan. Pokoknya butuh asupan martabak!"
+  - dariHari: 1
+    isi: "Bikin martabak tuh kayak main game ritme, ya. Tekan pas di zona hijau!\n> Persis! Telat dikit langsung gosong."
+  - dariHari: 4
+    isi: "Juragan, kalau ada topping baru, kabarin aku. Aku pengin coba semua kombinasi.\n> Siap, kolektor topping!"
+  - dariHari: 7
+    isi: "Martabak telur bebek? Wah, itu kayak item langka. Harus dapet!\n> Stoknya terbatas, jadi cepetan pesan."
+  - dariHari: 8
+    isi: "Aku daftar jadi juri festival. Tenang, aku jujur, kok. Tapi kalau martabaknya enak, ya, nilainya tinggi.\n> Adil banget. Aku suka."

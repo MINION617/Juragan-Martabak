@@ -345,7 +345,7 @@ public class TutorialAbahManager : MonoBehaviour
                     {
                         StartCoroutine(PudarPetunjuk(0f));
                         if (stage.Tampil(Speaker.Abah)) yield return stage.Keluar(Speaker.Abah, true);
-                        dialogCerita.Putar(ceritaTamu);
+                        dialogCerita.Putar(ceritaTamu, false, tamu != null ? tamu : null);
                         yield return null;
                         while (dialogCerita.Tampil) yield return null;
                     }

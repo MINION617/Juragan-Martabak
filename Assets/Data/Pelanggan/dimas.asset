@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 5c5d45770e4b4eb596e05e754b212d8c, type: 3}
   kedipSenang: {fileID: 21300000, guid: a30d24a90b274d189cfd316c15ad8eab, type: 3}
   kedipKesal: {fileID: 21300000, guid: 0d1e998f02d34ef5839daaff2f2b25c0, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Selamat sore. Dimas, mahasiswa kimia. Aku tertarik dengan reaksi Maillard pada kerak martabakmu.\n> Reaksi... apa?\nIntinya, keraknya cokelat dan wangi. Itu sains!"
+  - dariHari: 2
+    isi: "Rasio adonan dan telurnya pas sekali. Kamu menimbang, atau pakai perasaan?\n> Perasaan, warisan Abah."
+  - dariHari: 5
+    isi: "Aku hitung, antreanmu naik tiga kali lipat sejak video viral. Grafiknya cantik.\n> Kamu sampai bikin grafik?"
+  - dariHari: 8
+    isi: "Untuk festival, aku sarankan suhu wajan stabil. Jangan sampai ada tanda gosong.\n> Siap, Profesor Dimas."
+  - dariHari: 9
+    isi: "Aku tidak bisa memprediksi pemenangnya. Datanya terlalu seimbang. Seru!\n> Berarti tinggal usaha, ya."

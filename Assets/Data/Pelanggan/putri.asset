@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: d193700fef054703ab7b1bfcba6fda3b, type: 3}
   kedipSenang: {fileID: 21300000, guid: 93a5c89b6de445d6b943b293095b5307, type: 3}
   kedipKesal: {fileID: 21300000, guid: 8b323a5cdfb44d2399e26868e96a707a, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Halo! Aku Putri. Aku suka gambar, dan bentuk martabak di papan itu lucu banget.\n> Makasih! Nanti gambarin kios ini, ya."
+  - dariHari: 3
+    isi: "Aku bikin sketsa kiosmu dari seberang jalan. Pak Kumis lihat, terus pura-pura nggak lihat, hihi.\n> Hahaha, dia memang begitu."
+  - dariHari: 4
+    isi: "Kiosmu makin cantik. Kalau tambah dekorasi lagi, aku mau gambar ulang!\n> Siap, aku cari dekorasi baru di Toko."
+  - dariHari: 6
+    isi: "Kata Oma Lastri, dulu ada papan nama 'Dua Sekawan'. Aku mau coba gambar ulang dari ceritanya.\n> Wah, aku pengin lihat hasilnya!"
+  - dariHari: 9
+    isi: "Ini poster festival buatanku. Ada gambar dua wajan yang saling bersulang.\n> Cocok banget sama ceritanya, Putri."

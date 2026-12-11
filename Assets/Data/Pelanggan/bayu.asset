@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: bcf910278f1d47b39ab6321a1a817c56, type: 3}
   kedipSenang: {fileID: 21300000, guid: 7d493ee81b1e4fbf9a0536be3a97ff4e, type: 3}
   kedipKesal: {fileID: 21300000, guid: c08e2f27bbaa4b96a5333541a2a180bc, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Permisi, Juragan. Bayu, dari desa sebelah. Lagi antar telur ke pasar.\n> Wah, jauh juga. Istirahat dulu di sini."
+  - dariHari: 3
+    isi: "Bebek-bebek di kandang Bapak lagi rajin. Kalau nanti butuh telur, bilang aku.\n> Wah, aku catat, ya, Bayu."
+  - dariHari: 7
+    isi: "Telur bebeknya sudah sampai, kan? Kata Bang Udin, kiosmu yang paling cepat bayar.\n> Sudah, segar semua. Makasih, Bayu!"
+  - dariHari: 8
+    isi: "Bapakku mau datang ke festival. Katanya mau lihat martabak yang pakai telur bebek kami.\n> Wah, aku harus bikin yang paling bagus!"
+  - dariHari: 10
+    isi: "Satu kampungku ikut ke festival. Semua pakai baju yang sama, kayak suporter bola!\n> Hahaha, makasih dukungannya!"

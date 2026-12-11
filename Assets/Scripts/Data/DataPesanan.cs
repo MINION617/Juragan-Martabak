@@ -7,6 +7,10 @@ public class DataPesanan : ScriptableObject
     [Header("Kedatangan")]
     [Tooltip("Mode Rush: jumlah pelanggan maksimal di meja sekaligus.")]
     [Min(1)] public int maksPelanggan = 3;
+    [Tooltip("Mode Rush: pelanggan maksimal di meja untuk Rush Hari awal (sebelum hariRushMaksPenuh).")]
+    [Min(1)] public int maksPelangganRushAwal = 2;
+    [Tooltip("Mode Rush: mulai Rush Hari ini, pelanggan di meja bisa sampai maksPelanggan.")]
+    [Min(1)] public int hariRushMaksPenuh = 5;
     [Tooltip("Mode santai: jumlah pelanggan di meja sekaligus (1 = satu per satu, yang berikut datang setelah yang ini pergi).")]
     [Min(1)] public int maksPelangganSantai = 1;
     [Tooltip("Mode santai: jeda acak (detik) setelah pelanggan sebelumnya pergi sampai pelanggan berikutnya datang.")]

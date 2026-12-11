@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 7615f537ef9c4347ba384e570e3f0c5f, type: 3}
   kedipSenang: {fileID: 21300000, guid: 515288b92c334600a1f2e0f9d3fdbdd7, type: 3}
   kedipKesal: {fileID: 21300000, guid: ca0bcb5a4f1d4fd6909b57529f12d641, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Hah... hah... Salsa! Habis lari sore. Butuh energi!\n> Duduk dulu, Salsa. Atur napas."
+  - dariHari: 1
+    isi: "Kata pelatihku, habis olahraga harus makan yang bergizi. Martabak telur kan ada telurnya. Bergizi, dong!\n> Logika yang... boleh juga."
+  - dariHari: 4
+    isi: "Kornet! Protein! Pelatihku pasti setuju.\n> Asal larinya tetap rajin, ya."
+  - dariHari: 8
+    isi: "Festival nanti ada lomba lari karung juga. Aku ikut dua-duanya: lari sama makan martabak!\n> Jangan kebalik urutannya, ya."
+  - dariHari: 10
+    isi: "Aku menang lari karung! Hadiahnya kupakai buat beli martabakmu.\n> Selamat, juara! Ini traktiran spesial."

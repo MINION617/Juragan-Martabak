@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 6f5920dbf3894f5a856f48558622c527, type: 3}
   kedipSenang: {fileID: 21300000, guid: 3192b60b3d6440ca92ded68bdbb0b3e1, type: 3}
   kedipKesal: {fileID: 21300000, guid: 0942c3ac607043d694d40c534ac13e66, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Sore, Juragan. Aku Sari, yang punya warung kelontong di ujung gang.\n> Salam kenal, Mbak Sari! Butuh apa-apa, aku belanja di warungmu, deh.\nNah, gitu dong. Sesama pedagang harus saling bantu."
+  - dariHari: 2
+    isi: "Tadi Bang Udin cerita, katanya dia sekarang jadi kurir kios ini. Rajin, ya, anak itu.\n> Iya, Mbak. Belanjaan Toko diantar dia semua."
+  - dariHari: 5
+    isi: "Ibu-ibu arisan pada nanya, martabak yang viral itu yang mana. Aku bilang, ya yang ini!\n> Makasih udah promosiin, Mbak!"
+  - dariHari: 6
+    isi: "Oma Lastri sudah cerita soal Dua Sekawan? Dulu aku masih kecil, tapi aku ingat antreannya panjang sekali.\n> Semoga kios ini bisa ramai kayak dulu lagi, Mbak."
+  - dariHari: 9
+    isi: "Kata orang, Pak Kumis tadi pagi bersihin wajannya sampai mengilap. Serius dia buat festival!\n> Aku juga nggak mau kalah serius!"

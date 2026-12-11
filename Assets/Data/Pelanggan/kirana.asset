@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 9ab189d25b9f46afb7b1507b11493413, type: 3}
   kedipSenang: {fileID: 21300000, guid: 73398d10b5a44474bb40b2710a1b3a5b, type: 3}
   kedipKesal: {fileID: 21300000, guid: 0c42da144e704eb89b7c49909ce3a5d1, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Hai. Kirana. Aku cuma lewat, tapi baunya nggak bisa diabaikan.\n> Itu jebakan paling ampuh di kios ini."
+  - dariHari: 2
+    isi: "Aku kerja jaga malam. Martabak itu sarapan versi aku, hehe.\n> Pagi buat kamu, sore buat aku. Pas!"
+  - dariHari: 5
+    isi: "Pas antre tadi, orang di belakangku bilang dia datang dari kota gara-gara video viral itu.\n> Serius? Jauh juga, ya."
+  - dariHari: 7
+    isi: "Bayu itu teman SMA-ku. Bebeknya galak-galak, tapi telurnya juara.\n> Pantas martabak telur bebeknya gurih banget."
+  - dariHari: 10
+    isi: "Hari ini aku izin dari kerja. Nggak mau ketinggalan festival.\n> Wah, demi festival! Terima kasih, Kirana."

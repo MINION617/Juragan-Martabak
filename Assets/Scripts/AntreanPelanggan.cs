@@ -29,6 +29,7 @@ public class AntreanPelanggan : MonoBehaviour
 
     Pelanggan[] isi;
     float tunggu;
+    DataPelanggan terakhir;   // tokoh yang datang terakhir: tidak datang lagi berturut-turut
 
     void Awake()
     {
@@ -155,15 +156,14 @@ public class AntreanPelanggan : MonoBehaviour
         }
     }
 
-    // Rush: slot kosong pertama (maks data.maksPelanggan). Santai: maks data.maksPelangganSantai, mulai dari slot tengah.
+    // Rush: slot kosong pertama (maks 2 pelanggan di Rush Hari awal, lalu data.maksPelanggan).
+    // Santai: maks data.maksPelangganSantai, mulai dari slot tengah.
     int SlotKosong(bool rush)
     {
-        if (rush)
-        {
-            int k = System.Array.IndexOf(isi, null);
-            return k < data.maksPelanggan ? k : -1;
-        }
-        if (isi.Count(p => p != null) >= data.maksPelangganSantai) return -1;
+        int maks = !rush ? data.maksPelangganSantai
+            : GameModeManager.HariRush < data.hariRushMaksPenuh ? data.maksPelangganRushAwal : data.maksPelanggan;
+        if (isi.Count(p => p != null) >= Mathf.Min(maks, isi.Length)) return -1;
+        if (rush) return System.Array.IndexOf(isi, null);
         int tengah = isi.Length / 2;
         if (isi[tengah] == null) return tengah;
         return System.Array.IndexOf(isi, null);
@@ -185,10 +185,16 @@ public class AntreanPelanggan : MonoBehaviour
     void Datangkan(int i)
     {
         // tokoh yang sedang ada di meja tidak muncul dua kali
-        var pilihan = tokoh.Where(t => !isi.Any(p => p != null && p.Tokoh == t)).ToArray();
+        var pilihan = tokoh.Where(t => t != terakhir && !isi.Any(p => p != null && p.Tokoh == t)).ToArray();
         if (pilihan.Length == 0) pilihan = tokoh;
+        bool cerita = !GameModeManager.IsRushMode;
+        // mode cerita: tokoh event hari ini (belum dilihat) datang lebih dulu, ceritanya jadi obrolan sebelum pesan
+        var ev = cerita ? DataCerita.Semua.FirstOrDefault(c => c.hari == DataPemain.HariIni && c.tokoh != null
+                                                               && !DataPemain.CeritaTerbuka(c.id) && !isi.Any(p => p != null && p.Tokoh == c.tokoh)) : null;
+        var t = ev != null ? ev.tokoh : pilihan[Random.Range(0, pilihan.Length)];
+        terakhir = t;
         var p = Instantiate(prefab, slot[i], false);
         isi[i] = p;
-        p.Mulai(Pesanan.Acak(data), data, pilihan[Random.Range(0, pilihan.Length)], pergi => isi[i] = null);
+        p.Mulai(Pesanan.Acak(data), data, t, pergi => isi[i] = null, cerita, ev);
     }
 }

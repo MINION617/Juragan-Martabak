@@ -163,7 +163,7 @@ public class DevPanel : MonoBehaviour
         string mode = GameModeManager.IsRushMode ? $"<color=#ff8a65>Rush Hari {GameModeManager.HariRush}</color>" : "Santai";
 
         GUILayout.Label($"Scene: <b>{SceneManager.GetActiveScene().name}</b>   Mode: <b>{mode}</b>", label);
-        GUILayout.Label($"Hari: <b>{DataPemain.HariIni}</b> (terbuka {DataPemain.HariTerbuka}, Rush {DataPemain.RushTerbuka})" +
+        GUILayout.Label($"Hari: <b>{DataPemain.HariIni}</b> (terbuka {DataPemain.HariTerbuka}{(DataPemain.HariTertahan ? ", syarat belum lengkap" : "")}, Rush {DataPemain.RushTerbuka})" +
                         (jam != null ? $"   Jam: <b>{jam.GameHour:0.0}</b>{(jam.IsOpen ? "" : " (tutup)")}" : ""), label);
         GUILayout.Label($"Uang: <b>Rp {HudUang.FormatAngka(DataPemain.Uang)}</b>   timeScale: <b>{Time.timeScale:0.##}x</b>", label);
 
@@ -218,6 +218,8 @@ public class DevPanel : MonoBehaviour
             var rush = FindAnyObjectByType<PilihHariUI>();   // kalau aplikasi Mode Rush sedang terbuka, segarkan kartunya
             if (rush != null) rush.Buka();
         }
+        if (DataPemain.HariTertahan && GUILayout.Button($"Lengkapi syarat Hari {DataPemain.HariTerbuka} (Rush + barang)", tombol))
+            DataPemain.DevLengkapiSyarat();
         if (GUILayout.Button("Ke Menu Pagi", tombol))
         {
             Time.timeScale = 1f;

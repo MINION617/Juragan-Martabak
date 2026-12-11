@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 2820308e01304557b2121587f1546778, type: 3}
   kedipSenang: {fileID: 21300000, guid: 84a6e40048e7492da1115d4ce3022c4b, type: 3}
   kedipKesal: {fileID: 21300000, guid: 00a53d9c3dec46869aba8b18060a6a3f, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Oma senang sekali lampu kios ini menyala lagi, Nak.\n> Oma sering ke sini dulu, ya?\nHampir tiap sore. Abahmu selalu kasih kerak paling renyah buat Oma."
+  - dariHari: 2
+    isi: "Abahmu sehat, Nak? Sampaikan salam Oma. Bilang, Oma masih ingat utang martabaknya, hihi.\n> Nanti aku sampaikan, Oma."
+  - dariHari: 4
+    isi: "Gerakan tanganmu waktu meratakan adonan mirip sekali sama Abahmu dulu.\n> Abah yang ngajarin, Oma."
+  - dariHari: 7
+    isi: "Si Kumis tadi menyapa Oma di pasar. Katanya kiosmu 'lumayan'. Itu pujian besar dari dia, Nak.\n> Hehe, aku anggap pujian, deh."
+  - dariHari: 9
+    isi: "Besok festival. Oma sudah pesan kursi paling depan.\n> Kursi Oma aku jagain, deh."
