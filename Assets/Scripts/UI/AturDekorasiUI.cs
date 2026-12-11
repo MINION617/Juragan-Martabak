@@ -10,6 +10,8 @@ using UnityEngine.UI;
 // untuk memindahkan. Simpan = posisi & daftar terpasang masuk DataPemain lalu kembali ke Main Menu;
 // DekorasiMeja di GamePlay memakainya. Dekorasi yang baru dibeli di Toko belum terpasang.
 // Kotak "Zona*" menandai HUD GamePlay (jam, uang, tombol dapur) supaya dekorasi tidak diletakkan di bawahnya.
+// Tab lokasi (Toko / Dapur Telur / Dapur Manis): tiap lokasi punya pratinjau sendiri; kartu menu hanya menampilkan
+// dekorasi lokasi yang sedang dibuka (DataItemToko.lokasi). Dekorasi dapur dipakai DekorasiMeja di scene dapur.
 public class AturDekorasiUI : MonoBehaviour
 {
     [Serializable]
@@ -20,6 +22,14 @@ public class AturDekorasiUI : MonoBehaviour
     }
 
     [SerializeField] RectTransform pratinjau;
+
+    [Header("Tab lokasi (urutan = LokasiStasiun: MejaDepan, DapurTelur, DapurManis)")]
+    [Tooltip("Pratinjau tiap lokasi. Elemen 0 kosong = pakai 'pratinjau'.")]
+    [SerializeField] RectTransform[] pratinjauLokasi;
+    [SerializeField] Button[] tombolTab;
+    [SerializeField] Color warnaTabAktif = Color.white, warnaTabPasif = new Color(0.72f, 0.66f, 0.6f);
+    [SerializeField] string[] judulMenuLokasi = { "Dekorasi Toko", "Dekorasi Dapur Telur", "Dekorasi Dapur Manis" };
+    [SerializeField] TMP_Text judulMenu;
     [SerializeField] Entri[] dekor;
     [SerializeField] Button tombolSimpan, tombolAturUlang, tombolKembali;
     [SerializeField] TMP_Text petunjuk;
@@ -37,6 +47,7 @@ public class AturDekorasiUI : MonoBehaviour
     [SerializeField] TransisiDekorasi transisi;
 
     Vector2[] posisiAwal;
+    int tabAktif;
     readonly HashSet<string> terpasang = new HashSet<string>();
     readonly List<(Entri e, Button kartu)> kartu = new List<(Entri, Button)>();
 
@@ -49,7 +60,7 @@ public class AturDekorasiUI : MonoBehaviour
             posisiAwal[i] = e.objek.anchoredPosition;
             var g = e.objek.GetComponent<DekorGeser>();
             if (g == null) g = e.objek.gameObject.AddComponent<DekorGeser>();
-            g.Siapkan(pratinjau);
+            g.Siapkan(PratinjauUntuk((int)e.item.lokasi));
             g.Dilepas = _ => DataSuara.Putar(Suara.AmbilBahan);
             e.objek.GetComponent<Image>().raycastTarget = true;   // supaya bisa diseret
             if (DataPemain.AmbilPosisiDekor(e.item.id, out var p)) e.objek.anchoredPosition = p;
@@ -58,7 +69,42 @@ public class AturDekorasiUI : MonoBehaviour
         tombolSimpan.onClick.AddListener(Simpan);
         tombolAturUlang.onClick.AddListener(AturUlang);
         tombolKembali.onClick.AddListener(Kembali);
+        if (tombolTab != null)
+            for (int i = 0; i < tombolTab.Length; i++)
+            {
+                if (tombolTab[i] == null) continue;
+                int t = i;
+                tombolTab[i].onClick.AddListener(() => { if (t != tabAktif) DataSuara.Putar(Suara.AmbilBahan); BukaTab(t); });
+            }
         BuatMenu();
+        BukaTab(0);
+    }
+
+    RectTransform PratinjauUntuk(int lokasi)
+    {
+        if (pratinjauLokasi != null && lokasi > 0 && lokasi < pratinjauLokasi.Length && pratinjauLokasi[lokasi] != null)
+            return pratinjauLokasi[lokasi];
+        return pratinjau;
+    }
+
+    void BukaTab(int t)
+    {
+        tabAktif = t;
+        int jumlahTab = Mathf.Max(1, pratinjauLokasi != null ? pratinjauLokasi.Length : 1);
+        for (int i = 0; i < jumlahTab; i++)
+        {
+            var p = PratinjauUntuk(i);
+            if (p != null) p.gameObject.SetActive(false);
+        }
+        PratinjauUntuk(t).gameObject.SetActive(true);
+        if (tombolTab != null)
+            for (int i = 0; i < tombolTab.Length; i++)
+                if (tombolTab[i] != null)
+                {
+                    tombolTab[i].image.color = i == t ? warnaTabAktif : warnaTabPasif;
+                    tombolTab[i].transform.localScale = Vector3.one * (i == t ? 1.06f : 1f);
+                }
+        if (judulMenu != null && judulMenuLokasi != null && t < judulMenuLokasi.Length) judulMenu.text = judulMenuLokasi[t];
         Perbarui();
     }
 
@@ -101,8 +147,12 @@ public class AturDekorasiUI : MonoBehaviour
     void Perbarui()
     {
         foreach (var e in dekor) e.objek.gameObject.SetActive(terpasang.Contains(e.item.id));
+        int adaDiTab = 0;
         foreach (var (e, k) in kartu)
         {
+            bool diTab = (int)e.item.lokasi == tabAktif;
+            k.gameObject.SetActive(diTab);
+            if (diTab) adaDiTab++;
             bool aktif = terpasang.Contains(e.item.id);
             var status = k.transform.Find("Status").GetComponent<TMP_Text>();
             status.text = aktif ? "Terpasang" : "Ketuk untuk pasang";
@@ -111,9 +161,10 @@ public class AturDekorasiUI : MonoBehaviour
             if (cg == null) cg = k.gameObject.AddComponent<CanvasGroup>();
             cg.alpha = aktif ? 1f : alfaKartuDisimpan;
         }
+        if (teksKosong != null) teksKosong.gameObject.SetActive(adaDiTab == 0);
         if (petunjuk != null)
-            petunjuk.text = kartu.Count == 0
-                ? "Belum punya dekorasi. Beli dulu di Toko."
+            petunjuk.text = adaDiTab == 0
+                ? "Belum punya dekorasi untuk tempat ini. Beli dulu di Toko."
                 : "Ketuk kartu di bawah untuk pasang / lepas, seret dekorasi untuk memindahkan.";
     }
 

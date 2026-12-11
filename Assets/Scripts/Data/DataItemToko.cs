@@ -21,6 +21,8 @@ public class DataItemToko : ScriptableObject
     public int rushSyarat;
     public bool dimilikiAwal;   // topping gratis sejak awal
     public string slot;         // dekorasi: barang ber-slot sama saling menggantikan (mis. "BumbuMeja"); kosong = tampil begitu dimiliki
+    [Tooltip("Dekorasi: dipasang di mana (tab di scene Atur Dekorasi). Barang lain abaikan.")]
+    public LokasiStasiun lokasi;   // MejaDepan (bawaan) / DapurTelur / DapurManis
 
     const int KenaikanHargaDekorasi = 30000;
 
