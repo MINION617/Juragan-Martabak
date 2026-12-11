@@ -144,7 +144,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::AudioManager
   bgmSource: {fileID: 5805010985735710338}
-  bgmGameplay: {fileID: 8300000, guid: 06a002dcf11be10409e664b7f07efe2c, type: 3}
+  bgmGameplay: {fileID: 8300000, guid: 7353eeda813d694488cd0d87b83a9513, type: 3}
+  bgmRush: {fileID: 8300000, guid: 3d485f7ed9964d5429ced249f992a33a, type: 3}
   volumeDasarBgm: 0.4
   sfxSource: {fileID: 8216918533434359120}
   sfxButtonClick: {fileID: 8300000, guid: eb0806a12c4439746b71d5420bfd3779, type: 3}

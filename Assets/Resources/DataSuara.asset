@@ -15,105 +15,172 @@ MonoBehaviour:
   slot:
   - nama: PelangganDatang
     fileDisarankan: sfx_pelanggan_datang (lonceng pintu kecil)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: f92e5ad9ecbac80171541cba5e726841, type: 3}
     volume: 0.8
   - nama: PelangganKabur
     fileDisarankan: sfx_pelanggan_kabur (dengusan kesal / langkah pergi)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 983ae33fa1505ff211d18fe9344caf32, type: 3}
     volume: 0.8
   - nama: Bayar
     fileDisarankan: sfx_bayar (ka-ching kasir + koin)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 3f340660c8ffcb9bc1b78a45e1d64281, type: 3}
+    volume: 0.85
   - nama: PelangganKecewa
     fileDisarankan: sfx_pelanggan_kecewa (hmph)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: e3718f4bafa0cdf0470c02370e4f9f7f, type: 3}
     volume: 0.8
   - nama: UangKurang
     fileDisarankan: sfx_uang_kurang (bunyi tolak pendek)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: a4e48adbf86fa80e47c642e9506c4d7d, type: 3}
+    volume: 0.75
   - nama: AmbilBahan
     fileDisarankan: sfx_ambil_bahan (pop kecil)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: d1c81ede814cf3cb3eb2302de0b55089, type: 3}
+    - {fileID: 8300000, guid: 5c4bc31505fbef73b5d5f949120f4818, type: 3}
+    - {fileID: 8300000, guid: 6a9c717bf1daf11ed7b4bc05c12bd1e5, type: 3}
+    volume: 0.75
   - nama: AmbilKulit
     fileDisarankan: sfx_ambil_kulit (adonan ditepuk)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: f38e2ca195b8e8bc23f86a393a3b9d3d, type: 3}
     volume: 0.8
   - nama: BahanMasukMangkuk
     fileDisarankan: sfx_bahan_masuk (plop)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 4a705a5f866eadc178a4509898ab4994, type: 3}
+    - {fileID: 8300000, guid: e847750972c4164df786b38786cefb85, type: 3}
+    - {fileID: 8300000, guid: 468f4c220a43a1431fa2e888532cbe5b, type: 3}
     volume: 0.8
   - nama: TelurPecah
     fileDisarankan: sfx_telur_pecah (krak)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 18db044f70dcedac7b18adf987bfb426, type: 3}
+    volume: 0.85
   - nama: GumpalanPecah
     fileDisarankan: sfx_gumpalan_pecah (squish)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 92060cfa3093f47f57e8d318983bfbde, type: 3}
+    - {fileID: 8300000, guid: fcfdf8196229ed327b20535482068b1b, type: 3}
+    - {fileID: 8300000, guid: 62bf7019a3849539da45cde388d9dba7, type: 3}
     volume: 0.8
   - nama: AdonanRata
     fileDisarankan: sfx_adonan_rata (ting! ceria)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: b7b93404ea887e2f3e912ed081f2f24f, type: 3}
+    volume: 0.85
   - nama: Tuang
     fileDisarankan: sfx_tuang (aliran adonan kental)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: b9f23f46c86319f0ffae606c1e3a2959, type: 3}
     volume: 0.8
   - nama: Minyak
     fileDisarankan: sfx_minyak (desis minyak)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 691daf8a8702fb23b8f7f6bcc3f6fe53, type: 3}
     volume: 0.8
   - nama: GorengPas
     fileDisarankan: sfx_goreng_pas (desis + ting)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: fa8ea6f612399b2084684b94a5a9a4f3, type: 3}
+    volume: 0.85
   - nama: GorengBalik
     fileDisarankan: sfx_goreng_balik (sutil + desis)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 3f28f3a2b06dc3c6d306b2998dcff1e8, type: 3}
+    - {fileID: 8300000, guid: 3aaff50225c95c9f8690bab84a901458, type: 3}
     volume: 0.8
   - nama: GorengGosong
     fileDisarankan: sfx_goreng_gosong (desis keras / buzzer kecil)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 84b26faa6e3f079f3da0a2ec18d39fdb, type: 3}
+    volume: 0.85
   - nama: Matang
     fileDisarankan: sfx_matang (ding)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 4af0c84bb677ccac42d89dae150c4ab6, type: 3}
+    volume: 0.85
   - nama: Potong
     fileDisarankan: sfx_potong (pisau memotong)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 1f736f06503233d4da931e7794f72d41, type: 3}
+    - {fileID: 8300000, guid: b5e09c2c77189d7fc5d37674e0ab7fc3, type: 3}
+    - {fileID: 8300000, guid: 75903650a57a5831bd245faf71a58108, type: 3}
+    volume: 0.85
   - nama: KotakTutup
     fileDisarankan: sfx_kotak_tutup (kardus ditutup)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: d0c29b004100159bd15a86f94a2a468c, type: 3}
     volume: 0.8
   - nama: Buang
     fileDisarankan: sfx_buang (masuk tong / glek)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 5fb951188dbc9503abe1c427c3815e07, type: 3}
     volume: 0.8
   - nama: TaburGula
     fileDisarankan: sfx_tabur_gula (kerincing butir)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 648cb3336dcaff90ce5bd6543b8f87a9, type: 3}
+    volume: 0.75
   - nama: OlesMentega
     fileDisarankan: sfx_oles_mentega (oles licin)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 54c150c03d9d31d2677d50e26418341f, type: 3}
+    volume: 0.75
   - nama: Lipat
     fileDisarankan: sfx_lipat (flap)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: d6b34a98e958117c21a03d6649406ea7, type: 3}
     volume: 0.8
   - nama: BeliToko
     fileDisarankan: sfx_beli_toko (ka-ching beli)
-    klip: []
+    klip:
+    - {fileID: 8300000, guid: 0b4c7674df9af59478f2063318f8a4b2, type: 3}
     volume: 0.8
   - nama: DialogBaris
-    fileDisarankan: sfx_dialog (blip ketik)
-    klip: []
-    volume: 0.4
+    fileDisarankan: sfx_dialog (pop balon dialog)
+    klip:
+    - {fileID: 8300000, guid: 3129d236136620ef71bace8aa0098f1d, type: 3}
+    - {fileID: 8300000, guid: 3d5f3753c78445554cebb60beea26e2a, type: 3}
+    volume: 0.45
   - nama: TutupHari
     fileDisarankan: sfx_tutup_hari (jingle pendek)
-    klip: []
-    volume: 0.8
+    klip:
+    - {fileID: 8300000, guid: 8769b19abb5759a1831adf3cb07101a8, type: 3}
+    volume: 0.85
+  - nama: TaburTopping
+    fileDisarankan: sfx_tabur_topping (tabur meses/keju/kacang/pisang)
+    klip:
+    - {fileID: 8300000, guid: a36052e22c780624ff906f7c0f5bc62d, type: 3}
+    - {fileID: 8300000, guid: 3b5b4de1aec6e92ab5b0f0fab5fcb1aa, type: 3}
+    - {fileID: 8300000, guid: ef9662de584812eafa59c2b0ce20a508, type: 3}
+    volume: 0.7
+  - nama: OlesSelai
+    fileDisarankan: sfx_oles_selai (oles selai halus)
+    klip:
+    - {fileID: 8300000, guid: 300b8da71414acad24af7e6596a712db, type: 3}
+    - {fileID: 8300000, guid: 8185b30da9a44bec4d595bc77fe0cd3c, type: 3}
+    volume: 0.7
+  - nama: KocokRatakan
+    fileDisarankan: sfx_ratakan_manis (ratakan adonan martabak manis di wajan panas)
+    klip:
+    - {fileID: 8300000, guid: bc11a5f4b6e60ce2fca8ca173e9fe1c1, type: 3}
+    - {fileID: 8300000, guid: b9aacd342dc880f684e81b1ccb98047d, type: 3}
+    volume: 0.65
+  - nama: DesisWajan
+    fileDisarankan: sfx_desis_wajan (loop desis minyak/wajan selama memasak)
+    klip:
+    - {fileID: 8300000, guid: d968502da7c2bf425445bb7d86624dc4, type: 3}
+    volume: 0.42
+  - nama: KocokTelur
+    fileDisarankan: sfx_kocok_telur (kocok telur di mangkuk/gelas)
+    klip:
+    - {fileID: 8300000, guid: b2c8c9366776f7f0d5af515e9d3522c2, type: 3}
+    - {fileID: 8300000, guid: 95ddcf727ffc371648cff229421a5883, type: 3}
+    - {fileID: 8300000, guid: 7835175d085e974ef25adb502899b808, type: 3}
+    volume: 0.75

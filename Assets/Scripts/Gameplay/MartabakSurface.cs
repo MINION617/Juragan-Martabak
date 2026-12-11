@@ -108,6 +108,7 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
     private int siblingSebelumDrag;
     private Vector2 anchoredSebelumDrag;
     private Vector3 skalaSebelumDrag = Vector3.one;
+    private float waktuSuaraToppingTerakhir = -10f;
 
     public TipeAdonan TipeAdonan => tipeAdonan;
     public TahapKematangan Tahap => tahap;
@@ -824,8 +825,16 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
         if (AdaTitikDekat(titikToppingPerJenis, config.jenis, terclamp, jarakMinimumAntarTopping)) return config.dioles;
 
         DataPemain.Belanja(config.harga);
-        if (config.dioles) CatatTitikTopping(config.jenis, terclamp);
-        else SpawnSpriteTopping(config, terclamp, ukuranAktual);
+        if (config.dioles)
+        {
+            CatatTitikTopping(config.jenis, terclamp);
+            DataSuara.PutarBerjeda(Suara.OlesSelai, ref waktuSuaraToppingTerakhir, 0.26f);   // klip 0,30 dtk
+        }
+        else
+        {
+            SpawnSpriteTopping(config, terclamp, ukuranAktual);
+            DataSuara.PutarBerjeda(Suara.TaburTopping, ref waktuSuaraToppingTerakhir, 0.11f);   // klip 0,14 dtk
+        }
         return true;
     }
 

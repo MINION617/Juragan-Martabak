@@ -217,6 +217,9 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
         return 1f + c3 * x * x * x + c1 * x * x;
     }
 
+    void OnDisable() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
+    void OnDestroy() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
+
     void Update()
     {
         int tingkat = Tingkat;
@@ -236,6 +239,7 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
         minyak.gameObject.SetActive(Berminyak || m != null);   // minyak habis terpakai begitu martabak diangkat
         desis.SetActive(m != null);
         asap.SetActive(m != null && m.TandaGosong > 0);
+        DataSuara.AturLoop(this, Suara.DesisWajan, m != null && (Stasiun.I == null || Stasiun.I.DiDapurTelur));
         if (m == null) return;
         m.BisaDiklik(!main && balik == null);   // selama digoreng, klik = balik; sesudah selesai, klik = angkat
         if (!main) return;

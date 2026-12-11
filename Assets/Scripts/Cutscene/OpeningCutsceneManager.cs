@@ -179,7 +179,7 @@ public class OpeningCutsceneManager : MonoBehaviour
         stage.SembunyikanSemua();
         if (layar != null) layar.SetActive(false);
         SetHud(true);
-        if (bgmCutscene != null && AudioManager.Instance != null) AudioManager.Instance.PastikanBgmBerjalan(AudioManager.Instance.BgmGameplay);
+        if (bgmCutscene != null && AudioManager.Instance != null) AudioManager.Instance.PastikanBgmBerjalan(AudioManager.Instance.BgmSesuaiMode);
         DataPemain.BukaCerita(sequence.sequenceId);
         Berjalan = false;
         Time.timeScale = 1f;
