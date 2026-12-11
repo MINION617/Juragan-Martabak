@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 121369cad2974080bd9031cc65675777, type: 3}
   kedipSenang: {fileID: 21300000, guid: 613ce3c7b8a34405b1527c1bfcba797a, type: 3}
   kedipKesal: {fileID: 21300000, guid: 16c374c864d040cd8e1021c067fdf334, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Permisi! Aku Nayla. Pulang sekolah, uang jajanku masih ada, hehe.\n> Pas banget. Mau yang manis atau yang gurih?"
+  - dariHari: 1
+    isi: "Mama bilang jangan kebanyakan makan manis. Tapi martabak kan beda, ya, Juragan?\n> Hehe, sesekali boleh lah. Jangan bilang Mama, ya."
+  - dariHari: 4
+    isi: "Selai buahnya enak banget kemarin! Mbak Sari bikin sendiri, lho.\n> Nanti aku sampaikan pujianmu ke Mbak Sari."
+  - dariHari: 5
+    isi: "Teman sekelasku semua sudah lihat video Kak Dinda. Sekarang aku yang paling sering ke sini!\n> Pelanggan setia nomor satu!"
+  - dariHari: 10
+    isi: "Hari ini festival! Aku bawa bendera kecil buat dukung kios ini. Semangat, Juragan!\n> Makasih, Nayla. Jadi makin semangat!"

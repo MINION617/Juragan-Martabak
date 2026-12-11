@@ -13,4 +13,15 @@ public class DataPelanggan : ScriptableObject
     public Sprite kedipSenang;
     [Tooltip("Opsional: mata terpejam kesal (\"hmph\"). Kosong = tidak dipakai.")]
     public Sprite kedipKesal;
+
+    // Mode cerita: obrolan di balon besar sebelum pelanggan menyebut pesanan (HariGim.Ngobrol).
+    [System.Serializable]
+    public class Obrolan
+    {
+        [Tooltip("Obrolan ini baru muncul mulai hari cerita ini.")]
+        [Min(1)] public int dariHari = 1;
+        [Tooltip("Satu baris = satu balon. Awali dengan \"> \" untuk ucapan pemain.")]
+        [TextArea(3, 8)] public string isi;
+    }
+    public Obrolan[] obrolan = new Obrolan[0];
 }

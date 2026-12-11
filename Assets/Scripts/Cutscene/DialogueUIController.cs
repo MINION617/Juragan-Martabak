@@ -240,6 +240,8 @@ public class DialogueUIController : MonoBehaviour, IPointerClickHandler
     {
         Siapkan();
         log.Clear();
+        teksDialog.text = teksNama.text = "";   // jangan tampilkan kalimat percakapan sebelumnya saat kotak muncul
+        if (panahLanjut != null) panahLanjut.gameObject.SetActive(false);
         if (panelLog != null) panelLog.SetActive(false);
         SetPanel(0f);
     }

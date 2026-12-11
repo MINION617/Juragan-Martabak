@@ -34,6 +34,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
 
     public Pesanan Pesanan { get; private set; }
     public DataPelanggan Tokoh { get; private set; }
+    public Image Tubuh => tubuh;
     public bool Menunggu { get; private set; }
     public float Datang { get; private set; }   // urutan kedatangan
     public int SkorKepuasanTerakhir { get; private set; }
@@ -54,7 +55,8 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     Suasana suasana;
     Action<Pelanggan> setelahPergi;
 
-    public void Mulai(Pesanan pesanan, DataPesanan d, DataPelanggan tokoh, Action<Pelanggan> setelahPergi)
+    // ngobrol = mode cerita: obrolan di balon besar (HariGim.Ngobrol, ev = event cerita hari ini) sebelum menyebut pesanan.
+    public void Mulai(Pesanan pesanan, DataPesanan d, DataPelanggan tokoh, Action<Pelanggan> setelahPergi, bool ngobrol = false, DataCerita ev = null)
     {
         Pesanan = pesanan;
         Tokoh = tokoh;
@@ -75,6 +77,19 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         if (ekspresi == null) ekspresi = gameObject.AddComponent<EkspresiPelanggan>();
         ekspresi.Datang();
         StartCoroutine(Pudar(0f, 1f));
+        if (ngobrol && HariGim.I != null)
+        {
+            Pesanan = null;   // belum memesan: tombol Buat Martabak & pilih pesanan menunggu obrolan selesai
+            StartCoroutine(NgobrolLaluPesan(ev, pesanan));
+        }
+        else Bicara(pesanan.kalimat, Suasana.Tenang);
+    }
+
+    IEnumerator NgobrolLaluPesan(DataCerita ev, Pesanan pesanan)
+    {
+        yield return new WaitForSeconds(0.6f);   // mendarat dulu
+        yield return HariGim.I.Ngobrol(this, ev);
+        Pesanan = pesanan;
         Bicara(pesanan.kalimat, Suasana.Tenang);
     }
 
@@ -184,7 +199,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
 
     public void OnPointerClick(PointerEventData e)
     {
-        if (e.button != PointerEventData.InputButton.Left || !Menunggu) return;
+        if (e.button != PointerEventData.InputButton.Left || !Menunggu || Pesanan == null) return;
         var kotak = KotakDiMeja.I;
         if (kotak == null || !kotak.Dipilih)
         {

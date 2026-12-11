@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: dc458a10eb9f4f4c8969b4cf37dc35e8, type: 3}
   kedipSenang: {fileID: 21300000, guid: acffbe3198e74f06b4297048f6706e26, type: 3}
   kedipKesal: {fileID: 21300000, guid: 20d97ae5b20b412da667263bd8e76f59, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Halo, Juragan! Aku Dinda. Baru pulang belanja, eh, kecium wangi martabak.\n> Mampir dulu, Dinda. Mumpung masih hangat."
+  - dariHari: 1
+    isi: "Kios ini dulu tutup lama, ya? Aku sering lewat, tapi baru sekarang lampunya nyala.\n> Iya, aku yang nerusin kios Abah.\nAsyik, jalan pulangku jadi ada tempat jajan!"
+  - dariHari: 3
+    isi: "Juragan, tadi aku lihat Pak Kumis ngintip-ngintip dari seberang. Kayaknya penasaran, tuh!\n> Biarin aja. Siapa tahu nanti dia mampir."
+  - dariHari: 6
+    isi: "Videoku masih rame, lho. Ada yang datang dari kampung sebelah cuma buat nyoba martabakmu.\n> Wah, jangan lupa kasih tahu mereka jalannya, ya!"
+  - dariHari: 8
+    isi: "Festival nanti aku mau siaran langsung dari depan kiosmu. Siap-siap terkenal, Juragan!\n> Aduh, jadi gugup. Tapi oke, aku siap!"

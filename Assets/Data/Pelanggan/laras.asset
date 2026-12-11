@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 12d6ff1895e74657b947886a6040892a, type: 3}
   kedipSenang: {fileID: 21300000, guid: c2b21244e8f9430da95386a2645ab247, type: 3}
   kedipKesal: {fileID: 21300000, guid: 78b741025e9a4d43adca2715941c8542, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Selamat sore. Laras. Aku mencatat semua kedai baru di kampung ini. Kiosmu nomor tiga puluh tujuh.\n> Rajin sekali, Laras."
+  - dariHari: 2
+    isi: "Catatanku: pelayanan cepat, senyum ramah. Rasa... masih kuteliti.\n> Semoga nilainya bagus, ya."
+  - dariHari: 5
+    isi: "Sejak video viral, data kunjungan kios ini naik drastis. Menarik.\n> Kamu sama Dimas sepertinya bakal cocok."
+  - dariHari: 8
+    isi: "Undangan festival sudah kamu terima, kan? Jangan lupa datang lebih pagi.\n> Sudah, Laras. Terima kasih!"
+  - dariHari: 10
+    isi: "Juri sudah mulai berkeliling. Tetap tenang, layani seperti biasa.\n> Oke. Tarik napas... siap!"

@@ -16,6 +16,8 @@ public class HariGim : MonoBehaviour
     [SerializeField, Min(0f)] float jedaEvent = 1.5f;
     [Tooltip("Kurir kiriman Toko (Bang Udin): datang di awal hari bila ada topping/dekorasi yang baru dibeli.")]
     [SerializeField] DataPelanggan kurir;
+    [Tooltip("Pengingat syarat hari berikutnya (Abah): bicara di awal hari yang diulang karena syaratnya belum lengkap.")]
+    [SerializeField] DataPelanggan pemandu;
     [Tooltip("Mode Rush: pendapatan (bayaran dikurangi denda) untuk 3 bintang, indeks 0 = hari 1. 60% = 2 bintang, ada yang dilayani = 1.")]
     [SerializeField] int[] targetRushPerHari = { 300000, 330000, 360000, 390000, 420000, 450000, 480000, 510000, 540000, 570000 };
 
@@ -27,7 +29,7 @@ public class HariGim : MonoBehaviour
 
     public static HariGim I { get; private set; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
-    static void ResetStatic() => I = null;
+    static void ResetStatic() { I = null; sudahNgobrol.Clear(); }
     void OnDestroy() { if (I == this) I = null; }
 
     // Panel developer: tutup warung sekarang dan tampilkan ringkasan walau pelanggan masih ada.
@@ -52,13 +54,73 @@ public class HariGim : MonoBehaviour
     IEnumerator Start()
     {
         if (GameModeManager.IsRushMode || dialog == null) yield break;   // Rush: tanpa event cerita & kiriman
-        var ev = DataCerita.Semua.FirstOrDefault(c => c.hari == hari && !DataPemain.CeritaTerbuka(c.id));
+        // event bertokoh datang sebagai pelanggan pertama hari itu (AntreanPelanggan.EventHariIni -> Ngobrol)
+        var ev = DataCerita.Semua.FirstOrDefault(c => c.hari == hari && c.tokoh == null && !DataPemain.CeritaTerbuka(c.id));
         if (ev != null)
         {
             yield return new WaitForSeconds(jedaEvent);
             dialog.Putar(ev);
         }
         yield return AntarKiriman();
+        yield return IngatkanSyarat();
+    }
+
+    // Hari ini diulang karena syarat hari berikutnya (DataSyaratHari) belum lengkap: Abah menyebut yang masih kurang.
+    IEnumerator IngatkanSyarat()
+    {
+        if (pemandu == null || !DataPemain.HariTertahan || hari != DataPemain.HariMain) yield break;
+        int besok = DataPemain.HariTerbuka;
+        var s = DataSyaratHari.Untuk(besok);
+        var baris = new System.Collections.Generic.List<string> { $"Nak, sebelum kita lanjut ke Hari {besok}, masih ada yang perlu disiapin." };
+        if (DataSyaratHari.RushKurang(s))
+            baris.Add($"Tamatkan Mode Rush sampai Hari {s.rushSelesai} dulu, lewat HP-ku. Pelanggannya datang barengan, jadi latihan biar tanganmu makin cepat.");
+        foreach (var b in DataSyaratHari.BarangKurang(s))
+            baris.Add(b.Terkunci
+                ? $"Terus beli {b.nama} di Toko. Barangnya baru kebuka {(b.rushSyarat > 0 ? $"setelah kamu menyelesaikan Rush Hari {b.rushSyarat}" : $"mulai Hari {b.hariSyarat}")}."
+                : $"Terus beli {b.nama} di Toko. {(b.kategori == KategoriItem.Dekorasi ? "Warung kita harus kelihatan makin cantik!" : "Pelanggan udah pada nanyain.")}");
+        baris.Add("Sementara itu, hari ini kita buka warung kayak kemarin dulu. Lumayan buat nambah modal.");
+        baris.Add("> Siap, Bah!");
+        yield return PutarBaris(pemandu, "Pesan Abah", baris);
+    }
+
+    // obrolan yang sudah didengar selama gim berjalan (tidak disimpan): hari yang diulang tidak mengulang obrolan yang sama
+    static readonly System.Collections.Generic.HashSet<DataPelanggan.Obrolan> sudahNgobrol = new System.Collections.Generic.HashSet<DataPelanggan.Obrolan>();
+
+    // Mode cerita: pelanggan mengobrol dulu di balon besar sebelum menyebut pesanan.
+    // ev = event cerita hari ini (tokohnya pelanggan ini), selain itu obrolan tokoh yang belum didengar (yang terbaru dulu).
+    public IEnumerator Ngobrol(Pelanggan p, DataCerita ev)
+    {
+        if (ev != null)
+        {
+            while (OpeningCutsceneManager.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
+            dialog.Putar(ev, false, p);
+            while (dialog.Tampil) yield return null;
+            yield break;
+        }
+        var t = p.Tokoh;
+        var bisa = t.obrolan.Where(o => o.dariHari <= hari && !string.IsNullOrWhiteSpace(o.isi)).ToList();
+        if (bisa.Count == 0) yield break;
+        var baru = bisa.Where(o => !sudahNgobrol.Contains(o)).ToList();
+        var pilih = baru.Count > 0 ? baru.OrderByDescending(o => o.dariHari).ThenBy(_ => Random.value).First()
+                                   : bisa[Random.Range(0, bisa.Count)];
+        sudahNgobrol.Add(pilih);
+        var baris = pilih.isi.Split('\n').Select(b => b.Trim()).Where(b => b.Length > 0).ToList();
+        yield return PutarBaris(t, t.nama, baris, p);
+    }
+
+    // Dialog sekali jalan (tidak masuk daftar Cerita), menunggu cutscene/tutorial/dialog lain selesai dulu.
+    IEnumerator PutarBaris(DataPelanggan tokoh, string judul, System.Collections.Generic.List<string> baris, Pelanggan diMeja = null)
+    {
+        while (OpeningCutsceneManager.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
+        var c = ScriptableObject.CreateInstance<DataCerita>();
+        c.name = judul;
+        c.id = "";
+        c.judul = judul;
+        c.tokoh = tokoh;
+        c.dialog = baris.ToArray();
+        dialog.Putar(c, true, diMeja);
+        while (dialog.Tampil) yield return null;
+        Destroy(c);
     }
 
     // Bang Udin mengantar barang yang dibeli di Toko, sesudah cutscene/tutorial/event hari ini selesai.
@@ -85,15 +147,7 @@ public class HariGim : MonoBehaviour
         baris.Add("> Makasih, Bang Udin!");
         baris.Add("Sama-sama! Kalau belanja lagi, saya yang antar. Semoga laris!");
 
-        var kiriman = ScriptableObject.CreateInstance<DataCerita>();
-        kiriman.name = "KirimanToko";
-        kiriman.id = "";   // tidak masuk daftar Cerita
-        kiriman.judul = "Kiriman Toko";
-        kiriman.tokoh = kurir;
-        kiriman.dialog = baris.ToArray();
-        dialog.Putar(kiriman, true);
-        while (dialog.Tampil) yield return null;
-        Destroy(kiriman);
+        yield return PutarBaris(kurir, "Kiriman Toko", baris);
     }
 
     static string Gabung(System.Collections.Generic.List<string> nama) =>
@@ -103,8 +157,17 @@ public class HariGim : MonoBehaviour
     {
         if (tutup || jam.IsOpen || (dialog != null && dialog.Tampil)) return;
         if (!paksa && AntreanPelanggan.I != null && AntreanPelanggan.I.AdaPelanggan) return;
-        tutup = true;
         int untung = DataPemain.Uang - uangAwal;
+        // akhir Hari 10 cerita: penutup (Abah, hasil festival) lalu ringkasan seperti biasa.
+        // Bintang <= 1 = penutup kalah ("TamatRendah"). Sekali saja: lewat Hari 10 angka harinya tetap 10.
+        if (dialog != null && !GameModeManager.IsRushMode && hari == DataPemain.HariCerita
+            && !DataPemain.CeritaTerbuka("Tamat") && !DataPemain.CeritaTerbuka("TamatRendah"))
+        {
+            string id = Bintang(untung, targetPerHari) >= 2 ? "Tamat" : "TamatRendah";
+            var tamat = DataCerita.Semua.FirstOrDefault(c => c.id == id);
+            if (tamat != null) { dialog.Putar(tamat); return; }
+        }
+        tutup = true;
         if (GameModeManager.IsRushMode)
             panelTutup.TampilRush(hari, Dilayani, Kabur, Pendapatan, untung, Bintang(Pendapatan, targetRushPerHari));
         else

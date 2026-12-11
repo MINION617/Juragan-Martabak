@@ -1,0 +1,29 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42127c21bd40b5149a974762cad96dd7, type: 3}
+  m_Name: Event_TamatRendah
+  m_EditorClassIdentifier: Assembly-CSharp::DataCerita
+  id: TamatRendah
+  judul: "Tamat: Tahun Depan Lagi"
+  thumbnail: {fileID: 21300000, guid: 487efa69598c412a83255012b207d9ff, type: 3}
+  hari: 0
+  tokoh: {fileID: 11400000, guid: 9b1ec5c376dd41e6827118a244842bdf, type: 2}
+  potret: []
+  dialog:
+  - "Nak! Panitia barusan mengumumkan hasil festival."
+  - "Tahun ini piala masih dibawa pulang Martabak Kumis. Juri bilang antrean di sini tadi agak keteteran."
+  - "> Yah... maaf, Bah. Aku kurang cepat hari ini."
+  - "Eh, jangan murung! Sepuluh hari lalu kios ini masih gelap. Sekarang namanya disebut-sebut juri."
+  - "Tadi Si Kumis juga menyalami Abah di panggung. Katanya, \"Tahun depan, anakmu pasti jadi lawan berat.\""
+  - "Kita sudah menang yang lebih penting, Nak: kios ini hidup lagi, dan Abah punya teman lama kembali."
+  - "> Tahun depan kita rebut pialanya, Bah!"
+  - "Nah, itu baru Juragan Martabak! Besok kios tetap buka. Latihan terus, ya."

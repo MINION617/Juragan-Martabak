@@ -62,9 +62,16 @@ public static class DataPemain
     static int hariIni;
     public static int HariIni
     {
-        get => GameModeManager.IsRushMode ? GameModeManager.HariRush : hariIni > 0 ? hariIni : D.hariTerbuka;
+        get => GameModeManager.IsRushMode ? GameModeManager.HariRush : hariIni > 0 ? hariIni : HariMain;
         set => hariIni = Mathf.Clamp(value, 1, D.hariTerbuka);
     }
+
+    // Hari cerita yang dimainkan MAIN!: hari terjauh, atau hari sebelumnya (diulang) selama syarat hari terjauh
+    // (DataSyaratHari: Rush selesai + barang dibeli) belum lengkap. Lewat hari 10 tidak ada syarat.
+    public static int HariMain => HariTertahan ? D.hariTerbuka - 1 : D.hariTerbuka;
+
+    // true = hari terjauh sudah dicapai, tapi syaratnya belum lengkap.
+    public static bool HariTertahan => D.hariTerbuka > 1 && D.hariTerbuka <= HariCerita && !DataSyaratHari.Terpenuhi(D.hariTerbuka);
 
     // Indeks angka per hari (0 = hari 1); lewat hari 10 memakai angka hari 10.
     public static int IndeksHari(int hari) => Mathf.Clamp(hari, 1, HariCerita) - 1;
@@ -271,6 +278,18 @@ public static class DataPemain
         D.hariTerbuka = Mathf.Max(D.hariTerbuka, HariCerita);
         D.rushTerbuka = HariCerita;
         while (D.bintangRush.Count < HariCerita) D.bintangRush.Add(0);   // semua Rush dianggap selesai -> barang Toko terbuka
+        Simpan();
+    }
+
+    // Panel developer: penuhi syarat hari terjauh (Rush dianggap selesai, barang diberikan tanpa bayar & tanpa kiriman).
+    public static void DevLengkapiSyarat()
+    {
+        var s = DataSyaratHari.Untuk(D.hariTerbuka);
+        if (s == null) return;
+        while (D.bintangRush.Count < s.rushSelesai) D.bintangRush.Add(0);
+        D.rushTerbuka = Mathf.Clamp(Mathf.Max(D.rushTerbuka, s.rushSelesai + 1), 1, HariCerita);
+        foreach (var b in s.barang) if (b != null && !b.Dimiliki) D.itemDimiliki.Add(b.id);
+        hariIni = 0;
         Simpan();
     }
 

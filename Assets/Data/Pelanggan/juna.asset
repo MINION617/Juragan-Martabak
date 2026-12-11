@@ -28,3 +28,14 @@ MonoBehaviour:
   - {fileID: 21300000, guid: 975dc466baed44de87a3ed6d7af82b8a, type: 3}
   kedipSenang: {fileID: 21300000, guid: 7fa189a051e44b77ab9d1622371b02f1, type: 3}
   kedipKesal: {fileID: 21300000, guid: b94322d1138f4f66a1e27c8d2daf6396, type: 3}
+  obrolan:
+  - dariHari: 1
+    isi: "Juragan, aku Juna. Habis manggung di kafe sebelah, perut sudah konser duluan.\n> Hahaha, yuk, kita tenangkan dengan martabak."
+  - dariHari: 2
+    isi: "Suara adonan di wajan itu ada ritmenya, lho. Tsss... tsss... Aku pengin rekam buat lagu.\n> Boleh, asal jangan sampai gosong gara-gara ngerekam."
+  - dariHari: 5
+    isi: "Musik di video Dinda itu aku yang bikin. Lumayan, ikut viral sedikit!\n> Kolaborasi yang mantap!"
+  - dariHari: 8
+    isi: "Panitia minta aku main musik di festival. Nanti aku bikin lagu tentang martabak.\n> Judulnya apa?\nRahasia. Pokoknya ada kata 'kerak'-nya."
+  - dariHari: 10
+    isi: "Lagunya sudah jadi! Habis ini aku tampil. Doakan, ya, Juragan.\n> Semangat, Juna! Nanti aku dengar dari sini."

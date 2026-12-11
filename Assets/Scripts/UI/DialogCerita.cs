@@ -1,41 +1,43 @@
+using System.Collections;
 using System.Linq;
-using TMPro;
 using UnityEngine;
-using UnityEngine.EventSystems;
-using UnityEngine.UI;
 
-// Dialog event cerita di meja depan: tokoh besar dari bawah layar + balon chat besar (ekor ke tokoh; ucapan pemain tanpa ekor),
-// nama + teks yang diketik; ketuk = lanjut.
-// Gim dijeda (timeScale 0) selama dialog. Selesai = cerita terbuka -> barang Toko yang menunggu cerita ini terbuka.
-public class DialogCerita : MonoBehaviour, IPointerClickHandler
+// Dialog event cerita & obrolan pelanggan di meja depan, memakai kotak dialog yang sama dengan tutorial
+// (DialogueUIController "Layar": kotak bawah, tag nama, panah lanjut, Log/Auto/Skip, suara ketik).
+// Tanpa pelanggan: tokoh besar dari bawah layar di belakang kotak. Pelanggan di meja yang bicara (obrolan sebelum pesan):
+// tanpa tokoh besar, mulut pelanggan itu yang bergerak. Baris diawali ">" = ucapan pemain ("Kamu").
+// Gim dijeda (timeScale 0) selama dialog. Selesai/Skip = cerita terbuka -> barang Toko yang menunggu cerita ini terbuka.
+public class DialogCerita : MonoBehaviour
 {
-    [SerializeField] Image potret;
-    [SerializeField] Image balon;
-    [SerializeField] Sprite balonTokoh, balonPemain;
-    [SerializeField] TMP_Text nama, teks;
-    [SerializeField] float hurufPerDetik = 40f;
+    [SerializeField] UnityEngine.UI.Image potret;
+    [SerializeField] DialogueUIController layar;
     [SerializeField] float framePerDetik = 8f;
 
     DataCerita cerita;
-    string[] baris;
-    int indeks;
-    float mulai;
-    bool pemain;
+    Pelanggan meja;
+    bool bicara;
+    Coroutine jalan;
 
     public bool Tampil => gameObject.activeSelf;
 
-    // ulang = diputar dari aplikasi Cerita: tanpa baris "bisa dibeli".
-    public void Putar(DataCerita c, bool ulang = false)
+    // ulang = diputar dari aplikasi Cerita: tanpa baris "bisa dibeli". diMeja = pelanggan di meja yang bicara.
+    public void Putar(DataCerita c, bool ulang = false, Pelanggan diMeja = null)
     {
         cerita = c;
+        meja = diMeja;
+        bicara = false;
+        potret.gameObject.SetActive(meja == null);
+        potret.color = Color.white;
         var buka = ulang ? new DataItemToko[0] : DataItemToko.Semua.Where(i => i.ceritaSyarat == c).ToArray();
-        baris = buka.Length == 0 ? c.dialog
-            : c.dialog.Append(KalimatBuka(buka)).ToArray();
-        indeks = -1;
+        var baris = buka.Length == 0 ? c.dialog : c.dialog.Append(KalimatBuka(buka)).ToArray();
         Time.timeScale = 0f;
         gameObject.SetActive(true);
         transform.SetAsLastSibling();
-        Berikut();
+        layar.Bersihkan();
+        layar.SkipDiminta -= Selesai;
+        layar.SkipDiminta += Selesai;
+        if (jalan != null) StopCoroutine(jalan);
+        jalan = StartCoroutine(Jalankan(baris));
     }
 
     // Baris terakhir pemain: barang dari tokoh ini dan kapan bisa dibeli (setelah Rush Hari N, atau besok pagi).
@@ -48,47 +50,45 @@ public class DialogCerita : MonoBehaviour, IPointerClickHandler
             : $"> Asyik! {nama} bisa dibeli di Toko mulai besok pagi.";
     }
 
-    void Berikut()
+    IEnumerator Jalankan(string[] baris)
     {
-        indeks++;
-        if (indeks >= baris.Length) { Selesai(); return; }
-        string b = baris[indeks];
-        pemain = b.StartsWith(">");
-        teks.text = pemain ? b.Substring(1).TrimStart() : b;
-        teks.maxVisibleCharacters = 0;
-        nama.text = pemain ? "Kamu" : cerita.tokoh != null ? cerita.tokoh.nama : "";
-        potret.color = pemain ? new Color(0.55f, 0.55f, 0.55f) : Color.white;
-        balon.sprite = pemain ? balonPemain : balonTokoh;
-        mulai = Time.unscaledTime;
-        DataSuara.Putar(Suara.DialogBaris);
+        yield return layar.Muncul();
+        string namaTokoh = cerita.tokoh != null ? cerita.tokoh.nama : "";
+        foreach (var b in baris)
+        {
+            bool pemain = b.StartsWith(">");
+            potret.color = pemain ? new Color(0.55f, 0.55f, 0.55f) : Color.white;
+            var l = new DialogueLine
+            {
+                speaker = pemain ? Speaker.Pemain : namaTokoh == "Abah" ? Speaker.Abah : namaTokoh == "Pak Kumis" ? Speaker.PakKumis : Speaker.Pelanggan,
+                speakerDisplayName = pemain ? "Kamu" : namaTokoh,
+                dialogueText = pemain ? b.Substring(1).TrimStart() : b
+            };
+            yield return layar.Tampilkan(l, ya => bicara = ya && !pemain);
+        }
+        yield return layar.Hilang();
+        jalan = null;
+        Selesai();
     }
 
-    bool Mengetik => teks.maxVisibleCharacters < teks.text.Length;
-
-    void Update()
+    // LateUpdate: menimpa wajah yang diatur Pelanggan.Update saat pelanggan di meja yang bicara.
+    void LateUpdate()
     {
-        float umur = Time.unscaledTime - mulai;
-        teks.maxVisibleCharacters = Mathf.Min(teks.text.Length, Mathf.FloorToInt(umur * hurufPerDetik));
-        // balon meletup tiap baris baru (ease-out-back)
-        float k = Mathf.Clamp01(umur / 0.18f) - 1f;
-        balon.transform.localScale = Vector3.one * (1f + k * k * (2.7f * k + 1.7f) * 0.15f);
-        var frame = cerita.potret != null && cerita.potret.Length > 0 ? cerita.potret : cerita.tokoh != null ? cerita.tokoh.tenang : null;
+        var frame = meja != null ? meja.Tokoh.tenang
+            : cerita.potret != null && cerita.potret.Length > 0 ? cerita.potret : cerita.tokoh != null ? cerita.tokoh.tenang : null;
         if (frame == null || frame.Length == 0) return;
-        // mulut bergerak hanya saat tokoh yang bicara
-        int f = Mengetik && !pemain ? Mathf.FloorToInt(Time.unscaledTime * framePerDetik) % frame.Length : 0;
-        potret.sprite = frame[f];
-    }
-
-    public void OnPointerClick(PointerEventData e)
-    {
-        if (Mengetik) teks.maxVisibleCharacters = teks.text.Length;
-        else Berikut();
+        int f = bicara ? Mathf.FloorToInt(Time.unscaledTime * framePerDetik) % frame.Length : 0;
+        (meja != null ? meja.Tubuh : potret).sprite = frame[f];
     }
 
     void Selesai()
     {
-        if (!string.IsNullOrEmpty(cerita.id)) DataPemain.BukaCerita(cerita.id);   // kiriman Bang Udin: tanpa id
+        if (!Tampil) return;
+        if (jalan != null) { StopCoroutine(jalan); jalan = null; }
+        if (!string.IsNullOrEmpty(cerita.id)) DataPemain.BukaCerita(cerita.id);   // kiriman Bang Udin / obrolan: tanpa id
         Time.timeScale = 1f;
+        meja = null;
+        bicara = false;
         gameObject.SetActive(false);
     }
 

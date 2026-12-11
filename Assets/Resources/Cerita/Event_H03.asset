@@ -1,0 +1,27 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 42127c21bd40b5149a974762cad96dd7, type: 3}
+  m_Name: Event_H03
+  m_EditorClassIdentifier: Assembly-CSharp::DataCerita
+  id: EventH3
+  judul: Tamu dari Seberang
+  thumbnail: {fileID: 21300000, guid: 8ebb2f63782e4dd3b87bc880930eff3c, type: 3}
+  hari: 3
+  tokoh: {fileID: 11400000, guid: 01f38fb4816a1cf41a20039a4adaab9f, type: 2}
+  potret: []
+  dialog:
+  - "Ehem! Jangan salah paham, ya. Aku ke sini bukan mau beli. Cuma... lewat."
+  - "> Selamat datang, Pak Kumis! Mau lihat-lihat dulu?"
+  - "Hmm. Wajan jadul, kompor jadul... persis kayak zaman Abahmu dulu."
+  - "Kemarin tiga langgananku bilang martabak di sini enak. Tiga! Aku harus buktikan sendiri."
+  - "> Silakan dicoba, Pak. Dijamin nggak nyesel."
+  - "Ya sudah, karena terlanjur di sini... aku pesan satu. Buat penelitian!"
