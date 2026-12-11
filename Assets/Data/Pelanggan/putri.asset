@@ -39,3 +39,18 @@ MonoBehaviour:
     isi: "Kata Oma Lastri, dulu ada papan nama 'Dua Sekawan'. Aku mau coba gambar ulang dari ceritanya.\n> Wah, aku pengin lihat hasilnya!"
   - dariHari: 9
     isi: "Ini poster festival buatanku. Ada gambar dua wajan yang saling bersulang.\n> Cocok banget sama ceritanya, Putri."
+  suaraSapa:
+  - {fileID: 8300000, guid: 0118ddff262e4ddbb71b5fe9711f63c6, type: 3}
+  - {fileID: 8300000, guid: 6aada3afc18c4c7b9162cd803d4b45ec, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 0c72426974694aa58539b827823797c9, type: 3}
+  - {fileID: 8300000, guid: 21a6e7d1b26d4652ad6ecceddb785e25, type: 3}
+  - {fileID: 8300000, guid: ff790d0c0ba3499d95e512154f7cc7b6, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 5a3aea72673841ae8cd526bf6151d8fa, type: 3}
+  - {fileID: 8300000, guid: 91973e29ca734104a3f6aa82ed83fcea, type: 3}
+  - {fileID: 8300000, guid: f9748e8424884143bf354a358ad04169, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 61037cc501984653b06a81ce2d635b79, type: 3}
+  - {fileID: 8300000, guid: ab7917da4fdd4802ada0e916cad21721, type: 3}
+  - {fileID: 8300000, guid: c22847bbdc5d4e32b8ba207f3abf30bc, type: 3}

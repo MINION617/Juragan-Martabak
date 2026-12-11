@@ -39,3 +39,31 @@ MonoBehaviour:
     isi: "Bapakku mau datang ke festival. Katanya mau lihat martabak yang pakai telur bebek kami.\n> Wah, aku harus bikin yang paling bagus!"
   - dariHari: 10
     isi: "Satu kampungku ikut ke festival. Semua pakai baju yang sama, kayak suporter bola!\n> Hahaha, makasih dukungannya!"
+  suaraSapa:
+  - {fileID: 8300000, guid: ffd2585a15c94d1c829b8894e9f344c9, type: 3}
+  - {fileID: 8300000, guid: 79043bce1f2a46e8a2f9fbb4d871edb5, type: 3}
+  - {fileID: 8300000, guid: 8d5d1e96dab742db8b3c1468bfe4a150, type: 3}
+  - {fileID: 8300000, guid: bef64deed9b6437cb7b3387174c8f3e6, type: 3}
+  - {fileID: 8300000, guid: be2482ca43354c4b9b3da3d2ec0bf3c4, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: e5366bcfecff43ab883dae15bd0c1a97, type: 3}
+  - {fileID: 8300000, guid: 0b588ca7c50243459f27e81ef8dc7507, type: 3}
+  - {fileID: 8300000, guid: db93bb6d14f94187a89a948107346b03, type: 3}
+  - {fileID: 8300000, guid: 103867e3a5284d5e839c7e3f6c7656a5, type: 3}
+  - {fileID: 8300000, guid: 12e32b3eb26144b2b4fc4158e671d080, type: 3}
+  - {fileID: 8300000, guid: 082c4180f4a844c1a4f05d50874cebf3, type: 3}
+  - {fileID: 8300000, guid: f40454d0d50c4c87b15d62ef08dfb027, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: b83d410e0b7f457f9553704d206b5463, type: 3}
+  - {fileID: 8300000, guid: 602eba0bc055481bb3d6ecf3ffe3da4e, type: 3}
+  - {fileID: 8300000, guid: 1769c586b4f9427789fe90b430be2b83, type: 3}
+  - {fileID: 8300000, guid: a70dfa28f2c146359fae1ab10ef1e80c, type: 3}
+  - {fileID: 8300000, guid: 28a4e7bb90844bebadad11bf2cd6d540, type: 3}
+  - {fileID: 8300000, guid: 93ad82c9d45e4daa94f1e5a4e9b0fe8c, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 5dba490f77ed47efaa8116c0ca1737e4, type: 3}
+  - {fileID: 8300000, guid: 4b52fdaaa67d49c3bc2569ef612fb417, type: 3}
+  - {fileID: 8300000, guid: 7107b3f1ef274bb9909f4ad588a04352, type: 3}
+  - {fileID: 8300000, guid: 979095c6527d419cbcb53185d470b318, type: 3}
+  - {fileID: 8300000, guid: b897c93d41a248d58d84a6f68b5c3a11, type: 3}
+  - {fileID: 8300000, guid: f7ff32229a6d441c89f6027f48b8f3f0, type: 3}

@@ -39,3 +39,25 @@ MonoBehaviour:
     isi: "Teman sekelasku semua sudah lihat video Kak Dinda. Sekarang aku yang paling sering ke sini!\n> Pelanggan setia nomor satu!"
   - dariHari: 10
     isi: "Hari ini festival! Aku bawa bendera kecil buat dukung kios ini. Semangat, Juragan!\n> Makasih, Nayla. Jadi makin semangat!"
+  suaraSapa:
+  - {fileID: 8300000, guid: 2a6cde3283374f6d8317e2e3e66e5ca1, type: 3}
+  - {fileID: 8300000, guid: d46246c1e7044799a0891937b3bdeb36, type: 3}
+  - {fileID: 8300000, guid: a40cad400a724b578354c6cdc561ff59, type: 3}
+  - {fileID: 8300000, guid: e3f39ee5f8794859a3735e97ca5f6ddb, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: df4202b705d2466aaa67f89c262f6096, type: 3}
+  - {fileID: 8300000, guid: 2284a720474642b5a64e94e0cc9a111c, type: 3}
+  - {fileID: 8300000, guid: 4bf0c0af618545f89766c1fa1b11d1a7, type: 3}
+  - {fileID: 8300000, guid: f1d274409c9644d1afdbe3f200b06329, type: 3}
+  - {fileID: 8300000, guid: 30197abcd25d4fdb8361e2bb3b1f6123, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 329e5f3b80084c6cabf14b5980f17db8, type: 3}
+  - {fileID: 8300000, guid: 9654a6211697491d9e783a4450289b09, type: 3}
+  - {fileID: 8300000, guid: 154e1c09f40a4f0fbe797fe17df7c9b8, type: 3}
+  - {fileID: 8300000, guid: cc5f3f131de34602826a98cfc91c2066, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 00edc27d509c471e9c73fc99567c6406, type: 3}
+  - {fileID: 8300000, guid: 7e9f594542f5461099fceb0e86d2308b, type: 3}
+  - {fileID: 8300000, guid: ea911bb75ed54eeb854e71322beb2d27, type: 3}
+  - {fileID: 8300000, guid: bb38eb28bc904d93bbb87c1b69e82410, type: 3}
+  - {fileID: 8300000, guid: c241457c5ac54f0e941e907c804c7e66, type: 3}

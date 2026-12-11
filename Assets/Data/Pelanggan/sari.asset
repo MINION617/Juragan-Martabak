@@ -39,3 +39,27 @@ MonoBehaviour:
     isi: "Oma Lastri sudah cerita soal Dua Sekawan? Dulu aku masih kecil, tapi aku ingat antreannya panjang sekali.\n> Semoga kios ini bisa ramai kayak dulu lagi, Mbak."
   - dariHari: 9
     isi: "Kata orang, Pak Kumis tadi pagi bersihin wajannya sampai mengilap. Serius dia buat festival!\n> Aku juga nggak mau kalah serius!"
+  suaraSapa:
+  - {fileID: 8300000, guid: 0081621ed52d43d78126c7d481ac7923, type: 3}
+  - {fileID: 8300000, guid: 21564a7bae194ca7a83f0cd8ce8ba196, type: 3}
+  - {fileID: 8300000, guid: ccdc0fb9e734427296b5f4d22a9920bc, type: 3}
+  - {fileID: 8300000, guid: 9804d3f06e684ff58283a779a515faab, type: 3}
+  - {fileID: 8300000, guid: 423f78ddd4d1419daa0e432ea1c56f49, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: cd5d0e24e9174214aeb6f68ef5f8c116, type: 3}
+  - {fileID: 8300000, guid: 947fab572df3490c9338704aeed054f6, type: 3}
+  - {fileID: 8300000, guid: 477842c3349f444284cf03aca2514dbe, type: 3}
+  - {fileID: 8300000, guid: 96caa7dbc8f74017ab0ec86d166442e4, type: 3}
+  - {fileID: 8300000, guid: e20e355c19bc4e879d6c6a4ba3962f0c, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 15f363fe08f843209e74e6b861980894, type: 3}
+  - {fileID: 8300000, guid: be55c0185b804286a4ace5f179d9b24f, type: 3}
+  - {fileID: 8300000, guid: 476622da70a541a383abb105adbb0f87, type: 3}
+  - {fileID: 8300000, guid: 3e2f41b6fd5e4ed5ac1cf729e99db40d, type: 3}
+  - {fileID: 8300000, guid: cb01e209f284455db108d0ce95b6bcd7, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: a91dace6a48f490db345fbf62815ede1, type: 3}
+  - {fileID: 8300000, guid: 60f801d6160041cd9e196ae0772dc0af, type: 3}
+  - {fileID: 8300000, guid: 6781be8777d34c2ca07dad649cb0e4a6, type: 3}
+  - {fileID: 8300000, guid: 8dae80f31a7149b38cc5128b602b3e2c, type: 3}
+  - {fileID: 8300000, guid: e003331731934c23a269657fbf495bc0, type: 3}

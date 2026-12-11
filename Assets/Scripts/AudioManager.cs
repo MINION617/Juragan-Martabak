@@ -2,7 +2,9 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 
 /// <summary>
-/// Pengelola musik latar (BGM) & efek suara (SFX) persisten lintas scene dan station.
+/// Pengelola musik latar (BGM), efek suara (SFX) & suara karakter (voice) persisten lintas scene dan station.
+/// Empat jalur terpisah: bgmSource (+B untuk loop crossfade Rush), sfxSource (one-shot), sfxLoopSource (desis wajan),
+/// voiceSource (monofonik; BGM otomatis turun/ducking saat karakter bicara). Slider menu dipetakan kuadratik (slider²).
 /// Menggunakan pola Singleton + DontDestroyOnLoad agar musik terus mengalir tanpa mengulang dari awal
 /// maupun menumpuk ganda saat scene dimuat ulang.
 /// </summary>
@@ -21,7 +23,16 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip bgmGameplay;
     [Tooltip("BGM mode Rush: jazz upbeat. Kosong = pakai bgmGameplay.")]
     [SerializeField] private AudioClip bgmRush;
-    [SerializeField, Range(0f, 1f)] private float volumeDasarBgm = 0.4f;
+    [SerializeField, Range(0f, 1f)] private float volumeDasarBgm = 0.35f;
+    [Tooltip("Lama fade keluar & masuk saat BGM berganti (Santai <-> Rush), detik, tak terpengaruh jeda gim.")]
+    [SerializeField, Range(0f, 2f)] private float fadeGantiBgm = 0.45f;
+
+    [Header("Suara Karakter & Ducking BGM")]
+    [SerializeField, Range(0f, 1f)] private float volumeVoice = 0.92f;
+    [Tooltip("Faktor BGM saat karakter bicara (0.45 = turun ke 45%).")]
+    [SerializeField, Range(0f, 1f)] private float faktorDuck = 0.45f;
+    [SerializeField, Range(0.01f, 1f)] private float duckTurun = 0.08f;
+    [SerializeField, Range(0.01f, 2f)] private float duckNaik = 0.35f;
 
     [Header("Loop Mulus BGM Rush")]
     [Tooltip("Lama crossfade saat lagu Rush kembali ke awal (detik). Lagu jazz cuma ±9 detik, jadi singkat saja.")]
@@ -36,6 +47,13 @@ public class AudioManager : MonoBehaviour
     [SerializeField] private AudioClip sfxButtonClick;
 
     private AudioSource sfxLoopSource;
+    private AudioSource voiceSource;
+    private float skalaVoice = 1f;
+    private float duckSaatIni = 1f;          // 1 = normal, faktorDuck = sedang ducking
+    private float faktorTransisi = 1f;       // fade ganti BGM
+    private AudioClip targetBgm;
+    private Coroutine fadeBgm;
+    private Coroutine voiceTertunda;
 
     // Crossfade loop: dua sumber bergantian memutar klip yang sama, dijadwalkan pada jam DSP.
     private AudioSource bgmSourceB;
@@ -57,6 +75,10 @@ public class AudioManager : MonoBehaviour
     public AudioClip BgmSesuaiMode => GameModeManager.IsRushMode && bgmRush != null ? bgmRush : bgmGameplay;
     public AudioClip SfxButtonClick => sfxButtonClick;
     public float VolumeDasarBgm => volumeDasarBgm;
+    public bool VoiceBerbunyi => voiceSource != null && voiceSource.isPlaying;
+
+    // Slider 0..1 -> gain: dikuadratkan agar perubahan terasa merata di sepanjang slider (0 = senyap).
+    private static float Kurva(float slider) { slider = Mathf.Clamp01(slider); return slider * slider; }
 
     private void Awake()
     {
@@ -108,6 +130,10 @@ public class AudioManager : MonoBehaviour
     {
         if (Instance != this) return;
         if (modeSilang) PerbaruiSilang();
+        // Ducking: cepat turun saat karakter bicara, pelan kembali (unscaled: tetap jalan saat dialog/jeda).
+        float targetDuck = VoiceBerbunyi ? faktorDuck : 1f;
+        float laju = (1f - faktorDuck) / Mathf.Max(0.01f, targetDuck < duckSaatIni ? duckTurun : duckNaik);
+        duckSaatIni = Mathf.MoveTowards(duckSaatIni, targetDuck, laju * Time.unscaledDeltaTime);
         SinkronkanVolume();
     }
 
@@ -126,11 +152,59 @@ public class AudioManager : MonoBehaviour
         if (Instance == this) PastikanBgmBerjalan(BgmSesuaiMode);
     }
 
+    // Klip BGM yang sedang terdengar (null = diam).
+    private AudioClip BgmTerdengar =>
+        modeSilang ? (silangAktif != null && silangAktif.isPlaying ? silangAktif.clip : null)
+        : bgmSource != null && bgmSource.isPlaying ? bgmSource.clip : null;
+
+    /// <summary>Pastikan klip ini yang mengalun. Bila BGM lain sedang terdengar: fade keluar lalu fade masuk.</summary>
     public void PastikanBgmBerjalan(AudioClip klip)
     {
         if (klip == null) return;
         if (bgmSource == null) bgmSource = GetComponent<AudioSource>();
         if (bgmSource == null) return;
+
+        if (fadeBgm != null && targetBgm == klip) return;   // sudah dalam perjalanan ke klip ini
+        AudioClip sekarang = BgmTerdengar;
+        if (sekarang == klip && fadeBgm == null) { GantiBgmLangsung(klip); return; }
+        targetBgm = klip;
+        if (fadeBgm != null) StopCoroutine(fadeBgm);
+        if (sekarang == null || fadeGantiBgm <= 0f || !isActiveAndEnabled)
+        {
+            fadeBgm = null;
+            GantiBgmLangsung(klip);
+            if (isActiveAndEnabled && fadeGantiBgm > 0f) fadeBgm = StartCoroutine(FadeMasuk());
+            return;
+        }
+        fadeBgm = StartCoroutine(FadeGanti(klip));
+    }
+
+    private System.Collections.IEnumerator FadeGanti(AudioClip klip)
+    {
+        while (faktorTransisi > 0f)
+        {
+            faktorTransisi = Mathf.MoveTowards(faktorTransisi, 0f, Time.unscaledDeltaTime / fadeGantiBgm);
+            yield return null;
+        }
+        GantiBgmLangsung(klip);
+        yield return FadeMasuk();
+    }
+
+    private System.Collections.IEnumerator FadeMasuk()
+    {
+        if (fadeBgm == null) faktorTransisi = 0f;   // dipanggil langsung (BGM pertama): mulai dari senyap
+        while (faktorTransisi < 1f)
+        {
+            faktorTransisi = Mathf.MoveTowards(faktorTransisi, 1f, Time.unscaledDeltaTime / Mathf.Max(0.01f, fadeGantiBgm));
+            yield return null;
+        }
+        fadeBgm = null;
+        targetBgm = null;
+    }
+
+    private void GantiBgmLangsung(AudioClip klip)
+    {
+        if (klip == null || bgmSource == null) return;
 
         bool pakaiSilang = klip == bgmRush && BisaDiSilang(klip);
         if (pakaiSilang)
@@ -282,8 +356,57 @@ public class AudioManager : MonoBehaviour
         PastikanSumberSfx();
         if (sfxSource == null) return;
 
-        float vol = Mathf.Clamp01(skalaVolume * MartabakMenuUI.SfxVolume);
-        sfxSource.PlayOneShot(klip, vol);
+        // Slider SFX sudah ada di sfxSource.volume (kuadratik); di sini hanya volume per-slot.
+        sfxSource.PlayOneShot(klip, Mathf.Clamp01(skalaVolume));
+    }
+
+    /// <summary>
+    /// Suara karakter, monofonik (satu karakter bicara dalam satu waktu) + BGM otomatis turun.
+    /// tunda: jeda (detik, unscaled) supaya tidak menumpuk dengan SFX (lonceng pintu / kasir).
+    /// sela: false = dilewati bila karakter lain masih bicara (mis. sapaan); true = memotong suara lama (reaksi).
+    /// </summary>
+    public void PlayVoice(AudioClip klip, float skalaVolume = -1f, float tunda = 0f, bool sela = true)
+    {
+        if (klip == null) return;
+        if (skalaVolume < 0f) skalaVolume = volumeVoice;
+        if (voiceTertunda != null) { StopCoroutine(voiceTertunda); voiceTertunda = null; }
+        if (tunda > 0f && isActiveAndEnabled) { voiceTertunda = StartCoroutine(VoiceSetelah(klip, skalaVolume, tunda, sela)); return; }
+        PutarVoiceSekarang(klip, skalaVolume, sela);
+    }
+
+    private System.Collections.IEnumerator VoiceSetelah(AudioClip klip, float skala, float tunda, bool sela)
+    {
+        yield return new WaitForSecondsRealtime(tunda);
+        voiceTertunda = null;
+        PutarVoiceSekarang(klip, skala, sela);
+    }
+
+    private void PutarVoiceSekarang(AudioClip klip, float skala, bool sela)
+    {
+        PastikanSumberVoice();
+        if (!sela && voiceSource.isPlaying) return;
+        voiceSource.Stop();
+        voiceSource.clip = klip;
+        skalaVoice = Mathf.Clamp01(skala);
+        SinkronkanVolume();
+        voiceSource.Play();
+    }
+
+    public void HentikanVoice()
+    {
+        if (voiceTertunda != null) { StopCoroutine(voiceTertunda); voiceTertunda = null; }
+        if (voiceSource != null) voiceSource.Stop();
+    }
+
+    private void PastikanSumberVoice()
+    {
+        if (voiceSource != null) return;
+        voiceSource = gameObject.AddComponent<AudioSource>();
+        voiceSource.playOnAwake = false;
+        voiceSource.loop = false;
+        voiceSource.spatialBlend = 0f;
+        voiceSource.priority = 64;   // di atas SFX biasa
+        if (sfxSource != null) voiceSource.outputAudioMixerGroup = sfxSource.outputAudioMixerGroup;
     }
 
     public void PlayButtonClick(AudioClip klipOverride = null, float skalaVolume = 0.85f)
@@ -345,7 +468,7 @@ public class AudioManager : MonoBehaviour
         var semua = GetComponents<AudioSource>();
         for (int i = 0; i < semua.Length; i++)
         {
-            if (semua[i] != null && semua[i] != bgmSource && semua[i] != bgmSourceB && semua[i] != sfxLoopSource)
+            if (semua[i] != null && semua[i] != bgmSource && semua[i] != bgmSourceB && semua[i] != sfxLoopSource && semua[i] != voiceSource)
             {
                 sfxSource = semua[i];
                 break;
@@ -360,25 +483,25 @@ public class AudioManager : MonoBehaviour
         sfxSource.playOnAwake = false;
         sfxSource.loop = false;
         sfxSource.spatialBlend = 0f;
-        sfxSource.volume = MartabakMenuUI.SfxVolume;
+        sfxSource.volume = Kurva(MartabakMenuUI.SfxVolume);
     }
 
     private void PastikanSumberLoopSfx()
     {
-        if (sfxLoopSource != null && sfxLoopSource != bgmSource && sfxLoopSource != bgmSourceB && sfxLoopSource != sfxSource) return;
+        if (sfxLoopSource != null && sfxLoopSource != bgmSource && sfxLoopSource != bgmSourceB && sfxLoopSource != sfxSource && sfxLoopSource != voiceSource) return;
 
         sfxLoopSource = gameObject.AddComponent<AudioSource>();
         sfxLoopSource.playOnAwake = false;
         sfxLoopSource.loop = true;
         sfxLoopSource.spatialBlend = 0f;
-        sfxLoopSource.volume = Mathf.Clamp01(skalaLoopSfx * MartabakMenuUI.SfxVolume);
+        sfxLoopSource.volume = Mathf.Clamp01(skalaLoopSfx * Kurva(MartabakMenuUI.SfxVolume));
     }
 
     private void SinkronkanVolume()
     {
         if (modeSilang && silangAktif != null && silangBerikut != null)
         {
-            float dasar = Mathf.Clamp01(volumeDasarBgm * MartabakMenuUI.MusicVolume);
+            float dasar = Mathf.Clamp01(volumeDasarBgm * Kurva(MartabakMenuUI.MusicVolume) * duckSaatIni * faktorTransisi);
             float x = 0f;
             if (silangFadeMulai >= 0)
                 x = Mathf.Clamp01((float)((AudioSettings.dspTime - silangFadeMulai) / crossfadeLoopRush));
@@ -388,7 +511,7 @@ public class AudioManager : MonoBehaviour
         }
         else if (bgmSource != null)
         {
-            float targetBgm = Mathf.Clamp01(volumeDasarBgm * MartabakMenuUI.MusicVolume);
+            float targetBgm = Mathf.Clamp01(volumeDasarBgm * Kurva(MartabakMenuUI.MusicVolume) * duckSaatIni * faktorTransisi);
             if (!Mathf.Approximately(bgmSource.volume, targetBgm))
             {
                 bgmSource.volume = targetBgm;
@@ -397,7 +520,7 @@ public class AudioManager : MonoBehaviour
 
         if (sfxSource != null && sfxSource != bgmSource)
         {
-            float targetSfx = Mathf.Clamp01(MartabakMenuUI.SfxVolume);
+            float targetSfx = Kurva(MartabakMenuUI.SfxVolume);
             if (!Mathf.Approximately(sfxSource.volume, targetSfx))
             {
                 sfxSource.volume = targetSfx;
@@ -406,12 +529,15 @@ public class AudioManager : MonoBehaviour
 
         if (sfxLoopSource != null)
         {
-            float targetLoop = Time.timeScale <= 0f ? 0f : Mathf.Clamp01(skalaLoopSfx * MartabakMenuUI.SfxVolume);
+            float targetLoop = Time.timeScale <= 0f ? 0f : Mathf.Clamp01(skalaLoopSfx * Kurva(MartabakMenuUI.SfxVolume));
             if (!Mathf.Approximately(sfxLoopSource.volume, targetLoop))
             {
                 sfxLoopSource.volume = targetLoop;
             }
         }
+
+        if (voiceSource != null)
+            voiceSource.volume = Mathf.Clamp01(skalaVoice * Kurva(MartabakMenuUI.SfxVolume));
     }
 
     private AudioClip BuatKlipKlikFallback()

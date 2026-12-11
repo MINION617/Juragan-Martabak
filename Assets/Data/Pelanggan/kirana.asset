@@ -39,3 +39,34 @@ MonoBehaviour:
     isi: "Bayu itu teman SMA-ku. Bebeknya galak-galak, tapi telurnya juara.\n> Pantas martabak telur bebeknya gurih banget."
   - dariHari: 10
     isi: "Hari ini aku izin dari kerja. Nggak mau ketinggalan festival.\n> Wah, demi festival! Terima kasih, Kirana."
+  suaraSapa:
+  - {fileID: 8300000, guid: 6f9720c386534e6c80c191c24d069aeb, type: 3}
+  - {fileID: 8300000, guid: 96f843efc0a44ae1b27aa8bf3ee1de08, type: 3}
+  - {fileID: 8300000, guid: d224997c28444f57a20470ed67d2f1bb, type: 3}
+  - {fileID: 8300000, guid: c5a09e77f6e4465e9bacd631ae456310, type: 3}
+  - {fileID: 8300000, guid: 38ec3400c5b943f7867eb5fd96c79b4a, type: 3}
+  - {fileID: 8300000, guid: f3c104e821fc423880abbd2737ab53fd, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 0f70c35f27a44273a6e3a6f44f649fa4, type: 3}
+  - {fileID: 8300000, guid: 54a6136c03d4474ca58c8cd7e97f2711, type: 3}
+  - {fileID: 8300000, guid: 3cb91bb3f2b340e0908b9a0e2be8efbd, type: 3}
+  - {fileID: 8300000, guid: 931fa2387b9c4c07ad854840dc2640fa, type: 3}
+  - {fileID: 8300000, guid: b3309d49939b42ffa8916295efc64eb6, type: 3}
+  - {fileID: 8300000, guid: 36411cbe1f4f4fd6aa1d8aff93ba1484, type: 3}
+  - {fileID: 8300000, guid: a62678122f664b0d9e837634bbf751cf, type: 3}
+  - {fileID: 8300000, guid: f595fe7cd330496daae50aef836365b1, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 9859d552a859426a85a02b620aabe143, type: 3}
+  - {fileID: 8300000, guid: 06f8b4e9432c4de3b17429438bfb6dce, type: 3}
+  - {fileID: 8300000, guid: a65f710db251436381de3c932ea25967, type: 3}
+  - {fileID: 8300000, guid: 9532c2cce1c04007986a45407ee24e9d, type: 3}
+  - {fileID: 8300000, guid: 58135e4ca2704e49afeae75a3a377584, type: 3}
+  - {fileID: 8300000, guid: e2e890f3a30a4dfd82dee4d35dc05ef8, type: 3}
+  - {fileID: 8300000, guid: b1d2a62b87bd4f5b887a849133fc6e64, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: a2640c621d494f8baa5d89eef0885278, type: 3}
+  - {fileID: 8300000, guid: bf4d11a4d20043b781c7df8545cf51f1, type: 3}
+  - {fileID: 8300000, guid: ea4f8c92afe04b8aa2bae569173a862b, type: 3}
+  - {fileID: 8300000, guid: 594f8ba6f3f24f5fb3213e6a70a7e5ab, type: 3}
+  - {fileID: 8300000, guid: 6138337bd9564048bbf44ddcc6638fde, type: 3}
+  - {fileID: 8300000, guid: e676f6ce4eaf471290199461781e225d, type: 3}

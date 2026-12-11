@@ -39,3 +39,31 @@ MonoBehaviour:
     isi: "Videoku masih rame, lho. Ada yang datang dari kampung sebelah cuma buat nyoba martabakmu.\n> Wah, jangan lupa kasih tahu mereka jalannya, ya!"
   - dariHari: 8
     isi: "Festival nanti aku mau siaran langsung dari depan kiosmu. Siap-siap terkenal, Juragan!\n> Aduh, jadi gugup. Tapi oke, aku siap!"
+  suaraSapa:
+  - {fileID: 8300000, guid: 5982129d55ec42a6bc59e2c91796d006, type: 3}
+  - {fileID: 8300000, guid: 1907ae8157884246af02707b8f60d907, type: 3}
+  - {fileID: 8300000, guid: d627a7fb127b47cbab5e123d514b5f06, type: 3}
+  - {fileID: 8300000, guid: f634975f5e0946a7bca6b7a0d47e0cde, type: 3}
+  - {fileID: 8300000, guid: 7db42481efd245ea8f0235545ca5c086, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 278509610a984c72a7e94185782e60df, type: 3}
+  - {fileID: 8300000, guid: 9705e4401e3440469b7ae6ebca6fb9ad, type: 3}
+  - {fileID: 8300000, guid: 8f88fff7a47949eb89a02756c9480056, type: 3}
+  - {fileID: 8300000, guid: d74ba4235afd4cfeba7719e2dd175fff, type: 3}
+  - {fileID: 8300000, guid: 873b70c94f1a41b2a517ef5a0ce5f72a, type: 3}
+  - {fileID: 8300000, guid: 0237948acf8e4dd898633d3f653e30e6, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: ad3e9a5ce93242dba8acd142bdc80e0c, type: 3}
+  - {fileID: 8300000, guid: b2f4db51088c4a89972ef70fd821a385, type: 3}
+  - {fileID: 8300000, guid: d84ff9da7ead47beb3c48ab380f675c1, type: 3}
+  - {fileID: 8300000, guid: 91daba5e460f4f169a42502ff2fefddb, type: 3}
+  - {fileID: 8300000, guid: 7529db52ad7544c0bfe11f515a872d91, type: 3}
+  - {fileID: 8300000, guid: 117f7eff842645ad8682666e2088c83f, type: 3}
+  - {fileID: 8300000, guid: bbb56abeea844c77afeca004471e7d69, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: a430e5cc8ec24ca1b5d0d92460d52163, type: 3}
+  - {fileID: 8300000, guid: 8d16d15ebc954ca78c4c21a4e959e46f, type: 3}
+  - {fileID: 8300000, guid: 8060aa956cdd4062bc2e91cba9160330, type: 3}
+  - {fileID: 8300000, guid: c4368f6d836044c1a9df678714fdc100, type: 3}
+  - {fileID: 8300000, guid: 741cc283230b4b75ba40c15e44578fc3, type: 3}
+  - {fileID: 8300000, guid: a52f4d653f6b41899dcb63459a585912, type: 3}
