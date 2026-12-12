@@ -39,3 +39,21 @@ MonoBehaviour:
     isi: "Martabak telur bebek? Wah, itu kayak item langka. Harus dapet!\n> Stoknya terbatas, jadi cepetan pesan."
   - dariHari: 8
     isi: "Aku daftar jadi juri festival. Tenang, aku jujur, kok. Tapi kalau martabaknya enak, ya, nilainya tinggi.\n> Adil banget. Aku suka."
+  suaraSapa:
+  - {fileID: 8300000, guid: 78939619848a4b418b646c54e5799845, type: 3}
+  - {fileID: 8300000, guid: 27012de3e2a0437caf997c3e44e67268, type: 3}
+  - {fileID: 8300000, guid: a285579adec84fa2952bbbbd90b5783d, type: 3}
+  - {fileID: 8300000, guid: fe2d8d7970fd4e078f050a7eb7b30a6d, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 2dade26e8d704f1893b40916d281bd46, type: 3}
+  - {fileID: 8300000, guid: 1643b8bbf1e84e8aa35921ba88011e54, type: 3}
+  - {fileID: 8300000, guid: 3d07923a78cf452282c8e3cafd946a81, type: 3}
+  - {fileID: 8300000, guid: 1101389918b347af830a32f463535d5d, type: 3}
+  - {fileID: 8300000, guid: ff367fc337bb49df805f96957ce4b559, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: ea6e93d7b50b4202b636d9c4bf46cc7b, type: 3}
+  - {fileID: 8300000, guid: b91f4683ad1f4533a146e1dcf75282ea, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 200b6e095b3248198a5735c51ba987eb, type: 3}
+  - {fileID: 8300000, guid: 28a5be2b176643d287e248d0adfbf89d, type: 3}
+  - {fileID: 8300000, guid: 6ae5d521aa304f2f97e42a405c6e1a45, type: 3}

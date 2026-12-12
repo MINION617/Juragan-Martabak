@@ -39,3 +39,23 @@ MonoBehaviour:
     isi: "Panitia minta aku main musik di festival. Nanti aku bikin lagu tentang martabak.\n> Judulnya apa?\nRahasia. Pokoknya ada kata 'kerak'-nya."
   - dariHari: 10
     isi: "Lagunya sudah jadi! Habis ini aku tampil. Doakan, ya, Juragan.\n> Semangat, Juna! Nanti aku dengar dari sini."
+  suaraSapa:
+  - {fileID: 8300000, guid: ea8d087229794226878ea72ac9c4d1da, type: 3}
+  - {fileID: 8300000, guid: 656ea7882b4c44d8bb89c59e54f98964, type: 3}
+  - {fileID: 8300000, guid: e9ffc5a073a248b8a73add9bbd2061e4, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 6aff29fbe6004ea18aa4d0e22d54880e, type: 3}
+  - {fileID: 8300000, guid: c0e89a3073174b67b75cb41a13fe5273, type: 3}
+  - {fileID: 8300000, guid: 879e3ccb2c4543498497ff66ccb375c4, type: 3}
+  - {fileID: 8300000, guid: bb147ee1e33f4ffca60ff67dad16b20d, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 78c4084cd2384061807339de0fef49d2, type: 3}
+  - {fileID: 8300000, guid: e606fb5387bb47c2b8779c66b973b399, type: 3}
+  - {fileID: 8300000, guid: 51560c254df34a209cfd29f70005a658, type: 3}
+  - {fileID: 8300000, guid: f02dc9bff1ef49bf8a453df22225838e, type: 3}
+  - {fileID: 8300000, guid: 177c7e326b2f400e8ba781d3e9bba3f2, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 296b73701278462489b60b895a3cb72c, type: 3}
+  - {fileID: 8300000, guid: 8e7f491426aa4bbaaac82960329db615, type: 3}
+  - {fileID: 8300000, guid: fde569932c1247539b3523239984b564, type: 3}
+  - {fileID: 8300000, guid: 02afeea538274039b7e01aa46daf8848, type: 3}

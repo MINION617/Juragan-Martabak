@@ -28,3 +28,28 @@ MonoBehaviour:
   - {fileID: 21300000, guid: ba7e175747574d16ba1d58e1f5c5a390, type: 3}
   kedipSenang: {fileID: 21300000, guid: 4bbdd7c63cbc4bdb955d9c91ef140248, type: 3}
   kedipKesal: {fileID: 21300000, guid: 231ef9a98e444a609cd50a7dbfa40359, type: 3}
+  suaraSapa:
+  - {fileID: 8300000, guid: 67b677bb4fa44561b74c27a670daf739, type: 3}
+  - {fileID: 8300000, guid: 84309d61b44d48ab9f38194b7cfcc65f, type: 3}
+  - {fileID: 8300000, guid: ac3ee5803a2e4bd2bfc6e775c9b4c1fb, type: 3}
+  - {fileID: 8300000, guid: a15939fc1b7440b4bd00976e67d2f6f6, type: 3}
+  - {fileID: 8300000, guid: a76e5b23e6fd4d2aae4ebf02720bd20f, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 86bf42107dec4dca8e30839131ff3642, type: 3}
+  - {fileID: 8300000, guid: f797cd6faf69426db5557b22828efacf, type: 3}
+  - {fileID: 8300000, guid: 4df5aa5fd6024bd98f060e07e8d41d61, type: 3}
+  - {fileID: 8300000, guid: 493b2dac14194773a6d40c05c3537453, type: 3}
+  - {fileID: 8300000, guid: 46c52b97f5f54754b0daded9ae2b5d84, type: 3}
+  - {fileID: 8300000, guid: 5fc67787ba7b4cbe8ca6121813da3a13, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 5e1cfea2f5104f91b6a5e6f5e8f9437c, type: 3}
+  - {fileID: 8300000, guid: 9c218ae07a84435aa41b6e113819b627, type: 3}
+  - {fileID: 8300000, guid: 563f5d93da4e4fe092e8d0a16edf4799, type: 3}
+  - {fileID: 8300000, guid: af2a49b164324e3f9529573918fedf87, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 2f86cb2e66954ce58d431d45c279afa8, type: 3}
+  - {fileID: 8300000, guid: 82247a7fd3524f3a85280a5f7e48be2d, type: 3}
+  - {fileID: 8300000, guid: 760e4c0f96aa48b4b25b40a222ee5632, type: 3}
+  - {fileID: 8300000, guid: a44bdb1f57854db2bfb8e72035bcc2a5, type: 3}
+  - {fileID: 8300000, guid: 74ddf399f67e43aabfc2db606096d1d0, type: 3}
+  - {fileID: 8300000, guid: f73608c4093c4acca7baf3abe895335c, type: 3}

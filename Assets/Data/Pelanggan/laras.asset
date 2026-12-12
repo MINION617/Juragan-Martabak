@@ -39,3 +39,21 @@ MonoBehaviour:
     isi: "Undangan festival sudah kamu terima, kan? Jangan lupa datang lebih pagi.\n> Sudah, Laras. Terima kasih!"
   - dariHari: 10
     isi: "Juri sudah mulai berkeliling. Tetap tenang, layani seperti biasa.\n> Oke. Tarik napas... siap!"
+  suaraSapa:
+  - {fileID: 8300000, guid: 4f282d94d0404b02bbcf720a44b31391, type: 3}
+  - {fileID: 8300000, guid: e61c5903d53f454e994a217ced28018a, type: 3}
+  - {fileID: 8300000, guid: f8f17c5c92354cd49ae8253f4d179249, type: 3}
+  - {fileID: 8300000, guid: ad7cce3a31b34848a62c490e8320a582, type: 3}
+  - {fileID: 8300000, guid: becaac11292e4f9da6642f8583c887c4, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: fac93dcdfa4a44519ae83d41570c6d92, type: 3}
+  - {fileID: 8300000, guid: 3a5d00bf7c0e47bf8647caab5f361fab, type: 3}
+  - {fileID: 8300000, guid: 2f0d980dc8764bfb9e2597178020795a, type: 3}
+  - {fileID: 8300000, guid: 8b55e43ea12f4414865420b133dcb3d6, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 0d6b81d2986f4d2382595ecb3eed0d68, type: 3}
+  - {fileID: 8300000, guid: 43c3eb6b542c4c1ebad3037faee0b484, type: 3}
+  - {fileID: 8300000, guid: 21625f650935428a9a035a3ab231997a, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: fcd77f84aa684a11b430d7ae09641669, type: 3}
+  - {fileID: 8300000, guid: 7a9a7c897fb346a18561ec43174c41bd, type: 3}

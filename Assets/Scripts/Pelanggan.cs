@@ -54,6 +54,14 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
     EkspresiPelanggan ekspresi;
     Suasana suasana;
     Action<Pelanggan> setelahPergi;
+    bool sudahSuaraMarahTunggu;
+
+    const float JedaSapa = 0.25f, JedaSenang = 0.18f;   // lonceng pintu / ka-ching kasir dulu, baru karakter bicara
+
+    static void Bersuara(AudioClip klip, float tunda = 0f, bool sela = true)
+    {
+        if (klip != null && AudioManager.Instance != null) AudioManager.Instance.PlayVoice(klip, -1f, tunda, sela);
+    }
 
     // ngobrol = mode cerita: obrolan di balon besar (HariGim.Ngobrol, ev = event cerita hari ini) sebelum menyebut pesanan.
     public void Mulai(Pesanan pesanan, DataPesanan d, DataPelanggan tokoh, Action<Pelanggan> setelahPergi, bool ngobrol = false, DataCerita ev = null)
@@ -71,6 +79,9 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         Menunggu = true;
         skalaAsal = transform.localScale;
         DataSuara.Putar(Suara.PelangganDatang);
+        sudahSuaraMarahTunggu = false;
+        // sapaan tidak memotong karakter lain yang sedang bicara (Rush: pelanggan datang beruntun)
+        if (Tokoh != null) Bersuara(DataPelanggan.Acak(Tokoh.suaraSapa), JedaSapa, false);
         kedipBerikut = Time.time + UnityEngine.Random.Range(2f, 5f);
         AturBalon();
         ekspresi = GetComponent<EkspresiPelanggan>();
@@ -153,13 +164,20 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         ekspresi.Kesabaran(k);
         persenKesabaran.text = Mathf.CeilToInt(k * 100f) + "%";
         wajahKesabaran.sprite = k > 0.6f ? wajahSenang : k > 0.35f ? wajahBiasa : k > 0.15f ? wajahCemas : wajahMarah;
+        if (k < 0.15f && sisa > 0f && !sudahSuaraMarahTunggu && Tokoh != null)
+        {
+            sudahSuaraMarahTunggu = true;   // sekali per pelanggan
+            Bersuara(Tokoh.SuaraMarahMenunggu, 0f, false);
+        }
         if (sisa <= 0f)
         {
             Menunggu = false;
             Bicara("Kelamaan! Aku pergi aja deh.", Suasana.Kesal);
             ekspresi.Tampilkan(EkspresiPelanggan.Reaksi.Kesal);
             HariGim.Kabur++;
-            DataSuara.Putar(Suara.PelangganKabur);
+            var pergi = Tokoh != null ? Tokoh.SuaraPergi : null;
+            if (pergi != null) Bersuara(pergi);
+            else DataSuara.Putar(Suara.PelangganKabur);   // generik hanya bila karakter belum punya suara
             if (GameModeManager.IsRushMode)
             {
                 int denda = Denda();
@@ -242,14 +260,14 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
             else if (grade == Grade.Cukup) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRendahRush);
             else bayar = -Denda();
             if (bayar > 0) { DataPemain.TambahUang(bayar); HariGim.Pendapatan += bayar; }
-            DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
+            SuaraBayar(grade);
         }
         else
         {
             bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
             if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
             if (bayar > 0) DataPemain.TambahUang(bayar);
-            DataSuara.Putar(grade == Grade.Gagal ? Suara.PelangganKecewa : Suara.Bayar);
+            SuaraBayar(grade);
             HariGim.Pendapatan += bayar;
         }
 
@@ -286,6 +304,22 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         else PesanDapur.Tampil($"Pesanan pas! Kepuasan {skorPersen}%");
 
         StartCoroutine(Pergi(1.2f));
+    }
+
+    // Kasir + suara karakter tanpa bertumpuk: Sempurna/Bagus = ka-ching lalu sorak senang;
+    // Cukup = ka-ching lalu suara kecewa; Gagal = suara kecewa karakter (SFX PelangganKecewa generik hanya cadangan).
+    void SuaraBayar(Grade grade)
+    {
+        var kecewa = Tokoh != null ? DataPelanggan.Acak(Tokoh.suaraKecewa) : null;
+        if (grade == Grade.Gagal)
+        {
+            if (kecewa != null) Bersuara(kecewa);
+            else DataSuara.Putar(Suara.PelangganKecewa);
+            return;
+        }
+        DataSuara.Putar(Suara.Bayar);
+        if (grade <= Grade.Bagus) Bersuara(Tokoh != null ? DataPelanggan.Acak(Tokoh.suaraSenang) : null, JedaSenang);
+        else Bersuara(kecewa, JedaSenang);
     }
 
     // ===== Mode Rush =====

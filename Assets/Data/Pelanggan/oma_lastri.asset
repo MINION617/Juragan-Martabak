@@ -39,3 +39,29 @@ MonoBehaviour:
     isi: "Si Kumis tadi menyapa Oma di pasar. Katanya kiosmu 'lumayan'. Itu pujian besar dari dia, Nak.\n> Hehe, aku anggap pujian, deh."
   - dariHari: 9
     isi: "Besok festival. Oma sudah pesan kursi paling depan.\n> Kursi Oma aku jagain, deh."
+  suaraSapa:
+  - {fileID: 8300000, guid: 0c53a7fc1baa4a5fad119741a97537c2, type: 3}
+  - {fileID: 8300000, guid: 97fd7abc44fe4bce98182b82b8160f23, type: 3}
+  - {fileID: 8300000, guid: 731ce02fb5064b899eefc859f6881b83, type: 3}
+  - {fileID: 8300000, guid: e4a12fb0bd19432194971631374ab35e, type: 3}
+  - {fileID: 8300000, guid: 4d169906f0cc4e1092f224c32f7b1fff, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 3e3cb57b651e466894b333da4a42db22, type: 3}
+  - {fileID: 8300000, guid: f77e74d812bf4d9ba1acba4e3286590c, type: 3}
+  - {fileID: 8300000, guid: 513f729c04bc4acbbc3c48fe470bc128, type: 3}
+  - {fileID: 8300000, guid: 52de954bddf54bf6a689d3909ae69634, type: 3}
+  - {fileID: 8300000, guid: 13f838c59f6d43abb8dfdc65fa58165d, type: 3}
+  - {fileID: 8300000, guid: 08015f9207a84fc2927ab8b5ee39a015, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: c50060e667b24dec831daf66a7e3d63c, type: 3}
+  - {fileID: 8300000, guid: 2e1d4420b56b4cfea09978d63b7d5abd, type: 3}
+  - {fileID: 8300000, guid: 64e28cb84d2a4ad3a2f0558f0232c983, type: 3}
+  - {fileID: 8300000, guid: 3ba4164c9b24408285302fb85b68ad28, type: 3}
+  - {fileID: 8300000, guid: fffc5ceecd1c462eafa7f3ea7566acbf, type: 3}
+  - {fileID: 8300000, guid: 1b79d7008c7747bc81a319d4832f3ba5, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: ee817c782c3940d19a2acec012de7010, type: 3}
+  - {fileID: 8300000, guid: d761d790a2c84106a7d710a7c48b01e6, type: 3}
+  - {fileID: 8300000, guid: ca723005585741c68c4fef8b7feffa6c, type: 3}
+  - {fileID: 8300000, guid: dc0ad501d5ea4a88b70f23d8fb94de49, type: 3}
+  - {fileID: 8300000, guid: 27139c43e3f144e390568aba25e02983, type: 3}

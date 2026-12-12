@@ -39,3 +39,30 @@ MonoBehaviour:
     isi: "Festival nanti ada lomba lari karung juga. Aku ikut dua-duanya: lari sama makan martabak!\n> Jangan kebalik urutannya, ya."
   - dariHari: 10
     isi: "Aku menang lari karung! Hadiahnya kupakai buat beli martabakmu.\n> Selamat, juara! Ini traktiran spesial."
+  suaraSapa:
+  - {fileID: 8300000, guid: dee0f0cc58c94d0da9a8e7188c1d2970, type: 3}
+  - {fileID: 8300000, guid: d775c1bfea4347439921ee19a93ca4dc, type: 3}
+  - {fileID: 8300000, guid: ed7376f6d0d44ea89f814d35824376e4, type: 3}
+  - {fileID: 8300000, guid: 7e09d468caa3483b8132f9b430a22f5e, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: 70231ef5fff74ac1b6fbd23a8a70f7fe, type: 3}
+  - {fileID: 8300000, guid: 65d3e1e545694c26a21c5fb130b10cd1, type: 3}
+  - {fileID: 8300000, guid: a1c33649a12f4a4298f2e666410eaf76, type: 3}
+  - {fileID: 8300000, guid: b9aa5661152d47c0ab4f0b3cf27a54e6, type: 3}
+  - {fileID: 8300000, guid: 2ad9cc452cb54454834f5dc0d2ef8179, type: 3}
+  - {fileID: 8300000, guid: 08d3c415626d4ac09067d7ab332da7ee, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 97f4c3f5ca9e41128c28f36833e76c46, type: 3}
+  - {fileID: 8300000, guid: 6165f841d83c40b8bcadd7777201c5cc, type: 3}
+  - {fileID: 8300000, guid: b079e9071f5840a18ab09895391e5040, type: 3}
+  - {fileID: 8300000, guid: 8ef7d99ad3e849b68f921f18da477f9c, type: 3}
+  - {fileID: 8300000, guid: b61ec03aeba64f2783b81e9a988ebe65, type: 3}
+  - {fileID: 8300000, guid: 73313fefabed405c93d13a801ad761fb, type: 3}
+  - {fileID: 8300000, guid: 49cb57b15a9f47b682429511f06da39d, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: abf976d4d0984ff8bb81d860039302a2, type: 3}
+  - {fileID: 8300000, guid: 24729f4870c84decb65c2e685211f347, type: 3}
+  - {fileID: 8300000, guid: 5c1a389a741c4591bd69b8f4b8275508, type: 3}
+  - {fileID: 8300000, guid: 0087e80aea4e4796a37be7dad351c680, type: 3}
+  - {fileID: 8300000, guid: 2bace1107e5c448c88dee3066d9f397b, type: 3}
+  - {fileID: 8300000, guid: 359ee8bcf29d4b6ba44e6e91bcea18ee, type: 3}

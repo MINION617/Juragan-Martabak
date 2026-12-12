@@ -39,3 +39,33 @@ MonoBehaviour:
     isi: "Untuk festival, aku sarankan suhu wajan stabil. Jangan sampai ada tanda gosong.\n> Siap, Profesor Dimas."
   - dariHari: 9
     isi: "Aku tidak bisa memprediksi pemenangnya. Datanya terlalu seimbang. Seru!\n> Berarti tinggal usaha, ya."
+  suaraSapa:
+  - {fileID: 8300000, guid: cbd1f47f3f3e43349a7435e7d1163521, type: 3}
+  - {fileID: 8300000, guid: b92e608fad5f411da7b063d10c7c4e9f, type: 3}
+  - {fileID: 8300000, guid: 846bae6824d440deae314ee7b61f4fbc, type: 3}
+  - {fileID: 8300000, guid: 8848fe9e6d2944589d9c9afccfbc99d3, type: 3}
+  - {fileID: 8300000, guid: 406a76d20eaf4ff5b6cbcd849d179731, type: 3}
+  - {fileID: 8300000, guid: 62724043870241db9e5a3b5a66433174, type: 3}
+  suaraSenang:
+  - {fileID: 8300000, guid: d912ba24536043fea47bbdb0e2f733b5, type: 3}
+  - {fileID: 8300000, guid: 4b068007e46d4827afc7e64a5dc03f3b, type: 3}
+  - {fileID: 8300000, guid: dbb6b3be2514430dbb25666d7a71605f, type: 3}
+  - {fileID: 8300000, guid: 3fb8e8f4c5004f1cbdd7eb7eb91572b2, type: 3}
+  - {fileID: 8300000, guid: 22df64e1aeaf4c1f8ab188119faf492b, type: 3}
+  - {fileID: 8300000, guid: 4dd5e6c2d23740318b3ba1712d69674a, type: 3}
+  suaraKecewa:
+  - {fileID: 8300000, guid: 88287e94028e436a96aff14787e4f6e6, type: 3}
+  - {fileID: 8300000, guid: 3e9052a1d4714f51a022566c9e54dc56, type: 3}
+  - {fileID: 8300000, guid: 3a2325b3cdfc4d55bc51319b219ba6a8, type: 3}
+  - {fileID: 8300000, guid: c27ebbb906af4ac3b7b57f12baaac17d, type: 3}
+  - {fileID: 8300000, guid: 5425c1ae8e35400992303f0ede0dda9a, type: 3}
+  - {fileID: 8300000, guid: 9c048a9c00794d8094d83e50968a8def, type: 3}
+  - {fileID: 8300000, guid: a6b4a2c494ed4d04bff740255f786eb3, type: 3}
+  - {fileID: 8300000, guid: cfab667301e049b98f7314508c0363f1, type: 3}
+  suaraMarah:
+  - {fileID: 8300000, guid: 6b13b8ae7c5341c1a295f123bbb82caa, type: 3}
+  - {fileID: 8300000, guid: b8978a5f2a7545abafc58e267140dcd4, type: 3}
+  - {fileID: 8300000, guid: f9f959b9208349dab7065bce57b16650, type: 3}
+  - {fileID: 8300000, guid: 9387f8ffb91d482da4033b946506730a, type: 3}
+  - {fileID: 8300000, guid: 4d86a9bdab54464c8832c3b0ee1deca1, type: 3}
+  - {fileID: 8300000, guid: b1ebbb7b21c34ed390fe075578a6eb15, type: 3}
