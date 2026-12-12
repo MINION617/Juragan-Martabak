@@ -527,13 +527,13 @@ public class TutorialAbahManager : MonoBehaviour
     static Pesanan PesananTamu(DataPesanan d)
     {
         var kotak = KotakSiap.Daftar.LastOrDefault(k => k.jenis == JenisMartabak.Manis);
-        int meses = kotak?.toppingManis?.Where(t => t != null && t.jenis == JenisTopping.Meses).Sum(t => t.jumlah) ?? 0;
+        float meses = kotak?.toppingManis?.FirstOrDefault(t => t != null && t.jenis == JenisTopping.Meses)?.Penuh ?? 0f;
         int potong = kotak != null && kotak.sudahDipotongManis && (kotak.jumlahPotonganManis == 4 || kotak.jumlahPotonganManis == 6
                      || kotak.jumlahPotonganManis == 8) ? kotak.jumlahPotonganManis : 8;
         bool dilipat = kotak == null || kotak.dilipatManis;
         var p = new Pesanan { jenis = JenisMartabak.Manis, harusDipotong = true, harusDilipat = dilipat, potong = potong };
-        p.toppingManis[JenisTopping.Meses] = meses < 7 ? TakaranTopping.Sedikit : meses > 32 ? TakaranTopping.Banyak : TakaranTopping.Sedang;
-        p.harga = d != null ? (d.hargaDasarManis > 0 ? d.hargaDasarManis : d.hargaDasar) + d.tambahanPerToppingManis : 28000;
+        p.toppingManis[JenisTopping.Meses] = Pesanan.TakaranDari(meses);
+        p.harga = d != null ? d.HargaManis(p.toppingManis.Keys) : 28000;
         string angka = potong == 4 ? "empat" : potong == 6 ? "enam" : "delapan";
         p.kalimat = $"Wah, kiosnya buka lagi! Martabak manis cokelat satu ya, Nak. {(dilipat ? "Dilipat, " : "Nggak usah dilipat, ")}dipotong {angka}. Kangen rasanya!";
         return p;
@@ -556,8 +556,7 @@ public class TutorialAbahManager : MonoBehaviour
             if (potongan == 4 || potongan == 6 || potongan == 8) p.potong = potongan;
         }
         else p.isian[JenisBahan.DaunBawang] = 1;
-        int harga = d != null ? d.hargaDasar + p.isian.Count * d.tambahanPerIsian : 30000;
-        p.harga = harga;
+        p.harga = d != null ? d.HargaTelur(p.telur, p.jumlahTelur, p.isian.Keys) : 30000;
 
         string angkaTelur = p.jumlahTelur switch { 1 => "satu", 2 => "dua", 3 => "tiga", 4 => "empat", _ => p.jumlahTelur.ToString() };
         string jenisTelur = p.telur == JenisBahan.TelurBebek ? "bebek" : "ayam";

@@ -42,12 +42,22 @@ public class DataToppingMartabak
 {
     public JenisTopping jenis;
     public int jumlah;
+    [Tooltip("Titik yang dianggap menutup penuh permukaan martabak (dihitung MartabakSurface). 0 = pakai KapasitasBawaan.")]
+    public int kapasitas;
 
-    public DataToppingMartabak(JenisTopping jenis, int jumlah)
+    public const int KapasitasBawaan = 35;
+
+    public DataToppingMartabak(JenisTopping jenis, int jumlah, int kapasitas = 0)
     {
         this.jenis = jenis;
         this.jumlah = jumlah;
+        this.kapasitas = kapasitas;
     }
+
+    // 0 = kosong, 1 = permukaan penuh; dipakai takaran Sedikit/Sedang/Banyak.
+    public float Penuh => jumlah / (float)(kapasitas > 0 ? kapasitas : KapasitasBawaan);
+
+    public DataToppingMartabak Salin() => new DataToppingMartabak(jenis, jumlah, kapasitas);
 }
 
 [Serializable]

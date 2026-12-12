@@ -132,6 +132,22 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
                                 && lokasi == LokasiMartabak.MejaKerja && !sedangMelipat;
     public IReadOnlyList<DataToppingMartabak> DaftarTopping => daftarTopping;
 
+    // Titik topping sejenis yang menutup permukaan dalam: 60% dari luas elips / jarak minimal kuadrat
+    // (taburan acak berjarak minimal jenuh di ±70%, jadi 60% sudah tampak penuh).
+    public int KapasitasTopping
+    {
+        get
+        {
+            Rect r = (rectTransform != null ? rectTransform : (RectTransform)transform).rect;
+            float rx = Mathf.Max(8f, r.width * rasioRadiusDalamX - marginAmanCrust);
+            float ry = Mathf.Max(6f, r.height * rasioRadiusDalamY - marginAmanCrust);
+            float d = Mathf.Max(4f, jarakMinimumAntarTopping);
+            return Mathf.Max(10, Mathf.RoundToInt(0.6f * Mathf.PI * rx * ry / (d * d)));
+        }
+    }
+
+    public float PenuhTopping(JenisTopping jenis) => GetJumlahTopping(jenis) / (float)KapasitasTopping;
+
     private void Awake()
     {
         rectTransform = GetComponent<RectTransform>();
@@ -1220,10 +1236,11 @@ public class MartabakSurface : MonoBehaviour, IPointerDownHandler, IBeginDragHan
             if (daftarTopping[i].jenis == jenis)
             {
                 daftarTopping[i].jumlah = baru;
+                daftarTopping[i].kapasitas = KapasitasTopping;
                 return;
             }
         }
-        daftarTopping.Add(new DataToppingMartabak(jenis, baru));
+        daftarTopping.Add(new DataToppingMartabak(jenis, baru, KapasitasTopping));
     }
 
     // Lapisan setengah martabak (atas/bawah) dengan pivot di garis lipat.

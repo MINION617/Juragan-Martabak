@@ -118,7 +118,7 @@ public class KotakPembungkusController : MonoBehaviour
         for (int i = 0; i < martabak.DaftarTopping.Count; i++)
         {
             var item = martabak.DaftarTopping[i];
-            if (item != null) ringkasan.daftarTopping.Add(new DataToppingMartabak(item.jenis, item.jumlah));
+            if (item != null) ringkasan.daftarTopping.Add(item.Salin());
         }
 
         // 1. Masukkan martabak ke dalam alas Kotak Pembungkus & sesuaikan posisi/skalanya

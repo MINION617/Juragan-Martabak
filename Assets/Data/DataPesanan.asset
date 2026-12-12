@@ -25,8 +25,9 @@ MonoBehaviour:
   maksJenisToppingManis: 3
   peluangManisTidakDilipat: 0.3
   hargaDasarManis: 24000
-  tambahanPerToppingManis: 4000
+  tambahanToppingManis: 00000000a00f0000a00f0000701700008813000070170000581b00008813000000000000
   hargaDasar: 25000
   tambahanSpesial: 8000
-  tambahanPerIsian: 5000
+  tambahanIsian: 0000000000000000581b0000401f00001027000070170000b80b0000
+  tambahanTelurBebekPerButir: 2000
   tipMaks: 5000

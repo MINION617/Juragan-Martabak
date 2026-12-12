@@ -4746,7 +4746,7 @@ MonoBehaviour:
     dioles: 0
     warnaOles: {r: 1, g: 1, b: 1, a: 1}
     bayangan: 0
-    harga: 150
+    harga: 100
   - jenis: 2
     spriteIkonKursor: {fileID: 21300000, guid: e3df181773de47e4b8e8405fcdb25433, type: 3}
     spriteTaburan: {fileID: 21300000, guid: 84fcd53f07309a9439a80342bc125ab1, type: 3}
@@ -4766,7 +4766,7 @@ MonoBehaviour:
     dioles: 1
     warnaOles: {r: 0.8039216, g: 0.10980392, b: 0.11764706, a: 1}
     bayangan: 0
-    harga: 100
+    harga: 160
   - jenis: 4
     spriteIkonKursor: {fileID: 21300000, guid: 0750d09ae1e2564418568ca848396335, type: 3}
     spriteTaburan: {fileID: 21300000, guid: dcc71870d355ad045b5132a0ebbd6f3f, type: 3}
@@ -4776,7 +4776,7 @@ MonoBehaviour:
     dioles: 0
     warnaOles: {r: 1, g: 1, b: 1, a: 1}
     bayangan: 0
-    harga: 100
+    harga: 130
   - jenis: 5
     spriteIkonKursor: {fileID: -9154810612361082817, guid: 3cc39d5f7965ede45b139fe4affa934f, type: 3}
     spriteTaburan: {fileID: -9154810612361082817, guid: 3cc39d5f7965ede45b139fe4affa934f, type: 3}
@@ -4786,7 +4786,7 @@ MonoBehaviour:
     dioles: 1
     warnaOles: {r: 0.27450982, g: 0.09411765, b: 0.34509805, a: 1}
     bayangan: 0
-    harga: 120
+    harga: 160
   - jenis: 6
     spriteIkonKursor: {fileID: -6704770286070158729, guid: 2225b06b368d0a744a699a4039b95dfc, type: 3}
     spriteTaburan: {fileID: -6704770286070158729, guid: 2225b06b368d0a744a699a4039b95dfc, type: 3}
@@ -4796,7 +4796,7 @@ MonoBehaviour:
     dioles: 1
     warnaOles: {r: 0.69803923, g: 0.8039216, b: 0.38431373, a: 1}
     bayangan: 0
-    harga: 100
+    harga: 180
   - jenis: 7
     spriteIkonKursor: {fileID: 8980230445236089225, guid: 04ecfd29191676c48855b81086d3cf08, type: 3}
     spriteTaburan: {fileID: 21300000, guid: 74c69b5679eb1da45a59287025288d0d, type: 3}
@@ -4806,7 +4806,7 @@ MonoBehaviour:
     dioles: 0
     warnaOles: {r: 1, g: 1, b: 1, a: 1}
     bayangan: 1
-    harga: 200
+    harga: 130
   - jenis: 8
     spriteIkonKursor: {fileID: 8289940053996402094, guid: bfdb49cdaa5a7cd429130817bde40f32, type: 3}
     spriteTaburan: {fileID: 21300000, guid: 7903267606d66eb4a97d613b7632b4c4, type: 3}

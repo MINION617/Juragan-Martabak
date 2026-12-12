@@ -65,7 +65,7 @@ public static class KotakSiap
             for (int i = 0; i < r.daftarTopping.Count; i++)
             {
                 var t = r.daftarTopping[i];
-                if (t != null) salinanTopping.Add(new DataToppingMartabak(t.jenis, t.jumlah));
+                if (t != null) salinanTopping.Add(t.Salin());
             }
         }
 

@@ -1,3 +1,5 @@
+using System.Collections.Generic;
+using System.Linq;
 using UnityEngine;
 
 // Angka pelanggan & pesanan yang bisa disetel tanpa mengubah kode (GDD: belum ada angka final, uji di Level 1-3).
@@ -38,12 +40,16 @@ public class DataPesanan : ScriptableObject
     [Tooltip("Peluang pelanggan minta martabak manis TIDAK dilipat (terbuka).")]
     [Range(0f, 1f)] public float peluangManisTidakDilipat = 0.3f;
     [Min(0)] public int hargaDasarManis = 24000;
-    [Min(0)] public int tambahanPerToppingManis = 4000;
+    [Tooltip("Tambahan harga per jenis topping, urut JenisTopping: none, keju, meses, selai stroberi, kacang, selai blueberry, selai matcha, pisang, mentega. Topping mahal = untung lebih besar.")]
+    public int[] tambahanToppingManis = { 0, 4000, 4000, 6000, 5000, 6000, 7000, 5000, 0 };
 
     [Header("Harga & tip")]
     [Min(0)] public int hargaDasar = 25000;
     [Min(0)] public int tambahanSpesial = 8000;
-    [Min(0)] public int tambahanPerIsian = 5000;
+    [Tooltip("Tambahan harga per jenis isian, urut JenisBahan: telur ayam, telur bebek, ayam, kornet, sapi, sosis, daun bawang.")]
+    public int[] tambahanIsian = { 0, 0, 7000, 8000, 10000, 6000, 3000 };
+    [Tooltip("Telur bebek: tambahan harga per butir (modalnya lebih mahal dari telur ayam).")]
+    [Min(0)] public int tambahanTelurBebekPerButir = 2000;
     [Tooltip("Tip penuh kalau dilayani saat kesabaran masih penuh; berkurang sebanding sisa kesabaran.")]
     [Min(0)] public int tipMaks = 5000;
 
@@ -60,6 +66,16 @@ public class DataPesanan : ScriptableObject
     [Min(0f)] public float kaliDendaRush = 1f;
     [Tooltip("Bila > 0, denda memakai angka tetap ini, bukan harga x kaliDendaRush.")]
     [Min(0)] public int dendaTetapRush = 0;
+
+    static int Ambil(int[] a, int i) => a != null && i >= 0 && i < a.Length ? a[i] : 0;
+
+    public int HargaManis(IEnumerable<JenisTopping> topping) =>
+        hargaDasarManis + topping.Sum(t => Ambil(tambahanToppingManis, (int)t));
+
+    public int HargaTelur(JenisBahan telur, int jumlahTelur, IEnumerable<JenisBahan> isian) =>
+        hargaDasar + (jumlahTelur == 4 ? tambahanSpesial : 0)
+        + (telur == JenisBahan.TelurBebek ? jumlahTelur * tambahanTelurBebekPerButir : 0)
+        + isian.Sum(j => Ambil(tambahanIsian, (int)j));
 
     public int DendaRush(int harga) => dendaTetapRush > 0 ? dendaTetapRush : Mathf.RoundToInt(harga * kaliDendaRush);
 }

@@ -191,8 +191,19 @@ MonoBehaviour:
       raut: 1
       pejamSetelahBicara: 1
       gerak: 5
+    - speaker: 1
+      speakerDisplayName: Abah
+      animationTrigger: HandsClasped
+      moodIcon: {fileID: 0}
+      voiceCueSfx: {fileID: 0}
+      customSfx: {fileID: 0}
+      dialogueText: "Pelanggan biasanya minta sedikit, sedang, atau banyak. Sedikit itu tipis seperempat permukaan, sedang setengahnya, banyak sampai hampir penuh. Lihat batang takaran di atas martabak, Nak, biar nggak kira-kira."
+      stageAction: 0
+      raut: 0
+      pejamSetelahBicara: 0
+      gerak: 6
     langkah: 8
-    petunjuk: "Klik meses cokelat, lalu taburkan di atas martabak."
+    petunjuk: "Klik meses cokelat, lalu taburkan. Lihat batang takaran di atas martabak."
   - catatan: "Tahap 5: Lipat"
     lines:
     - speaker: 1

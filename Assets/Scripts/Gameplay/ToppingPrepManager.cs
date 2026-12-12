@@ -53,6 +53,7 @@ public class ToppingPrepManager : MonoBehaviour
             return;
         }
         Instance = this;
+        if (GetComponent<MeteranTakaran>() == null) gameObject.AddComponent<MeteranTakaran>();
 
         if (canvas == null) canvas = GetComponentInParent<Canvas>();
         if (canvas != null)

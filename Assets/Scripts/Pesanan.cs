@@ -54,10 +54,10 @@ public class Pesanan
     {
         JenisTopping.Keju => "keju",
         JenisTopping.Meses => "meses",
-        JenisTopping.SelaiMerah => "selai merah",
+        JenisTopping.SelaiMerah => "selai stroberi",
         JenisTopping.Kacang => "kacang",
         JenisTopping.SelaiBlueberry => "selai blueberry",
-        JenisTopping.SelaiHijau => "selai hijau",
+        JenisTopping.SelaiHijau => "selai matcha",
         JenisTopping.Pisang => "pisang",
         _ => "topping"
     };
@@ -68,13 +68,16 @@ public class Pesanan
         return DimilikiToko(IdToko[(int)j]);
     }
 
-    // Topping manis dapur -> barang Toko. Pisang belum dijual, jadi selalu tersedia.
+    // Topping manis dapur -> barang Toko.
     public static bool Tersedia(JenisTopping t) => DimilikiToko(t switch
     {
         JenisTopping.Meses => "Cokelat",
         JenisTopping.Keju => "Keju",
         JenisTopping.Kacang => "Kacang",
-        JenisTopping.SelaiMerah or JenisTopping.SelaiBlueberry or JenisTopping.SelaiHijau => "Selai",
+        JenisTopping.Pisang => "Pisang",
+        JenisTopping.SelaiMerah => "SelaiStroberi",
+        JenisTopping.SelaiBlueberry => "SelaiBlueberry",
+        JenisTopping.SelaiHijau => "SelaiMatcha",
         _ => null
     });
 
@@ -109,7 +112,7 @@ public class Pesanan
             .Where(Tersedia).OrderBy(_ => Random.value).ToList();
         int k = Random.Range(1, Mathf.Min(d.maksJenisIsian, calon.Count) + 1);
         foreach (var j in calon.Take(k)) p.isian[j] = d.rekomendasi[(int)j];
-        p.harga = d.hargaDasar + (p.jumlahTelur == 4 ? d.tambahanSpesial : 0) + p.isian.Count * d.tambahanPerIsian;
+        p.harga = d.HargaTelur(p.telur, p.jumlahTelur, p.isian.Keys);
         p.kalimat = p.BuatKalimatTelur();
         return p;
     }
@@ -135,9 +138,7 @@ public class Pesanan
             p.toppingManis[t] = takaran;
         }
 
-        int dasar = d.hargaDasarManis > 0 ? d.hargaDasarManis : d.hargaDasar;
-        int perTopping = d.tambahanPerToppingManis > 0 ? d.tambahanPerToppingManis : d.tambahanPerIsian;
-        p.harga = dasar + p.toppingManis.Count * perTopping;
+        p.harga = d.HargaManis(p.toppingManis.Keys);
         p.kalimat = p.BuatKalimatManis();
         return p;
     }
@@ -225,7 +226,7 @@ public class Pesanan
             var barisManis = new List<string> { "Martabak Manis (Matang)" };
             foreach (var kv in toppingManis)
             {
-                string ket = kv.Value == TakaranTopping.Banyak ? "Banyak" : kv.Value == TakaranTopping.Sedikit ? "Sedikit" : "Sedang";
+                string ket = NamaTakaran(kv.Value);
                 string nama = NamaToppingManis(kv.Key);
                 nama = char.ToUpper(nama[0]) + nama.Substring(1);
                 barisManis.Add($"{nama} ({ket})");
@@ -301,7 +302,7 @@ public class Pesanan
         float sMatang = m.kematanganManis == TahapKematangan.Matang ? (agakGosong ? 0.6f : 1f)
             : m.kematanganManis == TahapKematangan.SetengahMatang ? 0.4f : 0f;
 
-        var petaTopping = new Dictionary<JenisTopping, int>();
+        var petaTopping = new Dictionary<JenisTopping, float>();
         if (m.toppingManis != null)
         {
             for (int i = 0; i < m.toppingManis.Count; i++)
@@ -309,7 +310,7 @@ public class Pesanan
                 var item = m.toppingManis[i];
                 if (item != null && item.jenis != JenisTopping.None && item.jumlah > 0)
                 {
-                    petaTopping[item.jenis] = item.jumlah;
+                    petaTopping[item.jenis] = item.Penuh;
                 }
             }
         }
@@ -321,7 +322,7 @@ public class Pesanan
             float jumlahSkor = 0f;
             foreach (var kv in toppingManis)
             {
-                petaTopping.TryGetValue(kv.Key, out int ada);
+                petaTopping.TryGetValue(kv.Key, out float ada);
                 float skorItem = SkorKepadatanTopping(ada, kv.Value, out string ketItem);
                 if (skorItem < 0.99f && alasanTopping == "Topping tidak sesuai" && ketItem != "")
                 {
@@ -368,48 +369,36 @@ public class Pesanan
         return sMatang == 0f ? total * 0.45f : total;   // martabak gosong/mentah tidak layak dapat nilai tinggi
     }
 
-    static float SkorKepadatanTopping(int jumlahTaburan, TakaranTopping target, out string keterangan)
+    // Takaran = seberapa penuh permukaan martabak tertutup topping itu (0..1, lihat MartabakSurface.KapasitasTopping).
+    // Rentang tidak tumpang tindih: sedikit ±seperempat, sedang ±setengah, banyak hampir penuh.
+    public const float BatasSedikit = 0.15f, BatasSedang = 0.35f, BatasBanyak = 0.65f;
+
+    public static TakaranTopping TakaranDari(float penuh) =>
+        penuh < BatasSedang ? TakaranTopping.Sedikit : penuh < BatasBanyak ? TakaranTopping.Sedang : TakaranTopping.Banyak;
+
+    public static string NamaTakaran(TakaranTopping t) =>
+        t == TakaranTopping.Banyak ? "Banyak" : t == TakaranTopping.Sedikit ? "Sedikit" : "Sedang";
+
+    static float SkorKepadatanTopping(float penuh, TakaranTopping target, out string keterangan)
     {
-        if (jumlahTaburan <= 0)
+        if (penuh <= 0f)
         {
             keterangan = "Topping pesanan belum lengkap";
             return 0f;
         }
 
-        switch (target)
+        float bawah = target == TakaranTopping.Sedikit ? BatasSedikit : target == TakaranTopping.Sedang ? BatasSedang : BatasBanyak;
+        float atas = target == TakaranTopping.Sedikit ? BatasSedang : target == TakaranTopping.Sedang ? BatasBanyak : float.MaxValue;
+        keterangan = "";
+        if (penuh >= bawah && penuh < atas) return 1f;
+        // Di luar zona paling tinggi 0,6 (bobot topping 32% -> total maks ±0,87), jadi salah takaran tidak bisa Sempurna.
+        if (penuh < bawah)
         {
-            case TakaranTopping.Sedikit:
-                if (jumlahTaburan <= 16)
-                {
-                    keterangan = "";
-                    return jumlahTaburan >= 3 ? 1f : 0.7f;
-                }
-                keterangan = "Topping terlalu banyak (diminta sedikit)";
-                return Mathf.Clamp(1f - (jumlahTaburan - 16) / 28f, 0.45f, 1f);
-
-            case TakaranTopping.Banyak:
-                if (jumlahTaburan >= 16)
-                {
-                    keterangan = "";
-                    return 1f;
-                }
-                keterangan = "Topping kurang banyak";
-                return Mathf.Clamp01(jumlahTaburan / 16f);
-
-            default: // Sedang
-                if (jumlahTaburan >= 7 && jumlahTaburan <= 32)
-                {
-                    keterangan = "";
-                    return 1f;
-                }
-                if (jumlahTaburan < 7)
-                {
-                    keterangan = "Topping terlalu sedikit";
-                    return Mathf.Clamp01(jumlahTaburan / 7f);
-                }
-                keterangan = "Topping kebanyakan";
-                return Mathf.Clamp(1f - (jumlahTaburan - 32) / 40f, 0.6f, 1f);
+            keterangan = target == TakaranTopping.Banyak ? "Topping kurang banyak" : "Topping terlalu sedikit";
+            return Mathf.Lerp(0.2f, 0.6f, penuh / bawah);
         }
+        keterangan = target == TakaranTopping.Sedikit ? "Topping terlalu banyak (diminta sedikit)" : "Topping kebanyakan";
+        return Mathf.Clamp(0.6f - 0.4f * (penuh - atas) / atas, 0.2f, 0.6f);
     }
 
     public static Grade GradeDari(float nilai) =>
