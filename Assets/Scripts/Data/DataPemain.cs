@@ -17,6 +17,7 @@ public static class DataPemain
     [Serializable] struct DipakaiEntri { public string slot, id; }
 #pragma warning restore 0649
     [Serializable] struct PosisiDekorEntri { public string id; public float x, y; }
+    [Serializable] struct TrenEntri { public string id; public int sampai; }
 
     [Serializable]
     class Isi
@@ -38,6 +39,8 @@ public static class DataPemain
         public List<string> dekorTerpasang = new List<string>();   // dekorasi yang tampil di toko (beli = belum terpasang)
         public int versiDekor;                                      // < VersiDekor = isi ulang dekorTerpasang (lihat SiapkanDekorTerpasang)
         public List<string> kirimanTertunda = new List<string>();   // topping/dekorasi dibeli di Toko, belum diantar Bang Udin
+        public int hariDimainkan;                                   // hitungan hari dimainkan (cerita + Rush), untuk masa tren
+        public List<TrenEntri> tren = new List<TrenEntri>();        // topping baru dibeli: lebih sering dipesan sampai hari ke-'sampai'
     }
 
     static Isi isi;
@@ -176,6 +179,27 @@ public static class DataPemain
         Simpan();
         return hasil;
     }
+
+    // ===== Topping lagi tren =====
+    // Topping yang baru dibeli lebih sering dipesan selama hari ini + LamaTren hari main berikutnya (cerita atau Rush).
+    public const int LamaTren = 3;
+
+    public static void MulaiHariMain()
+    {
+        D.hariDimainkan++;
+        D.tren?.RemoveAll(t => t.sampai < D.hariDimainkan);
+        Simpan();
+    }
+
+    public static void MulaiTren(string id)
+    {
+        if (D.tren == null) D.tren = new List<TrenEntri>();
+        D.tren.RemoveAll(t => t.id == id);
+        D.tren.Add(new TrenEntri { id = id, sampai = D.hariDimainkan + LamaTren });
+        Simpan();
+    }
+
+    public static bool LagiTren(string id) => D.tren != null && D.tren.Exists(t => t.id == id && t.sampai >= D.hariDimainkan);
 
     public static bool CeritaTerbuka(string id) => D.ceritaTerbuka.Contains(id);
 

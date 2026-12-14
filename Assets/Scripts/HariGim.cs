@@ -46,6 +46,7 @@ public class HariGim : MonoBehaviour
         hari = DataPemain.HariIni;
         Dilayani = Kabur = Pendapatan = 0;
         uangAwal = DataPemain.Uang;
+        DataPemain.MulaiHariMain();
         BakiAdonan.IsiUlang();
         KotakSiap.Daftar.Clear();
         if (teksHari != null) teksHari.text = (GameModeManager.IsRushMode ? "Rush Hari " : "Hari ") + hari;
@@ -141,7 +142,10 @@ public class HariGim : MonoBehaviour
 
         var baris = new System.Collections.Generic.List<string> { "Permisi, Juragan! Kiriman dari Toko sudah sampai, nih." };
         if (topping.Count > 0)
+        {
             baris.Add($"Ini {Gabung(topping)}. Sudah saya taruh di dapur, tinggal dipakai.");
+            baris.Add($"Di pasar {Gabung(topping)} lagi tren, lho. Beberapa hari ini pasti banyak yang pesan!");
+        }
         if (dekor.Count > 0)
             baris.Add($"Terus ada {Gabung(dekor)}. Pasangnya lewat tombol Dekorasi di Menu Pagi, ya.");
         baris.Add("> Makasih, Bang Udin!");

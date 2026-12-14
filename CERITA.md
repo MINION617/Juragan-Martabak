@@ -16,13 +16,13 @@ Sesudah Hari 10, game tetap berjalan (angka hari tetap 10, tidak makin sulit).
 | Hari | Judul event | Isi | Topping/dekorasi dibuka |
 |---|---|---|---|
 | 1 | (cutscene pembuka + tutorial) | Pak Kumis pamer "tiga puluh tahun" dari seberang; Abah menyerahkan kios dan mengajari martabak manis | |
-| 2 | Kenalan dengan Bang Udin | Tutorial martabak telur; Bang Udin (ojek) jadi kurir kiriman Toko | Ayam, Kacang, Pisang (rencana) |
+| 2 | Kenalan dengan Bang Udin | Tutorial martabak telur; Bang Udin (ojek) jadi kurir kiriman Toko | Ayam, Kacang, Pisang |
 | 3 | Tamu dari Seberang | Pak Kumis "cuma lewat", lalu mencicipi "buat penelitian" | |
-| 4 | Oleh-oleh Mbak Sari | Mbak Sari membawa selai dan kornet | Selai, Kornet |
-| 5 | Viral Sekampung | Video Dinda tentang kiosmu viral | |
+| 4 | Oleh-oleh Mbak Sari | Mbak Sari membawa selai stroberi dan kornet | Selai Stroberi, Kornet |
+| 5 | Viral Sekampung | Video Dinda tentang kiosmu viral; penonton minta blueberry | Selai Blueberry |
 | 6 | Cerita Lama Oma Lastri | Rahasia "Martabak Dua Sekawan": Abah + Pak Kumis dulu satu gerobak | |
 | 7 | Kiriman dari Desa | Bayu membawa telur bebek dan daging | Telur Bebek, Daging |
-| 8 | Undangan Festival | Laras (karang taruna) mengundang ke festival Hari 10 | |
+| 8 | Undangan Festival | Laras (karang taruna) mengundang ke festival Hari 10; juri muda suka matcha | Selai Matcha |
 | 9 | Pengakuan Pak Kumis | Pak Kumis mengaku Abah adalah gurunya | |
 | 10 | Festival Kuliner Kampung | Abah datang sebagai pembeli pertama di hari festival | |
 | Tamat | Dua Juara / Tahun Depan Lagi | Diputar sekali saat Hari 10 tutup. 2–3 bintang: dua-duanya juara. 0–1 bintang: piala dibawa Pak Kumis. Dua-duanya berakhir damai | |
@@ -79,7 +79,7 @@ Ada di `Assets/Scripts/HariGim.cs`. `{...}` diisi otomatis.
 - Kartu "Kenalan dengan Bang Udin" masih memakai gambar ojek lama.
 - Cerita 1 & Cerita 2 di aplikasi Cerita adalah kartu lama tanpa dialog.
 
-### Topping manis, takaran & harga (masuk game 12 Des; dialog event belum)
+### Topping manis, takaran & harga (masuk game 12 Des, termasuk dialog event)
 
 Keputusan: tidak ada topping baru (cukup 10 hari). Selai merah = **stroberi**, biru = **blueberry**, hijau = **matcha**. Topping dibuka urut dari yang termurah, pisang lebih awal.
 
@@ -122,6 +122,8 @@ Usulan v1 (40–90rb) dinilai user terlalu besar. **Dipakai di game: v2** (aset 
 | Selai Matcha | 60rb | +7rb |
 
 Balik modal (contoh Matcha 60rb, peluang muncul ±14% pesanan di H8): tanpa bonus tren ±4 hari, dengan **topping lagi tren** (2–3 hari setelah dibeli, topping baru muncul di separuh pesanan manis) ±2 hari.
+
+**Topping lagi tren (masuk game 12 Des):** topping (manis maupun isian telur) yang baru dibeli jadi tren selama hari itu + 3 hari main berikutnya (cerita atau Rush). Selama tren, 60% pesanan memuat topping itu. Hasil tes: matcha di pesanan manis naik dari ±29% jadi ±71%. Bang Udin menyebutnya saat mengantar kiriman: "Di pasar … lagi tren, lho. Beberapa hari ini pasti banyak yang pesan!"
 
 #### Takaran topping sedikit/sedang/banyak
 
@@ -235,7 +237,7 @@ Baris `Kamu` = ucapan pemain (di aset ditulis dengan awalan `> `). Event bertoko
 
 ### Kenalan dengan Bang Udin
 
-File `Event_H02` · id `EventH2` · hari - · tokoh **Bang Udin** · membuka: Ayam, Kacang (+ Pisang, rencana)
+File `Event_H02` · id `EventH2` · hari - · tokoh **Bang Udin** · membuka: Ayam, Kacang, Pisang
 
 - **Bang Udin:** Wah, martabak telurnya wangi banget! Makasih, Juragan.
 - **Bang Udin:** Kenalin, saya Udin. Ojek langganan daerah sini, seharian antar pesanan keliling pasar.
@@ -256,7 +258,7 @@ File `Event_H03` · id `EventH3` · hari 3 · tokoh **Pak Kumis**
 
 ### Oleh-oleh Mbak Sari
 
-File `Event_H04` · id `EventH4` · hari 4 · tokoh **Mbak Sari** · membuka: Kornet, Selai (rencana: Kornet, Selai Stroberi)
+File `Event_H04` · id `EventH4` · hari 4 · tokoh **Mbak Sari** · membuka: Kornet, Selai Stroberi
 
 - **Mbak Sari:** Juragan! Martabakmu lagi jadi omongan ibu-ibu sepasar, lho.
 - **Kamu:** Wah, makasih, Mbak Sari!
@@ -266,7 +268,7 @@ File `Event_H04` · id `EventH4` · hari 4 · tokoh **Mbak Sari** · membuka: Ko
 
 ### Viral Sekampung
 
-File `Event_H05` · id `EventH5` · hari 5 · tokoh **Dinda** · membuka (rencana): Selai Blueberry
+File `Event_H05` · id `EventH5` · hari 5 · tokoh **Dinda** · membuka: Selai Blueberry
 
 - **Dinda:** Juragaaan! Lihat HP-ku. Video martabakmu yang kuunggah kemarin ditonton sepuluh ribu kali!
 - **Kamu:** Sepuluh ribu?! Pantesan dari pagi ada aja yang nanya alamat.
@@ -299,7 +301,7 @@ File `Event_H07` · id `EventH7` · hari 7 · tokoh **Bayu** · membuka: Daging,
 
 ### Undangan Festival
 
-File `Event_H08` · id `EventH8` · hari 8 · tokoh **Laras** · membuka (rencana): Selai Matcha
+File `Event_H08` · id `EventH8` · hari 8 · tokoh **Laras** · membuka: Selai Matcha
 
 - **Laras:** Permisi, Juragan. Kali ini aku datang sebagai sekretaris karang taruna. Ini undangan resmi, mohon dibaca.
 - **Laras:** Dua hari lagi ada Festival Kuliner Kampung. Ada lomba martabak terenak, jurinya warga sendiri.
@@ -694,91 +696,132 @@ Satu obrolan dipilih tiap kedatangan: yang belum didengar, `dariHari` paling bar
 - **Salsa:** Aku menang lari karung! Hadiahnya kupakai buat beli martabakmu.
 - **Kamu:** Selamat, juara! Ini traktiran spesial.
 
-## Kebutuhan cutscene per event (usulan)
+## Cutscene komik per hari (keputusan 13 Des, naskah draf)
 
-Sekarang event H2–H10 dan tamat baru berupa **kotak dialog + gambar tokoh** di meja. Hanya Hari 1 (`Opening_Day1`) dan tutorial yang sudah jadi cutscene panggung. Usulan dua tingkat:
+Tiap hari cerita dibuka dengan **komik pendek**, dari Hari 1 sampai tamat. Gambar panelnya belum ada, jadi bagian ini sekaligus brief untuk yang menggambar. Sistem komik di Unity dibuat setelah gambar (atau gaya gambarnya) siap.
 
-- **Tingkat A, dialog meja:** tokoh berdiri di depan kios seperti pelanggan, kotak dialog di bawah. Cukup ditambah raut (Tenang/Senang/Kesal), gerak (Kaget, Condong, Lompat, Tertawa, Goyang, Angguk, Miring, Geleng, Menghela), SFX, dan **kartu barang** (gambar topping muncul di tengah layar + tulisan "Baru di Toko: …") saat topping terbuka.
-- **Tingkat B, cutscene panggung:** seperti `Opening_Day1`. HUD disembunyikan, beberapa tokoh masuk/keluar, latar dan BGM khusus. Dipakai untuk momen besar cerita saja.
+### Aturan umum
 
-Kartu barang dipakai di H2, H4, H5, H7, H8 (satu aset template, isinya gambar topping).
+- **Kapan diputar:** di awal hari cerita, sebelum kios buka. Mode Rush tanpa komik. Komik bisa diputar ulang lewat aplikasi Cerita di HP.
+- **Cara main:** tiap ketukan memunculkan panel berikutnya (geser/letup kecil); halaman penuh lalu bergeser ke halaman berikutnya. Tombol Log, Auto, Skip seperti dialog sekarang.
+- **Dua jenis hari:**
+  - **Pembuka** (H1–H5, H7, H8, H10): komik 1 halaman memperlihatkan apa yang terjadi sebelum tokoh datang. Dialog meja event tetap seperti sekarang (termasuk kartu barang).
+  - **Inti** (H6, H9, Tamat): komiknya yang membawa cerita. Baris dialog event dipindah ke balon komik, lalu tokohnya tinggal memesan di meja tanpa dialog panjang.
+- **Teks balon ditulis di game, bukan digambar.** Pelukis menyisakan ruang kosong di area balon (ditandai di tiap panel). Efek bunyi (TIN TIN!, KWEK!) boleh digambar.
+- **Pemain ("Kamu") tidak pernah terlihat wajahnya:** digambar dari belakang, bahu, atau tangan saja. Balon pemain berekor ke tepi panel.
+- **Gaya (keputusan 13 Des):** berwarna, mengikuti sprite anime yang sekarang; kilas balik sepia. Panel muncul satu per satu di atas **latar hitam**. Tiap komik punya backsound sendiri (dicarikan teman).
+- **Gambar dibuat lewat ChatGPT:** prompt per panel ada di `Komik/PROMPT_GAMBAR.md`, daftar backsound & SFX di `Komik/DAFTAR_SUARA.md`. Hasilnya ditaruh di `Assets/temp`.
 
-| Hari | Event | Tingkat | Tokoh di layar | Latar & suasana |
-|---|---|---|---|---|
-| 2 | Kenalan dengan Bang Udin | A | Bang Udin | Siang, depan kios |
-| 3 | Tamu dari Seberang | A | Pak Kumis | Siang, kios seberang terlihat di latar |
-| 4 | Oleh-oleh Mbak Sari | A | Mbak Sari | Pagi, ramai pasar |
-| 5 | Viral Sekampung | A | Dinda | Siang, terang |
-| 6 | Cerita Lama Oma Lastri | B | Oma Lastri, kilas balik Abah muda + Pak Kumis muda | Sore → kilas balik sepia |
-| 7 | Kiriman dari Desa | A | Bayu | Pagi |
-| 8 | Undangan Festival | A | Laras | Siang |
-| 9 | Pengakuan Pak Kumis | B | Pak Kumis | Malam/senja, sepi |
-| 10 | Festival Kuliner Kampung | B | Abah (+ Pak Kumis di kejauhan) | Pagi, kios dihias festival |
-| Tamat | Dua Juara / Tahun Depan Lagi | B | Abah, Pak Kumis | Malam, panggung festival |
+**Ukuran panel** (mengikuti ukuran yang bisa dibuat ChatGPT; di game panel diskalakan dan disusun di atas latar hitam):
 
-### Rincian per event
+| Kode | Rasio | Ukuran gambar | Dipakai untuk |
+|---|---|---|---|
+| L (lebar) | 3:2 | 1536 × 1024 | suasana, latar luas |
+| K (kotak) | 1:1 | 1024 × 1024 | tokoh, aksi |
+| T (tegak) | 2:3 | 1024 × 1536 | tokoh penuh, momen dramatis |
 
-**H2 Kenalan dengan Bang Udin (A)**
-- Bang Udin masuk dari kanan dengan helm, SFX klakson motor. Raut Senang, gerak Angguk di baris kenalan.
-- Baris "titipan pemasok": kartu barang Pisang, Kacang, Ayam muncul bergantian.
-- Aset baru: kartu barang (template), SFX klakson motor (kalau belum ada).
+### Hari 1: Kios Abah Buka Lagi (pembuka, 3 panel)
 
-**H3 Tamu dari Seberang (A)**
-- Pak Kumis masuk dengan raut Kesal, tangan di belakang. Baris "cuma lewat": gerak Miring (pura-pura cuek).
-- Baris "wajan jadul": gerak Condong (mengintip dapur). Baris "Tiga!": gerak Kaget/Goyang.
-- Baris terakhir "Buat penelitian!": raut Kesal tapi gerak Angguk (gengsi).
-- Aset baru: tidak ada.
+Diputar sebelum cutscene `Opening_Day1` yang sekarang, lalu langsung bersambung ke Pak Kumis datang.
 
-**H4 Oleh-oleh Mbak Sari (A)**
-- Mbak Sari raut Senang membawa keranjang. Baris oleh-oleh: kartu barang Selai Stroberi lalu Kornet.
-- Aset baru: gambar Selai Stroberi untuk kartu.
+1. **L:** Pagi. Kios tua berdebu, rolling door tertutup, papan nama pudar, sarang laba-laba. Narasi: *"Sudah lama kios martabak Abah tutup."*
+2. **K:** Abah duduk di kursi plastik, menyodorkan serenteng kunci ke tangan pemain. **Abah:** "Kuncinya Abah titip, ya, Nak." (ruang balon kanan atas)
+3. **K:** Dari seberang jalan, Pak Kumis berdiri di depan kiosnya yang antreannya panjang, memelintir kumis sambil melirik. **Pak Kumis:** "Hoo... kios itu buka lagi?" (ruang balon kiri atas)
 
-**H5 Viral Sekampung (A)**
-- Dinda masuk dengan gerak Lompat, SFX notifikasi HP beruntun.
-- Baris "sepuluh ribu kali": tampilkan **gambar layar HP** (video martabak + angka 10rb ditonton + komentar).
-- Baris "Martabak Kumis?": gerak Tertawa. Baris request blueberry: kartu barang Selai Blueberry.
-- Aset baru: gambar layar HP Dinda, SFX notifikasi, gambar Selai Blueberry.
+### Hari 2: Ojek Langganan (pembuka, 3 panel)
 
-**H6 Cerita Lama Oma Lastri (B)**
-- Mulai di meja (Oma Lastri, raut Tenang, BGM pelan/akustik).
-- Baris "Martabak Dua Sekawan": layar memudar ke **kilas balik sepia**: gerobak "Dua Sekawan", Abah muda pegang adonan, Pak Kumis muda pegang wajan, raut Senang.
-- Baris "ribut soal resep": kedua tokoh muda raut Kesal, gerak Geleng, lalu Pak Kumis muda keluar ke kanan.
-- Kembali ke meja. Baris "Pantas Pak Kumis bilang…": pemain. Baris terakhir Oma: raut Senang, gerak Angguk.
-- Aset baru: latar kilas balik (gerobak), sprite **Abah muda** dan **Pak Kumis muda** (atau sprite biasa diberi filter sepia), papan nama "Martabak Dua Sekawan", efek transisi sepia.
+1. **L:** Siang, jalan depan kios. Motor ojek Bang Udin mengerem di depan kios. Efek bunyi digambar: *TIN TIN!*
+2. **K:** Bang Udin turun, helm masih di kepala, hidung mengendus ke arah kompor. **Bang Udin:** "Hmm! Wangi telur dadar dari mana ini?"
+3. **K:** Pemain (dari belakang) mengangkat wajan, minyak berdesis. Bang Udin di belakang konter, mata berbinar. Narasi: *"Hari ini: martabak telur pertama."*
 
-**H7 Kiriman dari Desa (A)**
-- Bayu masuk membawa keranjang, SFX bebek "kwek" sekali. Raut Senang.
-- Baris telur bebek: kartu Telur Bebek. Baris daging: kartu Daging.
-- Aset baru: SFX bebek (opsional).
+### Hari 3: Tiga Langganan (pembuka, 3 panel)
 
-**H8 Undangan Festival (A)**
-- Laras raut Tenang, membawa map. Baris undangan: tampilkan **gambar surat undangan** Festival Kuliner Kampung.
-- Baris "juara lima tahun": raut Kesal (khawatir), gerak Menghela. Baris "peluangmu besar": raut Senang.
-- Baris matcha: kartu barang Selai Matcha.
-- Aset baru: gambar undangan/poster festival, gambar Selai Matcha.
+1. **L:** Kios Martabak Kumis dari dalam. Tiga pelanggan langganan mengobrol sambil menunjuk ke seberang. **Pelanggan:** "Kios seberang enak, lho, Pak!"
+2. **K:** Close-up Pak Kumis, kumis bergetar, keringat dingin. **Pak Kumis:** "Tiga?! Tiga langgananku?!"
+3. **K:** Pak Kumis menyeberang jalan pura-pura santai, tangan di belakang, bersiul, melirik ke kios. **Pak Kumis:** "Cuma lewat. Cuma... lewat."
 
-**H9 Pengakuan Pak Kumis (B)**
-- Kios hampir tutup, langit senja, BGM sendu. Pak Kumis datang pelan dari kanan, tanpa gerak heboh.
-- Baris pengakuan "yang mengajariku… Abahmu": layar sedikit redup, gerak Menghela, raut Tenang (pertama kali tidak Kesal).
-- Baris "tunjukkan semua yang Abahmu ajarkan": raut Senang tipis, gerak Angguk.
-- Baris terakhir "aku memang kangen rasanya": tahan sebentar sebelum masuk pesanan.
-- Aset baru: latar senja kios (atau filter oranye), BGM sendu (atau versi pelan BGM cozy).
+### Hari 4: Gosip Pasar (pembuka, 3 panel)
 
-**H10 Festival Kuliner Kampung (B)**
-- Pembuka: kios sudah dihias bendera festival, SFX keramaian, BGM lebih meriah.
-- Abah masuk, raut Senang, gerak Lompat kecil. Baris "Si Kumis cerita begitu?": gerak Tertawa.
-- Opsional: Pak Kumis terlihat kecil di seberang sedang menyiapkan stan (gambar latar, tanpa dialog).
-- Baris "kamu benar-benar Juragan Martabak": jeda, BGM naik.
-- Aset baru: latar kios versi festival (bendera, umbul-umbul), SFX keramaian, BGM festival (opsional).
+1. **L:** Pasar pagi yang ramai. Mbak Sari di warungnya mengaduk panci selai stroberi, toples-toples merah berjajar.
+2. **K:** Dua ibu-ibu belanja ngerumpi di depan warung. **Ibu:** "Martabak kios Abah sekarang enak banget!" Mbak Sari menoleh, tersenyum.
+3. **K:** Mbak Sari berjalan ke kios menenteng keranjang berisi toples selai merah dan kaleng kornet. **Mbak Sari:** "Harus dicobain, nih!"
 
-**Tamat: Dua Juara / Tahun Depan Lagi (B)**
-- Malam, latar panggung festival. Abah raut Senang (Dua Juara) atau Tenang lalu Senang (Tahun Depan Lagi).
-- Baris pengumuman: SFX tepuk tangan; tampilkan **gambar piala** (Dua Juara: dua piala, Tahun Depan: piala di tangan Pak Kumis).
-- Baris salaman Abah–Pak Kumis: kalau mau Pak Kumis tampil, cukup masuk diam dan bersalaman tanpa dialog (keputusan "Pak Kumis biarkan dulu" tetap berlaku sampai diputuskan lain).
-- Penutup: layar memudar, tulisan "Terima kasih sudah bermain", lalu kembali ke Menu Pagi untuk lanjut main.
-- Aset baru: latar panggung malam, gambar piala, SFX tepuk tangan, layar penutup.
+### Hari 5: Notifikasi (pembuka, 3 panel)
 
-**Ringkasan aset baru:** kartu barang (template) + gambar 4 topping manis baru; gambar layar HP Dinda; undangan festival; latar kilas balik + Abah muda + Pak Kumis muda; latar senja kios; latar kios versi festival; latar panggung malam + piala; SFX klakson, notifikasi, bebek, keramaian, tepuk tangan; BGM sendu dan meriah (opsional).
+1. **K:** Malam, kamar Dinda. Dinda tengkurap di kasur, jempol menekan tombol unggah video martabak. **Dinda:** "Upload!"
+2. **K:** Pagi. Layar HP penuh notifikasi, angka **10rb ditonton**, hati dan komentar beterbangan. Dinda melongo, rambut berantakan. (gambar layar HP dipakai lagi di dialog meja)
+3. **L:** Dinda berlari di jalan menuju kios sambil mengacungkan HP. **Dinda:** "Juragaaan!"
+
+### Hari 6: Martabak Dua Sekawan (inti, 2 halaman, 6 panel)
+
+Menggantikan dialog meja `Event_H06`: balon di bawah memakai baris yang sama.
+
+Halaman 1 (3 panel):
+1. **L:** Sore, cahaya oranye. Oma Lastri di depan konter, menatap sebuah **foto lama** di dinding kios. **Oma Lastri:** "Nak, Oma mau cerita sedikit. Dulu, kios ini namanya Martabak Dua Sekawan."
+2. **K:** Close-up foto pudar: dua pemuda tersenyum di depan gerobak bertuliskan **"Martabak Dua Sekawan"**. **Kamu:** "Dua Sekawan? Berarti Abah dulu nggak jualan sendirian?"
+3. **K:** Oma mengangguk, tangan di dada. **Oma Lastri:** "Betul. Abahmu dan Pak Kumis dulu satu gerobak."
+
+Halaman 2 (3 panel, sepia):
+4. **L:** Kilas balik. Gerobak Dua Sekawan, antrean ramai. **Abah muda** menguleni adonan, **Pak Kumis muda** (kumis masih tipis) memegang wajan, keduanya tertawa. Narasi: *"Abah pegang adonan, Pak Kumis pegang wajan."*
+5. **K:** Mereka bertengkar, adonan tumpah dari mangkuk. **Pak Kumis muda:** "Resepnya harus diubah!" **Abah muda:** "Jangan sembarangan!"
+6. **K:** Pak Kumis muda pergi membawa wajannya, terlihat dari punggung. Abah muda menatap sendirian di samping gerobak. Narasi Oma: *"Sejak itu mereka jarang bertegur sapa."*
+
+Penutup (balon di atas panel 6 yang memudar kembali berwarna): **Kamu:** "Pantas Pak Kumis bilang wajan di sini persis zaman Abah..." **Oma Lastri:** "Oma senang kios ini hidup lagi. Siapa tahu lewat martabakmu mereka bisa akur. Nah, Oma pesan, ya."
+
+### Hari 7: Pagi di Kandang (pembuka, 3 panel)
+
+1. **L:** Pagi di desa, kabut tipis, kandang bebek. Bayu memungut telur ke keranjang, bebek mengejar. Efek bunyi: *KWEK!*
+2. **K:** Bayu dan bapaknya menaikkan keranjang telur dan bungkusan daging ke motor Bang Udin.
+3. **K:** Bayu membonceng Bang Udin melaju di jalan desa. **Bayu:** "Juragan pasti senang!"
+
+### Hari 8: Poster Festival (pembuka, 3 panel)
+
+1. **L:** Balai karang taruna. Laras menempel poster di papan pengumuman, pemuda lain membawa umbul-umbul.
+2. **K:** Close-up poster: **"Festival Kuliner Kampung · Lomba Martabak Terenak · Juara bertahan: Martabak Kumis (5×)"**. (gambar poster dipakai lagi di dialog meja sebagai undangan)
+3. **K:** Laras membuka buku catatan; nama kios ditandai paling banyak. Ia tersenyum, menyelipkan undangan ke map. **Laras:** "Kios ini harus ikut."
+
+### Hari 9: Pengakuan (inti, 2 halaman, 6 panel)
+
+Menggantikan dialog meja `Event_H09`.
+
+Halaman 1 (3 panel):
+1. **L:** Senja, jalan sepi, kios hampir tutup. Pak Kumis berdiri di seberang, lama menatap kios. Tidak ada balon.
+2. **K:** Pak Kumis menyeberang pelan, bayangannya panjang. **Pak Kumis:** "Nak... kudengar kamu ikut festival besok." **Kamu:** "Iya, Pak. Semoga bisa jadi lawan yang seimbang."
+3. **K:** Close-up Pak Kumis menunduk, mata tertutup topi. **Pak Kumis:** "Hmph. Asal kamu tahu, yang dulu mengajariku bikin adonan itu... Abahmu."
+
+Halaman 2 (3 panel):
+4. **K (sepia):** Kilas balik kecil: Abah muda menuntun tangan Kumis muda mengaduk adonan. **Pak Kumis:** "Aku yang keras kepala, ingin resep sendiri. Tiga puluh tahun jualan, tiap hari aku masih kepikiran kios ini."
+5. **K:** Pak Kumis menatap lurus ke pemain, senyum tipis pertama kali. **Pak Kumis:** "Besok tunjukkan semua yang Abahmu ajarkan. Aku juga nggak akan setengah-setengah." **Kamu:** "Siap, Pak. Sampai ketemu di festival!"
+6. **L:** Pak Kumis bersandar di konter, menoleh ke samping, malu-malu. **Pak Kumis:** "Satu lagi... aku pesan satu. Kali ini bukan buat penelitian. Aku memang kangen rasanya."
+
+### Hari 10: Pagi Festival (pembuka, 4 panel)
+
+1. **K:** Pagi. Jalan kampung dihias umbul-umbul dan bendera, panggung di ujung jalan, warga berdatangan.
+2. **K:** Pemain (dari belakang) memasang bendera hias di atap kios.
+3. **K:** Di seberang, Pak Kumis mengikat celemek, wajah serius, wajan mengilap.
+4. **K:** Abah datang bertongkat, tersenyum lebar ke arah pemain. **Abah:** "Nak!" (lalu dialog meja `Event_H10` berlanjut)
+
+### Tamat (inti, 2 halaman, 5 panel; dua versi)
+
+Menggantikan dialog `Event_Tamat` / `Event_TamatRendah`. Panel 2 dan balon panel 4 beda per versi; panel lain sama.
+
+Halaman 1 (2 panel):
+1. **T:** Malam, panggung festival penuh lampu. MC membuka amplop, warga bertepuk tangan. **MC:** "Hasil Lomba Martabak Terenak tahun ini..."
+2. **T, versi Dua Juara:** Dua piala di panggung. **MC:** "Juara rasa: Martabak Kumis! Juara favorit warga: Kios Abah!" **Versi Tahun Depan Lagi:** Pak Kumis mengangkat satu piala, melirik ke arah kios. **MC:** "Juara: Martabak Kumis, keenam kalinya!"
+
+Halaman 2 (3 panel):
+3. **K:** Abah dan Pak Kumis berhadapan di panggung, canggung. **Pak Kumis:** "...Lama nggak ketemu, Bang." **Abah:** "Adonanmu masih keras kepala kayak orangnya." Keduanya tertawa.
+4. **K:** Close-up dua tangan tua bersalaman, dengan bayangan sepia dua tangan muda di depan gerobak Dua Sekawan. **Dua Juara: Pak Kumis:** "Besok aku mampir. Penasaran sama martabak telur bebek anakmu." **Tahun Depan: Pak Kumis:** "Tahun depan, anakmu pasti jadi lawan berat."
+5. **L:** Kios malam hari, lampu menyala, Abah merangkul pundak pemain (dari belakang). **Abah:** "Kios ini sudah hidup lagi, Nak. Abah bangga sama kamu." **Kamu:** "Juragan Martabak buka terus!" Lalu layar memudar: *"Terima kasih sudah bermain."*
+
+### Ringkasan gambar yang perlu dibuat
+
+- **Panel:** 43 gambar (H1–H5, H7, H8: 3 per hari; H10: 4; H6, H9: 6; Tamat: 5 + 1 versi piala). Banyak latar dipakai ulang: kios siang/sore/senja/malam, seberang jalan, pasar, desa, balai karang taruna, panggung festival.
+- **Tokoh baru:** Abah muda, Pak Kumis muda, MC festival, bapak Bayu, ibu-ibu pasar, tiga langganan Pak Kumis (boleh pakai sprite pelanggan yang ada).
+- **Properti:** foto lama Dua Sekawan, gerobak Dua Sekawan, layar HP Dinda, poster festival, piala.
+- **Suara:** klakson motor, bebek, notifikasi HP, keramaian, tepuk tangan; BGM sendu (H6, H9) dan meriah (H10, Tamat), opsional.
+
+Kartu barang ("Baru di Toko!") tetap muncul di dialog meja H2, H4, H5, H7, H8. **Sudah masuk game (12 Des):** kartu krem berbingkai cokelat berisi gambar + nama barang dan "Bisa dibeli setelah Rush Hari N", meletup saat baris "Asyik! … bisa dibeli" lalu hilang di akhir dialog; tidak muncul saat diputar ulang dari aplikasi Cerita.
 
 ## Lampiran: cutscene & tutorial (dibuat teman, `Assets/Data/Cutscene`)
 

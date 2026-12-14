@@ -21,3 +21,5 @@
 Thumbs.db
 # salinan referensi untuk prompt GPT (bukan aset gim)
 PromptGPT/
+# presentasi kelas (file besar, bukan aset gim)
+Presentasi/

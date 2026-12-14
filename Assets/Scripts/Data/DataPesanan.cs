@@ -35,6 +35,9 @@ public class DataPesanan : ScriptableObject
     [Tooltip("Porsi rekomendasi per bahan, urut JenisBahan: telur ayam, telur bebek, ayam, kornet, sapi, sosis, daun bawang.")]
     public int[] rekomendasi = { 0, 0, 4, 4, 4, 20, 3 };
 
+    [Tooltip("Peluang pesanan memuat topping yang lagi tren (baru dibeli, lihat DataPemain.LamaTren) bila ada.")]
+    [Range(0f, 1f)] public float peluangTren = 0.6f;
+
     [Header("Isi pesanan martabak manis")]
     [Range(1, 3)] public int maksJenisToppingManis = 3;
     [Tooltip("Peluang pelanggan minta martabak manis TIDAK dilipat (terbuka).")]

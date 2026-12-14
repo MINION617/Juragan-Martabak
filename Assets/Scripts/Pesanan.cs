@@ -68,8 +68,24 @@ public class Pesanan
         return DimilikiToko(IdToko[(int)j]);
     }
 
+    public static bool Tersedia(JenisTopping t) => DimilikiToko(IdTopping(t));
+
+    static bool Tren(JenisBahan j) => IdToko[(int)j] != null && DataPemain.LagiTren(IdToko[(int)j]);
+    static bool Tren(JenisTopping t) => IdTopping(t) != null && DataPemain.LagiTren(IdTopping(t));
+
+    // Dengan peluang peluangTren, satu topping yang lagi tren dipindah ke depan daftar acak supaya pasti terpilih.
+    static List<T> UtamakanTren<T>(List<T> acak, System.Func<T, bool> tren, DataPesanan d)
+    {
+        var lagiTren = acak.Where(tren).ToList();
+        if (lagiTren.Count == 0 || Random.value >= d.peluangTren) return acak;
+        var t = lagiTren[Random.Range(0, lagiTren.Count)];
+        acak.Remove(t);
+        acak.Insert(0, t);
+        return acak;
+    }
+
     // Topping manis dapur -> barang Toko.
-    public static bool Tersedia(JenisTopping t) => DimilikiToko(t switch
+    static string IdTopping(JenisTopping t) => t switch
     {
         JenisTopping.Meses => "Cokelat",
         JenisTopping.Keju => "Keju",
@@ -79,7 +95,7 @@ public class Pesanan
         JenisTopping.SelaiBlueberry => "SelaiBlueberry",
         JenisTopping.SelaiHijau => "SelaiMatcha",
         _ => null
-    });
+    };
 
     static bool DimilikiToko(string id)
     {
@@ -104,12 +120,13 @@ public class Pesanan
         var p = new Pesanan
         {
             jenis = JenisMartabak.Telur,
-            telur = Tersedia(JenisBahan.TelurBebek) && Random.value < d.peluangTelurBebek ? JenisBahan.TelurBebek : JenisBahan.TelurAyam,
+            telur = Tersedia(JenisBahan.TelurBebek) && Random.value < (Tren(JenisBahan.TelurBebek) ? d.peluangTren : d.peluangTelurBebek)
+                ? JenisBahan.TelurBebek : JenisBahan.TelurAyam,
             jumlahTelur = Random.value < d.peluangSpesial ? 4 : 2,
             potong = d.pilihanPotong[Random.Range(0, d.pilihanPotong.Length)],
         };
-        var calon = new[] { JenisBahan.Ayam, JenisBahan.Kornet, JenisBahan.Sapi, JenisBahan.Sosis, JenisBahan.DaunBawang }
-            .Where(Tersedia).OrderBy(_ => Random.value).ToList();
+        var calon = UtamakanTren(new[] { JenisBahan.Ayam, JenisBahan.Kornet, JenisBahan.Sapi, JenisBahan.Sosis, JenisBahan.DaunBawang }
+            .Where(Tersedia).OrderBy(_ => Random.value).ToList(), Tren, d);
         int k = Random.Range(1, Mathf.Min(d.maksJenisIsian, calon.Count) + 1);
         foreach (var j in calon.Take(k)) p.isian[j] = d.rekomendasi[(int)j];
         p.harga = d.HargaTelur(p.telur, p.jumlahTelur, p.isian.Keys);
@@ -129,7 +146,8 @@ public class Pesanan
 
         int maksTopping = Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
         int jumlahJenis = Random.Range(1, maksTopping + 1);
-        var pilihan = SemuaToppingManis.Where(Tersedia).OrderBy(_ => Random.value).Take(jumlahJenis).ToList();
+        var pilihan = UtamakanTren(SemuaToppingManis.Where(Tersedia).OrderBy(_ => Random.value).ToList(), Tren, d)
+            .Take(jumlahJenis).ToList();
 
         foreach (var t in pilihan)
         {
