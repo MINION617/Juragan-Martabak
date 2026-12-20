@@ -9,7 +9,8 @@ using UnityEngine.UI;
 /// mencegah klik ganda, memutar efek suara klik melalui AudioManager,
 /// menampilkan overlay transisi loading ("MEMUAT KEDAI...") dengan progress bar dinamis,
 /// lalu berpindah mulus ke scene GamePlay.
-/// MAIN! = mode cerita/harian biasa (hari terjauh). Mode Rush dimulai dari HP-ku (PilihHariUI -> MulaiRush).
+/// Papan mode kanan bawah: Cerita / Rush membuka panel pilih hari (PanelHariModeUI), Bebas langsung main.
+/// Main pertama langsung ke prolog + Hari 1.
 /// </summary>
 [DisallowMultipleComponent]
 public class MainMenuManager : MonoBehaviour
@@ -20,6 +21,12 @@ public class MainMenuManager : MonoBehaviour
 
     [Header("Referensi Tombol Utama")]
     [SerializeField] private Button tombolMain;
+
+    [Header("Papan Mode (kanan bawah): kartu Bebas terbuka / terkunci")]
+    [SerializeField] private Sprite kertasBebas;
+    [SerializeField] private Sprite kertasBebasKunci;
+    [SerializeField] private Sprite ikonBebas;
+    [SerializeField] private Sprite ikonGembok;
 
     [Header("Efek Suara Klik")]
     [SerializeField] private AudioClip sfxButtonClick;
@@ -35,7 +42,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField, Min(0.20f)] private float durasiMinimalLoading = 0.65f;
 
     private bool sedangMemuat;
-    private PilihModeUI pilihMode;
+    private PanelHariModeUI panelCerita, panelRush;
 
     public bool SedangMemuat => sedangMemuat;
 
@@ -51,16 +58,12 @@ public class MainMenuManager : MonoBehaviour
 
     private void Start()
     {
-        // Panel Pilih Hari pindah ke HP-ku sebagai aplikasi Mode Rush
-        var rush = FindAnyObjectByType<PilihHariUI>(FindObjectsInactive.Include);
-        if (rush != null)
-        {
-            // Panel Pilih Mode (setelah MAIN!) disalin dari panel Pilih Hari sebelum panel itu pindah ke HP-ku
-            var toko = FindAnyObjectByType<TokoUI>(FindObjectsInactive.Include);
-            var pil = toko != null ? toko.transform.Find("Panel/PanelTab/TabTopping") : null;
-            if (pil != null) pilihMode = PilihModeUI.Buat(rush, this, pil.GetComponent<Button>());
-            rush.PasangKeHp();
-        }
+        foreach (var p in FindObjectsByType<PanelHariModeUI>(FindObjectsInactive.Include))
+            if (p.Cerita) panelCerita = p; else panelRush = p;
+        // cadangan: tanpa panel Rush di scene, Mode Rush tetap bisa lewat aplikasi HP-ku
+        var rushHp = FindAnyObjectByType<PilihHariUI>(FindObjectsInactive.Include);
+        if (panelRush == null && rushHp != null) rushHp.PasangKeHp();
+        if (panelCerita != null && panelRush != null) AturPapanMode();
         DataTugas.CekHarian();   // tanggal baru = misi harian diulang + absen (Login)
     }
 
@@ -68,13 +71,66 @@ public class MainMenuManager : MonoBehaviour
     public void MulaiGame()
     {
         if (sedangMemuat) return;
-        if (pilihMode != null && DataPemain.HariTerbuka > 1)
+        // main pertama (prolog belum dilihat) langsung ke prolog + Hari 1; selain itu pilih mode
+        if (panelCerita != null && !PemainBaru)
         {
-            if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick(sfxButtonClick, volumeKlik);
-            pilihMode.Buka();
+            KlikTombol();
+            panelCerita.Buka(this);
             return;
         }
         Lanjut();
+    }
+
+    // ===== Tombol mode di kanan bawah: Rush (kiri), Cerita (kanan), Bebas di bawahnya =====
+    static bool PemainBaru
+    {
+        get
+        {
+            var awal = DataKomik.Prolog;
+            return awal != null && awal.SiapDiputar && !DataPemain.CeritaTerbuka(awal.id) && DataPemain.HariTerbuka == 1;
+        }
+    }
+
+    // Papan Mode tersimpan di scene (Canvas/PapanMode). Di sini hanya isi keterangan,
+    // tampilan Bebas terkunci/terbuka, dan aksi ketuk.
+    void AturPapanMode()
+    {
+        var papan = tombolMain != null ? tombolMain.transform.parent.Find("PapanMode") : null;
+        if (papan == null) return;   // papan belum dipasang: tombol MAIN! lama tetap dipakai
+        tombolMain.gameObject.SetActive(false);
+
+        int main = DataPemain.HariMain;
+        bool bebas = DataPemain.BebasTerbuka;
+        string subCerita = PemainBaru ? "Mulai Cerita!" : bebas ? "Main Ulang"
+                         : DataPemain.HariTertahan ? $"Ulang Hari {main}" : $"Lanjut Hari {main}";
+        string subBebas = bebas ? $"Hari {DataPemain.HariBebas}" : "Tamatkan Cerita";
+
+        Kartu(papan, "KartuRush", $"Hari {DataPemain.RushTerbuka}", () => { KlikTombol(); panelRush.Buka(this); });
+        Kartu(papan, "KartuCerita", subCerita, () => { if (PemainBaru) MulaiGame(); else { KlikTombol(); panelCerita.Buka(this); } });
+        var kb = Kartu(papan, "KartuBebas", subBebas, () => { if (DataPemain.BebasTerbuka) MulaiBebas(); else KlikTombol(); });
+        if (kb != null)
+        {
+            if (kertasBebas != null && kertasBebasKunci != null) kb.GetComponent<Image>().sprite = bebas ? kertasBebas : kertasBebasKunci;
+            var ikon = kb.Find("Ikon");
+            if (ikon != null && ikonBebas != null && ikonGembok != null) ikon.GetComponent<Image>().sprite = bebas ? ikonBebas : ikonGembok;
+        }
+    }
+
+    static Transform Kartu(Transform papan, string nama, string sub, UnityEngine.Events.UnityAction klik)
+    {
+        var k = papan.Find(nama);
+        if (k == null) return null;
+        var b = k.GetComponent<Button>();
+        b.onClick.RemoveAllListeners();
+        b.onClick.AddListener(klik);
+        var tx = k.Find("Sub");
+        if (tx != null) tx.GetComponent<TMP_Text>().text = sub;
+        return k;
+    }
+
+    void KlikTombol()
+    {
+        if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick(sfxButtonClick, volumeKlik);
     }
 
     // Main ulang hari cerita yang sudah selesai: komik & event tidak diputar lagi, uang tetap didapat, progres tidak mundur.
@@ -100,6 +156,14 @@ public class MainMenuManager : MonoBehaviour
             KomikCutscenePlayer.Putar(prolog, false, Muat);
             return;
         }
+        Muat();
+    }
+
+    // Mode Bebas (setelah Tamat): satu hari campuran santai & sibuk.
+    public void MulaiBebas()
+    {
+        if (sedangMemuat) return;
+        GameModeManager.MulaiBebas();
         Muat();
     }
 

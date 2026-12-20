@@ -127,12 +127,15 @@ public class Pesanan
         };
         var calon = UtamakanTren(new[] { JenisBahan.Ayam, JenisBahan.Kornet, JenisBahan.Sapi, JenisBahan.Sosis, JenisBahan.DaunBawang }
             .Where(Tersedia).OrderBy(_ => Random.value).ToList(), Tren, d);
-        int k = Random.Range(1, Mathf.Min(d.maksJenisIsian, calon.Count) + 1);
+        int k = Random.Range(1, Mathf.Min(RushAwal ? 1 : d.maksJenisIsian, calon.Count) + 1);
         foreach (var j in calon.Take(k)) p.isian[j] = d.rekomendasi[(int)j];
         p.harga = d.HargaTelur(p.telur, p.jumlahTelur, p.isian.Keys);
         p.kalimat = p.BuatKalimatTelur();
         return p;
     }
+
+    // Rush Hari 1-3: pesanan sederhana (1 isian / 1 topping) supaya cepat dibuat.
+    static bool RushAwal => GameModeManager.IsRushMode && GameModeManager.HariRush <= 3;
 
     public static Pesanan AcakManis(DataPesanan d)
     {
@@ -144,7 +147,7 @@ public class Pesanan
             potong = d.pilihanPotong[Random.Range(0, d.pilihanPotong.Length)],
         };
 
-        int maksTopping = Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
+        int maksTopping = RushAwal ? 1 : Mathf.Clamp(d.maksJenisToppingManis, 1, 3);
         int jumlahJenis = Random.Range(1, maksTopping + 1);
         var pilihan = UtamakanTren(SemuaToppingManis.Where(Tersedia).OrderBy(_ => Random.value).ToList(), Tren, d)
             .Take(jumlahJenis).ToList();

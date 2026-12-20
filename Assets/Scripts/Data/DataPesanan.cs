@@ -57,10 +57,14 @@ public class DataPesanan : ScriptableObject
     [Min(0)] public int tipMaks = 5000;
 
     [Header("Mode Rush (dipilih dari HP-ku)")]
-    [Tooltip("Jeda acak antar pelanggan di Mode Rush (detik): min, maks. Pelanggan datang terus selama ada slot kosong.")]
-    public Vector2 jedaDatangRush = new Vector2(1.5f, 3f);
-    [Tooltip("Kesabaran turun sekian kali lebih cepat di Mode Rush.")]
-    [Min(1f)] public float kaliKesabaranRush = 2.25f;
+    [Tooltip("Jeda acak antar pelanggan di Rush Hari 10 (detik): min, maks. Pelanggan datang terus selama ada slot kosong.")]
+    public Vector2 jedaDatangRush = new Vector2(5f, 8f);
+    [Tooltip("Jeda acak antar pelanggan di Rush Hari 1 (detik). Hari 2-9 bergeser pelan dari sini ke jedaDatangRush.")]
+    public Vector2 jedaDatangRushAwal = new Vector2(9f, 14f);
+    [Tooltip("Kesabaran turun sekian kali lebih cepat di Rush Hari 10.")]
+    [Min(1f)] public float kaliKesabaranRush = 1.875f;   // 150 / 1,875 = 80 detik
+    [Tooltip("Kesabaran turun sekian kali lebih cepat di Rush Hari 1. Hari 2-9 bergeser pelan ke kaliKesabaranRush.")]
+    [Min(1f)] public float kaliKesabaranRushAwal = 1.2f;
     [Tooltip("Pesanan sesuai (Sempurna/Bagus): bayaran = harga x angka ini.")]
     [Min(0f)] public float kaliBayarRush = 3f;
     [Tooltip("Pesanan kurang sesuai (Cukup, tidak gosong): bayaran = harga x angka ini.")]
@@ -79,6 +83,11 @@ public class DataPesanan : ScriptableObject
         hargaDasar + (jumlahTelur == 4 ? tambahanSpesial : 0)
         + (telur == JenisBahan.TelurBebek ? jumlahTelur * tambahanTelurBebekPerButir : 0)
         + isian.Sum(j => Ambil(tambahanIsian, (int)j));
+
+    // Rush makin sulit tiap hari: Hari 1 = nilai Awal, Hari 10 ke atas = nilai penuh.
+    static float TahapRush(int hari) => Mathf.Clamp01((hari - 1) / 9f);
+    public Vector2 JedaRush(int hari) => Vector2.Lerp(jedaDatangRushAwal, jedaDatangRush, TahapRush(hari));
+    public float KaliKesabaranRush(int hari) => Mathf.Lerp(kaliKesabaranRushAwal, kaliKesabaranRush, TahapRush(hari));
 
     public int DendaRush(int harga) => dendaTetapRush > 0 ? dendaTetapRush : Mathf.RoundToInt(harga * kaliDendaRush);
 }

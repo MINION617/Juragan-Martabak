@@ -35,7 +35,7 @@ public class AntreanPelanggan : MonoBehaviour
     {
         I = this;
         isi = new Pelanggan[slot.Length];
-        tunggu = GameModeManager.IsRushMode ? Mathf.Min(data.jedaPertama, data.jedaDatangRush.x) : data.jedaPertama;
+        tunggu = data.jedaPertama;
         if (labelTombolBuat == null && tombolBuat != null)
         {
             labelTombolBuat = tombolBuat.GetComponentInChildren<TMP_Text>(true);
@@ -117,18 +117,40 @@ public class AntreanPelanggan : MonoBehaviour
         return null;
     }
 
+    // Mode Bebas: ramainya ikut jam. Pagi & menjelang tutup santai (satu-satu, ngobrol), siang normal (maks 2),
+    // sore-malam jam sibuk (seperti Rush).
+    public enum FaseBebas { Santai, Normal, Sibuk }
+    public FaseBebas Fase
+    {
+        get
+        {
+            float h = jam.GameHour;
+            return h >= 16f && h < 20f ? FaseBebas.Sibuk : h >= 12f && h < 16f ? FaseBebas.Normal : FaseBebas.Santai;
+        }
+    }
+    FaseBebas faseTadi = FaseBebas.Santai;
+
     void Update()
     {
-        bool rush = GameModeManager.IsRushMode;
+        bool bebas = GameModeManager.IsBebasMode;
+        var fase = bebas ? Fase : FaseBebas.Santai;
+        if (bebas && fase != faseTadi)
+        {
+            faseTadi = fase;
+            PesanDapur.Tampil(fase == FaseBebas.Sibuk ? "Jam sibuk! Pelanggan datang barengan"
+                            : fase == FaseBebas.Normal ? "Siang mulai ramai" : "Pelanggan mulai sepi");
+        }
+        bool rush = GameModeManager.IsRushMode || fase == FaseBebas.Sibuk;
         if (!Ditahan)
         {
             // Santai: jeda baru dihitung setelah meja kosong, jadi pelanggan datang satu per satu tanpa menumpuk.
-            if (rush || !AdaPelanggan) tunggu -= Time.deltaTime;
-            int kosong = SlotKosong(rush);
+            if (rush || fase == FaseBebas.Normal || !AdaPelanggan) tunggu -= Time.deltaTime;
+            int kosong = SlotKosong(rush, fase == FaseBebas.Normal);
             if (tunggu <= 0f && kosong >= 0 && jam.IsOpen)
             {
                 Datangkan(kosong);
-                var jeda = rush ? data.jedaDatangRush : data.jedaDatangSantai;   // Rush: datang terus dengan cepat
+                // Rush: datang terus, makin cepat tiap hari; Bebas jam sibuk setara Rush Hari 10
+                var jeda = !rush ? data.jedaDatangSantai : data.JedaRush(GameModeManager.IsRushMode ? GameModeManager.HariRush : DataPemain.HariCerita);
                 tunggu = Random.Range(jeda.x, jeda.y);
             }
         }
@@ -158,9 +180,11 @@ public class AntreanPelanggan : MonoBehaviour
 
     // Rush: slot kosong pertama (maks 2 pelanggan di Rush Hari awal, lalu data.maksPelanggan).
     // Santai: maks data.maksPelangganSantai, mulai dari slot tengah.
-    int SlotKosong(bool rush)
+    int SlotKosong(bool rush, bool normal = false)
     {
-        int maks = !rush ? data.maksPelangganSantai
+        int maks = normal ? data.maksPelangganRushAwal
+            : !rush ? data.maksPelangganSantai
+            : GameModeManager.IsBebasMode ? data.maksPelanggan
             : GameModeManager.HariRush < data.hariRushMaksPenuh ? data.maksPelangganRushAwal : data.maksPelanggan;
         if (isi.Count(p => p != null) >= Mathf.Min(maks, isi.Length)) return -1;
         if (rush) return System.Array.IndexOf(isi, null);
@@ -187,9 +211,10 @@ public class AntreanPelanggan : MonoBehaviour
         // tokoh yang sedang ada di meja tidak muncul dua kali
         var pilihan = tokoh.Where(t => t != terakhir && !isi.Any(p => p != null && p.Tokoh == t)).ToArray();
         if (pilihan.Length == 0) pilihan = tokoh;
-        bool cerita = !GameModeManager.IsRushMode;
+        bool bebas = GameModeManager.IsBebasMode;
+        bool cerita = !GameModeManager.IsRushMode && (!bebas || Fase == FaseBebas.Santai);   // Bebas: ngobrol hanya di jam santai
         // mode cerita: tokoh event hari ini (belum dilihat) datang lebih dulu, ceritanya jadi obrolan sebelum pesan
-        var ev = cerita ? DataCerita.Semua.FirstOrDefault(c => c.hari == DataPemain.HariIni && c.tokoh != null
+        var ev = cerita && !bebas ? DataCerita.Semua.FirstOrDefault(c => c.hari == DataPemain.HariIni && c.tokoh != null
                                                                && !DataPemain.CeritaTerbuka(c.id) && !isi.Any(p => p != null && p.Tokoh == c.tokoh)) : null;
         var t = ev != null ? ev.tokoh : pilihan[Random.Range(0, pilihan.Length)];
         terakhir = t;

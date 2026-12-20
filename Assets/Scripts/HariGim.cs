@@ -20,6 +20,8 @@ public class HariGim : MonoBehaviour
     [SerializeField] DataPelanggan pemandu;
     [Tooltip("Mode Rush: pendapatan (bayaran dikurangi denda) untuk 3 bintang, indeks 0 = hari 1. 60% = 2 bintang, ada yang dilayani = 1.")]
     [SerializeField] int[] targetRushPerHari = { 300000, 330000, 360000, 390000, 420000, 450000, 480000, 510000, 540000, 570000 };
+    [Tooltip("Mode Bebas: untung bersih untuk 3 bintang. 60% = 2 bintang.")]
+    [SerializeField] int targetBebas = 250000;
 
     // Diisi Pelanggan; dikosongkan tiap hari mulai.
     public static int Dilayani, Kabur, Pendapatan;
@@ -49,12 +51,14 @@ public class HariGim : MonoBehaviour
         DataPemain.MulaiHariMain();
         BakiAdonan.IsiUlang();
         KotakSiap.Daftar.Clear();
-        if (teksHari != null) teksHari.text = (GameModeManager.IsRushMode ? "Rush Hari " : "Hari ") + hari;
+        if (teksHari != null) teksHari.text = GameModeManager.IsBebasMode ? "Bebas " + DataPemain.HariBebas
+                                          : (GameModeManager.IsRushMode ? "Rush Hari " : "Hari ") + hari;
     }
 
     IEnumerator Start()
     {
         if (GameModeManager.IsRushMode || dialog == null) yield break;   // Rush: tanpa event cerita & kiriman
+        if (GameModeManager.IsBebasMode) { yield return AntarKiriman(); yield break; }   // Bebas: tanpa komik & event, kiriman tetap
 
         // Putar komik pembuka / inti hari ini (gaya Zenless Zone Zero) sekali per save sebelum kios mulai ramai
         var komik = DataKomik.UntukHari(hari);
@@ -180,7 +184,7 @@ public class HariGim : MonoBehaviour
         int untung = DataPemain.Uang - uangAwal;
         // akhir Hari 10 cerita: penutup (Abah, hasil festival) lalu ringkasan seperti biasa.
         // Bintang <= 1 = penutup kalah ("TamatRendah"). Sekali saja: lewat Hari 10 angka harinya tetap 10.
-        if (dialog != null && !GameModeManager.IsRushMode && hari == DataPemain.HariCerita
+        if (dialog != null && !GameModeManager.IsRushMode && !GameModeManager.IsBebasMode && hari == DataPemain.HariCerita
             && !DataPemain.CeritaTerbuka("Tamat") && !DataPemain.CeritaTerbuka("TamatRendah"))
         {
             string id = Bintang(untung, targetPerHari) >= 2 ? "Tamat" : "TamatRendah";
@@ -191,15 +195,18 @@ public class HariGim : MonoBehaviour
             if (tamat != null) { dialog.Putar(tamat); return; }
         }
         tutup = true;
-        if (GameModeManager.IsRushMode)
+        if (GameModeManager.IsBebasMode)
+            panelTutup.TampilBebas(DataPemain.HariBebas, Dilayani, Kabur, Pendapatan, untung, BintangDari(untung, targetBebas));
+        else if (GameModeManager.IsRushMode)
             panelTutup.TampilRush(hari, Dilayani, Kabur, Pendapatan, untung, Bintang(Pendapatan, targetRushPerHari));
         else
             panelTutup.Tampil(hari, Dilayani, Kabur, Pendapatan, untung, Bintang(untung, targetPerHari));
     }
 
-    int Bintang(int nilai, int[] targetHari)
+    int Bintang(int nilai, int[] targetHari) => BintangDari(nilai, targetHari[Mathf.Clamp(hari, 1, targetHari.Length) - 1]);
+
+    int BintangDari(int nilai, int target)
     {
-        int target = targetHari[Mathf.Clamp(hari, 1, targetHari.Length) - 1];
         return nilai >= target ? 3 : nilai >= target * 0.6f ? 2 : Dilayani > 0 ? 1 : 0;
     }
 }

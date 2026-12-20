@@ -24,6 +24,14 @@ public class DataDapurTelur : ScriptableObject
     [Header("Minigame goreng (indeks 0 = hari 1; sesudah hari terakhir tetap memakai angka terakhir)")]
     [Tooltip("Jumlah tekan di zona hijau sampai matang.")]
     public int[] hijauPerHari = { 3, 3, 3, 4, 4, 4, 4, 5, 5, 5 };
+
+    // Mode Rush: goreng lebih singkat supaya pelanggan yang datang barengan masih terkejar.
+    public const int HijauRush = 2;
+    public const float KaliLebarHijauRush = 1.25f;
+    public static int TargetHijau(int[] perHari, int hari) =>
+        GameModeManager.IsRushMode ? Mathf.Min(HijauRush, PerHari(perHari, hari)) : PerHari(perHari, hari);
+    public static float LebarHijau(float[] perHari, int hari) =>
+        PerHari(perHari, hari) * (GameModeManager.IsRushMode ? KaliLebarHijauRush : 1f);
     [Tooltip("Detik penunjuk menyapu bar dari ujung ke ujung.")]
     public float[] sapuanPerHari = { 1.4f, 1.4f, 1.4f, 1.1f, 1.1f, 1.1f, 1.1f, 0.9f, 0.9f, 0.9f };
     [Tooltip("Lebar zona hijau, relatif lebar bar.")]

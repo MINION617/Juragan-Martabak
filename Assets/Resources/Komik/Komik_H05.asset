@@ -27,16 +27,45 @@ MonoBehaviour:
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: 49241a8005629bb4e84f29818d53aedf, type: 3}
       fokus: {x: 0.5, y: 0.62}
       efek: 1
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan:
+      - teks: TING!
+        posisi: {x: 0.82, y: 0.66}
+        miring: 10
+        ukuran: 90
+        warna: {r: 0.55, g: 0.9, b: 1, a: 1}
+        bunyi: 2
+        clip: {fileID: 0}
+        jeda: 0
+      - teks: TING!
+        posisi: {x: 0.7, y: 0.8}
+        miring: -6
+        ukuran: 72
+        warna: {r: 0.55, g: 0.9, b: 1, a: 1}
+        bunyi: 0
+        clip: {fileID: 0}
+        jeda: 0.2
     - gambar: {fileID: 21300000, guid: d4f817f85b04272489a76ff5f66dc96f, type: 3}
       fokus: {x: 0.5, y: 0.48}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan:
+      - teks: 'TAP TAP
+
+          TAP!'
+        posisi: {x: 0.7, y: 0.48}
+        miring: -5
+        ukuran: 76
+        warna: {r: 1, g: 0.86, b: 0.2, a: 1}
+        bunyi: 7
+        clip: {fileID: 0}
+        jeda: 0
   langkah:
   - halaman: 0
     bukaPanel: 0

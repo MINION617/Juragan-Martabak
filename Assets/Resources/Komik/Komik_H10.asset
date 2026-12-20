@@ -27,21 +27,25 @@ MonoBehaviour:
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: 2cc656e044d4f794292a55184d9fb1f4, type: 3}
       fokus: {x: 0.5, y: 0.6}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: aec67a09e4a2eee4184e98a5068e1314, type: 3}
       fokus: {x: 0.5, y: 0.65}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: 391e47e30a86d8e4693c2f481f900a05, type: 3}
       fokus: {x: 0.5, y: 0.75}
       efek: 1
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
   langkah:
   - halaman: 0
     bukaPanel: 0

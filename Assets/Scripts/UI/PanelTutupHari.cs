@@ -18,14 +18,17 @@ public class PanelTutupHari : MonoBehaviour
     [Tooltip("Baris hari terbanyak di struk; hari yang lebih lama digabung jadi satu baris.")]
     [SerializeField, Min(2)] int barisRiwayatMaks = 7;
 
-    int hari, jumlahBintang;
-    bool rush;
+    int hari, jumlahBintang, pendapatanBebas, bonusBebas;
+    bool rush, bebas;
+
+    // Mode Bebas: bonus 10 rb per bintang, +25 rb kalau pecah rekor pendapatan.
+    const int BonusPerBintang = 10000, BonusRekor = 25000;
 
     public void Tampil(int hari, int dilayani, int kabur, int pendapatan, int untung, int jumlahBintang)
     {
         this.hari = hari;
         this.jumlahBintang = jumlahBintang;
-        rush = false;
+        rush = bebas = false;
         judul.text = $"Hari {hari} Selesai";
         rincian.text = $"Pelanggan dilayani<pos=62%>{dilayani}\nPelanggan kabur<pos=62%>{kabur}\nPendapatan<pos=62%>Rp {HudUang.FormatAngka(pendapatan)}\n" +
                        $"Belanja bahan<pos=62%>Rp {HudUang.FormatAngka(Mathf.Max(0, pendapatan - untung))}\n<b>Untung bersih<pos=62%>{(untung < 0 ? "-" : "")}Rp {HudUang.FormatAngka(Mathf.Abs(untung))}</b>";
@@ -69,6 +72,7 @@ public class PanelTutupHari : MonoBehaviour
         this.hari = hari;
         this.jumlahBintang = jumlahBintang;
         rush = true;
+        bebas = false;
         if (strukRiwayat != null) strukRiwayat.SetActive(false);   // riwayat hanya untuk mode santai
         judul.text = $"Rush Hari {hari} Selesai";
         string Rp(int x) => $"{(x < 0 ? "-" : "")}Rp {HudUang.FormatAngka(Mathf.Abs(x))}";
@@ -81,9 +85,36 @@ public class PanelTutupHari : MonoBehaviour
         transform.SetAsLastSibling();
     }
 
+    // Ringkasan Mode Bebas: bintang dari untung bersih, rekor pendapatan per hari, bonus uang.
+    public void TampilBebas(int hari, int dilayani, int kabur, int pendapatan, int untung, int jumlahBintang)
+    {
+        this.hari = hari;
+        this.jumlahBintang = jumlahBintang;
+        rush = false;
+        bebas = true;
+        pendapatanBebas = pendapatan;
+        bool rekor = pendapatan > DataPemain.RekorBebas;
+        bonusBebas = jumlahBintang * BonusPerBintang + (rekor ? BonusRekor : 0);
+        if (strukRiwayat != null) strukRiwayat.SetActive(false);
+        judul.text = $"Bebas Hari {hari} Selesai";
+        string Rp(int x) => $"{(x < 0 ? "-" : "")}Rp {HudUang.FormatAngka(Mathf.Abs(x))}";
+        string teksRekor = rekor ? "<color=#2E8B3A>REKOR BARU!</color>" : $"Rekor<pos=62%>{Rp(DataPemain.RekorBebas)}";
+        rincian.text = $"Pelanggan dilayani<pos=62%>{dilayani}\nPelanggan kabur<pos=62%>{kabur}\nPendapatan<pos=62%>{Rp(pendapatan)}\n" +
+                       $"<b>Untung bersih<pos=62%>{Rp(untung)}</b>\n{teksRekor}\nBonus<pos=62%>+{Rp(bonusBebas)}";
+        for (int i = 0; i < bintang.Length; i++) bintang[i].sprite = i < jumlahBintang ? bintangIsi : bintangKosong;
+        gameObject.SetActive(true);
+        DataSuara.Putar(Suara.TutupHari);
+        transform.SetAsLastSibling();
+    }
+
     public void Lanjut()
     {
-        if (rush)
+        if (bebas)
+        {
+            DataPemain.SelesaiBebas(pendapatanBebas, jumlahBintang, bonusBebas);
+            GameModeManager.KeModeNormal();
+        }
+        else if (rush)
         {
             DataPemain.SelesaiRush(hari, jumlahBintang);   // progres cerita tidak berubah
             GameModeManager.KeModeNormal();

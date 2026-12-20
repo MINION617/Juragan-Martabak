@@ -586,7 +586,54 @@ public static class KomikZZZBuilder
 
     static void Simpan(DataKomik d)
     {
+        TerapkanEfekTulisan(d);
         EditorUtility.SetDirty(d);
+    }
+
+    // ===== Tulisan efek suara (onomatope) per gambar panel =====
+    // Posisi 0..1 di atas GAMBAR panel (kiri bawah = 0,0), jadi tetap di dekat bendanya walau panel terpotong. Bunyi asli bisa dipasang nanti lewat EfekTulisanKomik.clip (lihat Komik/DAFTAR_SUARA.md).
+    static readonly Color EfKuning = new Color(1f, 0.86f, 0.2f), EfMerah = new Color(1f, 0.42f, 0.28f),
+                          EfPutih = new Color(1f, 0.97f, 0.88f), EfBiru = new Color(0.55f, 0.9f, 1f), EfHijau = new Color(0.6f, 0.95f, 0.45f);
+
+    static EfekTulisanKomik Ef(string teks, float x, float y, float miring, BunyiKomik bunyi, Color warna, float ukuran = 96f, float jeda = 0f) =>
+        new EfekTulisanKomik { teks = teks, posisi = new Vector2(x, y), miring = miring, bunyi = bunyi, warna = warna, ukuran = ukuran, jeda = jeda };
+
+    static Dictionary<string, EfekTulisanKomik[]> DaftarEfekTulisan() => new Dictionary<string, EfekTulisanKomik[]>
+    {
+        ["h01_p2"]    = new[] { Ef("KRINCING!", 0.66f, 0.62f, -8f, BunyiKomik.Krincing, EfKuning, 84f) },
+        ["h02_p1"]    = new[] { Ef("TIN!\nTIN!", 0.60f, 0.42f, 8f, BunyiKomik.Klakson, EfKuning, 92f) },
+        ["h02_p2"]    = new[] { Ef("CESSS...", 0.70f, 0.60f, -6f, BunyiKomik.Desis, EfPutih, 88f) },
+        ["h03_p2"]    = new[] { Ef("DEG!", 0.20f, 0.76f, -12f, BunyiKomik.Deg, EfMerah, 130f) },
+        ["h05_p2"]    = new[] { Ef("TING!", 0.82f, 0.66f, 10f, BunyiKomik.Ting, EfBiru, 90f),
+                                Ef("TING!", 0.70f, 0.80f, -6f, BunyiKomik.None, EfBiru, 72f, 0.2f) },
+        ["h05_p3"]    = new[] { Ef("TAP TAP\nTAP!", 0.70f, 0.48f, -5f, BunyiKomik.Lari, EfKuning, 76f) },
+        ["h06_p5"]    = new[] { Ef("KLONTANG!", 0.32f, 0.30f, -10f, BunyiKomik.Klontang, EfKuning, 100f) },
+        ["h07_p1"]    = new[] { Ef("KWEK!\nKWEK!", 0.42f, 0.70f, -8f, BunyiKomik.Kwek, EfPutih, 88f) },
+        ["h07_p3"]    = new[] { Ef("BRMMM!", 0.26f, 0.42f, 6f, BunyiKomik.Motor, EfKuning, 104f) },
+        ["h08_p1"]    = new[] { Ef("TOK!\nTOK!", 0.26f, 0.74f, -8f, BunyiKomik.Tok, EfKuning, 84f) },
+        ["h09_p1"]    = new[] { Ef("krik...\nkrik...", 0.30f, 0.26f, -4f, BunyiKomik.Jangkrik, EfHijau, 64f) },
+        ["tamat_p1"]  = new[] { Ef("PROK PROK\nPROK!", 0.50f, 0.36f, -4f, BunyiKomik.Tepuk, EfKuning, 84f) },
+        ["tamat_p2a"] = new[] { Ef("TARAAA!", 0.50f, 0.84f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
+        ["tamat_p2b"] = new[] { Ef("TARAAA!", 0.30f, 0.84f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
+    };
+
+    static void TerapkanEfekTulisan(DataKomik d)
+    {
+        var daftar = DaftarEfekTulisan();
+        var sudah = new HashSet<string>();   // gambar yang dipakai ulang di beberapa panel: efek hanya di panel pertama
+        foreach (var hal in d.halaman)
+            foreach (var p in hal.panel)
+                if (p != null)
+                    p.efekTulisan = p.gambar != null && sudah.Add(p.gambar.name) && daftar.TryGetValue(p.gambar.name, out var ef)
+                        ? new List<EfekTulisanKomik>(ef) : new List<EfekTulisanKomik>();
+    }
+
+    [MenuItem("Juragan Martabak/Komik ZZZ/Pasang Tulisan Efek Suara")]
+    static void PasangEfekTulisanSemua()
+    {
+        foreach (var d in DataKomik.Semua) { TerapkanEfekTulisan(d); EditorUtility.SetDirty(d); }
+        AssetDatabase.SaveAssets();
+        Debug.Log("[Komik] Tulisan efek suara dipasang di semua komik.");
     }
 
     static PanelKomikData Panel(string namaFile, float fx, float fy, EfekPanelKomik efek = EfekPanelKomik.None,

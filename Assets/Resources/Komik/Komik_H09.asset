@@ -27,16 +27,29 @@ MonoBehaviour:
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan:
+      - teks: 'krik...
+
+          krik...'
+        posisi: {x: 0.3, y: 0.26}
+        miring: -4
+        ukuran: 64
+        warna: {r: 0.6, g: 0.95, b: 0.45, a: 1}
+        bunyi: 11
+        clip: {fileID: 0}
+        jeda: 0
     - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
       fokus: {x: 0.5, y: 0.5}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
       fokus: {x: 0.5, y: 0.5}
       efek: 1
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
   - layout: 1
     panel:
     - gambar: {fileID: 21300000, guid: 8cad4f5aa8d0ace4a8dd1885e4a11dbd, type: 3}
@@ -44,16 +57,19 @@ MonoBehaviour:
       efek: 0
       mulaiSepia: 1
       capKilasBalik: "KILAS BALIK \xB7 30 TAHUN LALU"
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
       fokus: {x: 0.5, y: 0.5}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
       fokus: {x: 0.5, y: 0.5}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
   langkah:
   - halaman: 0
     bukaPanel: 0

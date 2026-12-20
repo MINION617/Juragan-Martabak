@@ -206,6 +206,26 @@ public class KomikCutscenePlayer : MonoBehaviour
         clipPageTurn = BuatClipPageTurn();
     }
 
+    // Tulisan efek suara panel (TIN TIN!, KWEK!) meletup di atas panel, lalu bunyinya diputar.
+    void MunculkanEfekTulisan(PanelSlotRuntime slot, bool bunyi, bool instan)
+    {
+        if (slot.data.efekTulisan == null) return;
+        foreach (var e in slot.data.efekTulisan)
+        {
+            if (e == null || string.IsNullOrWhiteSpace(e.teks)) continue;
+            KomikEfekTulisan.Buat(slot.root, slot.panelImage.rectTransform, e, fontAktif, instan).transform.SetAsLastSibling();
+            if (instan) continue;   // bunyi juga untuk panel yang terbuka otomatis (panel pertama komik)
+            var clip = e.clip != null ? e.clip : BunyiKomikProsedural.Ambil(e.bunyi);
+            if (clip != null) StartCoroutine(BunyiTertunda(clip, e.jeda + 0.08f));
+        }
+    }
+
+    IEnumerator BunyiTertunda(AudioClip clip, float jeda)
+    {
+        yield return new WaitForSecondsRealtime(jeda);
+        PlaySfx(clip, 0.8f);
+    }
+
     void PlaySfx(AudioClip clip, float vol = 0.7f)
     {
         if (clip == null || sfxSource == null) return;
@@ -875,6 +895,7 @@ public class KomikCutscenePlayer : MonoBehaviour
                     slot.shakeTimer = 0.42f;
 
                 if (bunyi) PlaySfx(step.sfxImpact ? clipImpact : clipSwoosh, 0.75f);
+                MunculkanEfekTulisan(slot, bunyi, instan);
             }
         }
 

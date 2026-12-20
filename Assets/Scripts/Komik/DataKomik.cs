@@ -44,6 +44,27 @@ public class PanelKomikData
     public bool mulaiSepia;
     [Tooltip("Opsional: cap pojok kiri atas (mis. KILAS BALIK · MARTABAK DUA SEKAWAN).")]
     public string capKilasBalik;
+    [Tooltip("Tulisan efek suara (TIN TIN!, KWEK!) yang meletup keluar saat panel muncul, plus bunyinya.")]
+    public List<EfekTulisanKomik> efekTulisan = new List<EfekTulisanKomik>();
+}
+
+public enum BunyiKomik { None, Klakson, Ting, Kwek, Krincing, Desis, Deg, Lari, Klontang, Motor, Tok, Jangkrik, Tepuk, Taraa }
+
+[Serializable]
+public class EfekTulisanKomik
+{
+    public string teks = "TIN TIN!";
+    [Tooltip("Posisi di atas gambar panel (0..1, kiri bawah = 0,0).")]
+    public Vector2 posisi = new Vector2(0.5f, 0.5f);
+    [Tooltip("Kemiringan (derajat).")]
+    public float miring;
+    public float ukuran = 96f;
+    public Color warna = new Color(1f, 0.86f, 0.2f);
+    public BunyiKomik bunyi;
+    [Tooltip("Opsional: file suara asli (mengganti bunyi buatan).")]
+    public AudioClip clip;
+    [Tooltip("Jeda sebelum muncul (detik), untuk beberapa tulisan berurutan.")]
+    public float jeda;
 }
 
 [Serializable]

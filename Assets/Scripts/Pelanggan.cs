@@ -14,6 +14,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
 
     [SerializeField] Image tubuh;
     [SerializeField] BalonChat balon;
+    RectTransform titikBalon;   // tempat asli balon di tubuh pelanggan; balonnya sendiri dipindah ke lapisan di atas semua pelanggan
     [Tooltip("Ekor balon menunjuk kepala pelanggan; balon selalu di atas kepala, melebar ke arah luar meja.")]
     [SerializeField] Sprite balonEkorKiri, balonEkorKanan, balonEkorTengah;
     [Tooltip("Balon gaya baru: jarak tepi balon dari tengah pelanggan (ke samping) dan tinggi tengah balon dari kaki.")]
@@ -74,7 +75,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         teksBayar.gameObject.SetActive(false);
         sisa = d.kesabaran;
         kaliKesabaran = DataItemToko.KaliKesabaran;
-        if (GameModeManager.IsRushMode) kaliKesabaran /= Mathf.Max(1f, d.kaliKesabaranRush);   // Rush: mood turun ±2,25x lebih cepat
+        if (GameModeManager.IsRushMode) kaliKesabaran /= Mathf.Max(1f, d.KaliKesabaranRush(GameModeManager.HariRush));   // Rush: mood turun lebih cepat, makin cepat tiap hari
         Datang = Time.time;
         Menunggu = true;
         skalaAsal = transform.localScale;
@@ -84,6 +85,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         if (Tokoh != null) Bersuara(DataPelanggan.Acak(Tokoh.suaraSapa), JedaSapa, false);
         kedipBerikut = Time.time + UnityEngine.Random.Range(2f, 5f);
         AturBalon();
+        PindahBalonKeLapisanAtas();
         ekspresi = GetComponent<EkspresiPelanggan>();
         if (ekspresi == null) ekspresi = gameObject.AddComponent<EkspresiPelanggan>();
         ekspresi.Datang();
@@ -102,6 +104,54 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         yield return HariGim.I.Ngobrol(this, ev);
         Pesanan = pesanan;
         Bicara(pesanan.kalimat, Suasana.Tenang);
+    }
+
+    // Balon digambar di lapisan sendiri tepat di atas wadah slot pelanggan, supaya teksnya tidak tertutup badan
+    // pelanggan sebelah (Rush: 2-3 pelanggan, balon melebar ke samping). Posisi, skala & pudar tetap ikut pelanggan.
+    void PindahBalonKeLapisanAtas()
+    {
+        var wadah = transform.parent != null ? transform.parent.parent : null;
+        if (wadah == null || wadah.parent == null) return;
+        var lapisan = wadah.parent.Find("LapisanBalon");
+        if (lapisan == null)
+        {
+            var l = new GameObject("LapisanBalon", typeof(RectTransform)).GetComponent<RectTransform>();
+            l.SetParent(wadah.parent, false);
+            l.anchorMin = Vector2.zero;
+            l.anchorMax = Vector2.one;
+            l.offsetMin = l.offsetMax = Vector2.zero;
+            l.SetSiblingIndex(wadah.GetSiblingIndex() + 1);
+            lapisan = l;
+        }
+        var b = (RectTransform)balon.transform;
+        titikBalon = new GameObject("TitikBalon", typeof(RectTransform)).GetComponent<RectTransform>();
+        titikBalon.SetParent(b.parent, false);
+        titikBalon.anchorMin = b.anchorMin;
+        titikBalon.anchorMax = b.anchorMax;
+        titikBalon.pivot = b.pivot;
+        titikBalon.anchoredPosition = b.anchoredPosition;
+        titikBalon.sizeDelta = b.sizeDelta;
+        b.SetParent(lapisan, true);
+        if (b.GetComponent<CanvasGroup>() == null) b.gameObject.AddComponent<CanvasGroup>();
+        IkutiTitikBalon();
+    }
+
+    void LateUpdate() => IkutiTitikBalon();
+
+    void IkutiTitikBalon()
+    {
+        if (titikBalon == null || balon == null) return;
+        var b = balon.transform;
+        b.position = titikBalon.position;
+        var induk = b.parent.lossyScale;
+        b.localScale = new Vector3(titikBalon.lossyScale.x / induk.x, titikBalon.lossyScale.y / induk.y, 1f);
+        var g = GetComponent<CanvasGroup>();
+        if (g != null) b.GetComponent<CanvasGroup>().alpha = g.alpha;
+    }
+
+    void OnDestroy()
+    {
+        if (titikBalon != null && balon != null) Destroy(balon.gameObject);   // balon tidak lagi anak pelanggan
     }
 
     void AturBalon()

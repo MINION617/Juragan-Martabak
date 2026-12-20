@@ -113,9 +113,9 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
     {
         int hari = Hari;
         hijau = 0;
-        target = DataDapurTelur.PerHari(data.hijauPerHari, hari);
+        target = DataDapurTelur.TargetHijau(data.hijauPerHari, hari);
         sapuan = DataDapurTelur.PerHari(data.sapuanPerHari, hari);
-        lebarHijau = DataDapurTelur.PerHari(data.lebarHijauPerHari, hari) * data.kaliHijauWajan[Mathf.Min(Tingkat, data.kaliHijauWajan.Length - 1)];
+        lebarHijau = DataDapurTelur.LebarHijau(data.lebarHijauPerHari, hari) * data.kaliHijauWajan[Mathf.Min(Tingkat, data.kaliHijauWajan.Length - 1)];
         pusatHijau = 0.5f;
         waktu = 0f;
         AturZona();

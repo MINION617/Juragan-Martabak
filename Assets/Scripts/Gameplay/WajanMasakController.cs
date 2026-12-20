@@ -243,10 +243,10 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         tandaGosong = 0;
         sesudahMatang = 0f;
         sarangTampil = 0f;
-        target = Mathf.Max(1, DataDapurTelur.PerHari(hijauPerHari, hari));
+        target = Mathf.Max(1, DataDapurTelur.TargetHijau(hijauPerHari, hari));
         sapuan = DataDapurTelur.PerHari(sapuanPerHari, hari);
         // upgrade Panggangan Manis: zona hijau lebih lebar (dulu: masak lebih cepat)
-        lebarHijau = Mathf.Min(0.6f, DataDapurTelur.PerHari(lebarHijauPerHari, hari) * DataItemToko.KaliMasakManis);
+        lebarHijau = Mathf.Min(0.6f, DataDapurTelur.LebarHijau(lebarHijauPerHari, hari) * DataItemToko.KaliMasakManis);
         pusatHijau = 0.5f;
         waktuSapu = 0f;
         martabakAktif.CatatTandaGosong(0);

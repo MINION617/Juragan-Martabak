@@ -42,6 +42,8 @@ public static class DataPemain
         public int hariDimainkan;                                   // hitungan hari dimainkan (cerita + Rush), untuk masa tren
         public List<TrenEntri> tren = new List<TrenEntri>();        // topping baru dibeli: lebih sering dipesan sampai hari ke-'sampai'
         public string tanggalHarian;                                // tanggal asli (yyyy-MM-dd) terakhir misi harian direset
+        public int hariBebas;                                       // Mode Bebas: jumlah hari yang sudah diselesaikan
+        public int rekorBebas;                                      // Mode Bebas: pendapatan terbanyak dalam satu hari
     }
 
     static Isi isi;
@@ -66,7 +68,8 @@ public static class DataPemain
     static int hariIni;
     public static int HariIni
     {
-        get => GameModeManager.IsRushMode ? GameModeManager.HariRush : hariIni > 0 ? hariIni : HariMain;
+        get => GameModeManager.IsRushMode ? GameModeManager.HariRush : GameModeManager.IsBebasMode ? HariCerita
+             : hariIni > 0 ? hariIni : HariMain;   // Bebas: kesulitan & menu setara Hari 10
         set => hariIni = Mathf.Clamp(value, 1, D.hariTerbuka);
     }
 
@@ -292,6 +295,24 @@ public static class DataPemain
     public static int PendapatanHari(int hari) => hari >= 1 && hari <= D.pendapatanHari.Count ? D.pendapatanHari[hari - 1] : -1;
     public static int JumlahHariTercatat => D.pendapatanHari.Count;
     public static int TotalPendapatan() => D.pendapatanHari.Where(x => x > 0).Sum();
+
+    // ===== Mode Bebas (terbuka setelah cerita tamat) =====
+    public static bool BebasTerbuka => D.hariTerbuka > HariCerita;
+    public static int HariBebas => D.hariBebas + 1;   // hari yang akan / sedang dimainkan
+    public static int RekorBebas => D.rekorBebas;
+
+    // Selesai satu hari Bebas: simpan rekor & beri bonus. true = rekor baru.
+    public static bool SelesaiBebas(int pendapatan, int bintang, int bonus)
+    {
+        bool rekor = pendapatan > D.rekorBebas;
+        if (rekor) D.rekorBebas = pendapatan;
+        D.hariBebas++;
+        D.uang += Mathf.Max(0, bonus);
+        Simpan();
+        UangBerubah?.Invoke();
+        if (bintang >= 3) DataTugas.Catat(SyaratTugas.Bintang3);
+        return rekor;
+    }
 
     // ===== Mode Rush (progres terpisah dari cerita) =====
     public static int RushTerbuka => Mathf.Max(1, D.rushTerbuka);

@@ -27,16 +27,29 @@ MonoBehaviour:
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan:
+      - teks: 'TOK!
+
+          TOK!'
+        posisi: {x: 0.26, y: 0.74}
+        miring: -8
+        ukuran: 84
+        warna: {r: 1, g: 0.86, b: 0.2, a: 1}
+        bunyi: 10
+        clip: {fileID: 0}
+        jeda: 0
     - gambar: {fileID: 21300000, guid: 3f27d8783bdc476429b8e2a63d197981, type: 3}
       fokus: {x: 0.5, y: 0.5}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
     - gambar: {fileID: 21300000, guid: 073a1330e8d92c444976e3a92efa8d43, type: 3}
       fokus: {x: 0.5, y: 0.66}
       efek: 0
       mulaiSepia: 0
       capKilasBalik: 
+      efekTulisan: []
   langkah:
   - halaman: 0
     bukaPanel: 0
