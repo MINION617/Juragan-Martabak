@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aad7974354435642aa10c5fbdbea0cf, type: 3}
+  m_Name: Tema_MP_Paket
+  m_EditorClassIdentifier: Assembly-CSharp::DataItemToko
+  id: Tema_MP_Paket
+  nama: Paket Merah Putih
+  kategori: 3
+  sprite: {fileID: -5592187324357991980, guid: 190ec64449e19a047a99a5aa01444a02, type: 3}
+  hargaDasar: 450000
+  levelMaks: 1
+  hariSyarat: 3
+  ceritaSyarat: {fileID: 0}
+  rushSyarat: 0
+  dimilikiAwal: 0
+  slot: 
+  lokasi: 0
+  tema: Merah Putih
+  isiPaket:
+  - {fileID: 11400000, guid: f4ddc16fb019aa84aa519c947e5c5f53, type: 2}
+  - {fileID: 11400000, guid: 93d4ff91b0be1794db9cd1d787529547, type: 2}
+  - {fileID: 11400000, guid: b27a8e16504364e4aa60c8583148894b, type: 2}
+  - {fileID: 11400000, guid: 988c2e1a5fec6aa41b1c770d6e101959, type: 2}
+  - {fileID: 11400000, guid: 04e801f1f2f9e89448962f69e83e21f9, type: 2}
+  - {fileID: 11400000, guid: eb074cfd8cba70d49a5d66010baf2ee4, type: 2}
+  - {fileID: 11400000, guid: 594b8abdfe80dcb4ab2546e71ad91a0d, type: 2}
+  - {fileID: 11400000, guid: b106abf34bd6a3f4c809317d9a3a9a66, type: 2}

@@ -801,22 +801,23 @@ Halaman 2 (3 panel):
 3. **K:** Di seberang, Pak Kumis mengikat celemek, wajah serius, wajan mengilap.
 4. **K:** Abah datang bertongkat, tersenyum lebar ke arah pemain. **Abah:** "Nak!" (lalu dialog meja `Event_H10` berlanjut)
 
-### Tamat (inti, 2 halaman, 5 panel; dua versi)
+### Tamat (inti, 2 halaman × 3 panel; dua versi)
 
-Menggantikan dialog `Event_Tamat` / `Event_TamatRendah`. Panel 2 dan balon panel 4 beda per versi; panel lain sama.
+Menggantikan dialog `Event_Tamat` / `Event_TamatRendah`. Panel 2 dan balon panel 4–5 beda per versi; gambar lain sama. Disusun ulang 20 Des 2026 supaya cocok dengan pemutar komik (tiap halaman 3 panel: 1 lebar 3:2 + 2 kotak 1:1). Prompt: `PromptGPT/Komik/TAMAT_*`. **Sudah jadi** (20 Des 2026): `Komik_Tamat` / `Komik_TamatRendah`, gambar `Art/Komik/tamat_p*.jpg`; panel 5 & balon Dinda dipakai.
 
-Halaman 1 (2 panel):
-1. **T:** Malam, panggung festival penuh lampu. MC membuka amplop, warga bertepuk tangan. **MC:** "Hasil Lomba Martabak Terenak tahun ini..."
-2. **T, versi Dua Juara:** Dua piala di panggung. **MC:** "Juara rasa: Martabak Kumis! Juara favorit warga: Kios Abah!" **Versi Tahun Depan Lagi:** Pak Kumis mengangkat satu piala, melirik ke arah kios. **MC:** "Juara: Martabak Kumis, keenam kalinya!"
+Halaman 1 (TopWide3: lebar di atas, 2 kotak di bawah):
+1. **L:** Malam festival, jalan kampung yang sama dengan H10, panggung kecil berlampu di ujung jalan. Pak RT (MC) membuka amplop, warga (Raka, Nayla, Salsa) bertepuk tangan dari belakang. **MC:** "Hasil Lomba Martabak Terenak tahun ini..."
+2. **K, versi Dua Juara:** Dua piala di meja panggung ("Juara Rasa", "Favorit Warga"). **MC:** "Juara rasa: Martabak Kumis! Juara favorit warga: Kios Abah!" **Versi Tahun Depan Lagi:** Pak Kumis mengangkat satu piala, melirik ke arah penonton dengan hormat. **MC:** "Juara: Martabak Kumis, keenam kalinya!"
+3. **K:** Abah (bertongkat) dan Pak Kumis berhadapan di panggung, tertawa lepas. **Pak Kumis:** "...Lama nggak ketemu, Bang." **Abah:** "Adonanmu masih keras kepala kayak orangnya."
 
-Halaman 2 (3 panel):
-3. **K:** Abah dan Pak Kumis berhadapan di panggung, canggung. **Pak Kumis:** "...Lama nggak ketemu, Bang." **Abah:** "Adonanmu masih keras kepala kayak orangnya." Keduanya tertawa.
+Halaman 2 (BottomWide3: 2 kotak di atas, lebar di bawah):
 4. **K:** Close-up dua tangan tua bersalaman, dengan bayangan sepia dua tangan muda di depan gerobak Dua Sekawan. **Dua Juara: Pak Kumis:** "Besok aku mampir. Penasaran sama martabak telur bebek anakmu." **Tahun Depan: Pak Kumis:** "Tahun depan, anakmu pasti jadi lawan berat."
-5. **L:** Kios malam hari, lampu menyala, Abah merangkul pundak pemain (dari belakang). **Abah:** "Kios ini sudah hidup lagi, Nak. Abah bangga sama kamu." **Kamu:** "Juragan Martabak buka terus!" Lalu layar memudar: *"Terima kasih sudah bermain."*
+5. **K (baru, DRAF):** Warga bersorak: Dinda merekam dengan HP, Oma Lastri bertepuk tangan, Laras melambaikan bendera kecil, Bayu mengangkat tangan, Bang Udin bersiul. **Dua Juara: Dinda:** "Live! Dua juara sekaligus!" **Tahun Depan: Dinda:** "Tahun depan kami dukung lagi, Kios Abah!"
+6. **L:** Larut malam, kios Abah buka (rolling door terangkat, lampu menyala, bendera hias masih terpasang). Abah merangkul pundak pemain (dari belakang). **Abah:** "Kios ini sudah hidup lagi, Nak. Abah bangga sama kamu." **Kamu:** "Juragan Martabak buka terus!" Lalu layar memudar: *"Terima kasih sudah bermain."*
 
 ### Ringkasan gambar yang perlu dibuat
 
-- **Panel:** 43 gambar (H1–H5, H7, H8: 3 per hari; H10: 4; H6, H9: 6; Tamat: 5 + 1 versi piala). Banyak latar dipakai ulang: kios siang/sore/senja/malam, seberang jalan, pasar, desa, balai karang taruna, panggung festival.
+- **Panel:** 43 gambar (H1–H5, H7, H8: 3 per hari; H10: 4; H6, H9: 6; Tamat: 6 + 1 versi piala). Banyak latar dipakai ulang: kios siang/sore/senja/malam, seberang jalan, pasar, desa, balai karang taruna, panggung festival.
 - **Tokoh baru:** Abah muda, Pak Kumis muda, MC festival, bapak Bayu, ibu-ibu pasar, tiga langganan Pak Kumis (boleh pakai sprite pelanggan yang ada).
 - **Properti:** foto lama Dua Sekawan, gerobak Dua Sekawan, layar HP Dinda, poster festival, piala.
 - **Suara:** klakson motor, bebek, notifikasi HP, keramaian, tepuk tangan; BGM sendu (H6, H9) dan meriah (H10, Tamat), opsional.

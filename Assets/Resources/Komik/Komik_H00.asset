@@ -1,0 +1,113 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H00
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h00
+  tagHari: PROLOG
+  judul: Lampu yang Padam
+  hari: 0
+  gantikanOpeningHari1: 0
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 3
+    panel:
+    - gambar: {fileID: 21300000, guid: a9f52ff2b7ffb3443866fde06bc12ba1, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 8faf01e5d13c13c4e8de42442d75f2a2, type: 3}
+      fokus: {x: 0.5, y: 0.8}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 4316f378f545e4d499c5c425274d4cd6, type: 3}
+      fokus: {x: 0.5, y: 0.45}
+      efek: 1
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 8f4914f26a9a66647a1554b880f11ba6, type: 3}
+      fokus: {x: 0.4, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Malam itu, kios Abah kembali sunyi.
+      ekor: 0
+      anchor: {x: 0.05, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Wajan ini sudah menemani Abah bertahun-tahun...
+      ekor: 1
+      anchor: {x: 0.95, y: 0.9}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 420
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Tapi sekarang, dengkul Abah tak kuat berdiri lama lagi.
+      ekor: 1
+      anchor: {x: 0.95, y: 0.9}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 420
+  - halaman: 0
+    bukaPanel: 3
+    panelAktif: 3
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Nak... besok kamu yang buka, ya? Abah ingin lihat lampunya menyala lagi.
+      ekor: 1
+      anchor: {x: 0.95, y: 0.9}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 440

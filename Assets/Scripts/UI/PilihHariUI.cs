@@ -22,6 +22,9 @@ public class PilihHariUI : MonoBehaviour
     HPkuUI hp;
     bool terpasang;
 
+    public Sprite BintangIsi => bintangIsi;
+    public Sprite BintangKosong => bintangKosong;
+
     // Dipanggil MainMenuManager.Start (panel ini nonaktif saat scene dibuka, jadi Start-nya sendiri tidak jalan).
     public void PasangKeHp()
     {

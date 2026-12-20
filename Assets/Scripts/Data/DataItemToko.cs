@@ -23,6 +23,13 @@ public class DataItemToko : ScriptableObject
     public string slot;         // dekorasi: barang ber-slot sama saling menggantikan (mis. "BumbuMeja"); kosong = tampil begitu dimiliki
     [Tooltip("Dekorasi: dipasang di mana (tab di scene Atur Dekorasi). Barang lain abaikan.")]
     public LokasiStasiun lokasi;   // MejaDepan (bawaan) / DapurTelur / DapurManis
+    [Tooltip("Dekorasi tema (mis. \"Merah Putih\"); kosong = dekor biasa. Tampil di tab Tema di Toko.")]
+    public string tema;
+    [Tooltip("Terisi = Paket Tema: beli sekali dapat semua barang ini. Paketnya sendiri tidak dimiliki/dipasang.")]
+    public DataItemToko[] isiPaket;
+
+    public bool Paket => isiPaket != null && isiPaket.Length > 0;
+    public bool Latar => slot != null && slot.StartsWith("Latar");   // latar tema: gambar penuh menggantikan latar asli
 
     const int KenaikanHargaDekorasi = 30000;
 
@@ -32,6 +39,7 @@ public class DataItemToko : ScriptableObject
     {
         get
         {
+            if (Paket) return hargaDasar;
             switch (kategori)
             {
                 case KategoriItem.Topping:
@@ -57,7 +65,8 @@ public class DataItemToko : ScriptableObject
     public bool Dimiliki => dimilikiAwal || DataPemain.PunyaItem(id);
 
     // Tidak bisa dibeli lagi: peralatan sudah level maks, barang lain sudah dimiliki.
-    public bool Habis => kategori == KategoriItem.Peralatan ? DataPemain.LevelAlat(id) >= levelMaks : Dimiliki;
+    public bool Habis => Paket ? isiPaket.All(i => i.Dimiliki)
+        : kategori == KategoriItem.Peralatan ? DataPemain.LevelAlat(id) >= levelMaks : Dimiliki;
 
     public bool BisaDipakai => !string.IsNullOrEmpty(slot);
 
@@ -81,6 +90,15 @@ public class DataItemToko : ScriptableObject
     {
         int harga = Harga;
         if (Terkunci || Habis || !DataPemain.BisaBayar(harga)) return false;
+        if (Paket)
+        {
+            foreach (var i in isiPaket)
+                if (!i.Dimiliki) { DataPemain.BeriItem(i.id); DataPemain.TambahKiriman(i.id); }
+            DataPemain.Belanja(harga);
+            DataSuara.Putar(Suara.BeliToko);
+            DataTugas.Catat(SyaratTugas.BeliToko);
+            return true;
+        }
         if (kategori == KategoriItem.Peralatan) DataPemain.NaikkanLevelAlat(id);
         else DataPemain.BeriItem(id);
         if (kategori == KategoriItem.Topping || kategori == KategoriItem.Dekorasi) DataPemain.TambahKiriman(id);   // diantar Bang Udin
@@ -88,6 +106,7 @@ public class DataItemToko : ScriptableObject
         // Bayar setelah barang diberikan: UangBerubah memicu kartu lain menghitung ulang harga (mis. dekorasi berikutnya).
         DataPemain.Belanja(harga);
         DataSuara.Putar(Suara.BeliToko);
+        DataTugas.Catat(SyaratTugas.BeliToko);
         return true;
     }
 }

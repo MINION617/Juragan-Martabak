@@ -265,38 +265,20 @@ Abah walks toward the viewer with a wooden cane, beaming with a big proud smile,
 ```
 
 ## Tamat: Dua Juara / Tahun Depan Lagi
-Referensi: abah, pak_kumis. Panel 2 ada dua versi; buat keduanya.
+**Pakai folder `PromptGPT/Komik/TAMAT_1` … `TAMAT_6`** (disusun ulang 20 Des 2026). Isinya `prompt.txt` + referensi tokoh + **`ref_gaya_*`** = panel komik yang sudah jadi (H00, H06, H08, H10), supaya gaya garis, warna, dan cahayanya sama walau gambarnya dibuat orang lain.
 
-**TAMAT_1.png · T**
-```
-Night. A kampung festival stage with string lights and colorful bunting. A cheerful MC in a batik shirt opens an envelope at the microphone; a crowd of villagers claps in the foreground (seen from behind). Empty space at the top for a speech bubble.
-```
+| File | Ukuran | Isi | Versi |
+|---|---|---|---|
+| TAMAT_1 | L 3:2 | Panggung festival malam, Pak RT membuka amplop, warga bertepuk tangan | dua-duanya |
+| TAMAT_2a | K 1:1 | Dua piala bersebelahan | Dua Juara |
+| TAMAT_2b | K 1:1 | Pak Kumis mengangkat satu piala | Tahun Depan Lagi |
+| TAMAT_3 | K 1:1 | Abah & Pak Kumis tertawa di panggung | dua-duanya |
+| TAMAT_4 | K 1:1 | Salaman tangan tua + bayangan sepia Dua Sekawan | dua-duanya |
+| TAMAT_5 | K 1:1 | Warga bersorak (Dinda, Oma, Laras, Bayu, Bang Udin) | dua-duanya |
+| TAMAT_6 | L 3:2 | Kios Abah menyala, Abah merangkul pemain | dua-duanya |
 
-**TAMAT_2a.png · T** (versi Dua Juara)
-```
-Night, festival stage. Two golden trophies shine side by side on a table under the spotlight, confetti falling. Joyful mood. Empty space at the top for a speech bubble.
-```
-
-**TAMAT_2b.png · T** (versi Tahun Depan Lagi)
-```
-Night, festival stage. Pak Kumis raises one golden trophy under the spotlight, confetti falling, but he glances sideways toward the crowd with a respectful look. Empty space at the top for a speech bubble.
-```
-
-**TAMAT_3.png · K**
-```
-Night, on the festival stage. Abah and Pak Kumis stand face to face, a bit awkward at first, then both laughing heartily. String lights behind them. Empty space at the top for two speech bubbles.
-```
-
-**TAMAT_4.png · K**
-```
-Close-up of two old hands shaking firmly (Abah's sleeve cream, Pak Kumis's sleeve white chef jacket). Behind them, a faint ghostly sepia overlay of two young hands shaking in front of the "Martabak Dua Sekawan" cart. Touching mood. Empty space at the top for a speech bubble.
-```
-
-**TAMAT_5.png · L**
-```
-Night. The martabak kiosk glowing warmly with its lamps on, festival bunting still hanging. Abah puts an arm around the shoulder of the player (seen from behind), both looking at the kiosk. Peaceful, happy ending mood. Empty sky area at the top for a speech bubble and the closing caption.
-```
+Tidak ada lagi ukuran tegak 2:3: pemutar komik memakai halaman 3 panel (1 lebar 3:2 + 2 kotak 1:1).
 
 ---
 
-**Total: 43 gambar** (42 panel + 1 versi piala).
+**Total: 44 gambar** (43 panel + 1 versi piala).

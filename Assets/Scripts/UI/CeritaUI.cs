@@ -3,7 +3,7 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Aplikasi Cerita: daftar cut scene yang sudah terbuka, dibangun ulang tiap kali aplikasi dibuka.
+// Aplikasi Cerita: "Cerita 1".."Cerita 10" = komik cutscene tiap hari, lalu penutup (Tamat). Dibangun ulang tiap kali dibuka.
 public class CeritaUI : MonoBehaviour
 {
     [SerializeField] Transform isi;        // Content dari ScrollRect
@@ -15,48 +15,76 @@ public class CeritaUI : MonoBehaviour
         foreach (Transform anak in isi)
             if (anak.gameObject != templat) Destroy(anak.gameObject);
 
-        var terbuka = DataCerita.Semua.Where(c => DataPemain.CeritaTerbuka(c.id)).OrderBy(c => c.name).ToList();
-        var hariSudahDiKartu = new System.Collections.Generic.HashSet<int>();
-        foreach (var cerita in terbuka)
-        {
-            if (cerita.hari > 0) hariSudahDiKartu.Add(cerita.hari);
-            var kartu = Instantiate(templat, isi);
-            kartu.SetActive(true);
-            kartu.GetComponent<Image>().sprite = cerita.thumbnail;
-            kartu.GetComponentInChildren<TMP_Text>().text = cerita.judul;
-            kartu.GetComponent<Button>().onClick.AddListener(() => Putar(cerita));
-        }
+        var semuaKomik = DataKomik.Semua.Where(k => k != null && k.hari > 0 && k.SiapDiputar).ToList();
+        // Cerita urut: hari terjauh yang sudah dilihat (komik diputar, event dilihat, atau hari sudah lewat) membuka semua cerita sebelumnya.
+        int sampai = DataPemain.HariTerbuka - 1;
+        foreach (var k in semuaKomik) if (DataPemain.CeritaTerbuka(k.id)) sampai = Mathf.Max(sampai, k.hari);
+        foreach (var c in DataCerita.Semua) if (c.hari > 0 && DataPemain.CeritaTerbuka(c.id)) sampai = Mathf.Max(sampai, c.hari);
+        var komikTerbuka = semuaKomik.Where(k => k.hari <= sampai).OrderBy(k => k.hari).ToList();
 
-        // Tampilkan juga komik ZZZ yang sudah terbuka (mis. Hari 1) jika belum punya kartu DataCerita
-        var komikTerbuka = DataKomik.Semua
-            .Where(k => k != null && k.SiapDiputar && DataPemain.CeritaTerbuka(k.id) && (k.hari <= 0 || !hariSudahDiKartu.Contains(k.hari)))
-            .OrderBy(k => k.hari)
-            .ToList();
+        var komikProlog = DataKomik.Prolog;
+        bool prolog = komikProlog != null && komikProlog.SiapDiputar && (DataPemain.CeritaTerbuka(komikProlog.id) || sampai >= 1);
+        if (prolog) BuatKartu(komikProlog.halaman[0].panel[0].gambar, "Prolog", () => KomikCutscenePlayer.Putar(komikProlog, true));
         foreach (var komik in komikTerbuka)
         {
-            var kartu = Instantiate(templat, isi);
-            kartu.SetActive(true);
-            kartu.GetComponent<Image>().sprite = komik.halaman[0].panel[0].gambar;
-            kartu.GetComponentInChildren<TMP_Text>().text = $"{komik.tagHari}: {komik.judul}";
             var k = komik;
-            kartu.GetComponent<Button>().onClick.AddListener(() => KomikCutscenePlayer.Putar(k, true));
+            BuatKartu(k.halaman[0].panel[0].gambar, $"Cerita {k.hari}", () => KomikCutscenePlayer.Putar(k, true));
         }
 
-        teksKosong.SetActive(terbuka.Count == 0 && komikTerbuka.Count == 0);
+        // Event & kartu lama per hari sudah diganti komik; yang tersisa hanya penutup (id Tamat / TamatRendah).
+        var penutup = DataCerita.Semua.Where(c => c.id.StartsWith("Tamat") && DataPemain.CeritaTerbuka(c.id)).OrderBy(c => c.name).ToList();
+        foreach (var cerita in penutup)
+        {
+            var c = cerita;
+            var komik = DataKomik.Penutup(c.id);
+            if (komik != null) BuatKartu(komik.halaman[0].panel[0].gambar, c.judul, () => KomikCutscenePlayer.Putar(komik, true));
+            else BuatKartu(c.thumbnail, c.judul, () => Putar(c));
+        }
+
+        teksKosong.SetActive(!prolog && komikTerbuka.Count == 0 && penutup.Count == 0);
     }
 
-    // Event cerita diputar ulang: bila ada Komik ZZZ untuk hari itu, putar komiknya dulu; selain itu pakai DialogCerita.
+    // Kartu = bingkai ui_cerita_thumbnail (tombol play) dengan potongan gambar cutscene di bagian dalamnya yang transparan.
+    void BuatKartu(Sprite potongan, string judul, UnityEngine.Events.UnityAction klik)
+    {
+        var kartu = Instantiate(templat, isi);
+        kartu.SetActive(true);
+        var teks = kartu.GetComponentInChildren<TMP_Text>();
+        teks.text = judul;
+        kartu.GetComponent<Button>().onClick.AddListener(klik);
+        if (potongan == null) return;
+
+        var bingkai = kartu.GetComponent<Image>();
+        // bagian dalam bingkai: piksel 27..453 x 27..243 dari 480x270
+        var wadah = Anak("Potongan", kartu.transform, new Vector2(27f / 480f, 27f / 270f), new Vector2(453f / 480f, 243f / 270f));
+        wadah.gameObject.AddComponent<RectMask2D>();
+        var gambar = Anak("Gambar", wadah, Vector2.zero, Vector2.one).gameObject.AddComponent<Image>();
+        gambar.sprite = potongan;
+        gambar.raycastTarget = false;
+        var pas = gambar.gameObject.AddComponent<AspectRatioFitter>();
+        pas.aspectMode = AspectRatioFitter.AspectMode.EnvelopeParent;
+        pas.aspectRatio = potongan.rect.width / potongan.rect.height;
+
+        var atas = Anak("Bingkai", kartu.transform, Vector2.zero, Vector2.one).gameObject.AddComponent<Image>();
+        atas.sprite = bingkai.sprite;
+        atas.preserveAspect = bingkai.preserveAspect;
+        atas.raycastTarget = false;
+        bingkai.color = Color.clear;   // tetap jadi area ketuk tombol
+        teks.transform.SetAsLastSibling();
+    }
+
+    static RectTransform Anak(string nama, Transform induk, Vector2 min, Vector2 max)
+    {
+        var rt = new GameObject(nama, typeof(RectTransform)).GetComponent<RectTransform>();
+        rt.SetParent(induk, false);
+        rt.anchorMin = min;
+        rt.anchorMax = max;
+        rt.offsetMin = rt.offsetMax = Vector2.zero;
+        return rt;
+    }
+
     void Putar(DataCerita cerita)
     {
-        if (cerita.hari > 0)
-        {
-            var komik = DataKomik.UntukHari(cerita.hari);
-            if (komik != null && komik.SiapDiputar)
-            {
-                KomikCutscenePlayer.Putar(komik, true);
-                return;
-            }
-        }
         var dialog = FindAnyObjectByType<DialogCerita>(FindObjectsInactive.Include);
         if (dialog != null && cerita.dialog != null && cerita.dialog.Length > 0) dialog.Putar(cerita, true);
         else Debug.Log($"[Cerita] Putar: {cerita.judul}");

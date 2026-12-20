@@ -35,6 +35,7 @@ public static class KomikZZZBuilder
         PastikanFolder(FolderData);
         PastikanMaterialSepia();
 
+        BangunH00();
         BangunH01();
         BangunH02();
         BangunH03();
@@ -45,6 +46,8 @@ public static class KomikZZZBuilder
         BangunH08();
         BangunH09();
         BangunH10();
+        BangunPenutup(true);
+        BangunPenutup(false);
 
         AssetDatabase.SaveAssets();
         AssetDatabase.Refresh();
@@ -130,6 +133,111 @@ public static class KomikZZZBuilder
     // =========================================================================
     // DEFINISI DATA KOMIK HARI 1 - HARI 10 (1:1 DENGAN CERITA.md & KomikPreview)
     // =========================================================================
+    // Prolog (hari 0): diputar sekali saat MAIN! pertama (MainMenuManager), juga kartu "Prolog" di aplikasi Cerita.
+    [MenuItem("Juragan Martabak/Komik ZZZ/Bangun Prolog Saja")]
+    public static void BangunProlog()
+    {
+        ImporSemuaSprite();
+        BangunH00();
+        AssetDatabase.SaveAssets();
+    }
+
+    // Penutup (hari 0 = tidak diputar di awal hari): HariGim memutarnya di akhir Hari 10, versi menang/kalah dari bintang.
+    [MenuItem("Juragan Martabak/Komik ZZZ/Bangun Tamat Saja")]
+    public static void BangunTamat()
+    {
+        ImporSemuaSprite();
+        BangunPenutup(true);
+        BangunPenutup(false);
+        AssetDatabase.SaveAssets();
+    }
+
+    static void BangunPenutup(bool menang)
+    {
+        var tagMC = Hex("#C9A0FF");
+        var d = menang
+            ? MuatAtauBuat("Komik_Tamat", DataKomik.IdPenutup("Tamat"), "TAMAT", "Dua Juara", 0)
+            : MuatAtauBuat("Komik_TamatRendah", DataKomik.IdPenutup("TamatRendah"), "TAMAT", "Tahun Depan Lagi", 0);
+        d.adalahBabInti = true;
+        d.halaman = new List<HalamanKomikData>
+        {
+            new HalamanKomikData
+            {
+                layout = LayoutHalamanKomik.TopWide3,
+                panel = new List<PanelKomikData>
+                {
+                    Panel("tamat_p1", 0.5f, 0.55f),
+                    Panel(menang ? "tamat_p2a" : "tamat_p2b", 0.5f, 0.55f, EfekPanelKomik.ZoomPunch),
+                    Panel("tamat_p3", 0.5f, 0.60f)
+                }
+            },
+            new HalamanKomikData
+            {
+                layout = LayoutHalamanKomik.BottomWide3,
+                panel = new List<PanelKomikData>
+                {
+                    Panel("tamat_p4", 0.5f, 0.55f),
+                    Panel("tamat_p5", 0.5f, 0.60f),
+                    Panel("tamat_p6", 0.5f, 0.55f)
+                }
+            }
+        };
+        var kiriAtas = new Vector2(0.05f, 0.92f); var pivotKiri = new Vector2(0f, 1f);
+        var kananAtas = new Vector2(0.95f, 0.92f); var pivotKanan = new Vector2(1f, 1f);
+        d.langkah = new List<LangkahKomikData>
+        {
+            Narasi(0, 0, "Malam Festival Kuliner Kampung. Saatnya pengumuman.", kiriAtas, pivotKiri),
+            DialogTetap(0, 0, "Pak RT", tagMC, TextGelap, "Hasil Lomba Martabak Terenak tahun ini...", ArahEkorBalon.BottomRight, kananAtas, pivotKanan, 420f),
+            menang
+                ? Dialog(0, 1, "Pak RT", tagMC, TextGelap, "Juara rasa: Martabak Kumis! Juara favorit warga: Kios Abah!", ArahEkorBalon.BottomLeft, kiriAtas, pivotKiri, impact: true, lebar: 440f)
+                : Dialog(0, 1, "Pak RT", tagMC, TextGelap, "Juara: Martabak Kumis, keenam kalinya!", ArahEkorBalon.BottomLeft, kiriAtas, pivotKiri, impact: true, lebar: 420f),
+            Dialog(0, 2, "Pak Kumis", TagKumis, Color.white, "...Lama nggak ketemu, Bang.", ArahEkorBalon.BottomLeft, kananAtas, pivotKanan, lebar: 360f),
+            DialogTetap(0, 2, "Abah", TagAbah, TextGelap, "Adonanmu masih keras kepala kayak orangnya.", ArahEkorBalon.BottomRight, kiriAtas, pivotKiri, 380f),
+
+            menang
+                ? Dialog(1, 0, "Pak Kumis", TagKumis, Color.white, "Besok aku mampir. Penasaran sama martabak telur bebek anakmu.", ArahEkorBalon.BottomRight, kiriAtas, pivotKiri, lebar: 440f)
+                : Dialog(1, 0, "Pak Kumis", TagKumis, Color.white, "Tahun depan, anakmu pasti jadi lawan berat.", ArahEkorBalon.BottomRight, kiriAtas, pivotKiri, lebar: 420f),
+            menang
+                ? Dialog(1, 1, "Dinda", TagDinda, TextGelap, "Live! Dua juara sekaligus!", ArahEkorBalon.BottomLeft, kiriAtas, pivotKiri, lebar: 380f)
+                : Dialog(1, 1, "Dinda", TagDinda, TextGelap, "Tahun depan kami dukung lagi, Kios Abah!", ArahEkorBalon.BottomLeft, kiriAtas, pivotKiri, lebar: 400f),
+            Dialog(1, 2, "Abah", TagAbah, TextGelap, "Kios ini sudah hidup lagi, Nak. Abah bangga sama kamu.", ArahEkorBalon.BottomLeft, kiriAtas, pivotKiri, lebar: 460f),
+            PemainTetap(1, 2, "Juragan Martabak buka terus!", ArahEkorBalon.BottomRight, kananAtas, pivotKanan, 380f),
+            new LangkahKomikData
+            {
+                halaman = 1, bukaPanel = -1, panelAktif = 2, adaBalon = true,
+                balon = new BalonKomikData { tipe = TipeBalonKomik.Narasi, teks = "Terima kasih sudah bermain.", anchor = new Vector2(0.5f, 0.06f), pivot = new Vector2(0.5f, 0f), lebarMaks = 420f }
+            }
+        };
+        Simpan(d);
+    }
+
+    static void BangunH00()
+    {
+        var d = MuatAtauBuat("Komik_H00", DataKomik.IdProlog, "PROLOG", "Lampu yang Padam", 0);
+        d.halaman = new List<HalamanKomikData>
+        {
+            new HalamanKomikData
+            {
+                layout = LayoutHalamanKomik.Grid4,
+                panel = new List<PanelKomikData>
+                {
+                    Panel("h00_p1", 0.5f, 0.55f),
+                    Panel("h00_p2", 0.5f, 0.80f),
+                    Panel("h00_p3", 0.5f, 0.45f, EfekPanelKomik.ZoomPunch),
+                    Panel("h00_p4", 0.4f, 0.55f)
+                }
+            }
+        };
+        d.langkah = new List<LangkahKomikData>
+        {
+            Narasi(0, 0, "Malam itu, kios Abah kembali sunyi.", new Vector2(0.05f, 0.90f), new Vector2(0f, 1f)),
+            Dialog(0, 1, "Abah", TagAbah, TextGelap, "Wajan ini sudah menemani Abah bertahun-tahun...", ArahEkorBalon.BottomLeft, new Vector2(0.95f, 0.90f), new Vector2(1f, 1f), lebar: 420f),
+            Dialog(0, 2, "Abah", TagAbah, TextGelap, "Tapi sekarang, dengkul Abah tak kuat berdiri lama lagi.", ArahEkorBalon.BottomLeft, new Vector2(0.95f, 0.90f), new Vector2(1f, 1f), impact: true, lebar: 420f),
+            Dialog(0, 3, "Abah", TagAbah, TextGelap, "Nak... besok kamu yang buka, ya? Abah ingin lihat lampunya menyala lagi.", ArahEkorBalon.BottomLeft, new Vector2(0.95f, 0.90f), new Vector2(1f, 1f), lebar: 440f)
+        };
+        Simpan(d);
+    }
+
     static void BangunH01()
     {
         var d = MuatAtauBuat("Komik_H01", "komik_h01", "HARI 01", "Kios Abah Buka Lagi", 1);

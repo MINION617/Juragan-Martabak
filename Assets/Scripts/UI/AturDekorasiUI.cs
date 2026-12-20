@@ -58,6 +58,7 @@ public class AturDekorasiUI : MonoBehaviour
         {
             var e = dekor[i];
             posisiAwal[i] = e.objek.anchoredPosition;
+            if (e.item.Latar) { if (e.item.Dipakai) terpasang.Add(e.item.id); continue; }   // latar tema menutup penuh, tidak diseret
             var g = e.objek.GetComponent<DekorGeser>();
             if (g == null) g = e.objek.gameObject.AddComponent<DekorGeser>();
             g.Siapkan(PratinjauUntuk((int)e.item.lokasi));
@@ -113,7 +114,7 @@ public class AturDekorasiUI : MonoBehaviour
         templatKartu.gameObject.SetActive(false);
         foreach (var e in dekor)
         {
-            if (!e.item.Dimiliki) continue;
+            if (!e.item.Dimiliki || kartu.Exists(k => k.e.item == e.item)) continue;   // latar dapur: satu barang, dua pratinjau
             var k = Instantiate(templatKartu, isiMenu);
             k.gameObject.SetActive(true);
             k.name = "Kartu_" + e.item.id;

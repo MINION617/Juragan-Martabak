@@ -1,0 +1,36 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 8aad7974354435642aa10c5fbdbea0cf, type: 3}
+  m_Name: Tema_PS_Paket
+  m_EditorClassIdentifier: Assembly-CSharp::DataItemToko
+  id: Tema_PS_Paket
+  nama: Paket Puasa
+  kategori: 3
+  sprite: {fileID: 4666576578667671458, guid: bd19828803cc15e4c9a3bf97288a7760, type: 3}
+  hargaDasar: 450000
+  levelMaks: 1
+  hariSyarat: 3
+  ceritaSyarat: {fileID: 0}
+  rushSyarat: 0
+  dimilikiAwal: 0
+  slot: 
+  lokasi: 0
+  tema: Puasa
+  isiPaket:
+  - {fileID: 11400000, guid: cfd58bae96e62844db32d2596341d49c, type: 2}
+  - {fileID: 11400000, guid: 541f772e4c0885f4781f3022ad7594a3, type: 2}
+  - {fileID: 11400000, guid: ff804a46e0f78d0418b876fb2186606a, type: 2}
+  - {fileID: 11400000, guid: 1d84737d9c89a2344a96399b55878c04, type: 2}
+  - {fileID: 11400000, guid: c8660eb98662f1a41b223940085789dd, type: 2}
+  - {fileID: 11400000, guid: d30954269d3fa6a4ca47cf9668da13ca, type: 2}
+  - {fileID: 11400000, guid: 0afeb79c9ecfa1243b3f288b8d415e58, type: 2}
+  - {fileID: 11400000, guid: d4c3bb7635a52f442a54db2698674ded, type: 2}

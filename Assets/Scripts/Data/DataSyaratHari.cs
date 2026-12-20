@@ -31,6 +31,21 @@ public class DataSyaratHari : ScriptableObject
     public static IEnumerable<DataItemToko> BarangKurang(Syarat s) =>
         s == null ? Enumerable.Empty<DataItemToko>() : s.barang.Where(b => b != null && !b.Dimiliki);
 
+    // Daftar syarat hari untuk ditampilkan (menu Pilih Mode): tiap baris diawali Sudah / Belum.
+    public static string Teks(int hari)
+    {
+        var s = Untuk(hari);
+        if (s == null) return "";
+        const string sudah = "<color=#3E8E41>Sudah</color>", belum = "<color=#C0392B>Belum</color>";
+        var baris = new List<string>();
+        if (s.rushSelesai > 0)
+            baris.Add($"{(RushKurang(s) ? belum : sudah)}  Selesaikan Rush Hari {s.rushSelesai}");
+        foreach (var b in s.barang)
+            if (b != null)
+                baris.Add($"{(b.Dimiliki ? sudah : belum)}  Beli {b.nama} di Toko" + (!b.Dimiliki && b.Terkunci ? $" ({b.TeksSyarat})" : ""));
+        return string.Join("\n", baris);
+    }
+
     public static bool Terpenuhi(int hari)
     {
         var s = Untuk(hari);

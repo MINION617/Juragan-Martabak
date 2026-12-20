@@ -5,7 +5,7 @@ using UnityEngine.InputSystem;
 using UnityEngine.UI;
 
 // Tempat menggoreng dengan minigame: penunjuk menyapu bar kuning/hijau/merah, tekan (klik wajan / Spasi) = martabak dibalik.
-// Hijau = +1 menuju matang, kuning = dibalik saja, merah = 1 tanda gosong (2 tanda = gosong). Tidak ditekan = tidak gosong sendiri.
+// Hijau = +1 menuju matang, kuning = 1 tanda gosong, merah = 2 tanda (2 tanda = gosong). Tidak ditekan = tidak gosong sendiri.
 [RequireComponent(typeof(Image))]
 public class Wajan : MonoBehaviour, IPointerClickHandler
 {
@@ -129,17 +129,22 @@ public class Wajan : MonoBehaviour, IPointerClickHandler
 
         bool kenaHijau = Mathf.Abs(posisi - pusatHijau) <= lebarHijau / 2f;
         bool kenaMerah = !kenaHijau && (posisi < data.lebarMerah || posisi > 1f - data.lebarMerah);
-        bool merahDimaafkan = kenaMerah && WajanMasakController.ModeTutorial;   // tutorial Abah: tidak jadi gosong
-        if (merahDimaafkan) { kenaMerah = false; PesanDapur.Tampil("Sabar... tunggu zona hijau"); TekanMerah?.Invoke(); }
+        bool kenaKuning = !kenaHijau && !kenaMerah;
+        if (!kenaHijau && WajanMasakController.ModeTutorial)   // tutorial Abah: kuning/merah tidak jadi gosong
+        {
+            kenaMerah = kenaKuning = false;
+            PesanDapur.Tampil("Sabar... tunggu zona hijau");
+            TekanMerah?.Invoke();
+        }
         if (kenaHijau) hijau++;
-        if (kenaMerah) m.TandaGosong++;
-        DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);
+        m.TandaGosong += kenaMerah ? 2 : kenaKuning ? 1 : 0;   // kuning 2x = gosong, merah 1x = langsung gosong
+        DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah || kenaKuning ? Suara.GorengGosong : Suara.GorengBalik);
         if (hijau >= target && m.TandaGosong < 2) DataSuara.Putar(Suara.Matang);
 
         float masakBaru = m.TandaGosong >= 2 ? 1f : hijau >= target ? data.batasMatang : hijau > 0 ? data.batasKurangMatang : m.Masak;
         if (m.TandaGosong >= 2) PesanDapur.Tampil("Gosong!");
         else if (hijau >= target) PesanDapur.Tampil(m.TandaGosong > 0 ? "Matang, agak gosong" : "Matang!");
-        else if (kenaMerah) PesanDapur.Tampil("Awas, hampir gosong!");
+        else if (kenaKuning) PesanDapur.Tampil("Awas, hampir gosong!");
 
         if (kenaHijau) { pusatHijau = Random.Range(data.lebarMerah + lebarHijau / 2f, 1f - data.lebarMerah - lebarHijau / 2f); AturZona(); }
         PerbaruiTitik();

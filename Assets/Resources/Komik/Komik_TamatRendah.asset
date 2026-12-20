@@ -1,0 +1,227 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_TamatRendah
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_tamatrendah
+  tagHari: TAMAT
+  judul: Tahun Depan Lagi
+  hari: 0
+  gantikanOpeningHari1: 0
+  adalahBabInti: 1
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: a9460c9bc2e72744c9c626a19111a4e9, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: fc3768f69dfa47948a10e8dc8030166d, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 1
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: cb5b01787d7e43844b6462ffff828782, type: 3}
+      fokus: {x: 0.5, y: 0.6}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  - layout: 2
+    panel:
+    - gambar: {fileID: 21300000, guid: f0624778a464a2743ad666482f218357, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 94f790d14412c6f4d8cfd32edea90009, type: 3}
+      fokus: {x: 0.5, y: 0.6}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 06e27bb3001f4134b96798a5a973b9d1, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Malam Festival Kuliner Kampung. Saatnya pengumuman.
+      ekor: 0
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: -1
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak RT
+      warnaTag: {r: 0.7882353, g: 0.627451, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Hasil Lomba Martabak Terenak tahun ini...
+      ekor: 2
+      anchor: {x: 0.95, y: 0.92}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 420
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak RT
+      warnaTag: {r: 0.7882353, g: 0.627451, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: 'Juara: Martabak Kumis, keenam kalinya!'
+      ekor: 1
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 420
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: ...Lama nggak ketemu, Bang.
+      ekor: 1
+      anchor: {x: 0.95, y: 0.92}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 360
+  - halaman: 0
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Adonanmu masih keras kepala kayak orangnya.
+      ekor: 2
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 380
+  - halaman: 1
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Tahun depan, anakmu pasti jadi lawan berat.
+      ekor: 2
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 420
+  - halaman: 1
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Dinda
+      warnaTag: {r: 1, g: 0.8784314, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Tahun depan kami dukung lagi, Kios Abah!
+      ekor: 1
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 400
+  - halaman: 1
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Kios ini sudah hidup lagi, Nak. Abah bangga sama kamu.
+      ekor: 1
+      anchor: {x: 0.05, y: 0.92}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Juragan Martabak buka terus!
+      ekor: 2
+      anchor: {x: 0.95, y: 0.92}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 380
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Terima kasih sudah bermain.
+      ekor: 0
+      anchor: {x: 0.5, y: 0.06}
+      pivot: {x: 0.5, y: 0}
+      lebarMaks: 420

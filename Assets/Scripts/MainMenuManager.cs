@@ -35,6 +35,7 @@ public class MainMenuManager : MonoBehaviour
     [SerializeField, Min(0.20f)] private float durasiMinimalLoading = 0.65f;
 
     private bool sedangMemuat;
+    private PilihModeUI pilihMode;
 
     public bool SedangMemuat => sedangMemuat;
 
@@ -52,14 +53,53 @@ public class MainMenuManager : MonoBehaviour
     {
         // Panel Pilih Hari pindah ke HP-ku sebagai aplikasi Mode Rush
         var rush = FindAnyObjectByType<PilihHariUI>(FindObjectsInactive.Include);
-        if (rush != null) rush.PasangKeHp();
+        if (rush != null)
+        {
+            // Panel Pilih Mode (setelah MAIN!) disalin dari panel Pilih Hari sebelum panel itu pindah ke HP-ku
+            var toko = FindAnyObjectByType<TokoUI>(FindObjectsInactive.Include);
+            var pil = toko != null ? toko.transform.Find("Panel/PanelTab/TabTopping") : null;
+            if (pil != null) pilihMode = PilihModeUI.Buat(rush, this, pil.GetComponent<Button>());
+            rush.PasangKeHp();
+        }
+        DataTugas.CekHarian();   // tanggal baru = misi harian diulang + absen (Login)
     }
 
-    // Tombol MAIN!: langsung main hari cerita terjauh (mode biasa).
+    // Tombol MAIN!: pemain baru langsung ke prolog + Hari 1; selain itu buka panel Pilih Mode (Cerita / Rush).
     public void MulaiGame()
     {
         if (sedangMemuat) return;
+        if (pilihMode != null && DataPemain.HariTerbuka > 1)
+        {
+            if (AudioManager.Instance != null) AudioManager.Instance.PlayButtonClick(sfxButtonClick, volumeKlik);
+            pilihMode.Buka();
+            return;
+        }
+        Lanjut();
+    }
+
+    // Main ulang hari cerita yang sudah selesai: komik & event tidak diputar lagi, uang tetap didapat, progres tidak mundur.
+    public void MainUlang(int hari)
+    {
+        if (sedangMemuat) return;
         GameModeManager.KeModeNormal();
+        DataPemain.HariIni = hari;
+        Muat();
+    }
+
+    // Lanjut cerita: hari terjauh (atau hari terakhir diulang selama syarat hari berikutnya belum lengkap).
+    public void Lanjut()
+    {
+        if (sedangMemuat) return;
+        GameModeManager.KeModeNormal();
+        DataPemain.HariIni = DataPemain.HariMain;
+        // Awal mula: pemain baru (Hari 1) melihat komik prolog dulu, sekali per simpanan.
+        var prolog = DataKomik.Prolog;
+        if (prolog != null && prolog.SiapDiputar && !DataPemain.CeritaTerbuka(prolog.id) && DataPemain.HariMain == 1)
+        {
+            sedangMemuat = true;
+            KomikCutscenePlayer.Putar(prolog, false, Muat);
+            return;
+        }
         Muat();
     }
 

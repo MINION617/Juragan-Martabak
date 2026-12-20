@@ -253,13 +253,19 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         if (GameModeManager.IsRushMode && Gosong(m)) grade = Grade.Gagal;   // Rush: gosong selalu dianggap salah
         int bayar;
         HariGim.Dilayani++;
+        if (grade != Grade.Gagal)
+        {
+            DataTugas.Catat(SyaratTugas.LayaniPelanggan);
+            DataTugas.Catat(Pesanan.jenis == JenisMartabak.Manis ? SyaratTugas.MartabakManis : SyaratTugas.MartabakTelur);
+            if (grade == Grade.Sempurna) DataTugas.Catat(SyaratTugas.Sempurna);
+        }
         if (GameModeManager.IsRushMode)
         {
             // Rush: sesuai = 3x harga, kurang sesuai = bayaran rendah, salah/gosong = denda (saldo minimal 0)
             if (grade <= Grade.Bagus) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRush);
             else if (grade == Grade.Cukup) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRendahRush);
             else bayar = -Denda();
-            if (bayar > 0) { DataPemain.TambahUang(bayar); HariGim.Pendapatan += bayar; }
+            if (bayar > 0) { DataPemain.TambahUang(bayar); HariGim.Pendapatan += bayar; DataTugas.Catat(SyaratTugas.Pendapatan, bayar); }
             SuaraBayar(grade);
         }
         else
@@ -269,6 +275,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
             if (bayar > 0) DataPemain.TambahUang(bayar);
             SuaraBayar(grade);
             HariGim.Pendapatan += bayar;
+            DataTugas.Catat(SyaratTugas.Pendapatan, bayar);
         }
 
         // Tampilkan skor kepuasan (%) dan ikon ekspresi di atas kepala pelanggan

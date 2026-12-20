@@ -13,6 +13,7 @@ public class DaftarTugasUI : MonoBehaviour
     public void Tampilkan(JenisTugas j)
     {
         jenis = j;
+        DataTugas.CekHarian();   // lewat tengah malam saat HP-ku terbuka
         foreach (Transform anak in isi)
             if (anak != templat.transform) Destroy(anak.gameObject);
 

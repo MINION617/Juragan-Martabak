@@ -10,7 +10,7 @@ using UnityEngine.UI;
 /// - KomporMartabakManis (wajan kecil, menerima TekoAdonan)
 /// - KomporMartabakTelor (wajan besar, menerima Adonan Bulat / Pipih)
 /// Minigame goreng sama dengan dapur telur (Wajan.cs): sutil menyapu bar bolak-balik, tekan (klik wajan / Spasi):
-/// hijau = +1 menuju matang, kuning = dibalik saja, merah = 1 tanda gosong (2 tanda = gosong). Tidak ditekan = tidak gosong sendiri.
+/// hijau = +1 menuju matang, kuning = 1 tanda gosong, merah = 2 tanda (2 tanda = gosong). Tidak ditekan = tidak gosong sendiri.
 /// Wajan manis: adonan dituang jadi genangan → pemain meratakan (seret melingkar) → minigame mulai →
 /// tiap tekan hijau sarang (lubang) makin banyak → gula ditabur saat bersarang (TaburGulaController) → hijau terakhir = matang.
 /// </summary>
@@ -259,9 +259,10 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         var m = martabakAktif;
         bool kenaHijau = Mathf.Abs(posisi - pusatHijau) <= lebarHijau / 2f;
         bool kenaMerah = !kenaHijau && (posisi < lebarMerah || posisi > 1f - lebarMerah);
-        if (kenaMerah && ModeTutorial)
+        bool kenaKuning = !kenaHijau && !kenaMerah;
+        if (!kenaHijau && ModeTutorial)
         {
-            // tutorial: tidak jadi gosong, Abah menegur pelan
+            // tutorial: kuning/merah tidak jadi gosong, Abah menegur pelan
             DataSuara.Putar(Suara.GorengBalik);
             PesanDapur.Tampil("Sabar... tunggu zona hijau");
             pop = 1f;
@@ -269,12 +270,12 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
             return;
         }
         if (kenaHijau) hijau++;
-        if (kenaMerah) m.CatatTandaGosong(++tandaGosong);
-        DataSuara.Putar(kenaHijau ? Suara.GorengPas : kenaMerah ? Suara.GorengGosong : Suara.GorengBalik);
+        if (!kenaHijau) m.CatatTandaGosong(tandaGosong += kenaMerah ? 2 : 1);   // kuning 2x = gosong, merah 1x = langsung gosong
+        DataSuara.Putar(kenaHijau ? Suara.GorengPas : Suara.GorengGosong);
 
         if (tandaGosong >= 2) PesanDapur.Tampil("Gosong!");
         else if (hijau >= target) { DataSuara.Putar(Suara.Matang); PesanDapur.Tampil(tandaGosong > 0 ? "Matang, agak gosong" : "Matang!"); }
-        else if (kenaMerah) PesanDapur.Tampil("Awas, hampir gosong!");
+        else if (kenaKuning) PesanDapur.Tampil("Awas, hampir gosong!");
 
         if (kenaHijau && hijau < target)
         {

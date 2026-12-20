@@ -33,7 +33,9 @@ public class BarisTugas : MonoBehaviour
         var status = tugas.Status;
         judul.text = tugas.judul;
         deskripsi.text = tugas.deskripsi;
-        teksProgres.text = $"{tugas.Progres}/{tugas.target}";
+        teksProgres.text = tugas.syarat == SyaratTugas.Pendapatan
+            ? $"{HudUang.FormatAngka(tugas.Progres)}/{HudUang.FormatAngka(tugas.target)}"
+            : $"{tugas.Progres}/{tugas.target}";
         barIsi.fillAmount = (float)tugas.Progres / tugas.target;
         teksHadiah.text = "+Rp " + HudUang.FormatAngka(tugas.hadiahUang);
 

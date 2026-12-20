@@ -175,7 +175,7 @@ public class HariGim : MonoBehaviour
 
     void Update()
     {
-        if (tutup || jam.IsOpen || (dialog != null && dialog.Tampil)) return;
+        if (tutup || jam.IsOpen || (dialog != null && dialog.Tampil) || KomikCutscenePlayer.Berjalan) return;
         if (!paksa && AntreanPelanggan.I != null && AntreanPelanggan.I.AdaPelanggan) return;
         int untung = DataPemain.Uang - uangAwal;
         // akhir Hari 10 cerita: penutup (Abah, hasil festival) lalu ringkasan seperti biasa.
@@ -185,6 +185,9 @@ public class HariGim : MonoBehaviour
         {
             string id = Bintang(untung, targetPerHari) >= 2 ? "Tamat" : "TamatRendah";
             var tamat = DataCerita.Semua.FirstOrDefault(c => c.id == id);
+            DataTugas.Catat(SyaratTugas.Tamat);
+            var komik = DataKomik.Penutup(id);
+            if (komik != null) { DataPemain.BukaCerita(id); KomikCutscenePlayer.Putar(komik, false); return; }
             if (tamat != null) { dialog.Putar(tamat); return; }
         }
         tutup = true;

@@ -24,6 +24,10 @@ public class KartuItemToko : MonoBehaviour
     {
         item = data;
         nama.text = item.nama;
+        // barang syarat hari cerita berikutnya (DataSyaratHari) yang belum dibeli: diberi tanda di bawah nama
+        int besok = DataPemain.HariTerbuka;
+        if (!item.Dimiliki && DataSyaratHari.BarangKurang(DataSyaratHari.Untuk(besok)).Contains(item))
+            nama.text += $"\n<size=70%><color=#C0392B>Syarat Hari {besok}!</color></size>";
         ikon.sprite = item.sprite;
         teksSyarat.text = item.TeksSyarat;
 

@@ -8,6 +8,8 @@ public class DekorasiMeja : MonoBehaviour
     [SerializeField] GameObject[] objek;   // urutan sama dengan item
     [Tooltip("Ruang koordinat posisi tersimpan (= Background, kanvas 1920x1080). Kosong = induk objek ini.")]
     [SerializeField] RectTransform acuan;
+    [Tooltip("Abaikan posisi yang diatur pemain (mis. depan kios di Main Menu memakai posisi sendiri).")]
+    [SerializeField] bool posisiTetap;
 
     Vector2[] posisiAwal;
 
@@ -27,7 +29,7 @@ public class DekorasiMeja : MonoBehaviour
         {
             objek[i].SetActive(item[i].Dipakai);
             var rt = (RectTransform)objek[i].transform;
-            if (acuan != null && DataPemain.AmbilPosisiDekor(item[i].id, out var p))
+            if (!posisiTetap && acuan != null && DataPemain.AmbilPosisiDekor(item[i].id, out var p))
                 rt.position = acuan.TransformPoint(p);   // titik tengah (pivot) dekorasi di koordinat Background
             else
                 rt.anchoredPosition = posisiAwal[i];

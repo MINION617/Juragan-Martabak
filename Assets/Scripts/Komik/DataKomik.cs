@@ -107,6 +107,16 @@ public class DataKomik : ScriptableObject
     public List<HalamanKomikData> halaman = new List<HalamanKomikData>();
     public List<LangkahKomikData> langkah = new List<LangkahKomikData>();
 
+    public const string IdProlog = "komik_h00";
+    public static DataKomik Prolog => UntukId(IdProlog);
+    // Komik penutup untuk DataCerita "Tamat" / "TamatRendah".
+    public static string IdPenutup(string idCerita) => "komik_" + idCerita.ToLowerInvariant();
+    public static DataKomik Penutup(string idCerita)
+    {
+        var k = UntukId(IdPenutup(idCerita));
+        return k != null && k.SiapDiputar ? k : null;
+    }
+
     public static DataKomik[] Semua => Resources.LoadAll<DataKomik>("Komik");
 
     public static DataKomik UntukHari(int nomorHari)

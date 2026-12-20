@@ -41,6 +41,7 @@ public static class DataPemain
         public List<string> kirimanTertunda = new List<string>();   // topping/dekorasi dibeli di Toko, belum diantar Bang Udin
         public int hariDimainkan;                                   // hitungan hari dimainkan (cerita + Rush), untuk masa tren
         public List<TrenEntri> tren = new List<TrenEntri>();        // topping baru dibeli: lebih sering dipesan sampai hari ke-'sampai'
+        public string tanggalHarian;                                // tanggal asli (yyyy-MM-dd) terakhir misi harian direset
     }
 
     static Isi isi;
@@ -228,6 +229,17 @@ public static class DataPemain
         SimpanTugas(t);
     }
 
+    public static string TanggalHarian => D.tanggalHarian;
+
+    // Tanggal asli baru: progres & klaim misi harian dihapus.
+    public static void ResetTugasHarian(IEnumerable<string> ids, string tanggal)
+    {
+        var hapus = new HashSet<string>(ids);
+        D.tugas.RemoveAll(e => hapus.Contains(e.id));
+        D.tanggalHarian = tanggal;
+        Simpan();
+    }
+
     static TugasEntri CariTugas(string id)
     {
         int i = D.tugas.FindIndex(e => e.id == id);
@@ -263,6 +275,8 @@ public static class DataPemain
         if (hari >= D.hariTerbuka) D.hariTerbuka = hari + 1;
         hariIni = 0;
         Simpan();
+        DataTugas.Catat(SyaratTugas.SelesaiHariCerita);
+        if (bintang >= 3) DataTugas.Catat(SyaratTugas.Bintang3);
     }
 
     // ===== Riwayat pendapatan mode santai =====
@@ -294,6 +308,8 @@ public static class DataPemain
         D.bintangRush[hari - 1] = Mathf.Max(D.bintangRush[hari - 1], Mathf.Clamp(bintang, 0, 3));
         if (hari >= D.rushTerbuka) D.rushTerbuka = Mathf.Min(hari + 1, HariCerita);
         Simpan();
+        DataTugas.Catat(SyaratTugas.SelesaiRush);
+        if (bintang >= 3) DataTugas.Catat(SyaratTugas.Bintang3);
     }
 
     // Panel developer: buka semua hari cerita & Rush (Rush dianggap selesai, bintang tidak diubah).
