@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H05
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h05
+  tagHari: HARI 05
+  judul: Notifikasi
+  hari: 5
+  gantikanOpeningHari1: 0
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 2
+    panel:
+    - gambar: {fileID: 21300000, guid: 4d6d3b9cbf260e844a7c7d7697c9f8a3, type: 3}
+      fokus: {x: 0.5, y: 0.58}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 49241a8005629bb4e84f29818d53aedf, type: 3}
+      fokus: {x: 0.5, y: 0.62}
+      efek: 1
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: d4f817f85b04272489a76ff5f66dc96f, type: 3}
+      fokus: {x: 0.5, y: 0.48}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Dinda
+      warnaTag: {r: 1, g: 0.8784314, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Upload!
+      ekor: 2
+      anchor: {x: 0.08, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Keesokan paginya... 10rb ditonton dan notifikasi tak berhenti masuk!
+      ekor: 0
+      anchor: {x: 0.08, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Dinda
+      warnaTag: {r: 1, g: 0.8784314, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Juragaaan!
+      ekor: 2
+      anchor: {x: 0.82, y: 0.88}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460

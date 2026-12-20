@@ -55,6 +55,22 @@ public class HariGim : MonoBehaviour
     IEnumerator Start()
     {
         if (GameModeManager.IsRushMode || dialog == null) yield break;   // Rush: tanpa event cerita & kiriman
+
+        // Putar komik pembuka / inti hari ini (gaya Zenless Zone Zero) sekali per save sebelum kios mulai ramai
+        var komik = DataKomik.UntukHari(hari);
+        if (komik != null && komik.SiapDiputar && !DataPemain.CeritaTerbuka(komik.id))
+        {
+            KomikCutscenePlayer.Putar(komik);
+            while (KomikCutscenePlayer.Berjalan) yield return null;
+            // Jika bab inti (mis. H6 / H9), tandai event meja hari itu agar tidak mengulang dialog panjang yang sama
+            if (komik.adalahBabInti)
+            {
+                var evInti = DataCerita.Semua.FirstOrDefault(c => c.hari == hari && c.tokoh != null);
+                if (evInti != null && !string.IsNullOrEmpty(evInti.id))
+                    DataPemain.BukaCerita(evInti.id);
+            }
+        }
+
         // event bertokoh datang sebagai pelanggan pertama hari itu (AntreanPelanggan.EventHariIni -> Ngobrol)
         var ev = DataCerita.Semua.FirstOrDefault(c => c.hari == hari && c.tokoh == null && !DataPemain.CeritaTerbuka(c.id));
         if (ev != null)
@@ -93,7 +109,7 @@ public class HariGim : MonoBehaviour
     {
         if (ev != null)
         {
-            while (OpeningCutsceneManager.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
+            while (OpeningCutsceneManager.Berjalan || KomikCutscenePlayer.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
             dialog.Putar(ev, false, p);
             while (dialog.Tampil) yield return null;
             yield break;
@@ -112,7 +128,7 @@ public class HariGim : MonoBehaviour
     // Dialog sekali jalan (tidak masuk daftar Cerita), menunggu cutscene/tutorial/dialog lain selesai dulu.
     IEnumerator PutarBaris(DataPelanggan tokoh, string judul, System.Collections.Generic.List<string> baris, Pelanggan diMeja = null)
     {
-        while (OpeningCutsceneManager.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
+        while (OpeningCutsceneManager.Berjalan || KomikCutscenePlayer.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
         var c = ScriptableObject.CreateInstance<DataCerita>();
         c.name = judul;
         c.id = "";
@@ -129,7 +145,7 @@ public class HariGim : MonoBehaviour
     {
         if (kurir == null || !DataPemain.AdaKiriman) yield break;
         yield return new WaitForSeconds(jedaEvent);
-        while (OpeningCutsceneManager.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
+        while (OpeningCutsceneManager.Berjalan || KomikCutscenePlayer.Berjalan || TutorialAbahManager.AdaTutorial || dialog.Tampil) yield return null;
         yield return new WaitForSeconds(0.6f);
         while (dialog.Tampil) yield return null;
         if (!DataPemain.AdaKiriman) yield break;

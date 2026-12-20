@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H02
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h02
+  tagHari: HARI 02
+  judul: Ojek Langganan
+  hari: 2
+  gantikanOpeningHari1: 0
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: 5a5ef952dfb5b8641aee70898640b7a1, type: 3}
+      fokus: {x: 0.5, y: 0.42}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 7359317738f88a6489bb093e0c4bcbcd, type: 3}
+      fokus: {x: 0.5, y: 0.65}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 8511e283fb5b854439c9c22a6b6c5825, type: 3}
+      fokus: {x: 0.5, y: 0.65}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Siang di depan kios. Motor ojek mengerem tepat di pinggir jalan...
+      ekor: 0
+      anchor: {x: 0.04, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Bang Udin
+      warnaTag: {r: 0.47058824, g: 0.8392157, b: 0.44705883, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Hmm! Wangi telur dadar dari mana ini?
+      ekor: 3
+      anchor: {x: 0.92, y: 0.84}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: 'Hari ini: martabak telur pertama.'
+      ekor: 0
+      anchor: {x: 0.08, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500

@@ -68,7 +68,15 @@ public class OpeningCutsceneManager : MonoBehaviour
         }
         if (ui != null) ui.SkipDiminta += Lewati;
 
-        bool putar = sequence != null && sequence.lines.Count > 0 && !GameModeManager.IsRushMode
+        bool digantiKomik = false;
+        if (!GameModeManager.IsRushMode && DataPemain.HariIni == hariPutar)
+        {
+            var komikH1 = DataKomik.UntukHari(hariPutar);
+            if (komikH1 != null && komikH1.SiapDiputar && komikH1.gantikanOpeningHari1)
+                digantiKomik = true;
+        }
+
+        bool putar = !digantiKomik && sequence != null && sequence.lines.Count > 0 && !GameModeManager.IsRushMode
                      && DataPemain.HariIni == hariPutar && !(hanyaSekali && DataPemain.CeritaTerbuka(sequence.sequenceId));
         if (putar) Siapkan();
         else
@@ -77,6 +85,7 @@ public class OpeningCutsceneManager : MonoBehaviour
             if (layarHitam != null) layarHitam.gameObject.SetActive(false);
             papanBuka = !TahanPapan && (jam == null || jam.IsOpen);
             AturPapan(papanBuka);
+            if (digantiKomik && sequence != null) DataPemain.BukaCerita(sequence.sequenceId);
         }
     }
 
@@ -101,6 +110,19 @@ public class OpeningCutsceneManager : MonoBehaviour
     void Start()
     {
         if (Berjalan) jalan = StartCoroutine(Jalan());
+        else if (!GameModeManager.IsRushMode && DataPemain.HariIni == hariPutar)
+        {
+            var komikH1 = DataKomik.UntukHari(hariPutar);
+            if (komikH1 != null && komikH1.SiapDiputar && komikH1.gantikanOpeningHari1)
+                StartCoroutine(TungguKomikLaluSelesai());
+        }
+    }
+
+    IEnumerator TungguKomikLaluSelesai()
+    {
+        yield return null;
+        while (KomikCutscenePlayer.Berjalan) yield return null;
+        OnCutsceneCompleted?.Invoke();
     }
 
     // Bisa dipanggil dari tombol/panel lain untuk memutar ulang.

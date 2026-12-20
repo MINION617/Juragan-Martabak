@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H04
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h04
+  tagHari: HARI 04
+  judul: Gosip Pasar
+  hari: 4
+  gantikanOpeningHari1: 0
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: 2a060c6086c418548a84f33c917753f8, type: 3}
+      fokus: {x: 0.5, y: 0.58}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 8411ce101ffca814d8649a576090dcfb, type: 3}
+      fokus: {x: 0.5, y: 0.64}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 788850faf8ead7643bd2a042b3caf7d6, type: 3}
+      fokus: {x: 0.5, y: 0.68}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Pagi ramai di pasar. Mbak Sari mengaduk panci selai stroberi buatannya.
+      ekor: 0
+      anchor: {x: 0.04, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Ibu Pasar
+      warnaTag: {r: 0.39215687, g: 0.8235294, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Martabak kios Abah sekarang enak banget!
+      ekor: 1
+      anchor: {x: 0.06, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Mbak Sari
+      warnaTag: {r: 1, g: 0.56078434, b: 0.69411767, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Harus dicobain, nih!
+      ekor: 3
+      anchor: {x: 0.92, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460

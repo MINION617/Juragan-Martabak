@@ -1,0 +1,193 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H09
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h09
+  tagHari: HARI 09
+  judul: Pengakuan Pak Kumis
+  hari: 9
+  gantikanOpeningHari1: 0
+  adalahBabInti: 1
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
+      fokus: {x: 0.5, y: 0.55}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 1
+      mulaiSepia: 0
+      capKilasBalik: 
+  - layout: 1
+    panel:
+    - gambar: {fileID: 21300000, guid: 8cad4f5aa8d0ace4a8dd1885e4a11dbd, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 1
+      capKilasBalik: "KILAS BALIK \xB7 30 TAHUN LALU"
+    - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: dd3f130d595ef3546bca7fbe76ad826f, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Senja sepi, kios hampir tutup. Pak Kumis berdiri lama menatap dari seberang...
+      ekor: 0
+      anchor: {x: 0.04, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Nak... kudengar kamu ikut festival besok.
+      ekor: 3
+      anchor: {x: 0.92, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: -1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Iya, Pak. Semoga bisa jadi lawan yang seimbang.
+      ekor: 2
+      anchor: {x: 0.92, y: 0.1}
+      pivot: {x: 1, y: 0}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Hmph. Asal kamu tahu, yang dulu mengajariku bikin adonan itu... Abahmu.
+      ekor: 4
+      anchor: {x: 0.08, y: 0.84}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Aku yang keras kepala, ingin resep sendiri. Tiga puluh tahun jualan, tiap hari aku masih kepikiran kios ini.
+      ekor: 3
+      anchor: {x: 0.95, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 560
+  - halaman: 1
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Besok tunjukkan semua yang Abahmu ajarkan. Aku juga nggak akan setengah-setengah.
+      ekor: 3
+      anchor: {x: 0.94, y: 0.88}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Siap, Pak. Sampai ketemu di festival!
+      ekor: 2
+      anchor: {x: 0.92, y: 0.1}
+      pivot: {x: 1, y: 0}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Satu lagi... aku pesan satu. Kali ini bukan buat penelitian. Aku memang kangen rasanya.
+      ekor: 4
+      anchor: {x: 0.08, y: 0.84}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460

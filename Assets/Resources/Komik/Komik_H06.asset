@@ -1,0 +1,210 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H06
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h06
+  tagHari: HARI 06
+  judul: Martabak Dua Sekawan
+  hari: 6
+  gantikanOpeningHari1: 0
+  adalahBabInti: 1
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: 0f8c3f2dd832bd240a4b34edbd4e63bf, type: 3}
+      fokus: {x: 0.5, y: 0.6}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 0175da4895599f4468a1a53ac03cf7e1, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: a1dd8016dc9fe6a42ab744432bd26ddf, type: 3}
+      fokus: {x: 0.5, y: 0.7}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  - layout: 1
+    panel:
+    - gambar: {fileID: 21300000, guid: 8cad4f5aa8d0ace4a8dd1885e4a11dbd, type: 3}
+      fokus: {x: 0.5, y: 0.56}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: "KILAS BALIK \xB7 MARTABAK DUA SEKAWAN"
+    - gambar: {fileID: 21300000, guid: d151c0620ca5ee54aa503fab69e5bbd1, type: 3}
+      fokus: {x: 0.5, y: 0.62}
+      efek: 2
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: eb814a77d25214e4aaff338379464970, type: 3}
+      fokus: {x: 0.5, y: 0.62}
+      efek: 0
+      mulaiSepia: 1
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Oma Lastri
+      warnaTag: {r: 0.39215687, g: 0.8235294, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Nak, Oma mau cerita sedikit. Dulu, kios ini namanya Martabak Dua Sekawan.
+      ekor: 1
+      anchor: {x: 0.05, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 540
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Dua Sekawan? Berarti Abah dulu nggak jualan sendirian?
+      ekor: 2
+      anchor: {x: 0.06, y: 0.1}
+      pivot: {x: 0, y: 0}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Oma Lastri
+      warnaTag: {r: 0.39215687, g: 0.8235294, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Betul. Abahmu dan Pak Kumis dulu satu gerobak.
+      ekor: 3
+      anchor: {x: 0.94, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Abah pegang adonan, Pak Kumis pegang wajan.
+      ekor: 0
+      anchor: {x: 0.96, y: 0.9}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 500
+  - halaman: 1
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis Muda
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Resepnya harus diubah!
+      ekor: 2
+      anchor: {x: 0.94, y: 0.88}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah Muda
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Jangan sembarangan!
+      ekor: 1
+      anchor: {x: 0.06, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Sejak itu mereka jarang bertegur sapa.
+      ekor: 0
+      anchor: {x: 0.94, y: 0.88}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 500
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: 2
+    bersihkanBalonPanel: 1
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Pantas Pak Kumis bilang wajan di sini persis zaman Abah...
+      ekor: 2
+      anchor: {x: 0.94, y: 0.88}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: 2
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Oma Lastri
+      warnaTag: {r: 0.39215687, g: 0.8235294, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Oma senang kios ini hidup lagi. Siapa tahu lewat martabakmu mereka bisa akur. Nah, Oma pesan, ya.
+      ekor: 1
+      anchor: {x: 0.94, y: 0.1}
+      pivot: {x: 1, y: 0}
+      lebarMaks: 500

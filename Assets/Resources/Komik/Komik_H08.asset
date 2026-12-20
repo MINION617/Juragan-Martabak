@@ -1,0 +1,91 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H08
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h08
+  tagHari: HARI 08
+  judul: Poster Festival
+  hari: 8
+  gantikanOpeningHari1: 0
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: f4f75be65191be24c8aff29dcea8a754, type: 3}
+      fokus: {x: 0.5, y: 0.62}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 3f27d8783bdc476429b8e2a63d197981, type: 3}
+      fokus: {x: 0.5, y: 0.5}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 073a1330e8d92c444976e3a92efa8d43, type: 3}
+      fokus: {x: 0.5, y: 0.66}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Balai karang taruna mulai sibuk mempersiapkan Festival Kuliner Kampung.
+      ekor: 0
+      anchor: {x: 0.96, y: 0.9}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: "Lomba Martabak Terenak \u2014 Juara bertahan 5x: Martabak Kumis."
+      ekor: 0
+      anchor: {x: 0.06, y: 0.1}
+      pivot: {x: 0, y: 0}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Laras
+      warnaTag: {r: 0.8156863, g: 0.54509807, b: 1, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Kios ini harus ikut.
+      ekor: 3
+      anchor: {x: 0.94, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460

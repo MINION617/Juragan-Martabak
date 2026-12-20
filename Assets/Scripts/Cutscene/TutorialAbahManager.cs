@@ -143,7 +143,7 @@ public class TutorialAbahManager : MonoBehaviour
         if (stage != null) stage.SembunyikanSemua();
         if (!aktif || !mulaiOtomatis) yield break;
         yield return null;
-        while (OpeningCutsceneManager.Berjalan) yield return null;
+        while (OpeningCutsceneManager.Berjalan || KomikCutscenePlayer.Berjalan) yield return null;
         yield return Tunggu(0.9f);   // layar cutscene selesai terang & HUD muncul
         if (jedaAwal > 0f)
         {

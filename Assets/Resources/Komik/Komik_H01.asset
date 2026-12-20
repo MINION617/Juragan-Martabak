@@ -1,0 +1,193 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 576fba3bc80f86e40a6bc84bde3414f5, type: 3}
+  m_Name: Komik_H01
+  m_EditorClassIdentifier: Assembly-CSharp::DataKomik
+  id: komik_h01
+  tagHari: HARI 01
+  judul: Kios Abah Buka Lagi
+  hari: 1
+  gantikanOpeningHari1: 1
+  adalahBabInti: 0
+  bgmKhusus: {fileID: 0}
+  halaman:
+  - layout: 0
+    panel:
+    - gambar: {fileID: 21300000, guid: 7741f5b1b1752a54381efd6aad12819c, type: 3}
+      fokus: {x: 0.5, y: 0.48}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 8764fcfecb37df548b63204d93b5c631, type: 3}
+      fokus: {x: 0.5, y: 0.66}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 9078f34fbb1f86b4fb71cc97ec799f5c, type: 3}
+      fokus: {x: 0.5, y: 0.64}
+      efek: 1
+      mulaiSepia: 0
+      capKilasBalik: 
+  - layout: 1
+    panel:
+    - gambar: {fileID: 21300000, guid: a542303babbd7244db6574acc53b4779, type: 3}
+      fokus: {x: 0.5, y: 0.66}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: 48702ade5943bbb4a8374ec2389cfe81, type: 3}
+      fokus: {x: 0.5, y: 0.68}
+      efek: 2
+      mulaiSepia: 0
+      capKilasBalik: 
+    - gambar: {fileID: 21300000, guid: e1f819110a92e504bb7ae227aedabb53, type: 3}
+      fokus: {x: 0.5, y: 0.68}
+      efek: 0
+      mulaiSepia: 0
+      capKilasBalik: 
+  langkah:
+  - halaman: 0
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 2
+      pembicara: 
+      warnaTag: {r: 1, g: 1, b: 1, a: 1}
+      warnaTeksTag: {r: 0.05, g: 0.05, b: 0.07, a: 1}
+      teks: Sudah lama kios martabak Abah tutup.
+      ekor: 0
+      anchor: {x: 0.04, y: 0.9}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 500
+  - halaman: 0
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Kuncinya Abah titip, ya, Nak.
+      ekor: 1
+      anchor: {x: 0.92, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 0
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Hoo... kios itu buka lagi?
+      ekor: 4
+      anchor: {x: 0.08, y: 0.86}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 0
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Walah! Mataku nggak salah lihat, nih? Kios tua ini akhirnya buka lagi?
+      ekor: 4
+      anchor: {x: 0.05, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 540
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 0
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: Tiga puluh tahun jualan, lidah orang sekampung ini udah hafal sama Martabak Kumis!
+      ekor: 4
+      anchor: {x: 0.1, y: 0.14}
+      pivot: {x: 0, y: 0}
+      lebarMaks: 560
+  - halaman: 1
+    bukaPanel: 1
+    panelAktif: 1
+    sfxImpact: 1
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Pak Kumis
+      warnaTag: {r: 1, g: 0.36078432, b: 0.36078432, a: 1}
+      warnaTeksTag: {r: 1, g: 1, b: 1, a: 1}
+      teks: "Eh\u2014iya, iya, sebentar! Cokelat kejunya lagi dibikin! Dah ya, Nak, semoga betah!"
+      ekor: 3
+      anchor: {x: 0.94, y: 0.86}
+      pivot: {x: 1, y: 1}
+      lebarMaks: 460
+  - halaman: 1
+    bukaPanel: 2
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 0
+      pembicara: Abah
+      warnaTag: {r: 1, g: 0.81960785, b: 0.4, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Nggak usah panik! Itu tandanya kios kita udah mulai kelihatan lagi sama orang seberang! Yuk latihan bareng!
+      ekor: 4
+      anchor: {x: 0.06, y: 0.88}
+      pivot: {x: 0, y: 1}
+      lebarMaks: 470
+  - halaman: 1
+    bukaPanel: -1
+    panelAktif: 2
+    sfxImpact: 0
+    pulihkanWarnaPanel: -1
+    bersihkanBalonPanel: 0
+    adaBalon: 1
+    balon:
+      tipe: 1
+      pembicara: Kamu
+      warnaTag: {r: 0.9607843, g: 0.7254902, b: 0.25882354, a: 1}
+      warnaTeksTag: {r: 0.08627451, g: 0.06666667, b: 0.019607844, a: 1}
+      teks: Siap, Bah! Ayo kita hidupkan lagi kios ini!
+      ekor: 1
+      anchor: {x: 0.1, y: 0.1}
+      pivot: {x: 0, y: 0}
+      lebarMaks: 430
