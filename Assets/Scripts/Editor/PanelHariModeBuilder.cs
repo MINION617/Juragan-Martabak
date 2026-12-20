@@ -124,14 +124,21 @@ public static class PanelHariModeBuilder
     // ---------- Intro logo MBG: layar hitam + lencana, memudar (LogoAwal) ----------
     static void BangunIntro(Transform canvas)
     {
-        // judul Juragan Martabak tidak ikut memudar lagi; yang jadi intro sekarang lencana MBG
+        // judul Juragan Martabak memudar tiap menu dibuka (sesudah intro di awal gim)
         var judul = canvas.Find("Logo");
         if (judul != null)
         {
-            var la = judul.GetComponent<LogoAwal>();
-            if (la != null) Object.DestroyImmediate(la);
             var cg = judul.GetComponent<CanvasGroup>();
-            if (cg != null) cg.alpha = 1f;
+            if (cg == null) cg = judul.gameObject.AddComponent<CanvasGroup>();
+            cg.alpha = 1f;
+            var la = judul.GetComponent<LogoAwal>();
+            if (la == null) la = judul.gameObject.AddComponent<LogoAwal>();
+            var sj = new SerializedObject(la);
+            sj.FindProperty("canvasGroup").objectReferenceValue = cg;
+            sj.FindProperty("waktuTampil").floatValue = 4f;
+            sj.FindProperty("durasiHilang").floatValue = 3f;
+            sj.FindProperty("sekaliPerBuka").boolValue = false;
+            sj.ApplyModifiedPropertiesWithoutUndo();
         }
         var intro = new GameObject("IntroMBG", typeof(RectTransform), typeof(Image), typeof(CanvasGroup), typeof(LogoAwal)).GetComponent<RectTransform>();
         intro.SetParent(canvas, false);

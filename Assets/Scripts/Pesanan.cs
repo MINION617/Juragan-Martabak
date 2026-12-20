@@ -25,7 +25,8 @@ public class Pesanan
     // Kriteria Martabak Telur
     public JenisBahan telur;
     public int jumlahTelur;
-    public readonly Dictionary<JenisBahan, int> isian = new Dictionary<JenisBahan, int>();   // bahan -> porsi rekomendasi
+    public readonly Dictionary<JenisBahan, int> isian = new Dictionary<JenisBahan, int>();   // bahan -> porsi takaran Sedang
+    public readonly Dictionary<JenisBahan, TakaranTopping> takaranIsian = new Dictionary<JenisBahan, TakaranTopping>();   // kosong = Sedang
     public int potong;
 
     // Kriteria Martabak Manis
@@ -128,7 +129,7 @@ public class Pesanan
         var calon = UtamakanTren(new[] { JenisBahan.Ayam, JenisBahan.Kornet, JenisBahan.Sapi, JenisBahan.Sosis, JenisBahan.DaunBawang }
             .Where(Tersedia).OrderBy(_ => Random.value).ToList(), Tren, d);
         int k = Random.Range(1, Mathf.Min(RushAwal ? 1 : d.maksJenisIsian, calon.Count) + 1);
-        foreach (var j in calon.Take(k)) p.isian[j] = d.rekomendasi[(int)j];
+        foreach (var j in calon.Take(k)) { p.isian[j] = d.rekomendasi[(int)j]; p.takaranIsian[j] = AcakTakaran(); }
         p.harga = d.HargaTelur(p.telur, p.jumlahTelur, p.isian.Keys);
         p.kalimat = p.BuatKalimatTelur();
         return p;
@@ -154,9 +155,7 @@ public class Pesanan
 
         foreach (var t in pilihan)
         {
-            float r = Random.value;
-            TakaranTopping takaran = r < 0.30f ? TakaranTopping.Sedikit : r < 0.62f ? TakaranTopping.Sedang : TakaranTopping.Banyak;
-            p.toppingManis[t] = takaran;
+            p.toppingManis[t] = AcakTakaran();
         }
 
         p.harga = d.HargaManis(p.toppingManis.Keys);
@@ -193,7 +192,16 @@ public class Pesanan
 
     static T Pilih<T>(T[] isi) => isi[Random.Range(0, isi.Length)];
 
-    static string TakaranTelur(int porsi) => porsi >= 10 ? " yang banyak" : porsi <= 3 ? " sedikit aja" : "";
+    static TakaranTopping AcakTakaran()
+    {
+        float r = Random.value;
+        return r < 0.30f ? TakaranTopping.Sedikit : r < 0.62f ? TakaranTopping.Sedang : TakaranTopping.Banyak;
+    }
+
+    public TakaranTopping TakaranIsian(JenisBahan j) => takaranIsian.TryGetValue(j, out var t) ? t : TakaranTopping.Sedang;
+
+    // Isian telur memakai zona yang sama dengan topping manis: porsi takaran Sedang ada di tengah zona Sedang.
+    public static float PenuhIsian(int jumlah, int porsiSedang) => porsiSedang <= 0 ? 0f : jumlah / (2f * porsiSedang);
 
     static string KeteranganTakaranManis(TakaranTopping t) => t switch
     {
@@ -214,7 +222,7 @@ public class Pesanan
     {
         string martabak = jumlahTelur == 4 ? "martabak telur spesial satu ya, empat telur" : "martabak telur satu ya, dua telur";
         string jenisTelur = telur == JenisBahan.TelurBebek ? " bebek" : " ayam";
-        var isi = isian.Select(kv => NamaBahan[(int)kv.Key].ToLower() + TakaranTelur(kv.Value)).ToList();
+        var isi = isian.Select(kv => NamaBahan[(int)kv.Key].ToLower() + KeteranganTakaranManis(TakaranIsian(kv.Key))).ToList();
         string kalimatIsi = isi.Count == 0 ? "" : " Isinya " + string.Join(" sama ", isi) + ".";
         string s = $"{Pilih(Pembuka)}{martabak}{jenisTelur}.{kalimatIsi} Dipotong {Angka[potong]} ya. {Pilih(Penutup)}";
         return char.ToUpper(s[0]) + s.Substring(1);
@@ -258,7 +266,7 @@ public class Pesanan
         }
 
         var baris = new List<string> { "Martabak Telur" + (jumlahTelur == 4 ? " Spesial" : ""), $"{jumlahTelur} {NamaBahan[(int)telur]}" };
-        baris.AddRange(isian.Select(kv => $"{NamaBahan[(int)kv.Key]} x{kv.Value}"));
+        baris.AddRange(isian.Select(kv => $"{NamaBahan[(int)kv.Key]} ({NamaTakaran(TakaranIsian(kv.Key))})"));
         baris.Add($"Potong {potong}");
         return string.Join("\n", baris);
     }
@@ -291,7 +299,7 @@ public class Pesanan
         float sIsian = isian.Count == 0 ? 1f : isian.Average(kv =>
         {
             jumlah.TryGetValue(kv.Key, out int ada);
-            return Mathf.Clamp01(1f - Mathf.Abs(ada - kv.Value) / (float)kv.Value);
+            return SkorKepadatanTopping(PenuhIsian(ada, kv.Value), TakaranIsian(kv.Key), out _);
         });
         sIsian = Mathf.Clamp01(sIsian - 0.5f * jumlah.Keys.Count(j => !isian.ContainsKey(j)));
 

@@ -47,12 +47,15 @@ public class MangkukKocok : MonoBehaviour, IPointerClickHandler, IPointerDownHan
     public int SisaGumpalan => gumpalan.Count;
     public int JumlahTelur => telur.Count;
     public int JumlahIsian => isian.Count;
+    public int JumlahBahan(JenisBahan j) => isian.Count(w => w.jenis == j);
+    public bool BisaDiisi => !sibuk && !Rata;
     public RectTransform WadahGumpalan => wadahGumpalan;
 
     void Awake()
     {
         img = GetComponent<Image>();
         rt = (RectTransform)transform;
+        if (GetComponent<MeteranTakaran>() == null) gameObject.AddComponent<MeteranTakaran>();   // takaran isian, sama seperti topping manis
         AturTahap();
     }
 

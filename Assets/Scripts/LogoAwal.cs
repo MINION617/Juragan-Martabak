@@ -1,7 +1,8 @@
 using System.Collections;
 using UnityEngine;
 
-// Intro logo tim (layar hitam + lencana MBG) di menu utama: tampil sekali per gim dibuka, lalu memudar.
+// Tampil sebentar lalu memudar. Intro logo tim (sekaliPerBuka): sekali per gim dibuka & menahan ketukan.
+// Judul Juragan Martabak: memudar tiap menu utama dibuka.
 public class LogoAwal : MonoBehaviour
 {
     static bool sudahTampil;
@@ -11,16 +12,20 @@ public class LogoAwal : MonoBehaviour
     [SerializeField] CanvasGroup canvasGroup;
     [SerializeField] float waktuTampil = 1f;
     [SerializeField] float durasiHilang = 1f;
+    [SerializeField] bool sekaliPerBuka = true;
 
     IEnumerator Start()
     {
-        if (sudahTampil) { gameObject.SetActive(false); yield break; }   // kembali ke menu utama: tanpa intro lagi
-        sudahTampil = true;
+        if (sekaliPerBuka)
+        {
+            if (sudahTampil) { gameObject.SetActive(false); yield break; }   // kembali ke menu utama: tanpa intro lagi
+            sudahTampil = true;
+        }
         if (canvasGroup == null)
             canvasGroup = GetComponent<CanvasGroup>();
 
         canvasGroup.alpha = 1f;
-        canvasGroup.blocksRaycasts = true;   // tombol menu belum bisa diketuk selama intro
+        canvasGroup.blocksRaycasts = sekaliPerBuka;   // intro: tombol menu belum bisa diketuk
         canvasGroup.interactable = false;
 
         yield return new WaitForSecondsRealtime(waktuTampil);

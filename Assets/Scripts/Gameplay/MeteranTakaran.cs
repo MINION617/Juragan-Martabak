@@ -2,8 +2,9 @@ using TMPro;
 using UnityEngine;
 using UnityEngine.UI;
 
-// Batang takaran di atas martabak di meja kerja selama topping dipegang: terisi sesuai seberapa penuh permukaan
-// tertutup topping itu, dengan zona Sedikit / Sedang / Banyak (batas dari Pesanan). Dipasang otomatis oleh ToppingPrepManager.
+// Batang takaran Sedikit / Sedang / Banyak (batas dari Pesanan).
+// Dapur manis: di atas martabak selama topping dipegang, terisi sesuai seberapa penuh permukaan tertutup (dipasang ToppingPrepManager).
+// Dapur telur: di atas mangkuk selama isian dipegang, terisi sesuai jumlah porsi isian itu (dipasang MangkukKocok).
 public class MeteranTakaran : MonoBehaviour
 {
     const float Lebar = 340f, Tinggi = 30f;
@@ -16,31 +17,60 @@ public class MeteranTakaran : MonoBehaviour
 
     void LateUpdate()
     {
-        var m = MartabakSurface.MartabakDiMejaKerja;
-        var tp = ToppingPrepManager.Instance;
-        var jenis = tp != null ? tp.ToppingAktif : JenisTopping.None;
-        bool tampil = m != null && !m.SudahDilipat && jenis != JenisTopping.None && jenis != JenisTopping.Mentega;
-        if (!tampil) { if (akar != null) akar.gameObject.SetActive(false); return; }
+        if (!SumberManis(out var sasaran, out float penuh, out string nama) && !SumberTelur(out sasaran, out penuh, out nama))
+        { if (akar != null) akar.gameObject.SetActive(false); return; }
 
-        if (akar == null) Bangun(m.GetComponentInParent<Canvas>()?.rootCanvas);
+        if (akar == null) Bangun(sasaran.GetComponentInParent<Canvas>()?.rootCanvas);
         if (akar == null) return;
         akar.gameObject.SetActive(true);
         akar.SetAsLastSibling();
 
-        // Tepat di atas sisi atas martabak.
+        // Tepat di atas sisi atas martabak / mangkuk.
         var sudut = new Vector3[4];
-        ((RectTransform)m.transform).GetWorldCorners(sudut);
+        sasaran.GetWorldCorners(sudut);
         Vector3 atasTengah = (sudut[1] + sudut[2]) * 0.5f;
         akar.position = atasTengah + (sudut[1] - sudut[0]) * 0.06f;
 
-        float penuh = m.PenuhTopping(jenis);
         isi.anchorMax = new Vector2(Mathf.Clamp01(penuh), 1f);
         bool kosong = penuh < Pesanan.BatasSedikit;
         var takaran = Pesanan.TakaranDari(penuh);
         gambarIsi.color = kosong ? WarnaKosong : takaran == TakaranTopping.Sedikit ? WarnaSedikit
             : takaran == TakaranTopping.Sedang ? WarnaSedang : WarnaBanyak;
-        string nama = Pesanan.NamaToppingManis(jenis);
         label.text = char.ToUpper(nama[0]) + nama.Substring(1) + ": " + (kosong ? "belum cukup" : Pesanan.NamaTakaran(takaran));
+    }
+
+    static bool SumberManis(out RectTransform sasaran, out float penuh, out string nama)
+    {
+        sasaran = null; penuh = 0f; nama = null;
+        var m = MartabakSurface.MartabakDiMejaKerja;
+        var tp = ToppingPrepManager.Instance;
+        var jenis = tp != null ? tp.ToppingAktif : JenisTopping.None;
+        if (m == null || m.SudahDilipat || jenis == JenisTopping.None || jenis == JenisTopping.Mentega) return false;
+        sasaran = (RectTransform)m.transform;
+        penuh = m.PenuhTopping(jenis);
+        nama = Pesanan.NamaToppingManis(jenis);
+        return true;
+    }
+
+    MangkukKocok mangkuk;
+
+    bool SumberTelur(out RectTransform sasaran, out float penuh, out string nama)
+    {
+        sasaran = null; penuh = 0f; nama = null;
+        if (mangkuk == null) mangkuk = GetComponent<MangkukKocok>();
+        var pegang = PeganganDapur.I;
+        var w = pegang != null ? pegang.Bahan : null;
+        if (mangkuk == null || w == null || w.Telur || !mangkuk.BisaDiisi) return false;
+        // porsi takaran Sedang: dari pesanan yang sedang dibuat, kalau bahan itu tidak dipesan pakai rekomendasi
+        var antre = AntreanPelanggan.I;
+        var pesanan = antre != null ? antre.PelangganUntukDapur(JenisMartabak.Telur)?.Pesanan : null;
+        int sedang = 4;
+        if (pesanan != null && pesanan.isian.TryGetValue(w.jenis, out int p)) sedang = p;
+        else if (antre != null && antre.Data != null) sedang = antre.Data.rekomendasi[(int)w.jenis];
+        sasaran = (RectTransform)mangkuk.transform;
+        penuh = Pesanan.PenuhIsian(mangkuk.JumlahBahan(w.jenis), sedang);
+        nama = w.Nama;
+        return true;
     }
 
     void Bangun(Canvas kanvas)
