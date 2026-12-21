@@ -100,9 +100,15 @@ public class PanelHariModeUI : MonoBehaviour
         var syarat = bingkai.Find("Syarat");
         syarat.gameObject.SetActive(kunci);
         if (kunci)
-            syarat.GetComponentInChildren<TMP_Text>().text = p == terbuka
+        {
+            var st = syarat.GetComponentInChildren<TMP_Text>();
+            st.enableAutoSizing = true;
+            st.fontSizeMin = 16f;
+            st.fontSizeMax = 24f;
+            st.text = p == terbuka
                 ? $"<b>Hari {p} terkunci.</b>\nSiapkan dulu:\n{DataSyaratHari.Teks(p)}"
                 : $"<b>Hari {p} terkunci.</b>\nSelesaikan Hari {p - 1} dulu.";
+        }
 
         string teks;
         UnityAction aksi;

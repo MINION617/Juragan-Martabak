@@ -41,7 +41,7 @@ public class DataPelanggan : ScriptableObject
     [System.Serializable]
     public class Obrolan
     {
-        [Tooltip("Obrolan ini baru muncul mulai hari cerita ini.")]
+        [Tooltip("Obrolan ini baru muncul mulai hari cerita ini. 11 = hanya di Mode Bebas (sesudah tamat).")]
         [Min(1)] public int dariHari = 1;
         [Tooltip("Satu baris = satu balon. Awali dengan \"> \" untuk ucapan pemain.")]
         [TextArea(3, 8)] public string isi;

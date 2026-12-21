@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Festival nanti ada lomba lari karung juga. Aku ikut dua-duanya: lari sama makan martabak!\n> Jangan kebalik urutannya, ya."
   - dariHari: 10
     isi: "Aku menang lari karung! Hadiahnya kupakai buat beli martabakmu.\n> Selamat, juara! Ini traktiran spesial."
+  - dariHari: 11
+    isi: "Sekarang tiap habis lari, aku langsung ke sini. Pelatihku sudah pasrah.\n> Asal larinya nggak berhenti, ya."
+  - dariHari: 11
+    isi: "Medali lari karungku kupajang di samping foto martabakmu.\n> Wah, kehormatan buat kios ini."
+  - dariHari: 11
+    isi: "Pelatihku sekarang ikut mampir. Katanya cuma mau lihat, tapi dia pesan dua.\n> Hahaha, pelatih juga butuh energi."
+  - dariHari: 11
+    isi: "Aku mau ikut lomba lari antar kampung. Kalau menang, aku traktir tim lariku di sini.\n> Aku doain menang, Salsa!"
   suaraSapa:
   - {fileID: 8300000, guid: dee0f0cc58c94d0da9a8e7188c1d2970, type: 3}
   - {fileID: 8300000, guid: d775c1bfea4347439921ee19a93ca4dc, type: 3}

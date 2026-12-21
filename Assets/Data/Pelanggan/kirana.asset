@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Bayu itu teman SMA-ku. Bebeknya galak-galak, tapi telurnya juara.\n> Pantas martabak telur bebeknya gurih banget."
   - dariHari: 10
     isi: "Hari ini aku izin dari kerja. Nggak mau ketinggalan festival.\n> Wah, demi festival! Terima kasih, Kirana."
+  - dariHari: 11
+    isi: "Habis jaga malam, mampir ke sini sudah jadi kebiasaan. Kalau kios tutup, aku bingung mau sarapan apa.\n> Tenang, lampunya bakal terus nyala."
+  - dariHari: 11
+    isi: "Bayu bilang festival kemarin acara paling seru di kampung. Aku setuju.\n> Tahun depan kita bikin lebih seru lagi."
+  - dariHari: 11
+    isi: "Rekan kerjaku sekarang titip martabak tiap aku pulang jaga. Daftarnya makin panjang.\n> Sini, biar aku bungkus semua."
+  - dariHari: 11
+    isi: "Lampu kiosmu kelihatan dari jalan besar, lho. Aku jadi tahu kapan harus belok.\n> Lampunya memang sengaja kubuat terang."
   suaraSapa:
   - {fileID: 8300000, guid: 6f9720c386534e6c80c191c24d069aeb, type: 3}
   - {fileID: 8300000, guid: 96f843efc0a44ae1b27aa8bf3ee1de08, type: 3}

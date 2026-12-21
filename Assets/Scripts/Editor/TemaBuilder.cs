@@ -33,7 +33,7 @@ public static class TemaBuilder
                 D("KerupukLomba", "Kerupuk Lomba", "tema_mp_kerupuk_lomba", LokasiStasiun.MejaDepan, 430, 300, 320),
                 D("BenderaTiang", "Bendera Tiang", "tema_mp_bendera_tiang", LokasiStasiun.MejaDepan, 830, -80, 230),
                 D("Taplak", "Taplak Merah Putih", "tema_mp_taplak", LokasiStasiun.DapurTelur, -235, 455, 170),
-                D("BenderaKecil", "Toples Bendera", "tema_mp_bendera_kecil", LokasiStasiun.DapurManis, 545, 445, 110),
+                D("BenderaKecil", "Toples Bendera", "tema_mp_bendera_kecil", LokasiStasiun.MejaDepan, 120, -190, 90),
             }
         },
         new Tema
@@ -46,10 +46,62 @@ public static class TemaBuilder
                 D("Lampion", "Lampion", "tema_ps_lampion", LokasiStasiun.MejaDepan, 830, 290, 150),
                 D("MejaTakjil", "Meja Takjil", "tema_ps_meja_takjil", LokasiStasiun.MejaDepan, -660, -150, 340),
                 D("Bedug", "Bedug Kecil", "tema_ps_bedug", LokasiStasiun.DapurTelur, 560, 440, 120),
-                D("ToplesKue", "Toples Kue Lebaran", "tema_ps_toples_kue", LokasiStasiun.DapurManis, -235, 450, 180),
+                D("ToplesKue", "Toples Kue Lebaran", "tema_ps_toples_kue", LokasiStasiun.MejaDepan, 120, -190, 110),
             }
         },
     };
+
+    // Dekor biasa (bukan tema): gambar di Art/Dekorasi, dibeli satuan, bisa digeser di Atur Dekorasi.
+    const string FolderDekor = "Assets/Art/Dekorasi";
+    static readonly (Bagian b, int harga, int hari)[] DekorBiasa =
+    {
+        (D("MejaMakanSaus", "Meja Makan (Saus)", "area_makan_kiri", LokasiStasiun.MejaDepan, -560, -140, 440), 80000, 2),
+        (D("MejaMakanBunga", "Meja Makan (Bunga)", "area_makan_kanan", LokasiStasiun.MejaDepan, 560, -140, 440), 80000, 2),
+        (D("KucingTidur", "Kucing Tidur", "dekor_kucing_tidur", LokasiStasiun.MejaDepan, -470, -15, 170), 80000, 4),
+        (D("KipasAngin", "Kipas Angin Dinding", "dekor_kipas_angin", LokasiStasiun.MejaDepan, -840, 250, 170), 60000, 2),
+        (D("Kalender", "Kalender", "dekor_kalender", LokasiStasiun.MejaDepan, 840, 210, 150), 40000, 2),
+        (D("LampuBohlam", "Lampu Bohlam", "dekor_lampu_bohlam", LokasiStasiun.MejaDepan, 0, 290, 620), 60000, 3),
+        (D("PapanNama", "Papan Nama Juragan", "palang_mahkota", LokasiStasiun.MejaDepan, 430, 170, 260), 100000, 5),
+        (D("Logo", "Stiker Logo Juragan", "logo_mahkota", LokasiStasiun.MejaDepan, -620, 160, 230), 60000, 5),
+        (D("RakPiring", "Rak Piring", "dekor_rak_piring", LokasiStasiun.DapurTelur, 470, 350, 200), 60000, 4),
+        (D("GantunganCabai", "Gantungan Cabai", "dekor_gantungan_cabai", LokasiStasiun.DapurTelur, 900, 350, 70), 40000, 3),
+        (D("ToplesBesar", "Toples Meses & Keju", "dekor_toples_besar", LokasiStasiun.MejaDepan, 250, -180, 130), 60000, 2),
+        (D("Mixer", "Mixer Jadul", "dekor_mixer_jadul", LokasiStasiun.MejaDepan, -250, -170, 110), 80000, 3),
+        (D("PapanResep", "Papan Resep", "dekor_papan_resep", LokasiStasiun.MejaDepan, 840, -10, 110), 60000, 2),
+        (D("KalengMentega", "Kaleng Mentega", "dekor_kaleng_mentega", LokasiStasiun.MejaDepan, -120, -190, 80), 40000, 2),
+        (D("TumpukanKotak", "Tumpukan Kotak", "kotak_mahkota_tengah", LokasiStasiun.MejaDepan, -300, -120, 110), 60000, 4),
+        (D("LampuMartabak", "Lampu Martabak", "dekor_lampu_martabak", LokasiStasiun.MejaDepan, 480, 420, 90), 80000, 5),
+    };
+
+    [MenuItem("Juragan Martabak/Tema/Bangun Dekor Tambahan (barang + scene)")]
+    public static void BangunDekorTambahan()
+    {
+        foreach (var guid in AssetDatabase.FindAssets("t:Texture2D", new[] { FolderDekor }))
+        {
+            var imp = (TextureImporter)AssetImporter.GetAtPath(AssetDatabase.GUIDToAssetPath(guid));
+            if (imp.textureType == TextureImporterType.Sprite && imp.spriteImportMode == SpriteImportMode.Single && !imp.mipmapEnabled) continue;
+            imp.textureType = TextureImporterType.Sprite;
+            imp.spriteImportMode = SpriteImportMode.Single;
+            imp.mipmapEnabled = false;
+            imp.alphaIsTransparency = true;
+            imp.maxTextureSize = 1024;
+            imp.SaveAndReimport();
+        }
+        var barang = new List<Pasang>();
+        foreach (var (b, harga, hari) in DekorBiasa)
+        {
+            var sp = AssetDatabase.LoadAssetAtPath<Sprite>($"{FolderDekor}/{b.sprite}.png");
+            var it = Item("Dekor_" + b.id, b.nama, sp, b.lokasi, "", "", harga);
+            it.hariSyarat = hari;
+            barang.Add(new Pasang { item = it, sprite = sp, lokasi = b.lokasi, pos = b.pos, lebar = b.lebar });
+        }
+        PasangGamePlay(barang);
+        PasangDapur("Assets/Scenes/DapurTelur.unity", LokasiStasiun.DapurTelur, barang);
+        PasangDapur("Assets/Scenes/DapurManis.unity", LokasiStasiun.DapurManis, barang);
+        PasangAturDekorasi(barang);
+        AssetDatabase.SaveAssets();
+        Debug.Log($"[Dekor] Selesai: {barang.Count} dekor tambahan dipasang.");
+    }
 
     static Bagian D(string id, string nama, string sprite, LokasiStasiun lokasi, float x, float y, float lebar) =>
         new Bagian { id = id, nama = nama, sprite = sprite, lokasi = lokasi, pos = new Vector2(x, y), lebar = lebar };

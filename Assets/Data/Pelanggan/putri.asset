@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Kata Oma Lastri, dulu ada papan nama 'Dua Sekawan'. Aku mau coba gambar ulang dari ceritanya.\n> Wah, aku pengin lihat hasilnya!"
   - dariHari: 9
     isi: "Ini poster festival buatanku. Ada gambar dua wajan yang saling bersulang.\n> Cocok banget sama ceritanya, Putri."
+  - dariHari: 11
+    isi: "Gambar kiosmu dipajang di balai desa. Banyak yang tanya di mana kios ini.\n> Makasih, Putri. Kamu promosi terbaik."
+  - dariHari: 11
+    isi: "Aku mau gambar seri baru: kiosmu di setiap musim. Ini musim pertama.\n> Aku tunggu sampai seri terakhir!"
+  - dariHari: 11
+    isi: "Pak Kumis minta aku gambar kiosnya juga. Katanya biar adil, hihi.\n> Hahaha, gambar yang bagus juga buat dia, ya."
+  - dariHari: 11
+    isi: "Aku lagi gambar komik tentang kios ini. Kamu jadi tokoh utamanya!\n> Wah, jangan gambar aku waktu panik, ya."
   suaraSapa:
   - {fileID: 8300000, guid: 0118ddff262e4ddbb71b5fe9711f63c6, type: 3}
   - {fileID: 8300000, guid: 6aada3afc18c4c7b9162cd803d4b45ec, type: 3}

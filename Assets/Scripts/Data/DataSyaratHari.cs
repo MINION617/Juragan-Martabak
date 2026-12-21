@@ -36,14 +36,21 @@ public class DataSyaratHari : ScriptableObject
     {
         var s = Untuk(hari);
         if (s == null) return "";
-        const string sudah = "<color=#3E8E41>Sudah</color>", belum = "<color=#C0392B>Belum</color>";
         var baris = new List<string>();
         if (s.rushSelesai > 0)
-            baris.Add($"{(RushKurang(s) ? belum : sudah)}  Selesaikan Rush Hari {s.rushSelesai}");
+            baris.Add(Butir(!RushKurang(s), $"Rush Hari {s.rushSelesai}"));
         foreach (var b in s.barang)
             if (b != null)
-                baris.Add($"{(b.Dimiliki ? sudah : belum)}  Beli {b.nama} di Toko" + (!b.Dimiliki && b.Terkunci ? $" ({b.TeksSyarat})" : ""));
+                baris.Add(Butir(b.Dimiliki, $"Beli {b.nama}")
+                          + (!b.Dimiliki && b.Terkunci ? $"\n<size=80%>   {b.TeksSyarat}</size>" : ""));
         return string.Join("\n", baris);
+    }
+
+    // satu butir syarat; spasi tak-putus supaya "Rush Hari 1" / nama barang tidak terpotong ke baris baru
+    static string Butir(bool sudah, string isi)
+    {
+        string warna = sudah ? "#3E8E41" : "#C0392B";
+        return $"<color={warna}>\u2022</color> {isi.Replace(' ', '\u00A0')} <color={warna}>({(sudah ? "sudah" : "belum")})</color>";
     }
 
     public static bool Terpenuhi(int hari)

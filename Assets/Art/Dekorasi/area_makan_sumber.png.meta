@@ -1,0 +1,1744 @@
+fileFormatVersion: 2
+guid: 575785ed5be450d4eb72dbd827b5fcee
+TextureImporter:
+  internalIDToNameTable:
+  - first:
+      213: -6335135814897042277
+    second: area_makan_sumber_0
+  - first:
+      213: 3863834935145806994
+    second: area_makan_sumber_1
+  - first:
+      213: -117182011158413703
+    second: area_makan_sumber_2
+  - first:
+      213: -7096053189556236052
+    second: area_makan_sumber_3
+  - first:
+      213: 1814529005848497011
+    second: area_makan_sumber_4
+  - first:
+      213: -728631736339563060
+    second: area_makan_sumber_5
+  - first:
+      213: 6399057679215608995
+    second: area_makan_sumber_6
+  - first:
+      213: 1616821095898058606
+    second: area_makan_sumber_7
+  - first:
+      213: 3072240588248417337
+    second: area_makan_sumber_8
+  - first:
+      213: -5520339077855302117
+    second: area_makan_sumber_9
+  - first:
+      213: -6162284320654980631
+    second: area_makan_sumber_10
+  - first:
+      213: 4299059233658190895
+    second: area_makan_sumber_11
+  - first:
+      213: 5213235265747898154
+    second: area_makan_sumber_12
+  - first:
+      213: 8750881502928970360
+    second: area_makan_sumber_13
+  - first:
+      213: -843563389405413075
+    second: area_makan_sumber_14
+  - first:
+      213: -443834163163678578
+    second: area_makan_sumber_15
+  - first:
+      213: 2344030286504606783
+    second: area_makan_sumber_16
+  - first:
+      213: -4841165313259512158
+    second: area_makan_sumber_17
+  - first:
+      213: 4293810764123107498
+    second: area_makan_sumber_18
+  - first:
+      213: -6029518988879710209
+    second: area_makan_sumber_19
+  - first:
+      213: -4648509523492787741
+    second: area_makan_sumber_20
+  - first:
+      213: -5207679543137928702
+    second: area_makan_sumber_21
+  - first:
+      213: 2717958636012989547
+    second: area_makan_sumber_22
+  - first:
+      213: -6265361316290026115
+    second: area_makan_sumber_23
+  - first:
+      213: 4276384999117892708
+    second: area_makan_sumber_24
+  - first:
+      213: -7244534681090512292
+    second: area_makan_sumber_25
+  - first:
+      213: -1258213890569411451
+    second: area_makan_sumber_26
+  - first:
+      213: -957231848259318011
+    second: area_makan_sumber_27
+  - first:
+      213: -5376080161588077859
+    second: area_makan_sumber_28
+  - first:
+      213: -8225003357993096688
+    second: area_makan_sumber_29
+  - first:
+      213: 865613736415023954
+    second: area_makan_sumber_30
+  - first:
+      213: 5941114422766707932
+    second: area_makan_sumber_31
+  - first:
+      213: 151850038644958068
+    second: area_makan_sumber_32
+  - first:
+      213: 2263936465458021917
+    second: area_makan_sumber_33
+  - first:
+      213: 633586924288331782
+    second: area_makan_sumber_34
+  - first:
+      213: 932882405885874506
+    second: area_makan_sumber_35
+  - first:
+      213: 2718056476258178336
+    second: area_makan_sumber_36
+  - first:
+      213: 3502091139803465343
+    second: area_makan_sumber_37
+  - first:
+      213: 4504565006668072525
+    second: area_makan_sumber_38
+  - first:
+      213: -1099375809514717042
+    second: area_makan_sumber_39
+  - first:
+      213: -707036360383781476
+    second: area_makan_sumber_40
+  - first:
+      213: -1773195706311828603
+    second: area_makan_sumber_41
+  - first:
+      213: 328768841144310759
+    second: area_makan_sumber_42
+  - first:
+      213: 3114472584733995863
+    second: area_makan_sumber_43
+  - first:
+      213: 7082822384059188260
+    second: area_makan_sumber_44
+  - first:
+      213: -427460724202113376
+    second: area_makan_sumber_45
+  - first:
+      213: 8243011769709920863
+    second: area_makan_sumber_46
+  - first:
+      213: -6157602241975877377
+    second: area_makan_sumber_47
+  - first:
+      213: -2966895896769537521
+    second: area_makan_sumber_48
+  - first:
+      213: -311393801230588191
+    second: area_makan_sumber_49
+  - first:
+      213: 5020745798141560591
+    second: area_makan_sumber_50
+  - first:
+      213: -1748939145256158815
+    second: area_makan_sumber_51
+  - first:
+      213: 315934936006825398
+    second: area_makan_sumber_52
+  - first:
+      213: -1640600943752460614
+    second: area_makan_sumber_53
+  - first:
+      213: 7248721496998389273
+    second: area_makan_sumber_54
+  - first:
+      213: 3399240733855523394
+    second: area_makan_sumber_55
+  - first:
+      213: -3888732013914702445
+    second: area_makan_sumber_56
+  - first:
+      213: -724523798981264175
+    second: area_makan_sumber_57
+  - first:
+      213: -4807285806323908114
+    second: area_makan_sumber_58
+  - first:
+      213: -5938652130779320445
+    second: area_makan_sumber_59
+  - first:
+      213: -5056433615806906582
+    second: area_makan_sumber_60
+  - first:
+      213: -4053361314557127855
+    second: area_makan_sumber_61
+  externalObjects: {}
+  serializedVersion: 13
+  mipmaps:
+    mipMapMode: 0
+    enableMipMap: 0
+    sRGBTexture: 1
+    linearTexture: 0
+    fadeOut: 0
+    borderMipMap: 0
+    mipMapsPreserveCoverage: 0
+    alphaTestReferenceValue: 0.5
+    mipMapFadeDistanceStart: 1
+    mipMapFadeDistanceEnd: 3
+  bumpmap:
+    convertToNormalMap: 0
+    externalNormalMap: 0
+    heightScale: 0.25
+    normalMapFilter: 0
+    flipGreenChannel: 0
+  isReadable: 0
+  streamingMipmaps: 0
+  streamingMipmapsPriority: 0
+  vTOnly: 0
+  ignoreMipmapLimit: 0
+  grayScaleToAlpha: 0
+  generateCubemap: 6
+  cubemapConvolution: 0
+  seamlessCubemap: 0
+  textureFormat: 1
+  maxTextureSize: 2048
+  textureSettings:
+    serializedVersion: 2
+    filterMode: 1
+    aniso: 1
+    mipBias: 0
+    wrapU: 1
+    wrapV: 1
+    wrapW: 1
+  nPOTScale: 0
+  lightmap: 0
+  compressionQuality: 50
+  spriteMode: 1
+  spriteExtrude: 1
+  spriteMeshType: 1
+  alignment: 0
+  spritePivot: {x: 0.5, y: 0.5}
+  spritePixelsToUnits: 100
+  spriteBorder: {x: 0, y: 0, z: 0, w: 0}
+  spriteGenerateFallbackPhysicsShape: 1
+  alphaUsage: 1
+  alphaIsTransparency: 1
+  spriteTessellationMethod: 0
+  spriteTessellationDetail: -1
+  spriteGeometrySubdivision: -1
+  textureType: 8
+  textureShape: 1
+  singleChannelComponent: 0
+  flipbookRows: 1
+  flipbookColumns: 1
+  maxTextureSizeSet: 0
+  compressionQualitySet: 0
+  textureFormatSet: 0
+  ignorePngGamma: 0
+  applyGammaDecoding: 0
+  swizzle: 50462976
+  cookieLightType: 0
+  platformSettings:
+  - serializedVersion: 4
+    buildTarget: DefaultTexturePlatform
+    maxTextureSize: 1024
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: Standalone
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  - serializedVersion: 4
+    buildTarget: WebGL
+    maxTextureSize: 2048
+    resizeAlgorithm: 0
+    textureFormat: -1
+    textureCompression: 1
+    compressionQuality: 50
+    crunchedCompression: 0
+    allowsAlphaSplitting: 0
+    overridden: 0
+    ignorePlatformSupport: 0
+    androidETC2FallbackOverride: 0
+    forceMaximumCompressionQuality_BC6H_BC7: 0
+  spriteSheet:
+    serializedVersion: 2
+    sprites:
+    - serializedVersion: 2
+      name: area_makan_sumber_0
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 709
+        width: 53
+        height: 81
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b9cf4359a831518a0800000000000000
+      internalID: -6335135814897042277
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_1
+      rect:
+        serializedVersion: 2
+        x: 256
+        y: 788
+        width: 12
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 29c3c1ce6691f9530800000000000000
+      internalID: 3863834935145806994
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_2
+      rect:
+        serializedVersion: 2
+        x: 271
+        y: 779
+        width: 53
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 97e36dae49faf5ef0800000000000000
+      internalID: -117182011158413703
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_3
+      rect:
+        serializedVersion: 2
+        x: 659
+        y: 782
+        width: 25
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ce019397831c58d90800000000000000
+      internalID: -7096053189556236052
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_4
+      rect:
+        serializedVersion: 2
+        x: 682
+        y: 782
+        width: 18
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 37b0e3c54808e2910800000000000000
+      internalID: 1814529005848497011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_5
+      rect:
+        serializedVersion: 2
+        x: 1277
+        y: 788
+        width: 13
+        height: 5
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ccd7767db4163e5f0800000000000000
+      internalID: -728631736339563060
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_6
+      rect:
+        serializedVersion: 2
+        x: 1278
+        y: 743
+        width: 23
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3a4c1ea3e050ec850800000000000000
+      internalID: 6399057679215608995
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_7
+      rect:
+        serializedVersion: 2
+        x: 1300
+        y: 776
+        width: 33
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e6f8c5e683a107610800000000000000
+      internalID: 1616821095898058606
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_8
+      rect:
+        serializedVersion: 2
+        x: 1765
+        y: 747
+        width: 28
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 934851f998ac2aa20800000000000000
+      internalID: 3072240588248417337
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_9
+      rect:
+        serializedVersion: 2
+        x: 1797
+        y: 771
+        width: 74
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b1e2ab05bd0d363b0800000000000000
+      internalID: -5520339077855302117
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_10
+      rect:
+        serializedVersion: 2
+        x: 0
+        y: 0
+        width: 1007
+        height: 785
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 9e9866e3f0b2b7aa0800000000000000
+      internalID: -6162284320654980631
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_11
+      rect:
+        serializedVersion: 2
+        x: 214
+        y: 777
+        width: 19
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f2c3f8a789359ab30800000000000000
+      internalID: 4299059233658190895
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_12
+      rect:
+        serializedVersion: 2
+        x: 756
+        y: 776
+        width: 100
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f41717ad1295840800000000000000
+      internalID: 5213235265747898154
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_13
+      rect:
+        serializedVersion: 2
+        x: 1006
+        y: 0
+        width: 977
+        height: 785
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 8722e9ddc50617970800000000000000
+      internalID: 8750881502928970360
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_14
+      rect:
+        serializedVersion: 2
+        x: 1167
+        y: 752
+        width: 70
+        height: 33
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d2147f4119f0b44f0800000000000000
+      internalID: -843563389405413075
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_15
+      rect:
+        serializedVersion: 2
+        x: 1691
+        y: 739
+        width: 35
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e88327d1e2f27d9f0800000000000000
+      internalID: -443834163163678578
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_16
+      rect:
+        serializedVersion: 2
+        x: 653
+        y: 752
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f3c3dd9502ba78020800000000000000
+      internalID: 2344030286504606783
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_17
+      rect:
+        serializedVersion: 2
+        x: 1137
+        y: 746
+        width: 7
+        height: 11
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2ae59341cc9b0dcb0800000000000000
+      internalID: -4841165313259512158
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_18
+      rect:
+        serializedVersion: 2
+        x: 1143
+        y: 741
+        width: 20
+        height: 16
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: aa07e40f32ea69b30800000000000000
+      internalID: 4293810764123107498
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_19
+      rect:
+        serializedVersion: 2
+        x: 1241
+        y: 747
+        width: 15
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff73a55ec68d25ca0800000000000000
+      internalID: -6029518988879710209
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_20
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 743
+        width: 24
+        height: 20
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 3e9213d973d2d7fb0800000000000000
+      internalID: -4648509523492787741
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_21
+      rect:
+        serializedVersion: 2
+        x: 1304
+        y: 755
+        width: 7
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 20af1370c0b9ab7b0800000000000000
+      internalID: -5207679543137928702
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_22
+      rect:
+        serializedVersion: 2
+        x: 1733
+        y: 747
+        width: 7
+        height: 8
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: b6c62c5aaf028b520800000000000000
+      internalID: 2717958636012989547
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_23
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 727
+        width: 18
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d752f010417fc09a0800000000000000
+      internalID: -6265361316290026115
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_24
+      rect:
+        serializedVersion: 2
+        x: 1971
+        y: 739
+        width: 12
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 46c2b3bdf75c85b30800000000000000
+      internalID: 4276384999117892708
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_25
+      rect:
+        serializedVersion: 2
+        x: 52
+        y: 716
+        width: 36
+        height: 31
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c5a2a9a371e367b90800000000000000
+      internalID: -7244534681090512292
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_26
+      rect:
+        serializedVersion: 2
+        x: 56
+        y: 743
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 584e521022de98ee0800000000000000
+      internalID: -1258213890569411451
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_27
+      rect:
+        serializedVersion: 2
+        x: 451
+        y: 743
+        width: 6
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 50f00d4a4ba37b2f0800000000000000
+      internalID: -957231848259318011
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_28
+      rect:
+        serializedVersion: 2
+        x: 828
+        y: 740
+        width: 9
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: dda9484a3935465b0800000000000000
+      internalID: -5376080161588077859
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_29
+      rect:
+        serializedVersion: 2
+        x: 1411
+        y: 735
+        width: 13
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 01a2d6a160beadd80800000000000000
+      internalID: -8225003357993096688
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_30
+      rect:
+        serializedVersion: 2
+        x: 981
+        y: 630
+        width: 26
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 25357b76b17430c00800000000000000
+      internalID: 865613736415023954
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_31
+      rect:
+        serializedVersion: 2
+        x: 1010
+        y: 571
+        width: 37
+        height: 38
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: cd4a5f21714137250800000000000000
+      internalID: 5941114422766707932
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_32
+      rect:
+        serializedVersion: 2
+        x: 1004
+        y: 46
+        width: 11
+        height: 22
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 473ef8c3eca7b1200800000000000000
+      internalID: 151850038644958068
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_33
+      rect:
+        serializedVersion: 2
+        x: 1048
+        y: 39
+        width: 7
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d16cda1783e1b6f10800000000000000
+      internalID: 2263936465458021917
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_34
+      rect:
+        serializedVersion: 2
+        x: 1253
+        y: 33
+        width: 14
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 600d98463f3fac800800000000000000
+      internalID: 633586924288331782
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_35
+      rect:
+        serializedVersion: 2
+        x: 1322
+        y: 35
+        width: 15
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a411a040b9342fc00800000000000000
+      internalID: 932882405885874506
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_36
+      rect:
+        serializedVersion: 2
+        x: 1344
+        y: 37
+        width: 9
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 02591dad6f978b520800000000000000
+      internalID: 2718056476258178336
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_37
+      rect:
+        serializedVersion: 2
+        x: 1362
+        y: 27
+        width: 64
+        height: 56
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f764707365de99030800000000000000
+      internalID: 3502091139803465343
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_38
+      rect:
+        serializedVersion: 2
+        x: 1490
+        y: 9
+        width: 51
+        height: 48
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: d460b12e10e638e30800000000000000
+      internalID: 4504565006668072525
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_39
+      rect:
+        serializedVersion: 2
+        x: 1564
+        y: 35
+        width: 7
+        height: 14
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: e80c737a68b3eb0f0800000000000000
+      internalID: -1099375809514717042
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_40
+      rect:
+        serializedVersion: 2
+        x: 1570
+        y: 25
+        width: 15
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: c952a002d2a1036f0800000000000000
+      internalID: -707036360383781476
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_41
+      rect:
+        serializedVersion: 2
+        x: 1657
+        y: 21
+        width: 21
+        height: 32
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 58b190066e75467e0800000000000000
+      internalID: -1773195706311828603
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_42
+      rect:
+        serializedVersion: 2
+        x: 1705
+        y: 0
+        width: 99
+        height: 47
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 7eb9f95e485009400800000000000000
+      internalID: 328768841144310759
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_43
+      rect:
+        serializedVersion: 2
+        x: 1747
+        y: 21
+        width: 42
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 75333cb8054d83b20800000000000000
+      internalID: 3114472584733995863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_44
+      rect:
+        serializedVersion: 2
+        x: 1804
+        y: 27
+        width: 25
+        height: 26
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 42488019e6d3b4260800000000000000
+      internalID: 7082822384059188260
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_45
+      rect:
+        serializedVersion: 2
+        x: 1888
+        y: 33
+        width: 7
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 0a670827cba511af0800000000000000
+      internalID: -427460724202113376
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_46
+      rect:
+        serializedVersion: 2
+        x: 1902
+        y: 17
+        width: 32
+        height: 36
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f528cecf78f056270800000000000000
+      internalID: 8243011769709920863
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_47
+      rect:
+        serializedVersion: 2
+        x: 995
+        y: 17
+        width: 26
+        height: 17
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ff001e2a26dcb8aa0800000000000000
+      internalID: -6157602241975877377
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_48
+      rect:
+        serializedVersion: 2
+        x: 1040
+        y: 31
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0adc73b6e773d6d0800000000000000
+      internalID: -2966895896769537521
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_49
+      rect:
+        serializedVersion: 2
+        x: 1134
+        y: 22
+        width: 12
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1e66464dcf4bdabf0800000000000000
+      internalID: -311393801230588191
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_50
+      rect:
+        serializedVersion: 2
+        x: 1272
+        y: 25
+        width: 15
+        height: 15
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: f0743cdc3b54da540800000000000000
+      internalID: 5020745798141560591
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_51
+      rect:
+        serializedVersion: 2
+        x: 1415
+        y: 15
+        width: 21
+        height: 29
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1a93b391d158ab7e0800000000000000
+      internalID: -1748939145256158815
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_52
+      rect:
+        serializedVersion: 2
+        x: 1423
+        y: 0
+        width: 55
+        height: 44
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 6b592d0862d626400800000000000000
+      internalID: 315934936006825398
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_53
+      rect:
+        serializedVersion: 2
+        x: 1540
+        y: 21
+        width: 11
+        height: 21
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ab6c679422a6b39e0800000000000000
+      internalID: -1640600943752460614
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_54
+      rect:
+        serializedVersion: 2
+        x: 1590
+        y: 25
+        width: 13
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 916a350dbc1a89460800000000000000
+      internalID: 7248721496998389273
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_55
+      rect:
+        serializedVersion: 2
+        x: 1604
+        y: 25
+        width: 9
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 2422f7fff678c2f20800000000000000
+      internalID: 3399240733855523394
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_56
+      rect:
+        serializedVersion: 2
+        x: 1642
+        y: 31
+        width: 10
+        height: 12
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 39dbce336d2780ac0800000000000000
+      internalID: -3888732013914702445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_57
+      rect:
+        serializedVersion: 2
+        x: 1650
+        y: 33
+        width: 8
+        height: 10
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 1dcb76a8179f1f5f0800000000000000
+      internalID: -724523798981264175
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_58
+      rect:
+        serializedVersion: 2
+        x: 1703
+        y: 25
+        width: 7
+        height: 9
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: ee1494c7707194db0800000000000000
+      internalID: -4807285806323908114
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_59
+      rect:
+        serializedVersion: 2
+        x: 1517
+        y: 7
+        width: 24
+        height: 18
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 38f2844f95ba59da0800000000000000
+      internalID: -5938652130779320445
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_60
+      rect:
+        serializedVersion: 2
+        x: 1773
+        y: 15
+        width: 18
+        height: 13
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: a2f3c73aa60f3d9b0800000000000000
+      internalID: -5056433615806906582
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    - serializedVersion: 2
+      name: area_makan_sumber_61
+      rect:
+        serializedVersion: 2
+        x: 167
+        y: 0
+        width: 106
+        height: 6
+      alignment: 0
+      pivot: {x: 0, y: 0}
+      border: {x: 0, y: 0, z: 0, w: 0}
+      customData: 
+      outline: []
+      physicsShape: []
+      tessellationDetail: -1
+      bones: []
+      spriteID: 153138b2c519fb7c0800000000000000
+      internalID: -4053361314557127855
+      vertices: []
+      indices: 
+      edges: []
+      weights: []
+    outline: []
+    customData: 
+    physicsShape: []
+    bones: []
+    spriteID: 5e97eb03825dee720800000000000000
+    internalID: 0
+    vertices: []
+    indices: 
+    edges: []
+    weights: []
+    secondaryTextures: []
+    spriteCustomMetadata:
+      entries: []
+    nameFileIdTable:
+      area_makan_sumber_0: -6335135814897042277
+      area_makan_sumber_1: 3863834935145806994
+      area_makan_sumber_10: -6162284320654980631
+      area_makan_sumber_11: 4299059233658190895
+      area_makan_sumber_12: 5213235265747898154
+      area_makan_sumber_13: 8750881502928970360
+      area_makan_sumber_14: -843563389405413075
+      area_makan_sumber_15: -443834163163678578
+      area_makan_sumber_16: 2344030286504606783
+      area_makan_sumber_17: -4841165313259512158
+      area_makan_sumber_18: 4293810764123107498
+      area_makan_sumber_19: -6029518988879710209
+      area_makan_sumber_2: -117182011158413703
+      area_makan_sumber_20: -4648509523492787741
+      area_makan_sumber_21: -5207679543137928702
+      area_makan_sumber_22: 2717958636012989547
+      area_makan_sumber_23: -6265361316290026115
+      area_makan_sumber_24: 4276384999117892708
+      area_makan_sumber_25: -7244534681090512292
+      area_makan_sumber_26: -1258213890569411451
+      area_makan_sumber_27: -957231848259318011
+      area_makan_sumber_28: -5376080161588077859
+      area_makan_sumber_29: -8225003357993096688
+      area_makan_sumber_3: -7096053189556236052
+      area_makan_sumber_30: 865613736415023954
+      area_makan_sumber_31: 5941114422766707932
+      area_makan_sumber_32: 151850038644958068
+      area_makan_sumber_33: 2263936465458021917
+      area_makan_sumber_34: 633586924288331782
+      area_makan_sumber_35: 932882405885874506
+      area_makan_sumber_36: 2718056476258178336
+      area_makan_sumber_37: 3502091139803465343
+      area_makan_sumber_38: 4504565006668072525
+      area_makan_sumber_39: -1099375809514717042
+      area_makan_sumber_4: 1814529005848497011
+      area_makan_sumber_40: -707036360383781476
+      area_makan_sumber_41: -1773195706311828603
+      area_makan_sumber_42: 328768841144310759
+      area_makan_sumber_43: 3114472584733995863
+      area_makan_sumber_44: 7082822384059188260
+      area_makan_sumber_45: -427460724202113376
+      area_makan_sumber_46: 8243011769709920863
+      area_makan_sumber_47: -6157602241975877377
+      area_makan_sumber_48: -2966895896769537521
+      area_makan_sumber_49: -311393801230588191
+      area_makan_sumber_5: -728631736339563060
+      area_makan_sumber_50: 5020745798141560591
+      area_makan_sumber_51: -1748939145256158815
+      area_makan_sumber_52: 315934936006825398
+      area_makan_sumber_53: -1640600943752460614
+      area_makan_sumber_54: 7248721496998389273
+      area_makan_sumber_55: 3399240733855523394
+      area_makan_sumber_56: -3888732013914702445
+      area_makan_sumber_57: -724523798981264175
+      area_makan_sumber_58: -4807285806323908114
+      area_makan_sumber_59: -5938652130779320445
+      area_makan_sumber_6: 6399057679215608995
+      area_makan_sumber_60: -5056433615806906582
+      area_makan_sumber_61: -4053361314557127855
+      area_makan_sumber_7: 1616821095898058606
+      area_makan_sumber_8: 3072240588248417337
+      area_makan_sumber_9: -5520339077855302117
+  mipmapLimitGroupName: 
+  pSDRemoveMatte: 0
+  userData: 
+  assetBundleName: 
+  assetBundleVariant: 

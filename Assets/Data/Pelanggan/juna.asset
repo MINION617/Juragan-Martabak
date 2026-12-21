@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Panitia minta aku main musik di festival. Nanti aku bikin lagu tentang martabak.\n> Judulnya apa?\nRahasia. Pokoknya ada kata 'kerak'-nya."
   - dariHari: 10
     isi: "Lagunya sudah jadi! Habis ini aku tampil. Doakan, ya, Juragan.\n> Semangat, Juna! Nanti aku dengar dari sini."
+  - dariHari: 11
+    isi: "Lagu martabakku diputar di radio kampung, lho! Judulnya 'Kerak di Hati'.\n> Hahaha, judulnya bikin lapar."
+  - dariHari: 11
+    isi: "Kalau aku manggung lagi, boleh pasang spanduk kiosmu di panggung?\n> Boleh banget, asal lagunya tetap tentang martabak."
+  - dariHari: 11
+    isi: "Aku lagi bikin lagu kedua. Kali ini tentang Oma Lastri dan kursi depan.\n> Oma pasti senang dengarnya."
+  - dariHari: 11
+    isi: "Penonton manggungku sekarang suka teriak 'martabak!' di tengah lagu. Gara-gara kamu, nih.\n> Hahaha, promosi gratis!"
   suaraSapa:
   - {fileID: 8300000, guid: ea8d087229794226878ea72ac9c4d1da, type: 3}
   - {fileID: 8300000, guid: 656ea7882b4c44d8bb89c59e54f98964, type: 3}

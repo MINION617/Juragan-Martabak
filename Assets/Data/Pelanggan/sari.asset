@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Oma Lastri sudah cerita soal Dua Sekawan? Dulu aku masih kecil, tapi aku ingat antreannya panjang sekali.\n> Semoga kios ini bisa ramai kayak dulu lagi, Mbak."
   - dariHari: 9
     isi: "Kata orang, Pak Kumis tadi pagi bersihin wajannya sampai mengilap. Serius dia buat festival!\n> Aku juga nggak mau kalah serius!"
+  - dariHari: 11
+    isi: "Sejak kiosmu ramai, warungku ikut laris. Orang beli minuman sambil nunggu martabak.\n> Kita saling bantu, Mbak."
+  - dariHari: 11
+    isi: "Pak Kumis sekarang belanja di warungku juga. Katanya sekalian lewat kiosmu.\n> Hehe, alasan aja itu, Mbak."
+  - dariHari: 11
+    isi: "Ibu-ibu arisan sekarang pindah tempat kumpul ke depan kiosmu. Katanya biar dekat martabak.\n> Wah, nanti aku siapin kursi tambahan."
+  - dariHari: 11
+    isi: "Bang Udin sekarang punya motor baru. Katanya hasil jadi kurir kiosmu.\n> Syukurlah, dia memang rajin."
   suaraSapa:
   - {fileID: 8300000, guid: 0081621ed52d43d78126c7d481ac7923, type: 3}
   - {fileID: 8300000, guid: 21564a7bae194ca7a83f0cd8ce8ba196, type: 3}

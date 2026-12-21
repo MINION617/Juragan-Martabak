@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Martabak telur bebek? Wah, itu kayak item langka. Harus dapet!\n> Stoknya terbatas, jadi cepetan pesan."
   - dariHari: 8
     isi: "Aku daftar jadi juri festival. Tenang, aku jujur, kok. Tapi kalau martabaknya enak, ya, nilainya tinggi.\n> Adil banget. Aku suka."
+  - dariHari: 11
+    isi: "Aku masih ngejar semua kombinasi topping. Progresku sekarang delapan puluh persen!\n> Tinggal sedikit lagi, kolektor."
+  - dariHari: 11
+    isi: "Sejak jadi juri, aku jadi kritikus martabak. Tapi punyamu masih bintang lima.\n> Kritikus yang baik hati."
+  - dariHari: 11
+    isi: "Aku bikin peringkat topping di grup teman-temanku. Keju masih juara satu.\n> Selai matcha nggak masuk tiga besar?"
+  - dariHari: 11
+    isi: "Mode santai di kiosmu enak, ya. Datang, ngobrol, makan martabak. Nggak ada musuh.\n> Hehe, cuma ada jam sibuk sore."
   suaraSapa:
   - {fileID: 8300000, guid: 78939619848a4b418b646c54e5799845, type: 3}
   - {fileID: 8300000, guid: 27012de3e2a0437caf997c3e44e67268, type: 3}

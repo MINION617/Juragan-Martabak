@@ -1,10 +1,10 @@
 fileFormatVersion: 2
-guid: 861db5acbe4c43b5ba0ce70c43b6cbcd
+guid: 1f00bf38b7167564baf7ef7395f72056
 TextureImporter:
   internalIDToNameTable:
   - first:
-      213: 5374250051494309248
-    second: dekor_jam_dinding_0
+      213: 1166459749365660962
+    second: dekor_kaleng_mentega_0
   externalObjects: {}
   serializedVersion: 13
   mipmaps:
@@ -48,7 +48,7 @@ TextureImporter:
   compressionQuality: 50
   spriteMode: 1
   spriteExtrude: 1
-  spriteMeshType: 0
+  spriteMeshType: 1
   alignment: 0
   spritePivot: {x: 0.5, y: 0.5}
   spritePixelsToUnits: 100
@@ -74,7 +74,7 @@ TextureImporter:
   platformSettings:
   - serializedVersion: 4
     buildTarget: DefaultTexturePlatform
-    maxTextureSize: 2048
+    maxTextureSize: 1024
     resizeAlgorithm: 0
     textureFormat: -1
     textureCompression: 1
@@ -115,13 +115,13 @@ TextureImporter:
     serializedVersion: 2
     sprites:
     - serializedVersion: 2
-      name: dekor_jam_dinding_0
+      name: dekor_kaleng_mentega_0
       rect:
         serializedVersion: 2
-        x: 22
-        y: 248
-        width: 980
-        height: 527
+        x: 175
+        y: 74
+        width: 727
+        height: 855
       alignment: 0
       pivot: {x: 0, y: 0}
       border: {x: 0, y: 0, z: 0, w: 0}
@@ -130,8 +130,8 @@ TextureImporter:
       physicsShape: []
       tessellationDetail: -1
       bones: []
-      spriteID: cce47adc88684ba00800000000000000
-      internalID: 5374250051494309248
+      spriteID: 22d3bbd36f8103010800000000000000
+      internalID: 1166459749365660962
       vertices: []
       indices: 
       edges: []
@@ -150,7 +150,7 @@ TextureImporter:
     spriteCustomMetadata:
       entries: []
     nameFileIdTable:
-      dekor_jam_dinding_0: 5374250051494309248
+      dekor_kaleng_mentega_0: 1166459749365660962
   mipmapLimitGroupName: 
   pSDRemoveMatte: 0
   userData: 

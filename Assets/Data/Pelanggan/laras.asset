@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Undangan festival sudah kamu terima, kan? Jangan lupa datang lebih pagi.\n> Sudah, Laras. Terima kasih!"
   - dariHari: 10
     isi: "Juri sudah mulai berkeliling. Tetap tenang, layani seperti biasa.\n> Oke. Tarik napas... siap!"
+  - dariHari: 11
+    isi: "Catatanku diperbarui: kios nomor tiga puluh tujuh sekarang peringkat satu. Selamat.\n> Akhirnya nilai rasanya keluar juga, Laras!"
+  - dariHari: 11
+    isi: "Aku sedang menyusun buku panduan kuliner kampung. Kiosmu ada di halaman pertama.\n> Wah, nanti aku beli bukunya."
+  - dariHari: 11
+    isi: "Catatan terbaru: kerak martabak hari ini renyahnya konsisten. Nilai sempurna.\n> Akhirnya! Aku simpan kata-katamu, Laras."
+  - dariHari: 11
+    isi: "Kios-kios baru di kampung sekarang belajar dari kiosmu. Kamu jadi patokan.\n> Wah, tanggung jawabku makin besar."
   suaraSapa:
   - {fileID: 8300000, guid: 4f282d94d0404b02bbcf720a44b31391, type: 3}
   - {fileID: 8300000, guid: e61c5903d53f454e994a217ced28018a, type: 3}

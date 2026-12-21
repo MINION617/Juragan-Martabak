@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Si Kumis tadi menyapa Oma di pasar. Katanya kiosmu 'lumayan'. Itu pujian besar dari dia, Nak.\n> Hehe, aku anggap pujian, deh."
   - dariHari: 9
     isi: "Besok festival. Oma sudah pesan kursi paling depan.\n> Kursi Oma aku jagain, deh."
+  - dariHari: 11
+    isi: "Oma lihat Abahmu dan si Kumis main catur di pos ronda. Seperti dulu lagi, Nak.\n> Senang lihatnya ya, Oma."
+  - dariHari: 11
+    isi: "Lampu kios ini sekarang nyala tiap sore. Oma jadi rajin jalan-jalan.\n> Kursi Oma selalu ada di sini."
+  - dariHari: 11
+    isi: "Abahmu sekarang sering duduk di sini sore-sore, ya? Oma lihat dia senyum terus.\n> Iya, Oma. Abah senang kiosnya ramai lagi."
+  - dariHari: 11
+    isi: "Kerak martabakmu sekarang sama renyahnya dengan buatan Abahmu dulu. Oma tidak bohong.\n> Itu pujian terbaik buatku, Oma."
   suaraSapa:
   - {fileID: 8300000, guid: 0c53a7fc1baa4a5fad119741a97537c2, type: 3}
   - {fileID: 8300000, guid: 97fd7abc44fe4bce98182b82b8160f23, type: 3}

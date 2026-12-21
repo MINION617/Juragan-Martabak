@@ -16,7 +16,7 @@ public static class DataPemain
 #pragma warning disable 0649   // diisi JsonUtility dari simpanan lama
     [Serializable] struct DipakaiEntri { public string slot, id; }
 #pragma warning restore 0649
-    [Serializable] struct PosisiDekorEntri { public string id; public float x, y; }
+    [Serializable] struct PosisiDekorEntri { public string id; public float x, y, s; }   // s = kali ukuran (0 di simpanan lama = 1)
     [Serializable] struct TrenEntri { public string id; public int sampai; }
 
     [Serializable]
@@ -151,11 +151,18 @@ public static class DataPemain
         return i >= 0;
     }
 
-    // null = kembali ke posisi bawaan. Simpan() dipanggil pemanggil sekali setelah semua dekorasi diatur.
-    public static void AturPosisiDekor(string id, Vector2? posisi)
+    // Kali ukuran dekorasi yang diatur pemain (1 = ukuran bawaan).
+    public static float AmbilSkalaDekor(string id)
+    {
+        int i = D.posisiDekor.FindIndex(e => e.id == id);
+        return i < 0 || D.posisiDekor[i].s <= 0f ? 1f : D.posisiDekor[i].s;
+    }
+
+    // null = kembali ke posisi & ukuran bawaan. Simpan() dipanggil pemanggil sekali setelah semua dekorasi diatur.
+    public static void AturPosisiDekor(string id, Vector2? posisi, float skala = 1f)
     {
         D.posisiDekor.RemoveAll(e => e.id == id);
-        if (posisi.HasValue) D.posisiDekor.Add(new PosisiDekorEntri { id = id, x = posisi.Value.x, y = posisi.Value.y });
+        if (posisi.HasValue) D.posisiDekor.Add(new PosisiDekorEntri { id = id, x = posisi.Value.x, y = posisi.Value.y, s = skala });
     }
 
     public static void SelesaiAturDekor()
@@ -339,6 +346,33 @@ public static class DataPemain
         D.hariTerbuka = Mathf.Max(D.hariTerbuka, HariCerita);
         D.rushTerbuka = HariCerita;
         while (D.bintangRush.Count < HariCerita) D.bintangRush.Add(0);   // semua Rush dianggap selesai -> barang Toko terbuka
+        Simpan();
+    }
+
+    // Menu editor: anggap cerita sudah tamat. Semua hari Cerita & Rush terbuka (dianggap selesai, bintang tidak diubah),
+    // Mode Bebas terbuka, syarat barang tiap hari dimiliki, semua cerita & komik bisa ditonton di HP-ku.
+    public static void DevBukaSemua()
+    {
+        D.hariTerbuka = Mathf.Max(D.hariTerbuka, HariCerita + 1);
+        while (D.bintangHari.Count < HariCerita) D.bintangHari.Add(0);
+        D.rushTerbuka = HariCerita;
+        while (D.bintangRush.Count < HariCerita) D.bintangRush.Add(0);
+        for (int h = 1; h <= HariCerita; h++)
+        {
+            var s = DataSyaratHari.Untuk(h);
+            if (s != null) foreach (var b in s.barang) if (b != null && !b.Dimiliki) D.itemDimiliki.Add(b.id);
+        }
+        hariIni = 0;
+        Simpan();
+        foreach (var c in DataCerita.Semua) BukaCerita(c.id);
+        foreach (var k in Resources.LoadAll<DataKomik>("Komik")) if (!string.IsNullOrEmpty(k.id)) BukaCerita(k.id);
+    }
+
+    // Menu editor: Buka Semua + semua barang Toko dimiliki (dekor belum dipasang; pasang lewat Atur Dekorasi).
+    public static void DevBukaBeliSemua()
+    {
+        DevBukaSemua();
+        foreach (var it in DataItemToko.Semua) if (!it.Dimiliki) D.itemDimiliki.Add(it.id);
         Simpan();
     }
 

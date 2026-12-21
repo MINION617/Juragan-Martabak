@@ -26,6 +26,8 @@ public class KotakPembungkusController : MonoBehaviour
     [Header("Sprite Kotak Terbuka & Animasi Tutup")]
     [SerializeField] private Sprite spriteKotakTerbuka;
     [SerializeField] private Sprite[] framesTutupKotak;
+    [Tooltip("Seberapa jauh tutup menutupi kotak dari atas (0..1 tinggi kotak) di tiap frame; di antara frame dihaluskan.")]
+    [SerializeField] private float[] tertutupiPerFrame = { 0f, 0f, 0f, 0f, 0.44f, 0.62f, 0.76f, 1f };
 
     [Header("Penyesuaian Martabak di Dalam Kotak")]
     [SerializeField] private Vector2 offsetAlasDalamKotak = new Vector2(0f, -64f);
@@ -33,7 +35,7 @@ public class KotakPembungkusController : MonoBehaviour
     [Tooltip("Lebar martabak TERLIPAT di dalam kotak. Lipatan hanya setengah lingkaran, jadi diskalakan menurut bentuk lipatnya supaya tidak tampak kecil.")]
     [SerializeField] private float lebarLipatanDalamKotak = 250f;
     [SerializeField, Min(0.1f)] private float durasiMasukKotak = 0.28f;
-    [SerializeField, Min(4f)] private float fpsTutupKotak = 14f;
+    [SerializeField, Min(4f)] private float fpsTutupKotak = 12f;
     [SerializeField, Min(0.2f)] private float jedaTampilKotakTertutup = 0.35f;
 
     [Header("Event Penyelesaian Pesanan")]
@@ -48,6 +50,9 @@ public class KotakPembungkusController : MonoBehaviour
     private bool sedangMengemas;
 
     public bool SiapMenerimaMartabak => !sedangMengemas;
+
+    float Tertutupi(int i) => tertutupiPerFrame == null || tertutupiPerFrame.Length == 0 ? 0f
+        : tertutupiPerFrame[Mathf.Clamp(i, 0, tertutupiPerFrame.Length - 1)];
 
     private void Awake()
     {
@@ -155,20 +160,26 @@ public class KotakPembungkusController : MonoBehaviour
         // 2. Jalankan animasi penutupan kotak (menggunakan frame kotak_sheet_transparan 0..7 jika tersedia)
         if (framesTutupKotak != null && framesTutupKotak.Length > 0)
         {
-            gambarKotak.preserveAspect = true;
-            float durasiPerFrame = 1f / Mathf.Max(1f, fpsTutupKotak);
-            for (int i = 0; i < framesTutupKotak.Length; i++)
+            // tutup turun menutupi martabak lewat RectMask2D (hanya selama menutup, supaya martabak yang masuk tidak terpotong)
+            var mask = GetComponent<RectMask2D>();
+            if (mask == null) mask = gameObject.AddComponent<RectMask2D>();
+            mask.enabled = true;
+            float tinggi = rectTransform.rect.height;
+            int n = framesTutupKotak.Length;
+            float durasi = n / Mathf.Max(1f, fpsTutupKotak);
+            for (t = 0f; t < durasi; t += Time.deltaTime)
             {
-                if (framesTutupKotak[i] != null)
-                {
-                    gambarKotak.sprite = framesTutupKotak[i];
-                }
-                if (i >= framesTutupKotak.Length / 2 && martabak != null && martabak.gameObject.activeSelf)
-                {
-                    martabak.gameObject.SetActive(false);
-                }
-                yield return new WaitForSeconds(durasiPerFrame);
+                float f = t / durasi * n;
+                int i = Mathf.Min((int)f, n - 1);
+                if (framesTutupKotak[i] != null) gambarKotak.sprite = framesTutupKotak[i];
+                float tutup = Mathf.Lerp(Tertutupi(i), Tertutupi(i + 1), f - i);
+                mask.padding = new Vector4(0f, 0f, 0f, tutup * tinggi);   // (kiri, bawah, kanan, atas)
+                yield return null;
             }
+            if (framesTutupKotak[n - 1] != null) gambarKotak.sprite = framesTutupKotak[n - 1];
+            if (martabak != null) martabak.gameObject.SetActive(false);
+            mask.padding = Vector4.zero;
+            mask.enabled = false;
         }
         else if (martabak != null)
         {

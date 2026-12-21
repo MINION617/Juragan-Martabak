@@ -112,7 +112,7 @@ public class TransisiDekorasi : MonoBehaviour
         for (float t = 0f; t < total; t += Time.unscaledDeltaTime)
         {
             for (int i = 0; i < elemen.Length; i++)
-                AturElemen(i, 1f - (t - jedaElemen * (elemen.Length - 1 - i)) / lamaElemen);
+                AturElemen(i, 1f - (t - jedaElemen * (elemen.Length - 1 - i)) / lamaElemen, true);
             AturKamera(1f - Mathf.Clamp01((t - lamaUi * 0.6f) / lamaPulang));
             tirai.color = WarnaTirai((t - (total - lamaTirai)) / lamaTirai);
             yield return null;
@@ -146,13 +146,14 @@ public class TransisiDekorasi : MonoBehaviour
     }
 
     // k 0 = di luar layar (transparan), 1 = di tempatnya. Arah luncur = tepi layar terdekat dari posisi elemen.
-    void AturElemen(int i, float k)
+    // pergi = saat keluar: meluncur keluar makin cepat tanpa membal (membal terbalik terlihat tersentak masuk dulu).
+    void AturElemen(int i, float k, bool pergi = false)
     {
         k = Mathf.Clamp01(k);
         Vector2 p = posElemen[i];
         Vector2 arah = Mathf.Abs(p.x) / 960f > Mathf.Abs(p.y) / 540f
             ? new Vector2(Mathf.Sign(p.x), 0f) : new Vector2(0f, Mathf.Sign(p.y == 0f ? 1f : p.y));
-        float e = KeluarMembal(k);
+        float e = pergi ? 1f - (1f - k) * (1f - k) : KeluarMembal(k);
         elemen[i].anchoredPosition = p + arah * jarakLuncur * (1f - e);
         cgElemen[i].alpha = Mathf.Clamp01(k * 2f);
     }

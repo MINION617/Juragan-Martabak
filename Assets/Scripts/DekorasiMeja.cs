@@ -12,12 +12,18 @@ public class DekorasiMeja : MonoBehaviour
     [SerializeField] bool posisiTetap;
 
     Vector2[] posisiAwal;
+    Vector3[] skalaAwal;
 
     void Awake()
     {
         if (acuan == null) acuan = transform.parent as RectTransform;
         posisiAwal = new Vector2[objek.Length];
-        for (int i = 0; i < objek.Length; i++) posisiAwal[i] = ((RectTransform)objek[i].transform).anchoredPosition;
+        skalaAwal = new Vector3[objek.Length];
+        for (int i = 0; i < objek.Length; i++)
+        {
+            posisiAwal[i] = ((RectTransform)objek[i].transform).anchoredPosition;
+            skalaAwal[i] = objek[i].transform.localScale;
+        }
     }
 
     void OnEnable() { DataPemain.DipakaiBerubah += Perbarui; Perbarui(); }
@@ -30,9 +36,15 @@ public class DekorasiMeja : MonoBehaviour
             objek[i].SetActive(item[i].Dipakai);
             var rt = (RectTransform)objek[i].transform;
             if (!posisiTetap && acuan != null && DataPemain.AmbilPosisiDekor(item[i].id, out var p))
+            {
                 rt.position = acuan.TransformPoint(p);   // titik tengah (pivot) dekorasi di koordinat Background
+                rt.localScale = skalaAwal[i] * DataPemain.AmbilSkalaDekor(item[i].id);
+            }
             else
+            {
                 rt.anchoredPosition = posisiAwal[i];
+                rt.localScale = skalaAwal[i];
+            }
         }
     }
 }

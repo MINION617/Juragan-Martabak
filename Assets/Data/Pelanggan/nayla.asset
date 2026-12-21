@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Teman sekelasku semua sudah lihat video Kak Dinda. Sekarang aku yang paling sering ke sini!\n> Pelanggan setia nomor satu!"
   - dariHari: 10
     isi: "Hari ini festival! Aku bawa bendera kecil buat dukung kios ini. Semangat, Juragan!\n> Makasih, Nayla. Jadi makin semangat!"
+  - dariHari: 11
+    isi: "Aku cerita ke guruku soal festival. Katanya tahun depan kelasku mau study tour ke sini!\n> Wah, aku harus siapin martabak yang banyak."
+  - dariHari: 11
+    isi: "Mama sekarang malah ikut suka martabak manis. Katanya yang selai stroberi paling enak.\n> Berarti kalian harus datang berdua."
+  - dariHari: 11
+    isi: "Aku dapat nilai seratus waktu menulis cerita tentang festival. Judulnya 'Juragan Martabak'!\n> Wah, nanti aku pajang di kios, ya."
+  - dariHari: 11
+    isi: "Kalau sudah besar, aku mau buka kios di samping kios ini. Jualan es teh buat temannya martabak.\n> Deal! Kita jadi Dua Sekawan versi baru."
   suaraSapa:
   - {fileID: 8300000, guid: 2a6cde3283374f6d8317e2e3e66e5ca1, type: 3}
   - {fileID: 8300000, guid: d46246c1e7044799a0891937b3bdeb36, type: 3}

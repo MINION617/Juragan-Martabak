@@ -10,16 +10,19 @@ MonoBehaviour:
   m_Enabled: 1
   m_EditorHideFlags: 0
   m_Script: {fileID: 11500000, guid: 8aad7974354435642aa10c5fbdbea0cf, type: 3}
-  m_Name: Dekorasi_JamDinding
+  m_Name: Dekor_RakPiring
   m_EditorClassIdentifier: Assembly-CSharp::DataItemToko
-  id: DekorJamDinding
-  nama: Jam Dinding
+  id: Dekor_RakPiring
+  nama: Rak Piring
   kategori: 3
-  sprite: {fileID: 21300000, guid: 861db5acbe4c43b5ba0ce70c43b6cbcd, type: 3}
+  sprite: {fileID: 21300000, guid: 4bfe22954d4b5cd4e887135e3334e7ef, type: 3}
   hargaDasar: 60000
   levelMaks: 1
-  hariSyarat: 3
+  hariSyarat: 4
   ceritaSyarat: {fileID: 0}
+  rushSyarat: 0
   dimilikiAwal: 0
   slot: 
   lokasi: 1
+  tema: 
+  isiPaket: []

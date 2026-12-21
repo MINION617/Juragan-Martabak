@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Videoku masih rame, lho. Ada yang datang dari kampung sebelah cuma buat nyoba martabakmu.\n> Wah, jangan lupa kasih tahu mereka jalannya, ya!"
   - dariHari: 8
     isi: "Festival nanti aku mau siaran langsung dari depan kiosmu. Siap-siap terkenal, Juragan!\n> Aduh, jadi gugup. Tapi oke, aku siap!"
+  - dariHari: 11
+    isi: "Video festival kemarin ditonton sejuta kali! Orang luar kampung masih banyak yang nanya kiosmu.\n> Semua berkat kamu, Dinda."
+  - dariHari: 11
+    isi: "Aku mau bikin video baru: sehari jadi juragan martabak. Boleh ya, nanti aku bantu bungkus.\n> Boleh, tapi jangan dimakan sebelum dibungkus."
+  - dariHari: 11
+    isi: "Pengikutku bilang mereka mau datang langsung ke kios ini minggu depan. Siap-siap ramai!\n> Aku siapin adonan ekstra, deh."
+  - dariHari: 11
+    isi: "Ternyata videoku yang paling banyak ditonton tetap yang pertama, waktu kiosmu baru buka.\n> Itu hari yang nggak bakal aku lupa."
   suaraSapa:
   - {fileID: 8300000, guid: 5982129d55ec42a6bc59e2c91796d006, type: 3}
   - {fileID: 8300000, guid: 1907ae8157884246af02707b8f60d907, type: 3}

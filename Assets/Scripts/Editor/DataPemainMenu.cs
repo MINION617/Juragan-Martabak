@@ -17,6 +17,12 @@ public static class DataPemainMenu
         LogData();
     }
 
+    [MenuItem("Juragan Martabak/Buka Semua (Cerita Tamat, Rush, Bebas)")]
+    static void BukaSemua() { DataPemain.DevBukaSemua(); LogData(); }
+
+    [MenuItem("Juragan Martabak/Buka & Beli Semua (semua barang Toko dimiliki)")]
+    static void BukaBeliSemua() { DataPemain.DevBukaBeliSemua(); LogData(); }
+
     [MenuItem("Juragan Martabak/Penuhi Progres Semua Tugas")]
     static void PenuhiSemuaTugas()
     {

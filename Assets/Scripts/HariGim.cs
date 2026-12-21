@@ -53,6 +53,14 @@ public class HariGim : MonoBehaviour
         KotakSiap.Daftar.Clear();
         if (teksHari != null) teksHari.text = GameModeManager.IsBebasMode ? "Bebas " + DataPemain.HariBebas
                                           : (GameModeManager.IsRushMode ? "Rush Hari " : "Hari ") + hari;
+        if (teksHari != null && !teksHari.enableAutoSizing)
+        {
+            // "Rush Hari 10" lebih panjang dari kotak jam: huruf mengecil sendiri, satu baris
+            teksHari.fontSizeMax = teksHari.fontSize;
+            teksHari.fontSizeMin = teksHari.fontSize * 0.6f;
+            teksHari.textWrappingMode = TextWrappingModes.NoWrap;
+            teksHari.enableAutoSizing = true;
+        }
     }
 
     IEnumerator Start()
@@ -119,7 +127,10 @@ public class HariGim : MonoBehaviour
             yield break;
         }
         var t = p.Tokoh;
-        var bisa = t.obrolan.Where(o => o.dariHari <= hari && !string.IsNullOrWhiteSpace(o.isi)).ToList();
+        // Mode Bebas (sesudah tamat): hanya obrolan sesudah festival (dariHari lewat hari cerita terakhir)
+        bool bebas = GameModeManager.IsBebasMode;
+        var bisa = t.obrolan.Where(o => (bebas ? o.dariHari > DataPemain.HariCerita : o.dariHari <= hari)
+                                        && !string.IsNullOrWhiteSpace(o.isi)).ToList();
         if (bisa.Count == 0) yield break;
         var baru = bisa.Where(o => !sudahNgobrol.Contains(o)).ToList();
         var pilih = baru.Count > 0 ? baru.OrderByDescending(o => o.dariHari).ThenBy(_ => Random.value).First()

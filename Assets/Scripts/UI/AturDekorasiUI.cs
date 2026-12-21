@@ -65,6 +65,7 @@ public class AturDekorasiUI : MonoBehaviour
             g.Dilepas = _ => DataSuara.Putar(Suara.AmbilBahan);
             e.objek.GetComponent<Image>().raycastTarget = true;   // supaya bisa diseret
             if (DataPemain.AmbilPosisiDekor(e.item.id, out var p)) e.objek.anchoredPosition = p;
+            g.AturSkala(DataPemain.AmbilSkalaDekor(e.item.id));
             if (e.item.Dipakai) terpasang.Add(e.item.id);
         }
         tombolSimpan.onClick.AddListener(Simpan);
@@ -151,7 +152,8 @@ public class AturDekorasiUI : MonoBehaviour
         int adaDiTab = 0;
         foreach (var (e, k) in kartu)
         {
-            bool diTab = (int)e.item.lokasi == tabAktif;
+            // latar dapur satu barang untuk kedua dapur: kartunya juga muncul di tab Dapur Manis
+            bool diTab = (int)e.item.lokasi == tabAktif || (e.item.Latar && e.item.lokasi == LokasiStasiun.DapurTelur && tabAktif == (int)LokasiStasiun.DapurManis);
             k.gameObject.SetActive(diTab);
             if (diTab) adaDiTab++;
             bool aktif = terpasang.Contains(e.item.id);
@@ -166,7 +168,7 @@ public class AturDekorasiUI : MonoBehaviour
         if (petunjuk != null)
             petunjuk.text = adaDiTab == 0
                 ? "Belum punya dekorasi untuk tempat ini. Beli dulu di Toko."
-                : "Ketuk kartu di bawah untuk pasang / lepas, seret dekorasi untuk memindahkan.";
+                : "Ketuk kartu untuk pasang / lepas. Seret dekorasi untuk memindahkan, putar roda mouse di atasnya untuk perbesar / perkecil.";
     }
 
     // Reset: semua dekorasi dilepas (kembali ke menu Dekorasi Milikku) dan posisinya kembali ke bawaan.
@@ -175,7 +177,12 @@ public class AturDekorasiUI : MonoBehaviour
     {
         DataSuara.Putar(Suara.Buang);
         terpasang.Clear();
-        for (int i = 0; i < dekor.Length; i++) dekor[i].objek.anchoredPosition = posisiAwal[i];
+        for (int i = 0; i < dekor.Length; i++)
+        {
+            dekor[i].objek.anchoredPosition = posisiAwal[i];
+            var g = dekor[i].objek.GetComponent<DekorGeser>();
+            if (g != null) g.AturSkala(1f);
+        }
         Perbarui();
     }
 
@@ -186,8 +193,10 @@ public class AturDekorasiUI : MonoBehaviour
         {
             var e = dekor[i];
             Vector2 p = e.objek.anchoredPosition;
-            bool bawaan = (p - posisiAwal[i]).sqrMagnitude < 1f;
-            DataPemain.AturPosisiDekor(e.item.id, bawaan ? (Vector2?)null : p);
+            var g = e.objek.GetComponent<DekorGeser>();
+            float s = g != null ? g.Skala : 1f;
+            bool bawaan = (p - posisiAwal[i]).sqrMagnitude < 1f && Mathf.Approximately(s, 1f);
+            DataPemain.AturPosisiDekor(e.item.id, bawaan ? (Vector2?)null : p, s);
             if (e.item.Dimiliki) DataPemain.PasangDekor(e.item, terpasang.Contains(e.item.id), false);
         }
         DataPemain.SelesaiAturDekor();

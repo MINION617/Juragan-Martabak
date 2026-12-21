@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Untuk festival, aku sarankan suhu wajan stabil. Jangan sampai ada tanda gosong.\n> Siap, Profesor Dimas."
   - dariHari: 9
     isi: "Aku tidak bisa memprediksi pemenangnya. Datanya terlalu seimbang. Seru!\n> Berarti tinggal usaha, ya."
+  - dariHari: 11
+    isi: "Aku sedang menulis makalah: pengaruh kios martabak terhadap keramaian kampung. Kiosmu jadi studi kasus.\n> Wah, jangan lupa cantumkan namaku, ya."
+  - dariHari: 11
+    isi: "Data terbaru: pelanggan paling ramai jam empat sampai delapan sore. Siapkan tenaga di jam itu.\n> Makasih, Profesor. Jadwal jam sibukku jadi jelas."
+  - dariHari: 11
+    isi: "Aku coba bikin martabak di kos. Hasilnya... secara ilmiah bisa disebut gagal.\n> Hahaha, makanya beli di sini aja, Dimas."
+  - dariHari: 11
+    isi: "Kesimpulan penelitianku: martabak paling enak dimakan hangat, dibagi bersama teman.\n> Itu kesimpulan paling benar yang pernah kudengar."
   suaraSapa:
   - {fileID: 8300000, guid: cbd1f47f3f3e43349a7435e7d1163521, type: 3}
   - {fileID: 8300000, guid: b92e608fad5f411da7b063d10c7c4e9f, type: 3}

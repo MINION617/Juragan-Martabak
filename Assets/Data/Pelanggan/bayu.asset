@@ -39,6 +39,14 @@ MonoBehaviour:
     isi: "Bapakku mau datang ke festival. Katanya mau lihat martabak yang pakai telur bebek kami.\n> Wah, aku harus bikin yang paling bagus!"
   - dariHari: 10
     isi: "Satu kampungku ikut ke festival. Semua pakai baju yang sama, kayak suporter bola!\n> Hahaha, makasih dukungannya!"
+  - dariHari: 11
+    isi: "Sejak festival, bebek Bapak jadi terkenal. Ada yang mau beli bebeknya, bukan telurnya!\n> Jangan dijual, Bayu. Nanti telurku dari mana?"
+  - dariHari: 11
+    isi: "Bapak titip salam. Katanya martabak telur bebek di festival itu bikin dia bangga.\n> Salam balik buat Bapak, ya."
+  - dariHari: 11
+    isi: "Bebek yang paling galak kuberi nama Juragan. Soalnya dia yang paling semangat tiap pagi.\n> Hahaha, aku anggap itu pujian, Bayu."
+  - dariHari: 11
+    isi: "Kalau stok telur bebekmu habis, kabari aku. Sekarang aku antar langsung, nggak lewat pasar lagi.\n> Wah, makin cepat dong kirimannya."
   suaraSapa:
   - {fileID: 8300000, guid: ffd2585a15c94d1c829b8894e9f344c9, type: 3}
   - {fileID: 8300000, guid: 79043bce1f2a46e8a2f9fbb4d871edb5, type: 3}
