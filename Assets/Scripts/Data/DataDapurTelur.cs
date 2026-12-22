@@ -57,5 +57,6 @@ public class DataDapurTelur : ScriptableObject
     [Tooltip("Batas telur di satu kulit (resep biasa 2, Telur Spesial 4).")]
     [Min(1)] public int telurMaks = 4;
 
-    public int StokHarian(int hari) => stokPerHari[Mathf.Clamp(hari, 1, stokPerHari.Length) - 1];
+    // Rush: selalu stok hari terakhir (12), karena pemain cepat bisa menghabiskan 8 tanpa ada yang gosong.
+    public int StokHarian(int hari) => stokPerHari[(GameModeManager.IsRushMode ? stokPerHari.Length : Mathf.Clamp(hari, 1, stokPerHari.Length)) - 1];
 }

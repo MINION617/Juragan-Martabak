@@ -17,7 +17,6 @@ public class BakiAdonan : MonoBehaviour, IPointerClickHandler
     readonly List<GameObject> bola = new List<GameObject>();
 
     // Sisa bola disimpan di luar scene karena dapur ditinggal ke meja depan lalu dibuka lagi.
-    // shortcut: stok penuh lagi hanya saat game dijalankan ulang, belum mengikuti pergantian hari GameClock; sambungkan saat dapur masuk alur harian.
     static int sisa = -1;
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
     static void ResetStatic() => sisa = -1;   // domain reload dimatikan
