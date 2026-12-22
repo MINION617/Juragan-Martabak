@@ -59,9 +59,18 @@ public class KartuItemToko : MonoBehaviour
         if (bisaPakai)
         {
             bool dipakai = item.Dipakai;
-            teksTombol.text = dipakai ? "Dipakai" : "Pakai";
-            tombolBeli.interactable = !dipakai;
-            tombolBeli.image.sprite = dipakai ? beliMati : beliAktif;
+            if (dipakai && !item.SlotWajibTerisi)
+            {
+                teksTombol.text = "Lepas";
+                tombolBeli.interactable = true;
+                tombolBeli.image.sprite = beliAktif;
+            }
+            else
+            {
+                teksTombol.text = dipakai ? "Dipakai" : "Pakai";
+                tombolBeli.interactable = !dipakai;
+                tombolBeli.image.sprite = dipakai ? beliMati : beliAktif;
+            }
             return;
         }
         teksTombol.text = "Beli";

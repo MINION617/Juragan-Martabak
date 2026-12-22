@@ -102,6 +102,10 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
 
     private RectTransform rectTransform;
     private Camera canvasCamera;
+    private Image gambarWajan;
+    private Image gambarBibirDepan;
+    private Sprite spriteWajanAsli;
+    private Sprite spriteBibirAsli;
     private MartabakSurface martabakAktif;
     private float timerMasak;
     private bool sedangMemasak;
@@ -158,8 +162,22 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
             canvasCamera = root.renderMode == RenderMode.ScreenSpaceOverlay ? null : root.worldCamera;
         }
 
-        var img = GetComponent<Image>();
-        if (img != null) img.raycastTarget = true;
+        gambarWajan = GetComponent<Image>();
+        if (gambarWajan != null)
+        {
+            gambarWajan.raycastTarget = true;
+            spriteWajanAsli = gambarWajan.sprite;
+        }
+        if (bibirDepanWajan == null)
+        {
+            var bibirTr = transform.Find("BibirDepan");
+            if (bibirTr != null) bibirDepanWajan = bibirTr as RectTransform;
+        }
+        if (bibirDepanWajan != null)
+        {
+            gambarBibirDepan = bibirDepanWajan.GetComponent<Image>();
+            if (gambarBibirDepan != null) spriteBibirAsli = gambarBibirDepan.sprite;
+        }
 
         if (asapPanci == null) asapPanci = GetComponentInChildren<AsapPanciUI>(true);
         if (barKematangan == null)
@@ -187,9 +205,42 @@ public class WajanMasakController : MonoBehaviour, IBeginDragHandler, IDragHandl
         }
         AturZona();
         PerbaruiVisualBarKematangan();
+        SegarkanVisualTingkatWajan();
     }
 
-    private void OnDisable() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
+    private void OnEnable()
+    {
+        DataPemain.UangBerubah += SegarkanVisualTingkatWajan;
+        SegarkanVisualTingkatWajan();
+    }
+
+    private void OnDisable()
+    {
+        DataPemain.UangBerubah -= SegarkanVisualTingkatWajan;
+        DataSuara.AturLoop(this, Suara.DesisWajan, false);
+    }
+
+    private void SegarkanVisualTingkatWajan()
+    {
+        if (tipeWajan != TipeAdonan.AdonanCairManis || gambarWajan == null) return;
+        int lv = DataPemain.LevelAlat("PangganganManis");
+        Sprite targetWajan = spriteWajanAsli;
+        Sprite targetBibir = spriteBibirAsli;
+
+        if (lv >= 4)
+        {
+            targetWajan = Resources.Load<Sprite>("UpdateKedai/Art/skin_loyang_manis_emas") ?? spriteWajanAsli;
+            targetBibir = Resources.Load<Sprite>("UpdateKedai/Art/skin_loyang_manis_emas_bibir") ?? spriteBibirAsli;
+        }
+        else if (lv >= 2)
+        {
+            targetWajan = Resources.Load<Sprite>("UpdateKedai/Art/skin_loyang_manis_tembaga") ?? spriteWajanAsli;
+            targetBibir = Resources.Load<Sprite>("UpdateKedai/Art/skin_loyang_manis_tembaga_bibir") ?? spriteBibirAsli;
+        }
+
+        if (targetWajan != null) gambarWajan.sprite = targetWajan;
+        if (gambarBibirDepan != null && targetBibir != null) gambarBibirDepan.sprite = targetBibir;
+    }
     private void OnDestroy() => DataSuara.AturLoop(this, Suara.DesisWajan, false);
 
     private void Update()

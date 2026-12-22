@@ -37,9 +37,9 @@ public class DataItemToko : ScriptableObject
                 case KategoriItem.Topping:
                 case KategoriItem.Resep:     return hargaDasar;
                 case KategoriItem.Peralatan: return hargaDasar * (1 + DataPemain.LevelAlat(id));
-                default: // Dekorasi
+                default: // Dekorasi (batasi kenaikan beruntun maks 5 tingkat agar item baru tidak melonjak kemahalan)
                     int dimiliki = Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal);
-                    return hargaDasar + KenaikanHargaDekorasi * dimiliki;
+                    return hargaDasar + KenaikanHargaDekorasi * Mathf.Min(5, dimiliki);
             }
         }
     }
@@ -61,6 +61,15 @@ public class DataItemToko : ScriptableObject
 
     public bool BisaDipakai => !string.IsNullOrEmpty(slot);
 
+    // True bila slot ini punya barang bawaan sejak awal (mis. BumbuMeja -> Garam & Merica), sehingga salah satu selalu dipakai.
+    // False untuk slot skin/spanduk opsional yang boleh dilepas kembali ke tampilan bawaan warung.
+    public bool SlotWajibTerisi => !string.IsNullOrEmpty(slot) && Semua.Any(i => i.slot == slot && i.dimilikiAwal);
+
+    public bool AdalahSkin =>
+        slot == "SkinDindingMeja" || slot == "SkinMejaDepan" ||
+        slot == "LatarDapurTelur" || slot == "LatarDapurManis" ||
+        slot == "SkinKompor" || slot == "SkinTongSampah";
+
     // Dekorasi tampil di toko hanya bila dimiliki DAN dipasang (scene AturDekorasi / tombol Pakai). Beli = belum terpasang.
     public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || DataPemain.DekorTerpasang(id));
 
@@ -74,7 +83,10 @@ public class DataItemToko : ScriptableObject
 
     public void Pakai()
     {
-        if (BisaDipakai && Dimiliki) DataPemain.PasangDekor(this, true);
+        if (!BisaDipakai || !Dimiliki) return;
+        // Untuk skin/dekorasi opsional tanpa item bawaan wajib, klik ulang saat sedang dipakai = lepas kembali ke tampilan asli.
+        bool pasangBaru = SlotWajibTerisi ? true : !Dipakai;
+        DataPemain.PasangDekor(this, pasangBaru);
     }
 
     public bool Beli()

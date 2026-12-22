@@ -5,20 +5,16 @@ using UnityEngine;
 using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 
-// Scene "AturDekorasi" (dibuka tombol Dekorasi di Main Menu): pratinjau meja depan toko (gambar yang sama dengan
-// GamePlay) + menu "Dekorasi Milikku" di bawah. Ketuk kartu = pasang / lepas dekorasi; seret dekorasi di pratinjau
-// untuk memindahkan. Simpan = posisi & daftar terpasang masuk DataPemain lalu kembali ke Main Menu;
-// DekorasiMeja di GamePlay memakainya. Dekorasi yang baru dibeli di Toko belum terpasang.
-// Kotak "Zona*" menandai HUD GamePlay (jam, uang, tombol dapur) supaya dekorasi tidak diletakkan di bawahnya.
-// Tab lokasi (Toko / Dapur Telur / Dapur Manis): tiap lokasi punya pratinjau sendiri; kartu menu hanya menampilkan
-// dekorasi lokasi yang sedang dibuka (DataItemToko.lokasi). Dekorasi dapur dipakai DekorasiMeja di scene dapur.
+// Scene "AturDekorasi" (dibuka tombol Dekorasi di Main Menu): pratinjau meja depan toko & kedua dapur
+// + menu "Dekorasi Milikku" di bawah. Ketuk kartu = pasang / lepas dekorasi atau skin; seret dekorasi biasa di pratinjau
+// untuk memindahkan (skin dinding/lantai/meja/kompor/tong terkunci presisi 1:1 dan tidak bisa diseret miring).
 public class AturDekorasiUI : MonoBehaviour
 {
     [Serializable]
     public class Entri
     {
         public DataItemToko item;
-        public RectTransform objek;   // anak Pratinjau; anchoredPosition = koordinat Background GamePlay
+        public RectTransform objek;   // anak Pratinjau; null untuk item Skin yang mengganti sprite latar/alat
     }
 
     [SerializeField] RectTransform pratinjau;
@@ -48,24 +44,42 @@ public class AturDekorasiUI : MonoBehaviour
 
     Vector2[] posisiAwal;
     int tabAktif;
+    List<PengelolaDekorasiBaru.PengikatSkinTarget> targetSkinPratinjau;
     readonly HashSet<string> terpasang = new HashSet<string>();
     readonly List<(Entri e, Button kartu)> kartu = new List<(Entri, Button)>();
 
     void Start()
     {
+        TambahkanDekorDanSkinBaru();
+        targetSkinPratinjau = PengelolaDekorasiBaru.SiapkanTargetSkinPratinjau(
+            PratinjauUntuk(0),
+            PratinjauUntuk(1),
+            PratinjauUntuk(2));
+
         posisiAwal = new Vector2[dekor.Length];
         for (int i = 0; i < dekor.Length; i++)
         {
             var e = dekor[i];
-            posisiAwal[i] = e.objek.anchoredPosition;
-            var g = e.objek.GetComponent<DekorGeser>();
-            if (g == null) g = e.objek.gameObject.AddComponent<DekorGeser>();
-            g.Siapkan(PratinjauUntuk((int)e.item.lokasi));
-            g.Dilepas = _ => DataSuara.Putar(Suara.AmbilBahan);
-            e.objek.GetComponent<Image>().raycastTarget = true;   // supaya bisa diseret
-            if (DataPemain.AmbilPosisiDekor(e.item.id, out var p)) e.objek.anchoredPosition = p;
+            if (e == null || e.item == null) continue;
+
+            if (e.objek != null)
+            {
+                posisiAwal[i] = e.objek.anchoredPosition;
+                if (!e.item.AdalahSkin)
+                {
+                    var g = e.objek.GetComponent<DekorGeser>();
+                    if (g == null) g = e.objek.gameObject.AddComponent<DekorGeser>();
+                    g.Siapkan(PratinjauUntuk((int)e.item.lokasi));
+                    g.Dilepas = _ => DataSuara.Putar(Suara.AmbilBahan);
+                    var img = e.objek.GetComponent<Image>();
+                    if (img != null) img.raycastTarget = true;   // supaya bisa diseret
+                    if (DataPemain.AmbilPosisiDekor(e.item.id, out var p)) e.objek.anchoredPosition = p;
+                }
+            }
+
             if (e.item.Dipakai) terpasang.Add(e.item.id);
         }
+
         tombolSimpan.onClick.AddListener(Simpan);
         tombolAturUlang.onClick.AddListener(AturUlang);
         tombolKembali.onClick.AddListener(Kembali);
@@ -78,6 +92,52 @@ public class AturDekorasiUI : MonoBehaviour
             }
         BuatMenu();
         BukaTab(0);
+    }
+
+    void TambahkanDekorDanSkinBaru()
+    {
+        var daftar = new List<Entri>(dekor ?? new Entri[0]);
+        var sudahAda = new HashSet<string>();
+        foreach (var d in daftar)
+            if (d != null && d.item != null) sudahAda.Add(d.item.id);
+
+        // 1) Tambah 7 dekorasi prop baru yang bisa digeser di pratinjau
+        foreach (var spek in PengelolaDekorasiBaru.DaftarPropBaru)
+        {
+            if (sudahAda.Contains(spek.id)) continue;
+            var data = PengelolaDekorasiBaru.CariItem(spek.id);
+            if (data == null || data.sprite == null) continue;
+
+            var wadah = PratinjauUntuk((int)spek.lokasi);
+            if (wadah == null) continue;
+
+            var go = PengelolaDekorasiBaru.BuatGambarDekor("Pratinjau_" + spek.id, wadah, data.sprite, spek.posisiBawaan, spek.ukuran, true);
+            // Di pratinjau MejaDepan, pastikan berada di bawah penanda Zona* HUD
+            Transform zonaPertama = wadah.Find("ZonaJam") ?? wadah.Find("ZonaUang");
+            if (spek.lokasi == LokasiStasiun.MejaDepan)
+            {
+                Transform meja = wadah.Find("MejaDepan");
+                if (spek.diBelakangPelanggan && meja != null)
+                    go.transform.SetSiblingIndex(meja.GetSiblingIndex());
+                else if (zonaPertama != null)
+                    go.transform.SetSiblingIndex(zonaPertama.GetSiblingIndex());
+            }
+
+            daftar.Add(new Entri { item = data, objek = go.GetComponent<RectTransform>() });
+            sudahAda.Add(spek.id);
+        }
+
+        // 2) Tambah 7 item Skin permukaan/alat baru (tanpa objek geser)
+        foreach (string idSkin in PengelolaDekorasiBaru.DaftarIdSkinBaru)
+        {
+            if (sudahAda.Contains(idSkin)) continue;
+            var data = PengelolaDekorasiBaru.CariItem(idSkin);
+            if (data == null) continue;
+            daftar.Add(new Entri { item = data, objek = null });
+            sudahAda.Add(idSkin);
+        }
+
+        dekor = daftar.ToArray();
     }
 
     RectTransform PratinjauUntuk(int lokasi)
@@ -113,12 +173,14 @@ public class AturDekorasiUI : MonoBehaviour
         templatKartu.gameObject.SetActive(false);
         foreach (var e in dekor)
         {
-            if (!e.item.Dimiliki) continue;
+            if (e == null || e.item == null || !e.item.Dimiliki) continue;
             var k = Instantiate(templatKartu, isiMenu);
             k.gameObject.SetActive(true);
             k.name = "Kartu_" + e.item.id;
             var ikon = k.transform.Find("Ikon").GetComponent<Image>();
-            ikon.sprite = e.item.sprite != null ? e.item.sprite : e.objek.GetComponent<Image>().sprite;
+            ikon.sprite = e.item.sprite != null
+                ? e.item.sprite
+                : (e.objek != null ? e.objek.GetComponent<Image>().sprite : null);
             ikon.preserveAspect = true;
             k.transform.Find("Nama").GetComponent<TMP_Text>().text = e.item.nama;
             var entri = e;
@@ -134,10 +196,11 @@ public class AturDekorasiUI : MonoBehaviour
         terpasang.Remove(e.item.id);
         if (pasang)
         {
-            // Barang ber-slot sama (Garam & Merica / Sambal & Kecap) saling menggantikan.
+            // Barang ber-slot sama (mis. BumbuMeja, SkinDindingMeja, SkinMejaDepan, LatarDapur*, SkinKompor, SkinTongSampah) saling menggantikan.
             if (e.item.BisaDipakai)
                 foreach (var lain in dekor)
-                    if (lain.item.slot == e.item.slot) terpasang.Remove(lain.item.id);
+                    if (lain != null && lain.item != null && lain.item.slot == e.item.slot)
+                        terpasang.Remove(lain.item.id);
             terpasang.Add(e.item.id);
         }
         DataSuara.Putar(pasang ? Suara.AmbilBahan : Suara.Buang);
@@ -146,7 +209,12 @@ public class AturDekorasiUI : MonoBehaviour
 
     void Perbarui()
     {
-        foreach (var e in dekor) e.objek.gameObject.SetActive(terpasang.Contains(e.item.id));
+        foreach (var e in dekor)
+            if (e != null && e.item != null && e.objek != null)
+                e.objek.gameObject.SetActive(terpasang.Contains(e.item.id));
+
+        PengelolaDekorasiBaru.TerapkanSkin(targetSkinPratinjau, terpasang);
+
         int adaDiTab = 0;
         foreach (var (e, k) in kartu)
         {
@@ -168,13 +236,13 @@ public class AturDekorasiUI : MonoBehaviour
                 : "Ketuk kartu di bawah untuk pasang / lepas, seret dekorasi untuk memindahkan.";
     }
 
-    // Reset: semua dekorasi dilepas (kembali ke menu Dekorasi Milikku) dan posisinya kembali ke bawaan.
-    // Baru berlaku di GamePlay setelah Simpan.
     void AturUlang()
     {
         DataSuara.Putar(Suara.Buang);
         terpasang.Clear();
-        for (int i = 0; i < dekor.Length; i++) dekor[i].objek.anchoredPosition = posisiAwal[i];
+        for (int i = 0; i < dekor.Length; i++)
+            if (dekor[i] != null && dekor[i].objek != null)
+                dekor[i].objek.anchoredPosition = posisiAwal[i];
         Perbarui();
     }
 
@@ -184,9 +252,13 @@ public class AturDekorasiUI : MonoBehaviour
         for (int i = 0; i < dekor.Length; i++)
         {
             var e = dekor[i];
-            Vector2 p = e.objek.anchoredPosition;
-            bool bawaan = (p - posisiAwal[i]).sqrMagnitude < 1f;
-            DataPemain.AturPosisiDekor(e.item.id, bawaan ? (Vector2?)null : p);
+            if (e == null || e.item == null) continue;
+            if (e.objek != null && !e.item.AdalahSkin)
+            {
+                Vector2 p = e.objek.anchoredPosition;
+                bool bawaan = (p - posisiAwal[i]).sqrMagnitude < 1f;
+                DataPemain.AturPosisiDekor(e.item.id, bawaan ? (Vector2?)null : p);
+            }
             if (e.item.Dimiliki) DataPemain.PasangDekor(e.item, terpasang.Contains(e.item.id), false);
         }
         DataPemain.SelesaiAturDekor();
