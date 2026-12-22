@@ -35,6 +35,7 @@ public class Pesanan
     public bool harusDilipat = true;
 
     public int harga;
+    public int bonusTema;    // > 0 = pesanan khusus tema: bonus kalau hasilnya Sempurna / Bagus
     public string kalimat;   // cara pelanggan menyebut pesanannya di balon chat & kertas cek pesanan
 
     static readonly string[] NamaBahan = { "telur ayam", "telur bebek", "Ayam", "Kornet", "Sapi", "Sosis", "Daun bawang" };
@@ -163,6 +164,51 @@ public class Pesanan
         return p;
     }
 
+    // ===== Pesanan khusus tema (Mode Bebas) =====
+    public const string TemaMerahPutih = "Merah Putih", TemaPuasa = "Puasa";
+
+    // Topping wajib tiap tema; pesanan hanya muncul kalau semuanya sudah dimiliki.
+    static JenisTopping[] ToppingTema(string tema) => tema == TemaMerahPutih
+        ? new[] { JenisTopping.SelaiMerah, JenisTopping.Keju }
+        : new[] { JenisTopping.Pisang, JenisTopping.Meses };
+
+    static readonly string[] KalimatMerahPutih =
+    {
+        "Merdeka! Aku mau martabak merah putih: {0}. Biarkan terbuka biar warnanya kelihatan, dipotong {1} ya!",
+        "Buat lomba tujuh belasan nih! Martabak merah putih pakai {0}. Jangan dilipat, dipotong {1} ya."
+    };
+
+    static readonly string[] KalimatPuasa =
+    {
+        "Buat buka puasa sekeluarga nih! Martabak manis {0}. Dilipat, terus dipotong {1} biar kebagian semua.",
+        "Pesan takjil spesial dong, martabak manis {0}. Dilipat dan dipotong {1} ya, sebentar lagi buka."
+    };
+
+    // null = tidak ada pesanan khusus kali ini (bukan Mode Bebas, tema tidak terpasang, atau tidak kena peluang).
+    public static Pesanan AcakTema(DataPesanan d, float jam)
+    {
+        if (!GameModeManager.IsBebasMode) return null;
+        var tema = new[] { TemaMerahPutih, TemaPuasa }
+            .Where(t => DataItemToko.TemaTerpasang(t) && ToppingTema(t).All(Tersedia)).ToArray();
+        if (tema.Length == 0) return null;
+        string pilih = Pilih(tema);
+        bool puasa = pilih == TemaPuasa;
+        if (Random.value >= (puasa && jam >= 17f && jam < 18f ? d.peluangJelangBuka : d.peluangPesananTema)) return null;
+
+        var p = new Pesanan
+        {
+            jenis = JenisMartabak.Manis,
+            harusDilipat = puasa,
+            potong = puasa ? 8 : d.pilihanPotong[Random.Range(0, d.pilihanPotong.Length)],
+            bonusTema = d.bonusPesananTema,
+        };
+        foreach (var t in ToppingTema(pilih)) p.toppingManis[t] = AcakTakaran();
+        p.harga = d.HargaManis(p.toppingManis.Keys);
+        var isi = GabungDaftarKata(p.toppingManis.Select(kv => NamaToppingManis(kv.Key) + KeteranganTakaranManis(kv.Value)).ToList());
+        p.kalimat = string.Format(Pilih(puasa ? KalimatPuasa : KalimatMerahPutih), isi, Angka[p.potong]);
+        return p;
+    }
+
     static readonly string[] Pembuka = { "Bang, ", "Mas, ", "Kak, ", "Permisi, ", "Halo, ", "" };
     static readonly string[] Penutup = { "Makasih!", "Ditunggu ya.", "Jangan lama-lama ya!", "Makasih, Bang." };
     static readonly string[] Angka = { "", "satu", "dua", "tiga", "empat", "lima", "enam", "tujuh", "delapan" };
@@ -205,7 +251,7 @@ public class Pesanan
 
     static string KeteranganTakaranManis(TakaranTopping t) => t switch
     {
-        TakaranTopping.Banyak => Pilih(new[] { " yang banyak", " melimpah ya" }),
+        TakaranTopping.Banyak => Pilih(new[] { " yang banyak", " melimpah" }),
         TakaranTopping.Sedikit => Pilih(new[] { " sedikit aja", " tipis-tipis aja" }),
         _ => Pilih(new[] { "", " secukupnya" })
     };

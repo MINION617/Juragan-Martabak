@@ -22,7 +22,7 @@ public static class PanelHariModeBuilder
         fredoka = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/Fredoka-Bold SDF.asset");
         lilita = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/Fonts/LilitaOne-Regular SDF.asset");
         var c = canvas.transform;
-        foreach (var n in new[] { "PanelModeCerita", "PanelModeRush", "IntroMBG", "PanelPilihMode" })
+        foreach (var n in new[] { "PanelModeCerita", "PanelModeRush", "PanelPilihMode" })
         {
             var lama = c.Find(n);
             if (lama != null) Object.DestroyImmediate(lama.gameObject);
@@ -121,10 +121,10 @@ public static class PanelHariModeBuilder
         so.ApplyModifiedPropertiesWithoutUndo();
     }
 
-    // ---------- Intro logo MBG: layar hitam + lencana, memudar (LogoAwal) ----------
+    // ---------- Intro: logo MBG -> judul di langit (ketuk) -> kamera turun ke kios (LogoAwal) ----------
     static void BangunIntro(Transform canvas)
     {
-        // judul Juragan Martabak memudar tiap menu dibuka (sesudah intro di awal gim)
+        // judul Juragan Martabak dipakai intro langit, sekali tiap gim dibuka
         var judul = canvas.Find("Logo");
         if (judul != null)
         {
@@ -135,28 +135,11 @@ public static class PanelHariModeBuilder
             if (la == null) la = judul.gameObject.AddComponent<LogoAwal>();
             var sj = new SerializedObject(la);
             sj.FindProperty("canvasGroup").objectReferenceValue = cg;
-            sj.FindProperty("waktuTampil").floatValue = 4f;
-            sj.FindProperty("durasiHilang").floatValue = 3f;
-            sj.FindProperty("sekaliPerBuka").boolValue = false;
+            var tim = canvas.Find("IntroMBG");   // panel hitam + lencana MBG, sudah ada di scene
+            sj.FindProperty("introTim").objectReferenceValue = tim != null ? tim.GetComponent<CanvasGroup>() : null;
+            sj.FindProperty("durasiHilang").floatValue = 0.65f;
             sj.ApplyModifiedPropertiesWithoutUndo();
         }
-        var intro = new GameObject("IntroMBG", typeof(RectTransform), typeof(Image), typeof(CanvasGroup), typeof(LogoAwal)).GetComponent<RectTransform>();
-        intro.SetParent(canvas, false);
-        Isi(intro, 0f);
-        intro.GetComponent<Image>().color = Color.black;
-        var so = new SerializedObject(intro.GetComponent<LogoAwal>());
-        so.FindProperty("canvasGroup").objectReferenceValue = intro.GetComponent<CanvasGroup>();
-        so.FindProperty("waktuTampil").floatValue = 1.5f;
-        so.FindProperty("durasiHilang").floatValue = 0.8f;
-        so.ApplyModifiedPropertiesWithoutUndo();
-        var lencana = new GameObject("Lencana", typeof(RectTransform), typeof(Image)).GetComponent<RectTransform>();
-        lencana.SetParent(intro, false);
-        lencana.sizeDelta = new Vector2(560f, 560f);
-        var img = lencana.GetComponent<Image>();
-        img.sprite = Sp("../Logo/MBG-Lencana");
-        img.preserveAspect = true;
-        img.raycastTarget = false;
-        intro.SetAsLastSibling();
     }
 
     // ---------- bantuan ----------

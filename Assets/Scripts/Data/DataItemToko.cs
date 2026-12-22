@@ -29,7 +29,13 @@ public class DataItemToko : ScriptableObject
     public DataItemToko[] isiPaket;
 
     public bool Paket => isiPaket != null && isiPaket.Length > 0;
-    public bool Latar => slot != null && slot.StartsWith("Latar");   // latar tema: gambar penuh menggantikan latar asli
+    public bool Latar => slot != null && slot.StartsWith("Latar") && !AdalahSkin;   // latar tema: gambar penuh menggantikan latar asli
+
+    // Tema yang latar dapurnya sedang terpasang; null = tidak ada.
+    public static string TemaDapur => Semua.FirstOrDefault(i => i.slot == "LatarDapur" && i.Dipakai)?.tema;
+
+    // Latar tema ini terpasang di meja depan atau dapur.
+    public static bool TemaTerpasang(string tema) => Semua.Any(i => i.tema == tema && i.Latar && i.Dipakai);
 
     const int KenaikanHargaDekorasi = 30000;
 
@@ -45,9 +51,9 @@ public class DataItemToko : ScriptableObject
                 case KategoriItem.Topping:
                 case KategoriItem.Resep:     return hargaDasar;
                 case KategoriItem.Peralatan: return hargaDasar * (1 + DataPemain.LevelAlat(id));
-                default: // Dekorasi
+                default: // Dekorasi (batasi kenaikan beruntun maks 5 tingkat agar item baru tidak melonjak kemahalan)
                     int dimiliki = Semua.Count(i => i.kategori == KategoriItem.Dekorasi && i.Dimiliki && !i.dimilikiAwal);
-                    return hargaDasar + KenaikanHargaDekorasi * dimiliki;
+                    return hargaDasar + KenaikanHargaDekorasi * Mathf.Min(5, dimiliki);
             }
         }
     }
@@ -70,8 +76,31 @@ public class DataItemToko : ScriptableObject
 
     public bool BisaDipakai => !string.IsNullOrEmpty(slot);
 
+    // True bila slot ini punya barang bawaan sejak awal (mis. BumbuMeja -> Garam & Merica), sehingga salah satu selalu dipakai.
+    // False untuk slot skin/spanduk opsional yang boleh dilepas kembali ke tampilan bawaan warung.
+    public bool SlotWajibTerisi => !string.IsNullOrEmpty(slot) && Semua.Any(i => i.slot == slot && i.dimilikiAwal);
+
+    public bool AdalahSkin =>
+        slot == "SkinDindingMeja" || slot == "SkinMejaDepan" ||
+        slot == "LatarDapurTelur" || slot == "LatarDapurManis" ||
+        slot == "SkinKompor" || slot == "SkinTongSampah";
+
+    // Skin kompor & tong sampah dipilih terpisah untuk tiap dapur (sekali beli bisa dipakai di Dapur Telur, Dapur Manis, atau keduanya).
+    public bool SkinPerDapur => slot == "SkinKompor" || slot == "SkinTongSampah";
+
+    // Kunci status terpasang per dapur di DataPemain (mis. "SkinKomporEmas@DapurTelur").
+    public static string KunciLokasi(string id, LokasiStasiun lokasi) => id + "@" + lokasi;
+
+    // Terpasang di dapur tertentu. Simpanan lama (id polos) = terpasang di kedua dapur.
+    public bool DipakaiDi(LokasiStasiun lokasi) => !SkinPerDapur
+        ? Dipakai
+        : Dimiliki && (DataPemain.DekorTerpasang(KunciLokasi(id, lokasi)) || DataPemain.DekorTerpasang(id));
+
     // Dekorasi tampil di toko hanya bila dimiliki DAN dipasang (scene AturDekorasi / tombol Pakai). Beli = belum terpasang.
-    public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || DataPemain.DekorTerpasang(id));
+    // Skin per dapur dihitung dipakai bila terpasang di salah satu dapur.
+    public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || (SkinPerDapur
+        ? DipakaiDi(LokasiStasiun.DapurTelur) || DipakaiDi(LokasiStasiun.DapurManis)
+        : DataPemain.DekorTerpasang(id)));
 
     // Dekorasi berbayar yang terpasang +3% kesabaran per barang (maks 15%), Papan Pesanan +5% per level di atas 1.
     public static float KaliKesabaran =>
@@ -83,7 +112,10 @@ public class DataItemToko : ScriptableObject
 
     public void Pakai()
     {
-        if (BisaDipakai && Dimiliki) DataPemain.PasangDekor(this, true);
+        if (!BisaDipakai || !Dimiliki) return;
+        // Untuk skin/dekorasi opsional tanpa item bawaan wajib, klik ulang saat sedang dipakai = lepas kembali ke tampilan asli.
+        bool pasangBaru = SlotWajibTerisi ? true : !Dipakai;
+        DataPemain.PasangDekor(this, pasangBaru);
     }
 
     public bool Beli()

@@ -12,7 +12,7 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: 9221aa5abf0e5ea408111e17b957d0ac, type: 3}
   m_Name: DataPesanan
   m_EditorClassIdentifier: Assembly-CSharp::DataPesanan
-  maksPelanggan: 3
+  maksPelanggan: 2
   jedaPertama: 3
   jedaDatang: {x: 20, y: 35}
   kesabaran: 150

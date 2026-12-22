@@ -157,7 +157,7 @@ Dokumen ini untuk melanjutkan di session baru. Isinya hanya yang sudah benar-ben
 
 ## Riwayat pendapatan di akhir hari santai (6 Des 2026, belum dites di Play)
 - Keputusan user: riwayat pendapatan tiap hari + total semua hari. `DataPemain.pendapatanHari` (indeks 0 = hari 1, -1 = belum selesai; main ulang menimpa), `CatatPendapatanHari` dipanggil di `PanelTutupHari.Tampil` (sebelum Lanjut), `TotalPendapatan()` = jumlah semua hari.
-- GamePlay `PanelTutupHari`: `Kartu` 1500×800; bintang, `Rincian`, `TombolLanjut` digeser ke kolom kiri (x −340). Baru: `StrukRiwayat` (Image `Art/UI/Pesanan/struk_riwayat.png`, 440×625 di (370, −20)) → `JudulRiwayat`, `IsiRiwayat` (TMP, maks 7 baris; hari lama digabung "Hari 1-N"), `IkonRupiah` (`ui_ikon_rupiah`), `TotalPendapatan`. Disembunyikan di Mode Rush.
+- GamePlay `PanelTutupHari` (desain 22 Des, gambar `Art/UI/Hasil`): `Redup`, `Buku` (Cerita: hasil hari di kiri, riwayat maks 7 baris di kanan, hari ini disorot, hari lama digabung "Hari 1-N"), `Papan` (Rush & Bebas: pita emas = Rush berikutnya terbuka / rekor + bonus Bebas; konfeti hanya 3 bintang), `TombolLanjut` dipakai bersama (Y per halaman). Buku & Papan berukuran acuan 1280×720, skala 1,5.
 - `struk_riwayat.png` = salinan `struk_kecil.png` dengan garis abu dihapus (skrip PIL), impor sama.
 - `IkonModeRush` (prefab PanelHPku/BerandaHP, nonaktif; dinyalakan `PilihHariUI` di MainMenu). Grid beranda 4 kolom, jarak 40.
 

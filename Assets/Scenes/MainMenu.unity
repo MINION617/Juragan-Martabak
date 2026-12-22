@@ -1360,9 +1360,8 @@ MonoBehaviour:
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::LogoAwal
   canvasGroup: {fileID: 84631628}
-  waktuTampil: 4
-  durasiHilang: 3
-  sekaliPerBuka: 0
+  durasiHilang: 0.65
+  introTim: {fileID: 1625705425}
 --- !u!1 &84831950
 GameObject:
   m_ObjectHideFlags: 0
@@ -5739,81 +5738,6 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 540209881}
   m_CullTransparentMesh: 1
---- !u!1 &542174135
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 542174136}
-  - component: {fileID: 542174138}
-  - component: {fileID: 542174137}
-  m_Layer: 0
-  m_Name: DekorDekorasi2
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 0
---- !u!224 &542174136
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542174135}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 648699486}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 260, y: 30}
-  m_SizeDelta: {x: 420, y: 280}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &542174137
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542174135}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 1, g: 1, b: 1, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 21300000, guid: 1dc1086d7974c8942917b30643c9348b, type: 3}
-  m_Type: 0
-  m_PreserveAspect: 1
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &542174138
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 542174135}
-  m_CullTransparentMesh: 1
 --- !u!1 &542441987
 GameObject:
   m_ObjectHideFlags: 0
@@ -7303,7 +7227,6 @@ RectTransform:
   m_ConstrainProportionsScale: 0
   m_Children:
   - {fileID: 805733710}
-  - {fileID: 542174136}
   - {fileID: 1478180493}
   - {fileID: 482430824}
   - {fileID: 312499405}
@@ -7333,7 +7256,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::DekorasiMeja
   item:
   - {fileID: 11400000, guid: beec2754f07993a42a47d2938d5d0cea, type: 2}
-  - {fileID: 11400000, guid: 4f75906489bb88842a6d8081d4ad26e5, type: 2}
   - {fileID: 11400000, guid: b27a8e16504364e4aa60c8583148894b, type: 2}
   - {fileID: 11400000, guid: 988c2e1a5fec6aa41b1c770d6e101959, type: 2}
   - {fileID: 11400000, guid: 04e801f1f2f9e89448962f69e83e21f9, type: 2}
@@ -7344,7 +7266,6 @@ MonoBehaviour:
   - {fileID: 11400000, guid: d30954269d3fa6a4ca47cf9668da13ca, type: 2}
   objek:
   - {fileID: 805733709}
-  - {fileID: 542174135}
   - {fileID: 1478180492}
   - {fileID: 482430823}
   - {fileID: 312499404}
@@ -16607,14 +16528,13 @@ GameObject:
   - component: {fileID: 1625705427}
   - component: {fileID: 1625705426}
   - component: {fileID: 1625705425}
-  - component: {fileID: 1625705424}
   m_Layer: 0
   m_Name: IntroMBG
   m_TagString: Untagged
   m_Icon: {fileID: 0}
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
-  m_IsActive: 1
+  m_IsActive: 0
 --- !u!224 &1625705423
 RectTransform:
   m_ObjectHideFlags: 0
@@ -16635,22 +16555,6 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &1625705424
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1625705422}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: a2ddbc9a23937ce408551cb2623072e0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::LogoAwal
-  canvasGroup: {fileID: 1625705425}
-  waktuTampil: 1.5
-  durasiHilang: 0.8
-  sekaliPerBuka: 1
 --- !u!225 &1625705425
 CanvasGroup:
   m_ObjectHideFlags: 0

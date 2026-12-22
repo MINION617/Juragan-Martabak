@@ -19,6 +19,20 @@ public static class TemaBuilder
         public string id, nama, sprite; public LokasiStasiun lokasi; public string slot;
         public Vector2 pos; public float lebar;   // dekor: posisi & lebar di koordinat scene
     }
+    // Dekor Kasir yang berdiri di atas meja: digambar di depan MejaDepan. Sisanya (lantai, dinding, gantung) di belakang meja.
+    static readonly HashSet<string> DiAtasMeja = new HashSet<string>
+    {
+        "Dekor_KucingTidur", "Dekor_Mixer", "Dekor_KalengMentega", "Dekor_ToplesBesar", "Dekor_TumpukanKotak",
+        "Tema_MP_BenderaKecil", "Tema_PS_ToplesKue"
+    };
+
+    static int UrutanKasir(Transform induk, Pasang p, string batasBelakang)
+    {
+        var lama = induk.Find("Dekor" + p.item.id);
+        if (lama != null) lama.SetAsLastSibling();   // supaya indeks tidak bergeser saat dipindah
+        return DiAtasMeja.Contains(p.item.id) ? induk.Find("MejaDepan").GetSiblingIndex() + 1 : induk.Find(batasBelakang).GetSiblingIndex();
+    }
+
     class Tema { public string kode, nama, latarDepan, latarDapur, ikonPaket; public Bagian[] dekor; }
 
     static readonly Tema[] SemuaTema =
@@ -33,7 +47,7 @@ public static class TemaBuilder
                 D("KerupukLomba", "Kerupuk Lomba", "tema_mp_kerupuk_lomba", LokasiStasiun.MejaDepan, 430, 300, 320),
                 D("BenderaTiang", "Bendera Tiang", "tema_mp_bendera_tiang", LokasiStasiun.MejaDepan, 830, -80, 230),
                 D("Taplak", "Taplak Merah Putih", "tema_mp_taplak", LokasiStasiun.DapurTelur, -235, 455, 170),
-                D("BenderaKecil", "Toples Bendera", "tema_mp_bendera_kecil", LokasiStasiun.MejaDepan, 120, -190, 90),
+                D("BenderaKecil", "Toples Bendera", "tema_mp_bendera_kecil", LokasiStasiun.MejaDepan, -370, -435, 120),
             }
         },
         new Tema
@@ -46,7 +60,7 @@ public static class TemaBuilder
                 D("Lampion", "Lampion", "tema_ps_lampion", LokasiStasiun.MejaDepan, 830, 290, 150),
                 D("MejaTakjil", "Meja Takjil", "tema_ps_meja_takjil", LokasiStasiun.MejaDepan, -660, -150, 340),
                 D("Bedug", "Bedug Kecil", "tema_ps_bedug", LokasiStasiun.DapurTelur, 560, 440, 120),
-                D("ToplesKue", "Toples Kue Lebaran", "tema_ps_toples_kue", LokasiStasiun.MejaDepan, 120, -190, 110),
+                D("ToplesKue", "Toples Kue Lebaran", "tema_ps_toples_kue", LokasiStasiun.MejaDepan, -665, -440, 190),
             }
         },
     };
@@ -57,7 +71,7 @@ public static class TemaBuilder
     {
         (D("MejaMakanSaus", "Meja Makan (Saus)", "area_makan_kiri", LokasiStasiun.MejaDepan, -560, -140, 440), 80000, 2),
         (D("MejaMakanBunga", "Meja Makan (Bunga)", "area_makan_kanan", LokasiStasiun.MejaDepan, 560, -140, 440), 80000, 2),
-        (D("KucingTidur", "Kucing Tidur", "dekor_kucing_tidur", LokasiStasiun.MejaDepan, -470, -15, 170), 80000, 4),
+        (D("KucingTidur", "Kucing Tidur", "dekor_kucing_tidur", LokasiStasiun.MejaDepan, 690, -440, 250), 80000, 4),
         (D("KipasAngin", "Kipas Angin Dinding", "dekor_kipas_angin", LokasiStasiun.MejaDepan, -840, 250, 170), 60000, 2),
         (D("Kalender", "Kalender", "dekor_kalender", LokasiStasiun.MejaDepan, 840, 210, 150), 40000, 2),
         (D("LampuBohlam", "Lampu Bohlam", "dekor_lampu_bohlam", LokasiStasiun.MejaDepan, 0, 290, 620), 60000, 3),
@@ -65,11 +79,11 @@ public static class TemaBuilder
         (D("Logo", "Stiker Logo Juragan", "logo_mahkota", LokasiStasiun.MejaDepan, -620, 160, 230), 60000, 5),
         (D("RakPiring", "Rak Piring", "dekor_rak_piring", LokasiStasiun.DapurTelur, 470, 350, 200), 60000, 4),
         (D("GantunganCabai", "Gantungan Cabai", "dekor_gantungan_cabai", LokasiStasiun.DapurTelur, 900, 350, 70), 40000, 3),
-        (D("ToplesBesar", "Toples Meses & Keju", "dekor_toples_besar", LokasiStasiun.MejaDepan, 250, -180, 130), 60000, 2),
-        (D("Mixer", "Mixer Jadul", "dekor_mixer_jadul", LokasiStasiun.MejaDepan, -250, -170, 110), 80000, 3),
+        (D("ToplesBesar", "Toples Meses & Keju", "dekor_toples_besar", LokasiStasiun.MejaDepan, 450, -425, 200), 60000, 2),
+        (D("Mixer", "Mixer Jadul", "dekor_mixer_jadul", LokasiStasiun.MejaDepan, -235, -385, 190), 80000, 3),
         (D("PapanResep", "Papan Resep", "dekor_papan_resep", LokasiStasiun.MejaDepan, 840, -10, 110), 60000, 2),
-        (D("KalengMentega", "Kaleng Mentega", "dekor_kaleng_mentega", LokasiStasiun.MejaDepan, -120, -190, 80), 40000, 2),
-        (D("TumpukanKotak", "Tumpukan Kotak", "kotak_mahkota_tengah", LokasiStasiun.MejaDepan, -300, -120, 110), 60000, 4),
+        (D("KalengMentega", "Kaleng Mentega", "dekor_kaleng_mentega", LokasiStasiun.MejaDepan, -500, -445, 130), 40000, 2),
+        (D("TumpukanKotak", "Tumpukan Kotak", "kotak_mahkota_tengah", LokasiStasiun.MejaDepan, 215, -400, 170), 60000, 4),
         (D("LampuMartabak", "Lampu Martabak", "dekor_lampu_martabak", LokasiStasiun.MejaDepan, 480, 420, 90), 80000, 5),
     };
 
@@ -199,7 +213,6 @@ public static class TemaBuilder
     static readonly (string id, string sprite, float x, float y, float lebar)[] Fasad =
     {
         ("Dekorasi_5", "Assets/Art/Gameplay/MejaDepan/Dekorasi/dekor_bendera.png", -260, 30, 420),          // Bendera Hias
-        ("Dekorasi_2", "Assets/Art/Gameplay/MejaDepan/Dekorasi/dekor_lampu_gantung.png", 260, 30, 420),           // Lampu Hias Gantung
         ("Tema_MP_UmbulUmbul", "tema_mp_umbul_umbul", 0, 40, 1000),
         ("Tema_MP_Lampu", "tema_mp_lampu", 0, -10, 900),
         ("Tema_MP_KerupukLomba", "tema_mp_kerupuk_lomba", 330, -60, 220),
@@ -312,7 +325,7 @@ public static class TemaBuilder
         var dm = bg.GetComponentInChildren<DekorasiMeja>(true);
         foreach (var p in barang.Where(b => b.lokasi == LokasiStasiun.MejaDepan))
         {
-            var obj = p.item.Latar ? ObjekLatar(latarAsli, p, p.sprite) : ObjekDekor(bg, p, bg.Find("Pelanggan").GetSiblingIndex());
+            var obj = p.item.Latar ? ObjekLatar(latarAsli, p, p.sprite) : ObjekDekor(bg, p, UrutanKasir(bg, p, "Pelanggan"));
             Daftar(dm, p.item, obj.gameObject);
         }
         Tutup(s);
@@ -380,7 +393,7 @@ public static class TemaBuilder
                 }
             }
             else if (p.lokasi == LokasiStasiun.MejaDepan)
-                Entri(p.item, ObjekDekor(depan, p, depan.Find("MejaDepan").GetSiblingIndex()));
+                Entri(p.item, ObjekDekor(depan, p, UrutanKasir(depan, p, "MejaDepan")));
             else
                 Entri(p.item, ObjekDekor(dapur[p.lokasi], p, dapur[p.lokasi].childCount));
         }

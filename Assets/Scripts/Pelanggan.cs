@@ -321,7 +321,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         else
         {
             bayar = Mathf.RoundToInt(Pesanan.harga * Pesanan.FaktorBayar(grade));
-            if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500;
+            if (grade <= Grade.Bagus) bayar += Mathf.RoundToInt(data.tipMaks * Mathf.Clamp01(sisa / data.kesabaran) / 500f) * 500 + Pesanan.bonusTema;
             if (bayar > 0) DataPemain.TambahUang(bayar);
             SuaraBayar(grade);
             HariGim.Pendapatan += bayar;

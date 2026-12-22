@@ -8,7 +8,7 @@ public class DataPesanan : ScriptableObject
 {
     [Header("Kedatangan")]
     [Tooltip("Mode Rush: jumlah pelanggan maksimal di meja sekaligus.")]
-    [Min(1)] public int maksPelanggan = 3;
+    [Min(1)] public int maksPelanggan = 2;
     [Tooltip("Mode Rush: pelanggan maksimal di meja untuk Rush Hari awal (sebelum hariRushMaksPenuh).")]
     [Min(1)] public int maksPelangganRushAwal = 2;
     [Tooltip("Mode Rush: mulai Rush Hari ini, pelanggan di meja bisa sampai maksPelanggan.")]
@@ -56,15 +56,22 @@ public class DataPesanan : ScriptableObject
     [Tooltip("Tip penuh kalau dilayani saat kesabaran masih penuh; berkurang sebanding sisa kesabaran.")]
     [Min(0)] public int tipMaks = 5000;
 
+    [Header("Pesanan khusus tema (Mode Bebas, latar tema terpasang)")]
+    [Range(0f, 1f)] public float peluangPesananTema = 0.25f;
+    [Tooltip("Tema Puasa: peluang pesanan buka puasa pada jam menjelang buka (17.00-18.00).")]
+    [Range(0f, 1f)] public float peluangJelangBuka = 0.6f;
+    [Tooltip("Bonus kalau pesanan khusus tema dinilai Sempurna / Bagus.")]
+    [Min(0)] public int bonusPesananTema = 15000;
+
     [Header("Mode Rush (dipilih dari HP-ku)")]
-    [Tooltip("Jeda acak antar pelanggan di Rush Hari 10 (detik): min, maks. Pelanggan datang terus selama ada slot kosong.")]
-    public Vector2 jedaDatangRush = new Vector2(5f, 8f);
+    [Tooltip("Jeda acak antar pelanggan di Rush Hari 10 (detik): min, maks. Dihitung sejak ada slot kosong.")]
+    public Vector2 jedaDatangRush = new Vector2(12f, 18f);
     [Tooltip("Jeda acak antar pelanggan di Rush Hari 1 (detik). Hari 2-9 bergeser pelan dari sini ke jedaDatangRush.")]
-    public Vector2 jedaDatangRushAwal = new Vector2(9f, 14f);
+    public Vector2 jedaDatangRushAwal = new Vector2(20f, 30f);
     [Tooltip("Kesabaran turun sekian kali lebih cepat di Rush Hari 10.")]
-    [Min(1f)] public float kaliKesabaranRush = 1.875f;   // 150 / 1,875 = 80 detik
+    [Min(1f)] public float kaliKesabaranRush = 1.25f;   // 150 / 1,25 = 120 detik
     [Tooltip("Kesabaran turun sekian kali lebih cepat di Rush Hari 1. Hari 2-9 bergeser pelan ke kaliKesabaranRush.")]
-    [Min(1f)] public float kaliKesabaranRushAwal = 1.2f;
+    [Min(1f)] public float kaliKesabaranRushAwal = 1.07f;   // 140 detik
     [Tooltip("Pesanan sesuai (Sempurna/Bagus): bayaran = harga x angka ini.")]
     [Min(0f)] public float kaliBayarRush = 3f;
     [Tooltip("Pesanan kurang sesuai (Cukup, tidak gosong): bayaran = harga x angka ini.")]

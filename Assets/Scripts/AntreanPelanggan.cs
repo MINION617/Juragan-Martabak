@@ -143,9 +143,10 @@ public class AntreanPelanggan : MonoBehaviour
         bool rush = GameModeManager.IsRushMode || fase == FaseBebas.Sibuk;
         if (!Ditahan)
         {
+            // Jeda hanya berjalan selama masih ada tempat, jadi pelanggan baru tidak langsung mengisi tempat yang baru kosong.
             // Santai: jeda baru dihitung setelah meja kosong, jadi pelanggan datang satu per satu tanpa menumpuk.
-            if (rush || fase == FaseBebas.Normal || !AdaPelanggan) tunggu -= Time.deltaTime;
             int kosong = SlotKosong(rush, fase == FaseBebas.Normal);
+            if (kosong >= 0 && (rush || fase == FaseBebas.Normal || !AdaPelanggan)) tunggu -= Time.deltaTime;
             if (tunggu <= 0f && kosong >= 0 && jam.IsOpen)
             {
                 Datangkan(kosong);
@@ -220,6 +221,8 @@ public class AntreanPelanggan : MonoBehaviour
         terakhir = t;
         var p = Instantiate(prefab, slot[i], false);
         isi[i] = p;
-        p.Mulai(Pesanan.Acak(data), data, t, pergi => isi[i] = null, cerita, ev);
+        var khusus = Pesanan.AcakTema(data, jam.GameHour);
+        if (khusus != null) PesanDapur.Tampil($"Pesanan khusus! Bonus Rp {HudUang.FormatAngka(khusus.bonusTema)} kalau pas");
+        p.Mulai(khusus ?? Pesanan.Acak(data), data, t, pergi => isi[i] = null, cerita, ev);
     }
 }
