@@ -23,7 +23,7 @@ public static class DataPemain
     class Isi
     {
         public int versi;          // tanpa nilai awal: simpanan lama tidak punya kolom ini -> 0
-        public int uang = 50000;  // modal awal simpanan baru: cukup untuk bahan ±3 pesanan
+        public int uang = ModalAwal;
         public int tahap = 1;      // hanya untuk migrasi dari versi 1
         public int hariTerbuka = 1;               // hari terjauh yang boleh dimainkan
         public List<int> bintangHari = new List<int>();   // indeks 0 = hari 1, hasil terbaik
@@ -59,7 +59,18 @@ public static class DataPemain
     // Panel developer (F1): belanja tidak memotong uang. Tidak disimpan.
     public static bool UangTakTerbatas;
 
+    // Modal simpanan baru, juga batas bantuan Abah: cukup untuk bahan ±3 pesanan.
+    public const int ModalAwal = 50000;
+
     public static int Uang => D.uang;
+
+    // Awal hari: uang di bawah modal awal ditambah sampai modal awal, supaya pemain tidak macet tanpa uang untuk bahan.
+    public static bool TambahModal()
+    {
+        if (D.uang >= ModalAwal) return false;
+        TambahUang(ModalAwal - D.uang);
+        return true;
+    }
 
     public static int HariTerbuka => D.hariTerbuka;
 

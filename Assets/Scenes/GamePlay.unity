@@ -4073,8 +4073,8 @@ MonoBehaviour:
   m_faceColor:
     serializedVersion: 2
     rgba: 4294967295
-  m_fontSize: 56
-  m_fontSizeBase: 56
+  m_fontSize: 45
+  m_fontSizeBase: 45
   m_fontWeight: 400
   m_enableAutoSizing: 0
   m_fontSizeMin: 18
@@ -4165,8 +4165,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0.5, y: 0.5}
   m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: -575, y: 560}
-  m_SizeDelta: {x: 272, y: 196}
+  m_AnchoredPosition: {x: -506, y: 560}
+  m_SizeDelta: {x: 218, y: 157}
   m_Pivot: {x: 0.5, y: 1}
 --- !u!114 &454758023
 MonoBehaviour:
@@ -12682,11 +12682,11 @@ MonoBehaviour:
   teksHari: {fileID: 2107346535}
   dialog: {fileID: 632345658}
   panelTutup: {fileID: 545006279}
-  targetPerHari: 80380100905f0100a0860100b0ad0100c0d40100d0fb0100e0220200f04902000071020010980200i
+  targetPerHari: a0860100b0ad010048e80100e0220200785d020010980200a8d20200b8f9020050340300605b0300i
   jedaEvent: 1.5
   kurir: {fileID: 11400000, guid: 2019e589e29cf6648b624ecd748d7ee5, type: 2}
   pemandu: {fileID: 11400000, guid: 9b1ec5c376dd41e6827118a244842bdf, type: 2}
-  targetRushPerHari: e093040010090500407e050070f30500a0680600d0dd06000053070030c80700603d080090b20800i
+  targetRushPerHari: 50a5050070f3050090410600b08f0600d0dd0600f02b0700107a070030c807005016080070640800i
   targetBebas: 250000
 --- !u!222 &1185877398
 CanvasRenderer:
@@ -16376,8 +16376,8 @@ RectTransform:
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
   m_AnchorMin: {x: 0, y: 0}
   m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: -33}
-  m_SizeDelta: {x: -28, y: -94}
+  m_AnchoredPosition: {x: 0, y: -26.5}
+  m_SizeDelta: {x: -22, y: -75}
   m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1516022507
 GameObject:

@@ -2,7 +2,7 @@ using UnityEngine;
 
 // Mode permainan yang sedang berjalan, bertahan antar scene (MainMenu -> GamePlay -> MainMenu).
 // Mode Rush dipilih dari aplikasi "Mode Rush" di HP-ku; tombol MAIN! selalu mode cerita/harian biasa.
-// Mode Rush: pelanggan datang terus dengan cepat, kesabaran turun lebih cepat, bayaran 3x / rendah / denda.
+// Mode Rush: pelanggan datang terus dengan cepat, kesabaran turun lebih cepat, bayaran 2x / rendah / denda.
 public static class GameModeManager
 {
     public static bool IsRushMode { get; private set; }

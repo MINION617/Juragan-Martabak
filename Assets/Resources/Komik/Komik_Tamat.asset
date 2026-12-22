@@ -45,7 +45,7 @@ MonoBehaviour:
       capKilasBalik: 
       efekTulisan:
       - teks: TARAAA!
-        posisi: {x: 0.5, y: 0.84}
+        posisi: {x: 0.5, y: 0.42}
         miring: -5
         ukuran: 120
         warna: {r: 1, g: 0.86, b: 0.2, a: 1}

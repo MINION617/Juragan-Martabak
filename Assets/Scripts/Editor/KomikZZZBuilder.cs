@@ -613,8 +613,8 @@ public static class KomikZZZBuilder
         ["h08_p1"]    = new[] { Ef("TOK!\nTOK!", 0.26f, 0.74f, -8f, BunyiKomik.Tok, EfKuning, 84f) },
         ["h09_p1"]    = new[] { Ef("krik...\nkrik...", 0.30f, 0.26f, -4f, BunyiKomik.Jangkrik, EfHijau, 64f) },
         ["tamat_p1"]  = new[] { Ef("PROK PROK\nPROK!", 0.50f, 0.36f, -4f, BunyiKomik.Tepuk, EfKuning, 84f) },
-        ["tamat_p2a"] = new[] { Ef("TARAAA!", 0.50f, 0.84f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
-        ["tamat_p2b"] = new[] { Ef("TARAAA!", 0.30f, 0.84f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
+        ["tamat_p2a"] = new[] { Ef("TARAAA!", 0.50f, 0.42f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
+        ["tamat_p2b"] = new[] { Ef("TARAAA!", 0.34f, 0.16f, -5f, BunyiKomik.Taraa, EfKuning, 120f) },
     };
 
     static void TerapkanEfekTulisan(DataKomik d)

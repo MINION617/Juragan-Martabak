@@ -73,7 +73,7 @@ public class DataPesanan : ScriptableObject
     [Tooltip("Kesabaran turun sekian kali lebih cepat di Rush Hari 1. Hari 2-9 bergeser pelan ke kaliKesabaranRush.")]
     [Min(1f)] public float kaliKesabaranRushAwal = 1.07f;   // 140 detik
     [Tooltip("Pesanan sesuai (Sempurna/Bagus): bayaran = harga x angka ini.")]
-    [Min(0f)] public float kaliBayarRush = 3f;
+    [Min(0f)] public float kaliBayarRush = 2f;
     [Tooltip("Pesanan kurang sesuai (Cukup, tidak gosong): bayaran = harga x angka ini.")]
     [Min(0f)] public float kaliBayarRendahRush = 0.3f;
     [Tooltip("Pesanan salah / gosong / pelanggan kabur: saldo dikurangi harga x angka ini (saldo tidak bisa minus).")]

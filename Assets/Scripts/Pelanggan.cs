@@ -311,7 +311,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         }
         if (GameModeManager.IsRushMode)
         {
-            // Rush: sesuai = 3x harga, kurang sesuai = bayaran rendah, salah/gosong = denda (saldo minimal 0)
+            // Rush: sesuai = harga x kaliBayarRush, kurang sesuai = bayaran rendah, salah/gosong = denda (saldo minimal 0)
             if (grade <= Grade.Bagus) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRush);
             else if (grade == Grade.Cukup) bayar = Mathf.RoundToInt(Pesanan.harga * data.kaliBayarRendahRush);
             else bayar = -Denda();
@@ -340,7 +340,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         lencanaGrade.sprite = grade == Grade.Sempurna ? gradeSempurna : grade == Grade.Bagus ? gradeBagus : grade == Grade.Cukup ? gradeCukup : gradeGagal;
         lencanaGrade.gameObject.SetActive(true);
         TempelLencanaKeBalon();
-        if (GameModeManager.IsRushMode) TampilUang(bayar, grade <= Grade.Bagus ? " (3x!)" : $" ({skorPersen}%)");
+        if (GameModeManager.IsRushMode) TampilUang(bayar, grade <= Grade.Bagus ? $" ({data.kaliBayarRush:0.#}x!)" : $" ({skorPersen}%)");
         else
         {
             teksBayar.text = bayar > 0 ? $"+Rp {HudUang.FormatAngka(bayar)} ({skorPersen}%)" : $"Tidak dibayar ({skorPersen}%)";
@@ -393,7 +393,7 @@ public class Pelanggan : MonoBehaviour, IPointerClickHandler
         return denda;
     }
 
-    // Teks melayang di atas pelanggan: hijau "+Rp ... (3x!)", merah "-Rp ...".
+    // Teks melayang di atas pelanggan: hijau "+Rp ... (2x!)", merah "-Rp ...".
     void TampilUang(int jumlah, string akhiran)
     {
         if (teksBayar == null) return;

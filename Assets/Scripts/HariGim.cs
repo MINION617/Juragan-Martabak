@@ -12,14 +12,14 @@ public class HariGim : MonoBehaviour
     [SerializeField] DialogCerita dialog;
     [SerializeField] PanelTutupHari panelTutup;
     [Tooltip("Untung bersih untuk 3 bintang, indeks 0 = hari 1; lewat ujung memakai angka terakhir. 60% = 2 bintang, ada yang dilayani = 1.")]
-    [SerializeField] int[] targetPerHari = { 80000, 90000, 100000, 110000, 120000, 130000, 140000, 150000, 160000, 170000 };
+    [SerializeField] int[] targetPerHari = { 100000, 110000, 125000, 140000, 155000, 170000, 185000, 195000, 210000, 220000 };
     [SerializeField, Min(0f)] float jedaEvent = 1.5f;
     [Tooltip("Kurir kiriman Toko (Bang Udin): datang di awal hari bila ada topping/dekorasi yang baru dibeli.")]
     [SerializeField] DataPelanggan kurir;
     [Tooltip("Pengingat syarat hari berikutnya (Abah): bicara di awal hari yang diulang karena syaratnya belum lengkap.")]
     [SerializeField] DataPelanggan pemandu;
     [Tooltip("Mode Rush: pendapatan (bayaran dikurangi denda) untuk 3 bintang, indeks 0 = hari 1. 60% = 2 bintang, ada yang dilayani = 1.")]
-    [SerializeField] int[] targetRushPerHari = { 300000, 330000, 360000, 390000, 420000, 450000, 480000, 510000, 540000, 570000 };
+    [SerializeField] int[] targetRushPerHari = { 370000, 390000, 410000, 430000, 450000, 470000, 490000, 510000, 530000, 550000 };
     [Tooltip("Mode Bebas: untung bersih untuk 3 bintang. 60% = 2 bintang.")]
     [SerializeField] int targetBebas = 250000;
 
@@ -27,7 +27,7 @@ public class HariGim : MonoBehaviour
     public static int Dilayani, Kabur, Pendapatan;
 
     int hari, uangAwal;
-    bool tutup, paksa;
+    bool tutup, paksa, dimodali;
 
     public static HariGim I { get; private set; }
     [RuntimeInitializeOnLoadMethod(RuntimeInitializeLoadType.SubsystemRegistration)]
@@ -47,6 +47,7 @@ public class HariGim : MonoBehaviour
         I = this;
         hari = DataPemain.HariIni;
         Dilayani = Kabur = Pendapatan = 0;
+        dimodali = DataPemain.TambahModal();   // sebelum uangAwal, jadi tidak dihitung untung
         uangAwal = DataPemain.Uang;
         DataPemain.MulaiHariMain();
         BakiAdonan.IsiUlang();
@@ -65,8 +66,10 @@ public class HariGim : MonoBehaviour
 
     IEnumerator Start()
     {
+        if (dimodali && (GameModeManager.IsRushMode || dialog == null || pemandu == null))
+            PesanDapur.Tampil($"Uangmu menipis. Abah tambah modal jadi Rp {HudUang.FormatAngka(DataPemain.ModalAwal)}");
         if (GameModeManager.IsRushMode || dialog == null) yield break;   // Rush: tanpa event cerita & kiriman
-        if (GameModeManager.IsBebasMode) { yield return AntarKiriman(); yield break; }   // Bebas: tanpa komik & event, kiriman tetap
+        if (GameModeManager.IsBebasMode) { yield return PesanModal(); yield return AntarKiriman(); yield break; }   // Bebas: tanpa komik & event, kiriman tetap
 
         // Putar komik pembuka / inti hari ini (gaya Zenless Zone Zero) sekali per save sebelum kios mulai ramai
         var komik = DataKomik.UntukHari(hari);
@@ -90,8 +93,20 @@ public class HariGim : MonoBehaviour
             yield return new WaitForSeconds(jedaEvent);
             dialog.Putar(ev);
         }
+        yield return PesanModal();
         yield return AntarKiriman();
         yield return IngatkanSyarat();
+    }
+
+    IEnumerator PesanModal()
+    {
+        if (!dimodali || pemandu == null) yield break;
+        yield return PutarBaris(pemandu, "Modal dari Abah", new System.Collections.Generic.List<string>
+        {
+            "Nak, uangmu tinggal sedikit, ya? Buat beli bahan aja nggak cukup.",
+            $"Ini Abah tambahin modal, jadi pas Rp {HudUang.FormatAngka(DataPemain.ModalAwal)}. Dipakai belanja bahan dulu, jangan buat yang lain.",
+            "> Makasih, Bah! Aku lebih hati-hati."
+        });
     }
 
     // Hari ini diulang karena syarat hari berikutnya (DataSyaratHari) belum lengkap: Abah menyebut yang masih kurang.

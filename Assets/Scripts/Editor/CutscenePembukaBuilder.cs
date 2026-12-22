@@ -122,12 +122,12 @@ public static class CutscenePembukaBuilder
         }
 
         // --- papan TUTUP/BUKA menggantung di bukaan kios (kiri atas) ---
-        var papan = Rect("PapanTutup", bg, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(-575f, 560f), new Vector2(272f, 196f));
+        var papan = Rect("PapanTutup", bg, new Vector2(0.5f, 0.5f), new Vector2(0.5f, 1f), new Vector2(-506f, 560f), new Vector2(218f, 157f));
         var lat = bg.Find("LatarT1Dalam");
         papan.SetSiblingIndex(lat != null ? lat.GetSiblingIndex() + 1 : panggung.GetSiblingIndex());
         Gambar(papan, Sp("cs_papan"), Color.white, false);
-        var teksPapan = Teks("Teks", papan, "TUTUP", 56, WarnaKumis, font);
-        Isi(teksPapan.rectTransform, new Vector2(14f, 14f), new Vector2(-14f, -80f));
+        var teksPapan = Teks("Teks", papan, "TUTUP", 45, WarnaKumis, font);
+        Isi(teksPapan.rectTransform, new Vector2(11f, 11f), new Vector2(-11f, -64f));
         teksPapan.alignment = TextAlignmentOptions.Center;
         teksPapan.characterSpacing = 6f;
 
