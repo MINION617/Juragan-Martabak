@@ -15,6 +15,13 @@ public class AturDekorasiUI : MonoBehaviour
     {
         public DataItemToko item;
         public RectTransform objek;   // anak Pratinjau; null untuk item Skin yang mengganti sprite latar/alat
+
+        // Skin kompor/tong sampah punya 1 entri per dapur (kartu muncul di tab Dapur Telur & Dapur Manis).
+        [NonSerialized] public bool perDapur;
+        [NonSerialized] public LokasiStasiun lokasiPakai;
+        public LokasiStasiun Lokasi => perDapur ? lokasiPakai : item.lokasi;
+        public string Kunci => perDapur ? DataItemToko.KunciLokasi(item.id, lokasiPakai) : item.id;
+        public bool DipakaiSekarang => perDapur ? item.DipakaiDi(lokasiPakai) : item.Dipakai;
     }
 
     [SerializeField] RectTransform pratinjau;
@@ -47,6 +54,7 @@ public class AturDekorasiUI : MonoBehaviour
     List<PengelolaDekorasiBaru.PengikatSkinTarget> targetSkinPratinjau;
     readonly HashSet<string> terpasang = new HashSet<string>();
     readonly List<(Entri e, Button kartu)> kartu = new List<(Entri, Button)>();
+    ScrollRect gulirMenu;
 
     void Start()
     {
@@ -73,11 +81,15 @@ public class AturDekorasiUI : MonoBehaviour
                     g.Dilepas = _ => DataSuara.Putar(Suara.AmbilBahan);
                     var img = e.objek.GetComponent<Image>();
                     if (img != null) img.raycastTarget = true;   // supaya bisa diseret
-                    if (DataPemain.AmbilPosisiDekor(e.item.id, out var p)) e.objek.anchoredPosition = p;
+                    if (DataPemain.AmbilPosisiDekor(e.item.id, out var p))
+                    {
+                        e.objek.anchoredPosition = p;
+                        g.Rapikan();   // posisi simpanan lama yang terlanjur keluar batas ditarik masuk
+                    }
                 }
             }
 
-            if (e.item.Dipakai) terpasang.Add(e.item.id);
+            if (e.DipakaiSekarang) terpasang.Add(e.Kunci);
         }
 
         tombolSimpan.onClick.AddListener(Simpan);
@@ -90,6 +102,7 @@ public class AturDekorasiUI : MonoBehaviour
                 int t = i;
                 tombolTab[i].onClick.AddListener(() => { if (t != tabAktif) DataSuara.Putar(Suara.AmbilBahan); BukaTab(t); });
             }
+        SiapkanGulirMenu();
         BuatMenu();
         BukaTab(0);
     }
@@ -137,6 +150,19 @@ public class AturDekorasiUI : MonoBehaviour
             sudahAda.Add(idSkin);
         }
 
+        // 3) Skin kompor & tong sampah dipilih per dapur: pecah jadi 1 entri untuk tiap dapur.
+        var hasilPecah = new List<Entri>();
+        foreach (var e in daftar)
+        {
+            if (e != null && e.item != null && e.objek == null && e.item.SkinPerDapur)
+            {
+                hasilPecah.Add(new Entri { item = e.item, perDapur = true, lokasiPakai = LokasiStasiun.DapurTelur });
+                hasilPecah.Add(new Entri { item = e.item, perDapur = true, lokasiPakai = LokasiStasiun.DapurManis });
+            }
+            else hasilPecah.Add(e);
+        }
+        daftar = hasilPecah;
+
         dekor = daftar.ToArray();
     }
 
@@ -166,6 +192,56 @@ public class AturDekorasiUI : MonoBehaviour
                 }
         if (judulMenu != null && judulMenuLokasi != null && t < judulMenuLokasi.Length) judulMenu.text = judulMenuLokasi[t];
         Perbarui();
+        if (gulirMenu != null)
+        {
+            Canvas.ForceUpdateCanvases();
+            gulirMenu.StopMovement();
+            gulirMenu.horizontalNormalizedPosition = 0f;
+        }
+    }
+
+    // Baris kartu dibungkus viewport ber-mask + ScrollRect horizontal: kartu yang tidak muat tidak lagi keluar panel,
+    // dan bisa digulir dengan seret atau roda mouse. Bila kartu sedikit, tetap rata tengah seperti semula.
+    void SiapkanGulirMenu()
+    {
+        var isi = isiMenu as RectTransform;
+        if (isi == null || isi.parent == null || isi.GetComponentInParent<ScrollRect>() != null) return;
+
+        var vp = new GameObject("ViewportMenu", typeof(RectTransform), typeof(RectMask2D), typeof(Image));
+        var rtVp = vp.GetComponent<RectTransform>();
+        rtVp.SetParent(isi.parent, false);
+        rtVp.SetSiblingIndex(isi.GetSiblingIndex());
+        rtVp.anchorMin = isi.anchorMin; rtVp.anchorMax = isi.anchorMax; rtVp.pivot = isi.pivot;
+        rtVp.anchoredPosition = isi.anchoredPosition; rtVp.sizeDelta = isi.sizeDelta;
+        var latarVp = vp.GetComponent<Image>();
+        latarVp.color = new Color(1f, 1f, 1f, 0f);   // tak terlihat, hanya penangkap seret di sela kartu
+        latarVp.raycastTarget = true;
+
+        float lebar = isi.rect.width;
+        isi.SetParent(rtVp, false);
+        isi.anchorMin = isi.anchorMax = new Vector2(0f, 0.5f);
+        isi.pivot = new Vector2(0f, 0.5f);
+        isi.anchoredPosition = Vector2.zero;
+        isi.sizeDelta = new Vector2(lebar, rtVp.rect.height);
+
+        var le = isi.GetComponent<LayoutElement>();
+        if (le == null) le = isi.gameObject.AddComponent<LayoutElement>();
+        le.minWidth = lebar;   // kartu sedikit = tetap di tengah
+        var csf = isi.GetComponent<ContentSizeFitter>();
+        if (csf == null) csf = isi.gameObject.AddComponent<ContentSizeFitter>();
+        csf.horizontalFit = ContentSizeFitter.FitMode.PreferredSize;
+        csf.verticalFit = ContentSizeFitter.FitMode.Unconstrained;
+
+        gulirMenu = vp.AddComponent<ScrollRect>();
+        gulirMenu.viewport = rtVp;
+        gulirMenu.content = isi;
+        gulirMenu.horizontal = true;
+        gulirMenu.vertical = false;
+        gulirMenu.movementType = ScrollRect.MovementType.Elastic;
+        gulirMenu.elasticity = 0.1f;
+        gulirMenu.inertia = true;
+        gulirMenu.decelerationRate = 0.135f;
+        gulirMenu.scrollSensitivity = 40f;
     }
 
     void BuatMenu()
@@ -192,16 +268,17 @@ public class AturDekorasiUI : MonoBehaviour
 
     void Ganti(Entri e)
     {
-        bool pasang = !terpasang.Contains(e.item.id);
-        terpasang.Remove(e.item.id);
+        bool pasang = !terpasang.Contains(e.Kunci);
+        terpasang.Remove(e.Kunci);
         if (pasang)
         {
             // Barang ber-slot sama (mis. BumbuMeja, SkinDindingMeja, SkinMejaDepan, LatarDapur*, SkinKompor, SkinTongSampah) saling menggantikan.
+            // Skin per dapur hanya menggantikan pilihan di dapur yang sama.
             if (e.item.BisaDipakai)
                 foreach (var lain in dekor)
-                    if (lain != null && lain.item != null && lain.item.slot == e.item.slot)
-                        terpasang.Remove(lain.item.id);
-            terpasang.Add(e.item.id);
+                    if (lain != null && lain.item != null && lain.item.slot == e.item.slot && (!e.perDapur || lain.Lokasi == e.Lokasi))
+                        terpasang.Remove(lain.Kunci);
+            terpasang.Add(e.Kunci);
         }
         DataSuara.Putar(pasang ? Suara.AmbilBahan : Suara.Buang);
         Perbarui();
@@ -211,17 +288,17 @@ public class AturDekorasiUI : MonoBehaviour
     {
         foreach (var e in dekor)
             if (e != null && e.item != null && e.objek != null)
-                e.objek.gameObject.SetActive(terpasang.Contains(e.item.id));
+                e.objek.gameObject.SetActive(terpasang.Contains(e.Kunci));
 
         PengelolaDekorasiBaru.TerapkanSkin(targetSkinPratinjau, terpasang);
 
         int adaDiTab = 0;
         foreach (var (e, k) in kartu)
         {
-            bool diTab = (int)e.item.lokasi == tabAktif;
+            bool diTab = (int)e.Lokasi == tabAktif;
             k.gameObject.SetActive(diTab);
             if (diTab) adaDiTab++;
-            bool aktif = terpasang.Contains(e.item.id);
+            bool aktif = terpasang.Contains(e.Kunci);
             var status = k.transform.Find("Status").GetComponent<TMP_Text>();
             status.text = aktif ? "Terpasang" : "Ketuk untuk pasang";
             status.color = aktif ? warnaTerpasang : warnaDisimpan;
@@ -259,7 +336,8 @@ public class AturDekorasiUI : MonoBehaviour
                 bool bawaan = (p - posisiAwal[i]).sqrMagnitude < 1f;
                 DataPemain.AturPosisiDekor(e.item.id, bawaan ? (Vector2?)null : p);
             }
-            if (e.item.Dimiliki) DataPemain.PasangDekor(e.item, terpasang.Contains(e.item.id), false);
+            if (e.item.Dimiliki)
+                DataPemain.PasangDekor(e.item, terpasang.Contains(e.Kunci), false, e.perDapur ? e.lokasiPakai : (LokasiStasiun?)null);
         }
         DataPemain.SelesaiAturDekor();
         DataSuara.Putar(Suara.BeliToko);

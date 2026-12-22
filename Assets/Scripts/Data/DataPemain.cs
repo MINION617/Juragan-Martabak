@@ -109,8 +109,15 @@ public static class DataPemain
     // (atau tombol Pakai di Toko untuk barang ber-slot). Barang ber-slot sama saling menggantikan.
     public static bool DekorTerpasang(string id) => D.dekorTerpasang.Contains(id);
 
-    public static void PasangDekor(DataItemToko item, bool pasang, bool simpan = true)
+    // lokasi hanya untuk skin per dapur (kompor/tong sampah): null = pasang/lepas di kedua dapur sekaligus (tombol Pakai di Toko).
+    public static void PasangDekor(DataItemToko item, bool pasang, bool simpan = true, LokasiStasiun? lokasi = null)
     {
+        if (item.SkinPerDapur)
+        {
+            PasangSkinPerDapur(item, pasang, lokasi);
+            if (simpan) SelesaiAturDekor();
+            return;
+        }
         D.dekorTerpasang.Remove(item.id);
         if (pasang)
         {
@@ -120,6 +127,30 @@ public static class DataPemain
             D.dekorTerpasang.Add(item.id);
         }
         if (simpan) SelesaiAturDekor();
+    }
+
+    static void PasangSkinPerDapur(DataItemToko item, bool pasang, LokasiStasiun? lokasi)
+    {
+        var semua = DataItemToko.Semua;
+        // Simpanan lama menyimpan id polos (= kedua dapur): pecah dulu jadi kunci per dapur.
+        foreach (var lain in semua)
+            if (lain.slot == item.slot && D.dekorTerpasang.Remove(lain.id))
+            {
+                D.dekorTerpasang.Add(DataItemToko.KunciLokasi(lain.id, LokasiStasiun.DapurTelur));
+                D.dekorTerpasang.Add(DataItemToko.KunciLokasi(lain.id, LokasiStasiun.DapurManis));
+            }
+
+        var daftarLokasi = lokasi.HasValue
+            ? new[] { lokasi.Value }
+            : new[] { LokasiStasiun.DapurTelur, LokasiStasiun.DapurManis };
+        foreach (var l in daftarLokasi)
+        {
+            D.dekorTerpasang.Remove(DataItemToko.KunciLokasi(item.id, l));
+            if (!pasang) continue;
+            foreach (var lain in semua)
+                if (lain.slot == item.slot) D.dekorTerpasang.Remove(DataItemToko.KunciLokasi(lain.id, l));
+            D.dekorTerpasang.Add(DataItemToko.KunciLokasi(item.id, l));
+        }
     }
 
     // Simpanan baru / simpanan lama sebelum ada daftar terpasang: hanya barang gratis awal (Garam & Merica) yang terpasang.

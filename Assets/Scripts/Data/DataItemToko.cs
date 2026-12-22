@@ -70,8 +70,22 @@ public class DataItemToko : ScriptableObject
         slot == "LatarDapurTelur" || slot == "LatarDapurManis" ||
         slot == "SkinKompor" || slot == "SkinTongSampah";
 
+    // Skin kompor & tong sampah dipilih terpisah untuk tiap dapur (sekali beli bisa dipakai di Dapur Telur, Dapur Manis, atau keduanya).
+    public bool SkinPerDapur => slot == "SkinKompor" || slot == "SkinTongSampah";
+
+    // Kunci status terpasang per dapur di DataPemain (mis. "SkinKomporEmas@DapurTelur").
+    public static string KunciLokasi(string id, LokasiStasiun lokasi) => id + "@" + lokasi;
+
+    // Terpasang di dapur tertentu. Simpanan lama (id polos) = terpasang di kedua dapur.
+    public bool DipakaiDi(LokasiStasiun lokasi) => !SkinPerDapur
+        ? Dipakai
+        : Dimiliki && (DataPemain.DekorTerpasang(KunciLokasi(id, lokasi)) || DataPemain.DekorTerpasang(id));
+
     // Dekorasi tampil di toko hanya bila dimiliki DAN dipasang (scene AturDekorasi / tombol Pakai). Beli = belum terpasang.
-    public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || DataPemain.DekorTerpasang(id));
+    // Skin per dapur dihitung dipakai bila terpasang di salah satu dapur.
+    public bool Dipakai => Dimiliki && (kategori != KategoriItem.Dekorasi || (SkinPerDapur
+        ? DipakaiDi(LokasiStasiun.DapurTelur) || DipakaiDi(LokasiStasiun.DapurManis)
+        : DataPemain.DekorTerpasang(id)));
 
     // Dekorasi berbayar yang terpasang +3% kesabaran per barang (maks 15%), Papan Pesanan +5% per level di atas 1.
     public static float KaliKesabaran =>

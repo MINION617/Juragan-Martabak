@@ -49,6 +49,9 @@ public static class PengelolaDekorasiBaru
         public Image target;
         public Sprite spriteAsli;
         public bool adalahOverlayPratinjau;
+        public GameObject sembunyikanSaatSkin;
+        public LokasiStasiun lokasi;             // dapur pemilik target (skin kompor/tong dipilih per dapur)
+        public bool aspekAsli;                   // preserveAspect bawaan Image target   // mis. kompor bawaan di pratinjau, disembunyikan saat skin dipasang
     }
 
     public static DataItemToko CariItem(string id)
@@ -100,22 +103,22 @@ public static class PengelolaDekorasiBaru
 
         if (lokasi == LokasiStasiun.MejaDepan)
         {
-            TambahTarget(hasil, "SkinDindingMeja", CariImageAnak(wadah, "LatarT1Dalam"));
-            TambahTarget(hasil, "SkinMejaDepan", CariImageAnak(wadah, "MejaDepan"));
+            TambahTarget(hasil, "SkinDindingMeja", CariImageAnak(wadah, "LatarT1Dalam"), lokasi);
+            TambahTarget(hasil, "SkinMejaDepan", CariImageAnak(wadah, "MejaDepan"), lokasi);
         }
         else if (lokasi == LokasiStasiun.DapurTelur)
         {
-            TambahTarget(hasil, "LatarDapurTelur", CariImageAnak(wadah, "Lantai"));
-            TambahTarget(hasil, "SkinKompor", CariImageKompor(wadah));
+            TambahTarget(hasil, "LatarDapurTelur", CariImageAnak(wadah, "Lantai"), lokasi);
+            TambahTarget(hasil, "SkinKompor", CariImageKompor(wadah), lokasi);
             var tong = wadah.GetComponentInChildren<TempatSampah>(true);
-            if (tong != null) TambahTarget(hasil, "SkinTongSampah", tong.GetComponent<Image>());
+            if (tong != null) TambahTarget(hasil, "SkinTongSampah", tong.GetComponent<Image>(), lokasi);
         }
         else if (lokasi == LokasiStasiun.DapurManis)
         {
-            TambahTarget(hasil, "LatarDapurManis", CariImageAnak(wadah, "background"));
-            TambahTarget(hasil, "SkinKompor", CariImageKompor(wadah));
+            TambahTarget(hasil, "LatarDapurManis", CariImageAnak(wadah, "background"), lokasi);
+            TambahTarget(hasil, "SkinKompor", CariImageKompor(wadah), lokasi);
             var tong = wadah.GetComponentInChildren<TongSampahInteraksi>(true);
-            if (tong != null) TambahTarget(hasil, "SkinTongSampah", tong.GetComponent<Image>());
+            if (tong != null) TambahTarget(hasil, "SkinTongSampah", tong.GetComponent<Image>(), lokasi);
         }
         return hasil;
     }
@@ -130,23 +133,25 @@ public static class PengelolaDekorasiBaru
 
         if (pratinjauMeja != null)
         {
-            TambahTarget(hasil, "SkinDindingMeja", CariImageAnak(pratinjauMeja, "LatarDalam"));
-            TambahTarget(hasil, "SkinMejaDepan", CariImageAnak(pratinjauMeja, "MejaDepan"));
+            TambahTarget(hasil, "SkinDindingMeja", CariImageAnak(pratinjauMeja, "LatarDalam"), LokasiStasiun.MejaDepan);
+            TambahTarget(hasil, "SkinMejaDepan", CariImageAnak(pratinjauMeja, "MejaDepan"), LokasiStasiun.MejaDepan);
         }
 
-        // PratinjauDapurTelur & PratinjauDapurManis di scene AturDekorasi memakai 1 gambar tangkapan layar pada root,
-        // jadi untuk pratinjau skin kita buatkan layer overlay non-raycast di posisi objek aslinya.
+        // Pratinjau dapur disusun berlapis seperti di gameplay (latar -> peralatan -> kompor -> wajan & penanda HUD),
+        // jadi skin latar hanya mengganti latar dan skin kompor menggantikan kompor bawaan di posisi aslinya,
+        // tanpa menimpa peralatan atau wajan. Lapisan = render scene dapur (Resources/UpdateKedai/Art/pratinjau_*).
         if (pratinjauTelur != null)
         {
-            TambahOverlayPratinjau(hasil, "LatarDapurTelur", pratinjauTelur, "PreviewSkin_LatarTelur", new Vector2(0f, -40f), new Vector2(1920f, 1280f), true, false);
-            TambahOverlayPratinjau(hasil, "SkinKompor", pratinjauTelur, "PreviewSkin_KomporTelur", new Vector2(540f, -150f), new Vector2(390f, 605f), false, true);
+            SusunPratinjauDapur(hasil, pratinjauTelur, "telur", "LatarDapurTelur", LokasiStasiun.DapurTelur,
+                new Vector2(655f, -150f), new Vector2(529.59f, 675.61f));
+            TambahOverlayPratinjau(hasil, "SkinTongSampah", LokasiStasiun.DapurTelur, pratinjauTelur, "PreviewSkin_TongSampah", new Vector2(815f, -325f), new Vector2(275f, 380f), false, true);
         }
 
         if (pratinjauManis != null)
         {
-            TambahOverlayPratinjau(hasil, "LatarDapurManis", pratinjauManis, "PreviewSkin_LatarManis", new Vector2(0f, -40f), new Vector2(1920f, 1280f), true, false);
-            TambahOverlayPratinjau(hasil, "SkinKompor", pratinjauManis, "PreviewSkin_KomporManis", new Vector2(530f, -145f), new Vector2(390f, 605f), false, true);
-            TambahOverlayPratinjau(hasil, "SkinTongSampah", pratinjauManis, "PreviewSkin_TongKucing", new Vector2(815f, -325f), new Vector2(275f, 380f), false, true);
+            SusunPratinjauDapur(hasil, pratinjauManis, "manis", "LatarDapurManis", LokasiStasiun.DapurManis,
+                new Vector2(742f, -77f), new Vector2(428.86f, 534.22f));
+            TambahOverlayPratinjau(hasil, "SkinTongSampah", LokasiStasiun.DapurManis, pratinjauManis, "PreviewSkin_TongSampah", new Vector2(815f, -325f), new Vector2(275f, 380f), false, true);
         }
 
         return hasil;
@@ -159,47 +164,105 @@ public static class PengelolaDekorasiBaru
         foreach (var t in daftarTarget)
         {
             if (t.target == null) continue;
-            Sprite spriteSkinAktif = CariSpriteSkinTerpasang(t.slot, idTerpasangOverride);
+            Sprite spriteSkinAktif = CariSpriteSkinTerpasang(t.slot, t.lokasi, idTerpasangOverride);
 
             if (t.adalahOverlayPratinjau)
             {
                 bool tampil = spriteSkinAktif != null;
                 t.target.gameObject.SetActive(tampil);
                 if (tampil) t.target.sprite = spriteSkinAktif;
+                if (t.sembunyikanSaatSkin != null) t.sembunyikanSaatSkin.SetActive(!tampil);
             }
             else
             {
                 t.target.sprite = spriteSkinAktif != null ? spriteSkinAktif : t.spriteAsli;
+                // Skin permukaan (meja depan) rasionya beda dari meja asli: rentangkan penuh ke area meja supaya
+                // sampai ujung kiri-kanan, bukan mengecil dengan celah kosong di kedua sisi.
+                t.target.preserveAspect = spriteSkinAktif != null && RegangPenuh(t.slot) ? false : t.aspekAsli;
             }
         }
     }
 
-    static Sprite CariSpriteSkinTerpasang(string slot, ICollection<string> overrideSet)
+    static bool RegangPenuh(string slot) => slot == "SkinMejaDepan";
+
+    // overrideSet berisi id (atau kunci id@Lokasi untuk skin per dapur) yang sedang dipilih di scene AturDekorasi.
+    static Sprite CariSpriteSkinTerpasang(string slot, LokasiStasiun lokasi, ICollection<string> overrideSet)
     {
         foreach (var it in DataItemToko.Semua)
         {
             if (it == null || it.slot != slot || it.sprite == null) continue;
-            bool aktif = overrideSet != null ? overrideSet.Contains(it.id) : it.Dipakai;
+            string kunci = it.SkinPerDapur ? DataItemToko.KunciLokasi(it.id, lokasi) : it.id;
+            bool aktif = overrideSet != null ? overrideSet.Contains(kunci) : it.DipakaiDi(lokasi);
             if (aktif) return it.sprite;
         }
         return null;
     }
 
-    static void TambahTarget(List<PengikatSkinTarget> list, string slot, Image img)
+    static void TambahTarget(List<PengikatSkinTarget> list, string slot, Image img, LokasiStasiun lokasi)
     {
         if (img == null) return;
         list.Add(new PengikatSkinTarget
         {
             slot = slot,
+            lokasi = lokasi,
             target = img,
             spriteAsli = img.sprite,
+            aspekAsli = img.preserveAspect,
             adalahOverlayPratinjau = false
+        });
+    }
+
+    // posKompor/ukuranKompor = RectTransform Image kompor di scene dapur (sudah dikali skala), dalam koordinat 1920x1080.
+    static void SusunPratinjauDapur(List<PengikatSkinTarget> list, RectTransform induk, string nama, string slotLatar,
+        LokasiStasiun lokasi, Vector2 posKompor, Vector2 ukuranKompor)
+    {
+        Vector2 penuh = new Vector2(1920f, 1080f);
+        string dasar = "UpdateKedai/Art/pratinjau_{0}_dapur_" + nama;
+        var lapisLatar = Resources.Load<Sprite>(string.Format(dasar, "latar"));
+        var lapisBawah = Resources.Load<Sprite>(string.Format(dasar, "bawah"));
+        var lapisKompor = Resources.Load<Sprite>(string.Format(dasar, "kompor"));
+        var lapisAtas = Resources.Load<Sprite>(string.Format(dasar, "atas"));
+        if (lapisLatar == null || lapisBawah == null || lapisKompor == null || lapisAtas == null)
+        {
+            Debug.LogWarning("Lapisan pratinjau dapur " + nama + " tidak lengkap; skin dapur tidak dipratinjau.");
+            return;
+        }
+
+        // Urutan dibuat dari atas ke bawah, masing-masing ditaruh di indeks 0 (di bawah dekorasi dinding).
+        BuatGambarDekor("Lapis_Atas", induk, lapisAtas, Vector2.zero, penuh, false).transform.SetAsFirstSibling();
+
+        var skinKompor = BuatGambarDekor("PreviewSkin_Kompor", induk, null, posKompor, ukuranKompor, false);
+        skinKompor.GetComponent<Image>().preserveAspect = false;   // sama seperti Image kompor di gameplay
+        skinKompor.transform.SetAsFirstSibling();
+        skinKompor.SetActive(false);
+
+        var komporBawaan = BuatGambarDekor("Lapis_KomporBawaan", induk, lapisKompor, Vector2.zero, penuh, false);
+        komporBawaan.transform.SetAsFirstSibling();
+
+        BuatGambarDekor("Lapis_Peralatan", induk, lapisBawah, Vector2.zero, penuh, false).transform.SetAsFirstSibling();
+
+        var skinLatar = BuatGambarDekor("PreviewSkin_Latar", induk, null, new Vector2(0f, -40f), new Vector2(1920f, 1280f), false);
+        skinLatar.GetComponent<Image>().preserveAspect = false;
+        skinLatar.transform.SetAsFirstSibling();
+        skinLatar.SetActive(false);
+
+        BuatGambarDekor("Lapis_LatarBawaan", induk, lapisLatar, Vector2.zero, penuh, false).transform.SetAsFirstSibling();
+
+        list.Add(new PengikatSkinTarget { slot = slotLatar, lokasi = lokasi, target = skinLatar.GetComponent<Image>(), adalahOverlayPratinjau = true });
+        list.Add(new PengikatSkinTarget
+        {
+            slot = "SkinKompor",
+            lokasi = lokasi,
+            target = skinKompor.GetComponent<Image>(),
+            adalahOverlayPratinjau = true,
+            sembunyikanSaatSkin = komporBawaan
         });
     }
 
     static void TambahOverlayPratinjau(
         List<PengikatSkinTarget> list,
         string slot,
+        LokasiStasiun lokasi,
         RectTransform induk,
         string nama,
         Vector2 pos,
@@ -210,16 +273,12 @@ public static class PengelolaDekorasiBaru
         var go = BuatGambarDekor(nama, induk, null, pos, ukuran, false);
         var img = go.GetComponent<Image>();
         img.preserveAspect = jagaAspek;
-        if (diPalingBelakang)
-        {
-            go.transform.SetAsFirstSibling();
-            // Biarkan sedikit transparan di area meja/kompor pada screenshot pratinjau agar stasiun tetap terlihat
-            img.color = new Color(1f, 1f, 1f, 0.88f);
-        }
+        if (diPalingBelakang) go.transform.SetAsFirstSibling();
         go.SetActive(false);
         list.Add(new PengikatSkinTarget
         {
             slot = slot,
+            lokasi = lokasi,
             target = img,
             spriteAsli = null,
             adalahOverlayPratinjau = true
