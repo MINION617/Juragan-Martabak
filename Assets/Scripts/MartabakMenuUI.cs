@@ -177,8 +177,20 @@ public class MartabakMenuUI : MonoBehaviour
         if (menuPausedGame && dropdown) dropdown.SetActive(true);
     }
 
+    // Tombol Keluar di menu utama: memakai panel konfirmasi yang sama (judulnya diganti di scene MainMenu).
+    public void MintaKeluar()
+    {
+        if (dropdown) dropdown.SetActive(false);
+        if (homeConfirmPanel) homeConfirmPanel.SetActive(true);
+    }
+
     public void ConfirmHome()
     {
+        if (isMainMenu)
+        {
+            Application.Quit();   // di Editor tidak berefek
+            return;
+        }
         if (menuPausedGame) Time.timeScale = timeScaleBeforePause;
         menuPausedGame = false;
         SceneManager.LoadScene(mainMenuScene);

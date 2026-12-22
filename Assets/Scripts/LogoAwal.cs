@@ -48,6 +48,17 @@ public class LogoAwal : MonoBehaviour
     MainMenuCarMotion mobilMenu;
     readonly List<EntriHud> daftarHud = new List<EntriHud>();
 
+    // Awan & burung di langit: anak latar langit, jadi ikut naik saat kamera turun.
+    struct Melayang
+    {
+        public RectTransform rect;
+        public Vector2 awal;
+        public float laju, ayun, lebar;
+        public Image gambar;
+        public Sprite[] kepak;   // null = awan
+    }
+    readonly List<Melayang> isiLangit = new List<Melayang>();
+
     RectTransform logoRect;
     Vector2 anchorMinAsli, anchorMaxAsli, posAsli, sizeAsli;
     bool dilewati, bolehLewati;
@@ -214,6 +225,7 @@ public class LogoAwal : MonoBehaviour
     void Update()
     {
         if (sedangIntro && bolehLewati && BaruDiketuk()) dilewati = true;
+        if (latarTinggiRect != null) GerakkanLangit(Time.unscaledTime - waktuMulaiIntro);
     }
 
     // Abaikan 0,25 detik pertama supaya klik tombol Play di Unity Editor tidak ikut terhitung.
@@ -246,8 +258,8 @@ public class LogoAwal : MonoBehaviour
         var go = new GameObject("PetunjukKetuk", typeof(RectTransform), typeof(TextMeshProUGUI));
         var r = (RectTransform)go.transform;
         r.SetParent(rootCanvasRect, false);
-        r.anchorMin = new Vector2(0.2f, 0.12f);
-        r.anchorMax = new Vector2(0.8f, 0.22f);
+        r.anchorMin = new Vector2(0.2f, 0.245f);
+        r.anchorMax = new Vector2(0.8f, 0.315f);
         r.offsetMin = r.offsetMax = Vector2.zero;
         petunjukKetuk = go.GetComponent<TMP_Text>();
         if (contoh != null) petunjukKetuk.font = contoh.font;
@@ -288,6 +300,55 @@ public class LogoAwal : MonoBehaviour
         img.sprite = spriteLangit;
         img.raycastTarget = false;
         img.preserveAspect = false;
+        IsiLangit();
+    }
+
+    // x, y dari pojok kiri atas langit (kanvas 1920x1080); laju dalam satuan kanvas per detik.
+    void IsiLangit()
+    {
+        isiLangit.Clear();
+        TambahMelayang("awan_2", 1180f, 95f, 0.75f, 14f, 3f);
+        TambahMelayang("awan_1", 150f, 120f, 1f, 24f, 5f);
+        TambahMelayang("awan_2", 640f, 60f, 0.9f, 19f, 4f);
+        TambahMelayang("awan_3", 1330f, 330f, 1.1f, 38f, 6f);
+        TambahMelayang("awan_1", -60f, 470f, 0.85f, 32f, 5f);
+        TambahMelayang("burung_1", 420f, 250f, 1f, 85f, 14f, "burung_2");
+        TambahMelayang("burung_1", 350f, 290f, 0.8f, 85f, 12f, "burung_2");
+        TambahMelayang("burung_1", 330f, 225f, 0.7f, 85f, 10f, "burung_2");
+        GerakkanLangit(0f);
+    }
+
+    void TambahMelayang(string nama, float x, float y, float skala, float laju, float ayun, string kepak = null)
+    {
+        var sp = Resources.Load<Sprite>("UpdateKedai/Art/" + nama);
+        if (sp == null) return;
+        var go = new GameObject(nama, typeof(RectTransform), typeof(CanvasRenderer), typeof(Image));
+        var r = (RectTransform)go.transform;
+        r.SetParent(latarTinggiRect, false);
+        r.anchorMin = r.anchorMax = new Vector2(0f, 1f);
+        r.pivot = new Vector2(0f, 1f);
+        r.sizeDelta = sp.rect.size * skala;
+        var gambar = go.GetComponent<Image>();
+        gambar.sprite = sp;
+        gambar.raycastTarget = false;
+        isiLangit.Add(new Melayang
+        {
+            rect = r, awal = new Vector2(x, -y), laju = laju, ayun = ayun, lebar = r.sizeDelta.x, gambar = gambar,
+            kepak = kepak == null ? null : new[] { sp, Resources.Load<Sprite>("UpdateKedai/Art/" + kepak) }
+        });
+    }
+
+    void GerakkanLangit(float t)
+    {
+        float layar = rootCanvasRect.rect.width;
+        for (int i = 0; i < isiLangit.Count; i++)
+        {
+            var m = isiLangit[i];
+            // lewat tepi kanan = muncul lagi dari luar tepi kiri
+            float x = Mathf.Repeat(m.awal.x + m.lebar + m.laju * t, layar + m.lebar) - m.lebar;
+            m.rect.anchoredPosition = new Vector2(x, m.awal.y + Mathf.Sin(t * (m.kepak == null ? 0.7f : 1.6f) + i) * m.ayun);
+            if (m.kepak != null) m.gambar.sprite = m.kepak[(int)(t * 5f + i * 0.4f) % 2];
+        }
     }
 
     // progres 0 = paruh atas tekstur (Langit Pagi) menutup layar penuh;
@@ -305,6 +366,7 @@ public class LogoAwal : MonoBehaviour
         if (gambarLatarLama != null) gambarLatarLama.enabled = true;
         if (latarTinggiRect != null) Destroy(latarTinggiRect.gameObject);
         latarTinggiRect = null;
+        isiLangit.Clear();
     }
 
     void KumpulkanDanSembunyikanSemuaHud()
