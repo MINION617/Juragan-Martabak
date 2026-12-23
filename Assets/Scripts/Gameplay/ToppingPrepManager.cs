@@ -147,7 +147,7 @@ public class ToppingPrepManager : MonoBehaviour
         if (ikonKursorImage != null && ikonKursorRect != null)
         {
             ikonKursorImage.sprite = config.spriteIkonKursor != null ? config.spriteIkonKursor : config.spriteTaburan;
-            ikonKursorRect.sizeDelta = new Vector2(ukuranIkonKursor, ukuranIkonKursor);
+            ikonKursorRect.sizeDelta = Vector2.one * (config.ukuranIkon > 0f ? config.ukuranIkon : ukuranIkonKursor);
             ikonKursorRect.SetAsLastSibling();
             ikonKursorRect.gameObject.SetActive(ikonKursorImage.sprite != null);
             PerbaruiPosisiIkonKursor();
@@ -226,7 +226,7 @@ public class ToppingPrepManager : MonoBehaviour
         if (RectTransformUtility.ScreenPointToLocalPointInRectangle(
                 ruangAcuan, posisiPointer, canvasCamera, out Vector2 lokal))
         {
-            ikonKursorRect.anchoredPosition = lokal + offsetIkonKursor;
+            ikonKursorRect.anchoredPosition = lokal + (konfigurasiAktif != null && konfigurasiAktif.ukuranIkon > 0f ? konfigurasiAktif.offsetIkon : offsetIkonKursor);
             ikonKursorRect.SetAsLastSibling();
         }
     }

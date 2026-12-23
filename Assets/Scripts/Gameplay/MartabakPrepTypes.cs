@@ -65,6 +65,10 @@ public class KonfigurasiTopping
 {
     public JenisTopping jenis;
     public Sprite spriteIkonKursor;
+    [Tooltip("Ukuran ikon saat dipegang. 0 = ukuran umum di ToppingPrepManager. Terisi = offsetIkon ikut dipakai.")]
+    [Min(0f)] public float ukuranIkon;
+    [Tooltip("Geser ikon dari kursor (dipakai kalau ukuranIkon terisi), mis. supaya ujung kuas pas di kursor.")]
+    public Vector2 offsetIkon;
     public Sprite spriteTaburan;
     [Min(8f)] public float ukuranTaburan = 64f;
     [Min(2f)] public float jarakMinimalTabur = 10f;

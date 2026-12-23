@@ -4960,6 +4960,8 @@ MonoBehaviour:
   daftarKonfigurasi:
   - jenis: 1
     spriteIkonKursor: {fileID: 21300000, guid: d3c55bdb1f051474bb05c4e883015d28, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: 21300000, guid: 8316dce1a009d944596464aa5d0c0e54, type: 3}
     ukuranTaburan: 62
     jarakMinimalTabur: 10
@@ -4970,6 +4972,8 @@ MonoBehaviour:
     harga: 100
   - jenis: 2
     spriteIkonKursor: {fileID: 21300000, guid: e3df181773de47e4b8e8405fcdb25433, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: 21300000, guid: 84fcd53f07309a9439a80342bc125ab1, type: 3}
     ukuranTaburan: 62
     jarakMinimalTabur: 10
@@ -4980,6 +4984,8 @@ MonoBehaviour:
     harga: 100
   - jenis: 3
     spriteIkonKursor: {fileID: 21300000, guid: 25e3c649a5c10d94d9fc420093ff13ae, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: 21300000, guid: 05b30f6d14d1d3244b5a1d0170ea4a57, type: 3}
     ukuranTaburan: 46
     jarakMinimalTabur: 9
@@ -4990,6 +4996,8 @@ MonoBehaviour:
     harga: 160
   - jenis: 4
     spriteIkonKursor: {fileID: 21300000, guid: 0750d09ae1e2564418568ca848396335, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: 21300000, guid: dcc71870d355ad045b5132a0ebbd6f3f, type: 3}
     ukuranTaburan: 60
     jarakMinimalTabur: 10
@@ -5000,6 +5008,8 @@ MonoBehaviour:
     harga: 130
   - jenis: 5
     spriteIkonKursor: {fileID: -9154810612361082817, guid: 3cc39d5f7965ede45b139fe4affa934f, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: -9154810612361082817, guid: 3cc39d5f7965ede45b139fe4affa934f, type: 3}
     ukuranTaburan: 46
     jarakMinimalTabur: 10
@@ -5010,6 +5020,8 @@ MonoBehaviour:
     harga: 160
   - jenis: 6
     spriteIkonKursor: {fileID: -6704770286070158729, guid: 2225b06b368d0a744a699a4039b95dfc, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: -6704770286070158729, guid: 2225b06b368d0a744a699a4039b95dfc, type: 3}
     ukuranTaburan: 46
     jarakMinimalTabur: 10
@@ -5020,6 +5032,8 @@ MonoBehaviour:
     harga: 180
   - jenis: 7
     spriteIkonKursor: {fileID: 8980230445236089225, guid: 04ecfd29191676c48855b81086d3cf08, type: 3}
+    ukuranIkon: 0
+    offsetIkon: {x: 0, y: 0}
     spriteTaburan: {fileID: 21300000, guid: 74c69b5679eb1da45a59287025288d0d, type: 3}
     ukuranTaburan: 36
     jarakMinimalTabur: 11
@@ -5029,7 +5043,9 @@ MonoBehaviour:
     bayangan: 1
     harga: 130
   - jenis: 8
-    spriteIkonKursor: {fileID: 8289940053996402094, guid: bfdb49cdaa5a7cd429130817bde40f32, type: 3}
+    spriteIkonKursor: {fileID: 21300000, guid: bfdb49cdaa5a7cd429130817bde40f32, type: 3}
+    ukuranIkon: 150
+    offsetIkon: {x: 45, y: 63}
     spriteTaburan: {fileID: 21300000, guid: 7903267606d66eb4a97d613b7632b4c4, type: 3}
     ukuranTaburan: 70
     jarakMinimalTabur: 12
