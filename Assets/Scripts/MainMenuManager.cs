@@ -43,6 +43,7 @@ public class MainMenuManager : MonoBehaviour
 
     private bool sedangMemuat;
     private PanelHariModeUI panelCerita, panelRush;
+    private PeringkatUI peringkat;
 
     public bool SedangMemuat => sedangMemuat;
 
@@ -54,6 +55,7 @@ public class MainMenuManager : MonoBehaviour
         {
             panelLoadingOverlay.SetActive(false);
         }
+        if (tombolMain != null) peringkat = PeringkatUI.Pasang(tombolMain.transform.parent);
     }
 
     private void Start()
@@ -65,6 +67,7 @@ public class MainMenuManager : MonoBehaviour
         if (panelRush == null && rushHp != null) rushHp.PasangKeHp();
         if (panelCerita != null && panelRush != null) AturPapanMode();
         DataTugas.CekHarian();   // tanggal baru = misi harian diulang + absen (Login)
+        if (peringkat != null && Peringkat.Baru >= 0) peringkat.Buka();   // baru masuk 10 besar Mode Bebas: isi nama
     }
 
     // Tombol MAIN!: pemain baru langsung ke prolog + Hari 1; selain itu buka panel Pilih Mode (Cerita / Rush).

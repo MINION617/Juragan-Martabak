@@ -352,6 +352,7 @@ public static class DataPemain
     // Selesai satu hari Bebas: simpan rekor & beri bonus. true = rekor baru.
     public static bool SelesaiBebas(int pendapatan, int bintang, int bonus)
     {
+        Peringkat.Catat(pendapatan);   // sebelum rekor berubah: rekor lama ikut masuk leaderboard
         bool rekor = pendapatan > D.rekorBebas;
         if (rekor) D.rekorBebas = pendapatan;
         D.hariBebas++;
