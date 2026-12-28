@@ -76,6 +76,13 @@ public class DataItemToko : ScriptableObject
 
     public bool BisaDipakai => !string.IsNullOrEmpty(slot);
 
+    // Tidak bisa terpasang bersama: slot sama, atau latar tema melawan skin yang menggambar permukaan yang sama.
+    public bool Bentrok(DataItemToko lain) => BisaDipakai && (lain.slot == slot || TemaMenutup(slot, lain.slot) || TemaMenutup(lain.slot, slot));
+
+    static bool TemaMenutup(string slotTema, string slotSkin) =>
+        slotTema == "LatarDapur" ? slotSkin == "LatarDapurTelur" || slotSkin == "LatarDapurManis"
+                                 : slotTema == "LatarDepan" && slotSkin == "SkinDindingMeja";
+
     // True bila slot ini punya barang bawaan sejak awal (mis. BumbuMeja -> Garam & Merica), sehingga salah satu selalu dipakai.
     // False untuk slot skin/spanduk opsional yang boleh dilepas kembali ke tampilan bawaan warung.
     public bool SlotWajibTerisi => !string.IsNullOrEmpty(slot) && Semua.Any(i => i.slot == slot && i.dimilikiAwal);

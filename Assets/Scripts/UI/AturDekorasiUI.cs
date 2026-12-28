@@ -273,12 +273,11 @@ public class AturDekorasiUI : MonoBehaviour
         terpasang.Remove(e.Kunci);
         if (pasang)
         {
-            // Barang ber-slot sama (mis. BumbuMeja, SkinDindingMeja, SkinMejaDepan, LatarDapur*, SkinKompor, SkinTongSampah) saling menggantikan.
+            // Barang yang bentrok (slot sama, atau latar tema vs skin latar/dinding) saling menggantikan.
             // Skin per dapur hanya menggantikan pilihan di dapur yang sama.
-            if (e.item.BisaDipakai)
-                foreach (var lain in dekor)
-                    if (lain != null && lain.item != null && lain.item.slot == e.item.slot && (!e.perDapur || lain.Lokasi == e.Lokasi))
-                        terpasang.Remove(lain.Kunci);
+            foreach (var lain in dekor)
+                if (lain != null && lain.item != null && e.item.Bentrok(lain.item) && (!e.perDapur || lain.Lokasi == e.Lokasi))
+                    terpasang.Remove(lain.Kunci);
             terpasang.Add(e.Kunci);
         }
         DataSuara.Putar(pasang ? Suara.AmbilBahan : Suara.Buang);
@@ -302,7 +301,7 @@ public class AturDekorasiUI : MonoBehaviour
             if (diTab) adaDiTab++;
             bool aktif = terpasang.Contains(e.Kunci);
             var status = k.transform.Find("Status").GetComponent<TMP_Text>();
-            status.text = aktif ? "Terpasang" : "Ketuk untuk pasang";
+            status.text = aktif ? "Terpasang" : "Belum dipasang";
             status.color = aktif ? warnaTerpasang : warnaDisimpan;
             var cg = k.GetComponent<CanvasGroup>();
             if (cg == null) cg = k.gameObject.AddComponent<CanvasGroup>();

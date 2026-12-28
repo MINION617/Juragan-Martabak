@@ -245,6 +245,17 @@ public static class PengelolaDekorasiBaru
         skinLatar.transform.SetAsFirstSibling();
         skinLatar.SetActive(false);
 
+        // Latar tema di scene ini foto dapur utuh (kompor lama ikut tergambar): pakai gambar latarnya saja, di bawah peralatan & kompor.
+        foreach (var it in DataItemToko.Semua)
+        {
+            if (it.slot != "LatarDapur" || it.sprite == null || !(induk.Find("Latar" + it.id) is RectTransform tema)) continue;
+            tema.anchorMin = tema.anchorMax = new Vector2(0.5f, 0.5f);
+            tema.anchoredPosition = new Vector2(0f, -40f);
+            tema.sizeDelta = new Vector2(1920f, 1280f);
+            tema.GetComponent<Image>().sprite = it.sprite;
+            tema.SetAsFirstSibling();
+        }
+
         BuatGambarDekor("Lapis_LatarBawaan", induk, lapisLatar, Vector2.zero, penuh, false).transform.SetAsFirstSibling();
 
         list.Add(new PengikatSkinTarget { slot = slotLatar, lokasi = lokasi, target = skinLatar.GetComponent<Image>(), adalahOverlayPratinjau = true });

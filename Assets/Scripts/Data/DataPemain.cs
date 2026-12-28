@@ -136,9 +136,8 @@ public static class DataPemain
         D.dekorTerpasang.Remove(item.id);
         if (pasang)
         {
-            if (!string.IsNullOrEmpty(item.slot))
-                foreach (var lain in DataItemToko.Semua)
-                    if (lain.slot == item.slot) D.dekorTerpasang.Remove(lain.id);
+            foreach (var lain in DataItemToko.Semua)
+                if (item.Bentrok(lain)) D.dekorTerpasang.Remove(lain.id);
             D.dekorTerpasang.Add(item.id);
         }
         if (simpan) SelesaiAturDekor();
